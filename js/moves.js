@@ -7,6 +7,8 @@ const run = (el, frames, ms, o = {}) => el.animate(frames, { duration: ms * slow
 const place = (el, host) => { const a = el.getBoundingClientRect(), b = host.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
 const from = (r, W, top) => { const s = r.w / W; return `translate(${r.x}px,${r.y - top * s}px) scale(${s})`; };
 
+/* the name tab starts where it was on the pile and slides over as the folder comes up */
+const tabFrom = (fold, file, host, r, W) => { const a = place(fold.querySelector('.tab'), host), t = file.querySelector('.fh .tab'), k = r.w / W; return [t, `translateX(${(a.x - r.x - t.offsetLeft * k) / k}px)`]; };
 /* host holds both: the bench being left, and the folder that is already built but still closed */
 export function open(host, bench, file, id) {
   const fold = bench.querySelector(`[data-f="${id}"]`), body = file.querySelector('.fbody'); if (!fold || off()) { bench.remove(); if (off()) run(file, [{ opacity: 0 }, { opacity: 1 }], 160, { fill: 'none' }); return; }
@@ -15,10 +17,12 @@ export function open(host, bench, file, id) {
   const swing = h('div.swing', null, h('div.hinge', { style: `top:${top}px` }, h('span.shade1'), cover)); host.append(swing);
   /* folders lying on top of this one slide off it */
   const over = h('div.shelf.part', { style: bench.querySelector('.shelf').getAttribute('style') }); bench.querySelectorAll('.fold').forEach((f) => { if (+f.style.getPropertyValue('--i') > i) { over.append(f.cloneNode(true)); f.style.visibility = 'hidden'; } }); host.append(over); fold.style.visibility = 'hidden';
+  const [tab, tabAt] = tabFrom(fold, file, host, r, W), tape = file.querySelector('.fh .x'); tab.style.transform = tabAt; tape.style.opacity = 0;
   file.style.transform = swing.style.transform = start; requestAnimationFrame(() => requestAnimationFrame(() => { if (!file.isConnected) { swing.remove(); over.remove(); return; }
   /* the tab is along the top, so the fold is along the bottom. Up off the pile first, then the front falls towards you */
   run(over, [{ transform: 'none' }, { transform: `translateY(${host.clientHeight * .8}px)` }], 330, { easing: 'cubic-bezier(.5,0,.8,.4)' });
   const up = `translateY(-26px) ${start}`; for (const el of [file, swing]) run(el, [{ transform: start, easing: 'cubic-bezier(.3,0,.4,1)' }, { transform: up, offset: .26, easing: OUT }, { transform: 'none' }], 460);
+  run(tab, [{ transform: tabAt }, { transform: tabAt, offset: .3 }, { transform: 'none' }], 520, { easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {}).then(() => { tab.style.transform = ''; }); run(tape, [{ opacity: 0, translate: '60px 0' }, { opacity: 1, translate: '0 0' }], 260, { delay: 330 }).finished.catch(() => {}).then(() => { tape.style.opacity = ''; });
   run(swing.querySelector('.shade1'), [{ opacity: .6 }, { opacity: 0 }], 460, { delay: 330, easing: 'ease-out' });
   run(cover, [{ transform: 'rotateX(0deg)', filter: 'brightness(1)' }, { transform: 'rotateX(-58deg)', filter: 'brightness(.72)', offset: .55 }, { transform: 'rotateX(-104deg)', filter: 'brightness(.4)' }], 520, { delay: 330, easing: 'cubic-bezier(.45,.02,.6,1)' }).finished.catch(() => {}).then(() => { swing.remove(); over.remove(); bench.remove(); file.style.transform = ''; file.getAnimations().forEach((a) => a.cancel()); }); }));
 }
@@ -27,6 +31,7 @@ export function shut(host, file, bench, id) {
   const top = body.offsetTop, end = from(place(fold.querySelector('.fface'), host), host.clientWidth, top); file.style.pointerEvents = 'none'; host.append(file);
   const cover = fold.querySelector('.fface').cloneNode(true); cover.className = 'cov'; cover.append(h('span.covback')); const swing = h('div.swing', { style: 'pointer-events:none' }, h('div.hinge', { style: `top:${top}px` }, cover)); host.append(swing);
   run(cover, [{ transform: 'rotateX(-100deg)', filter: 'brightness(.45)' }, { transform: 'rotateX(0deg)', filter: 'brightness(1)' }], 280, { easing: 'cubic-bezier(.3,.2,.4,1)' });
+  const W = host.clientWidth, [tab, tabAt] = tabFrom(fold, file, host, place(fold.querySelector('.fface'), host), W); run(tab, [{ transform: 'none' }, { transform: tabAt }], 300, { delay: 200, easing: EASE }); run(file.querySelector('.fh .x'), [{ opacity: 1 }, { opacity: 0 }], 120); run(body, [{ opacity: 1 }, { opacity: 0 }], 1, { delay: 275 });
   for (const el of [file, swing]) run(el, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .75 }, { transform: end, opacity: 0 }], 300, { delay: 230, easing: EASE }).finished.catch(() => {}).then(() => el.remove());
 }
 /* a paper goes from its place in the folder to your hand */
