@@ -6,7 +6,7 @@ Three phones turned up in one drawer in the lost and found of an old music hall:
 
 Every missing person has a folder. The front page says what happened and what you have to find out. Behind it are their phone and the police papers: reports, receipts, bank records and scene photos with the worst parts blacked out.
 
-![The menu, the stack of folders, an open folder, a lab report and the flip phone](docs-img/screens.webp)
+![The menu, the stack of folders, an open folder, a lab report, the 2014 phone and the flip phone](docs-img/screens.webp)
 
 It is made for a phone held upright. It also runs on a computer.
 
@@ -25,11 +25,13 @@ It is scary in places. A few papers show or describe a little blood, and the res
 
 You have a phone of your own. T. from the day shift is on it. The first folder is a small prank that shows you how things work. If you get stuck after that, pick up your phone and text T. "what now?", "catch me up" or "who are these people?"
 
-T. asks how much help you want. You can change it in options at any time:
+T. asks how much help you want. You can change it in options at any time. The folder you are on starts over when you do:
 
-- Lots: T. tells you each next step and marks what matters in yellow.
+- Lots: T. tells you each next step, marks what matters in yellow, and says which saved evidence is useful.
 - Some: T. waits until you have been stuck for a while.
 - None: T. only answers when you ask, with smaller hints, and wrong reports are not explained.
+
+The phones have things to poke at besides evidence: photo posts, a podcast, and two small games. One of the high score boards is worth a look.
 
 On a computer the flip phone uses the arrow keys, Enter, Backspace, Esc and the number keys. `B` bags what is on its screen.
 
@@ -60,7 +62,7 @@ This is the first case. More cases and more phones are coming, and you can add y
 - Tested in Chrome at phone sizes, not yet on real iPhones or Androids.
 - iPhones do not let websites vibrate or go full screen. Add it to your home screen for that.
 - The game stops accidental back swipes, refreshes and rotation. It can not stop the swipe up that leaves the app. To lock that too, use Guided Access on iPhone or app pinning on Android.
-- Sounds are made in the browser. Real recordings would be better.
+- Sound effects are made in the browser. Real recordings would be better.
 
 ## Credits
 

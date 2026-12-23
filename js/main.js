@@ -1,10 +1,11 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { S, OPT, save, saveOpt, wipe, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES } from './state.js';
+import { S, OPT, save, saveOpt, wipe, checkpoint, restore, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES } from './state.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
 import { menu } from './menu.js';
-import { holdScreen } from './hold.js';
+import { holdScreen, askFull, canFull, toggleFull } from './hold.js';
+import * as moves from './moves.js';
 import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel } from './files.js';
 import * as mine from './mine.js';
 import * as night from './night.js';
@@ -31,12 +32,13 @@ function table() {
 const held = {};
 export function go(w) {
   if (where === w) return; snd.click(0.8); const was = where; if (PH[was]) { PH[was].leave?.(); if (was === FLIP) snd.flip(); } where = w; hideBag();
-  Object.values(held).forEach((e) => e.classList.add('off')); [...here.children].forEach((c) => { if (!c.classList.contains('held')) c.remove(); });
+  Object.values(held).forEach((e) => e.classList.add('off')); const old = [...here.children].filter((c) => !c.classList.contains('held')); const last = old.filter((c) => c.matches('.table,.filev')).at(-1);
   const [kind, id] = w.includes(':') ? [w[0], w.slice(2)] : [w, w];
+  const mini = kind === 'd' && last?.querySelector(`[data-go="${w}"] .mini`), mr = mini && moves.where(mini, stage); const keep = last && ((was === 'table' && kind === 'f') || (was.startsWith('f:') && w === 'table')) ? last : null; old.forEach((c) => { if (c !== keep) c.remove(); });
   stage.dataset.at = kind === 'f' ? 'file' : kind === 'd' ? 'paper' : PH[w] ? (w === FLIP ? 'jo' : { orrin: 'cb', pico: 'mt', vela: 'wh' }[PHONES[BENCH[w].model].skin] || 'mt') : 'table';
-  if (w === 'table') here.append(table());
-  else if (kind === 'f') { S.flags['s_' + id] = 1; save(); here.append(openFile(id, go)); }
-  else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; here.append(openPaper(id, go, fileOf)); }
+  if (w === 'table') { const t = table(); here.append(t); if (keep) { snd.put(); moves.shut(here, keep, t, was.slice(2)); } }
+  else if (kind === 'f') { S.flags['s_' + id] = 1; save(); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
+  else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; const v = openPaper(id, go, fileOf); here.append(v); if (mr) { snd.page(); moves.lift(stage, mr, v); } }
   else {
     const f = FILES.find((x) => x.phones.includes(w)); S.read[w] = 1; save(); pointers();
     if (!held[w]) { held[w] = h('div.held', null, PH[w].build(), h('button.edge.strip', { onclick: () => go('f:' + f.id), 'aria-label': 'Put it back in the folder' }, 'file'), h('button.stub', { onclick: options, 'aria-label': 'Options' }, 'opts')); here.append(held[w]); }
@@ -79,11 +81,13 @@ function options() {
   const sw = (k, t, d) => { const b = h('button.or', { role: 'switch', 'aria-checked': OPT[k] ? 'true' : 'false', onclick: () => { OPT[k] = OPT[k] ? 0 : 1; saveOpt(); snd.scratch(); b.setAttribute('aria-checked', OPT[k] ? 'true' : 'false'); document.body.classList.toggle('calm', !!OPT.calm); } }, h('i', { html: tick }), h('span', null, t, d && h('small', null, d))); return b; };
   const off = () => { snd.peel(); m.classList.add('off'); setTimeout(() => m.remove(), 240); };
   const act = (t, f, cls = '') => h('button.pen' + cls, { onclick: f }, t);
+  const warn = h('p.warn'), mark = (v) => m.querySelectorAll('.lev button').forEach((b, i) => b.setAttribute('aria-pressed', 2 - i === v ? 'true' : 'false'));
   const m = h('div.options', { role: 'dialog', 'aria-label': 'Options', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('h2', null, 'options'),
     h('label.vol', null, h('span', null, 'sound'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.sound, oninput: (e) => { OPT.sound = +e.target.value; saveOpt(); snd.level(); }, onchange: () => snd.click() })),
-    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: (e) => { OPT.help = v; saveOpt(); snd.scratch(); m.querySelectorAll('.lev button').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false')); emit('redraw'); } }, t)))),
+    h('label.vol', null, h('span', null, 'music'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.music, 'aria-label': 'Music', oninput: (e) => { OPT.music = +e.target.value; saveOpt(); snd.musicLevel(); } })),
+    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren('this folder starts over, so it\u2019s fair. ', h('button.pen', { onclick: () => { set(); restore(); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
-    document.documentElement.requestFullscreen && act('full screen', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }),
+    canFull() && act('full screen', toggleFull),
     S.stage === 'first' && S.started && act('skip the practice file', () => { off(); skip(); }),
     S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
   stage.append(m);
@@ -103,11 +107,11 @@ async function nextFile() {
   if (from === 0) { T_('ok, warm-up\u2019s over. okafor\u2019s got the real thing'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
   where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9);
   ok([,
-    'Three phones came out of one drawer at Verity Hall. Three people, gone years apart. All of them texted home to say they were fine. I don\u2019t believe any of it.',
+    'Three phones came out of one drawer at Harrow Memorial Hall. Three people, gone years apart. All of them texted home to say they were fine. I don\u2019t believe any of it.',
     'Next is Curtis Bell. Same hall, six years later. The families never knew about each other.',
-    'This one\u2019s Wren. Nine days. I think she\u2019s still alive, so this is the one with a clock on it.',
+    'This one\u2019s Claire. Nine days. I think she\u2019s still alive, so this is the one with a clock on it.',
     'Now put it together. Same hall, same weekend, same kind of text. Who did it, and where is she?'][S.file]);
-  if (from === 0) { await wait(3); ok('Start with Jo Pruitt. Her folder\u2019s on your bench. And every one of those phones was fully charged when they found it. I can\u2019t stop thinking about that.'); }
+  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt. Her folder\u2019s on your bench. And every one of those phones was fully charged when they found it. I can\u2019t stop thinking about that.'); checkpoint(); }
 }
 function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me = 1; S.flags.askhelp = 0; S.solved.f0 = 1; save(); mine.lower(); nextFile(); }
 
@@ -118,12 +122,12 @@ function ending() {
   if (PACK) return pages(PACK.ending || ['Case closed.'], () => [h('h1', null, PACK.title), h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
-    ['sc_wall', `Wren Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Pip.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
+    ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
     'On Thursday the county took up the floor of the blower room. Lorraine Pruitt and Deb Bell waited in row F, together.',
     'The restoration fund was short by $212,400. He had been taking it a thousand at a time.',
     S.solved.keeper ? 'Ruth Amberley was asked why she had charged two phones every Sunday for so many years, and then a third. She said somebody had to.' : 'Nobody ever said who had kept the phones charged.',
   ];
-  pages(P, () => [h('h1', null, 'Kept Charged'), h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Real photos by Poly Haven contributors, CC0. Everyone in this story is made up.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
+  pages(P, () => [h('h1', null, 'Kept Charged'), h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
 }
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
@@ -148,8 +152,10 @@ night.setup({ go, where: () => where, vela: PH.wh, cap, clock, ending });
 mine.mount(stage, () => where);
 on('mine', (up) => { stage.classList.toggle('minedup', up); mine.stubFor(where); if (!up && where === 'table') { where = ''; go('table'); } });
 on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1; save(); await wait(0.5); S.flags.askhelp = 1; T_('you\u2019re in! hi, i\u2019m T., day shift. welcome to the evidence lab'); await wait(1.6); T_('we get dead people\u2019s phones. we work out what happened. how much help do you want tonight?'); });
+/* T. minds a lot about his score */
+on('score', ([dev, n, b0]) => { if (PACK) return; if (dev === 'me' && n > 24 && b0 <= 24) T_('did you just beat my moth score'); else if (dev !== 'me' && b0 === 0 && n > 3 && !S.flags.gamed) { S.flags.gamed = 1; T_('are you playing games on the evidence'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
-on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('ok warm-up. yesterday somebody got on my phone and texted the whole break room I QUIT'); await wait(2.2); T_('there\u2019s a practice file on your bench for it. find the text i didn\u2019t write. it\u2019s in Messages, Break room. tap it, then tap bag it'); });
+on('helpset', async () => { pointers(); checkpoint(); if (S.stage !== 'first') return; await wait(0.4); T_('ok warm-up. yesterday somebody got on my phone and texted the whole break room I QUIT'); await wait(2.2); T_('there\u2019s a practice file on your bench for it. find the text i didn\u2019t write. it\u2019s in Messages, Break room. tap it, then tap bag it'); });
 setInterval(() => { if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 export function leave(id) { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }
 
@@ -162,11 +168,13 @@ function goBack() {
   if (PH[where]?.back?.()) return; if (where.startsWith('f:')) return go('table'); go('f:' + (where.startsWith('d:') ? fileOf : FILES.find((x) => x.phones.includes(where)).id));
 }
 async function start() {
-  snd.wake(); snd.lights(true); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (!PACK && done(current()) && S.file < FILES.length - 1) nextFile(); return; }
-  S.started = 1; save(); if (PACK) { await wait(0.9); talk(PACK.intro || []); return; }
+  snd.wake(); snd.lights(true); snd.music(); if (S.started && !S.cp && !S.ended) checkpoint(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (!PACK && done(current()) && S.file < FILES.length - 1) nextFile(); return; }
+  S.started = 1; save(); if (PACK) { checkpoint(); await wait(0.9); talk(PACK.intro || []); return; }
   await wait(0.9); while (!S.flags.f_me) { snd.buzz(2); snd.hap([240, 160, 240]); await wait(4); }
 }
 for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "Reenie Beanie"', '600 16px "Barlow Condensed"', '400 16px "Courier Prime"', '700 16px "Courier Prime"']) document.fonts?.load(f);
-if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table'); stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); }
+if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table'); const back = sessionStorage.getItem('kc-back'); sessionStorage.removeItem('kc-back');
+  if (back && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.lights(true); snd.music(); holdScreen(goBack); }, { once: true }); start(); setTimeout(() => T_(['ok, no help. i\u2019m only here if you text me', 'ok, i\u2019ll wait till you\u2019re stuck', 'ok, i\u2019ll walk you through it'][OPT.help] + '. this folder starts over'), 700); }
+  else stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); askFull(stage); }
 window.__game = { S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,6 +1,7 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
 import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, want } from './state.js';
 import { icon } from './icons.js';
+import { glance, vidtube, moth } from './apps.js';
 import * as snd from './sound.js';
 
 const I = (n) => h('i.ic', { html: icon(n) });
@@ -29,7 +30,7 @@ export function make(dev) {
       code = ''; paint(); bad++; snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); if (bad % 5 === 0) { wait = 15; const t = setInterval(() => { wait--; msg.textContent = wait ? `Try again in ${wait}` : 'Enter passcode'; if (!wait) clearInterval(t); }, 1000); } };
     v.digit = tap; paint();
     const pad = h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? 'Delete' : n) : h('span')));
-    const face = h('div.face', null, ...(old ? [h('time.big', null, now().time), h('p.date', null, `${now().wd}, November ${now().d}`)] : [h('p.date', null, `${now().wd}, November ${now().d}`), h('time.big', null, now().time)]), h('div.notes', null, (D.lock || []).map(([k, t, d]) => h('div.nt', null, h('span.ni', { html: icon(w8 + (k === 'missed' ? 'phone' : old ? 'chat-text' : 'chat-circle-dots')) }), h('div', null, h('b', null, k === 'missed' ? 'Missed call' : nameOf(k).split(' ')[0]), h('p', null, t)), h('small', null, `${when(d).mon} ${when(d).d}`)))), h('button.unlock', { onclick: () => v.classList.add('ask') }, old ? 'slide up to unlock' : neu ? 'Swipe up to open' : ''), neu && h('div.corner', null, h('span', { html: icon('f:flashlight') }), h('span', { html: icon('f:camera') })));
+    const face = h('div.face', null, ...(old ? [h('time.big', null, now().time), h('p.date', null, `${now().wd}, November ${now().d}`)] : [h('p.date', null, `${now().wd}, November ${now().d}`), h('time.big', null, now().time)]), h('div.notes', null, (D.lock || []).map(([k, t, d]) => h('div.nt', null, h('span.ni', { html: icon(w8 + (k === 'missed' ? 'phone' : old ? 'chat-text' : 'chat-circle-dots')) }), h('div', null, h('b', null, k === 'missed' ? 'Missed call' : nameOf(k).split(' ')[0]), h('p', null, t)), h('small', null, d.slice(0, 10) === '2026-11-16' && neu ? 'Yesterday' : `${when(d).mon} ${when(d).d}`)))), h('button.unlock', { onclick: () => v.classList.add('ask') }, old ? 'slide up to unlock' : neu ? 'Swipe up to open' : ''), neu && h('div.corner', null, h('span', { html: icon('f:flashlight') }), h('span', { html: icon('f:camera') })));
     let y0 = null; face.addEventListener('pointerdown', (e) => { y0 = e.clientY; }); face.addEventListener('pointerup', (e) => { if (y0 != null && y0 - e.clientY > 40) v.classList.add('ask'); y0 = null; });
     v.append(h('div.wall'), face, h('div.code', null, msg, dots, pad, h('button.cancel', { onclick: () => { v.classList.remove('ask'); code = ''; paint(); } }, 'Cancel')));
     v.tickClock = () => { face.querySelector('time.big').textContent = now().time; }; return v;
@@ -38,13 +39,13 @@ export function make(dev) {
   /* home screen */
   const offline = (t) => () => { const v = app('off', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
   function homeScreen() {
-    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather') };
-    const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history' };
+    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, app, tagd }), video: () => vidtube({ D, app, push, bar }), game: () => moth({ D, dev, app }) };
+    const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos' };
     const A = [M.apps, M.dock || []].map((a) => a.map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
     const v = h('section.home');
     v.refresh = () => {
       const un = live().reduce((n, t) => n + t.msgs().filter((m) => !m.me && !m.seen).length, 0);
-      const HOT = { messages: () => (D.threads || []).some((t) => hot(idsOf(t))), photos: () => hot([...(D.photos || []), ...(D.deleted || [])].map((p) => 'p.' + p[0])), mail: () => hot((D.mail || []).map((m) => m[0])), notes: () => hot((D.notes || []).map((m) => m[0])) };
+      const HOT = { messages: () => (D.threads || []).some((t) => hot(idsOf(t))), photos: () => hot([...(D.photos || []), ...(D.deleted || [])].map((p) => 'p.' + p[0])), mail: () => hot((D.mail || []).map((m) => m[0])), notes: () => hot((D.notes || []).map((m) => m[0])), social: () => false };
       const btn = ([n, i, f, c, k]) => h('button.appi' + (HOT[k]?.() ? '.hot' : ''), { 'data-app': n, onclick: () => { snd.click(1); push(f(), 'zoom'); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
       v.replaceChildren(...[h('div.wall'), !old && h('div.hero', null, h('time', null, now().time), h('p', null, `${now().wd}, November ${now().d}`)), neu && D.cal?.length && h('button.wid', { onclick: () => push(calendar(), 'zoom') }, h('small', null, `${when(D.cal[0][0]).wd}, ${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).d}`), h('b', null, D.cal[0][1])), h('div.grid', null, A[0].map(btn)), A[1].length ? h('div.dock', null, A[1].map(btn)) : ''].filter(Boolean));
     };
@@ -138,7 +139,7 @@ export function make(dev) {
   function build() {
     stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && h('div.crack', { html: crack() }));
     if (mid) root = h('div.phone.pico', null, scr, h('div.soft', null, h('button', { onclick: pop, 'aria-label': 'Back' }, I('caret-left')), h('button', { onclick: () => home(), 'aria-label': 'Home' }, I('circle')), h('span', null, I('square'))));
-    else root = old ? h('div.phone.orrin', null, h('div.ear'), scr, h('button.hk', { onclick: () => { snd.click(0.6); snd.hap(12); home(); }, 'aria-label': 'Home button' }), h('div.gaffer')) : h('div.phone.vela', null, scr, h('button.gest', { 'aria-label': 'Home', onclick: () => home() }, h('i')), h('div.hole'));
+    else root = old ? h('div.phone.orrin', null, h('div.ear'), scr, h('button.hk', { onclick: () => { snd.click(0.6); snd.hap(12); home(); }, 'aria-label': 'Home button' }), h('div.gaffer')) : h('div.phone.vela', null, scr, h('button.gest', { 'aria-label': 'Home', onclick: () => home() }, h('i')));
     if (!old) { const edge = h('div.eb'); let x0 = null; edge.addEventListener('pointerdown', (e) => { x0 = e.clientX; edge.setPointerCapture(e.pointerId); }); edge.addEventListener('pointerup', (e) => { if (x0 != null && e.clientX - x0 > 46) pop(); x0 = null; }); scr.append(edge); }
     if (neu) { const pull = h('button.pull', { 'aria-label': 'Quick settings', onclick: shade }); let y1 = null; pull.addEventListener('pointerdown', (e) => { y1 = e.clientY; pull.setPointerCapture(e.pointerId); }); pull.addEventListener('pointermove', (e) => { if (y1 != null && e.clientY - y1 > 26) { y1 = null; shade(); } }); scr.append(pull); dim(); }
     const g = root.querySelector('.gest'); if (g) { let y0 = null; g.addEventListener('pointerdown', (e) => { y0 = e.clientY; g.setPointerCapture(e.pointerId); }); g.addEventListener('pointerup', (e) => { if (y0 != null && y0 - e.clientY > 24) home(); y0 = null; }); }

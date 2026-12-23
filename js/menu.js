@@ -18,14 +18,14 @@ export function menu({ start, options, leave, hold }) {
   };
   const begin = async () => { if (gone) return; gone = true; hold(); clearInterval(iv); root.classList.add('open'); await sleep(1.05); root.classList.add('away'); await sleep(0.55); root.remove(); start(); };
   /* the drawer below holds the next case: another one from cases/, or a card saying it is not in yet */
-  const others = [...(PACK ? [{ id: '', title: 'Kept Charged', label: 'VERITY HALL' }] : []), ...CASES.filter((c) => c.id !== PACK?.id)]; let pickd = 0;
+  const others = [...(PACK ? [{ id: '', title: 'Kept Charged', label: 'MEMORIAL HALL' }] : []), ...CASES.filter((c) => c.id !== PACK?.id)]; let pickd = 0;
   const lowText = () => (others.length ? [h('small', null, others[pickd].label || 'ANOTHER CASE'), h('i.nextcard', null, others[pickd].title)] : [h('small', null, 'NEXT CASE'), h('i.nextcard', null, 'not in yet')]);
   const low = [h('div.lowt', null, lowText())];
   const flick = () => { pickd = (pickd + 1) % others.length; root.querySelector('.lowt').replaceChildren(...lowText()); };
   const restart = (t) => { if (t.dataset.sure) return wipe(); t.dataset.sure = 1; t.firstChild.replaceChildren('sure? all of it'); setTimeout(() => { delete t.dataset.sure; t.firstChild.replaceChildren('start over'); }, 4000); };
   const root = h('div.cabinet', null, h('div.half', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })),
     drawer('dtop', 'drawer2', 'Top drawer', [h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007')], null),
-    drawer('dmain', 'drawer', (PACK ? PACK.title : 'Kept Charged') + (S.started ? '. Open to go on' : '. Open to begin'), [h('small', null, PACK ? PACK.label || '' : 'VERITY HALL. LOST AND FOUND'), h('h1' + (PACK && PACK.title.length > 13 ? '.long' : ''), null, PACK ? PACK.title : 'Kept Charged'), h('i', null, S.ended ? 'closed' : S.started ? 'not finished' : PACK ? PACK.note || 'new' : 'do not unplug')], begin, inside.map((n, i) => h('span.gut.i' + i + (inside.length === 1 ? '.one' : ''), null, n.body ? h('img', { src: n.dir + n.body, alt: '' }) : h('span.plain', { style: `--case:${n.case || '#3b6ea5'}` }), h('b')))),
+    drawer('dmain', 'drawer', (PACK ? PACK.title : 'Kept Charged') + (S.started ? '. Open to go on' : '. Open to begin'), [h('small', null, PACK ? PACK.label || '' : 'MEMORIAL HALL. LOST AND FOUND'), h('h1' + (PACK && PACK.title.length > 13 ? '.long' : ''), null, PACK ? PACK.title : 'Kept Charged'), h('i', null, S.ended ? 'closed' : S.started ? 'not finished' : PACK ? PACK.note || 'new' : 'do not unplug')], begin, inside.map((n, i) => h('span.gut.i' + i + (inside.length === 1 ? '.one' : ''), null, n.body ? h('img', { src: n.dir + n.body, alt: '' }) : h('span.plain', { style: `--case:${n.case || '#3b6ea5'}` }), h('b')))),
     drawer('dlow', 'drawer2', others.length ? `Another case: ${others[0].title}` : 'Next case. Not in yet', low, others.length ? async () => { gone = true; await sleep(0.7); leave(others[pickd].id); } : null),
     h('div.half', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })),
   );
@@ -35,6 +35,6 @@ export function menu({ start, options, leave, hold }) {
   root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height - 0.06; last = performance.now(); });
   const beam = (t) => { if (!root.isConnected && t > 3000) return removeEventListener('resize', size); if (t - last > 1800) { tx = 0.5 + Math.sin(t / 2300) * 0.09; ty = 0.39 + Math.sin(t / 3100) * 0.05; } x += (tx - x) * 0.07; y += (ty - y) * 0.07; glo.style.transform = `translate3d(${(x - 0.5) * W}px,${(y - 0.5) * H}px,0)`; requestAnimationFrame(beam); }; requestAnimationFrame(beam);
   const rattle = () => { if (document.hidden) return; root.classList.remove('bz'); root.getBoundingClientRect(); root.classList.add('bz'); snd.buzzFar(); snd.hap([120, 90, 120]); };
-  const iv = setInterval(rattle, OPT.calm ? 7000 : 4200); setTimeout(rattle, 900);
+  const iv = setInterval(rattle, OPT.calm ? 14000 : 9500); setTimeout(rattle, 900);
   return root;
 }

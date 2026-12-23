@@ -15,7 +15,7 @@ function line(l, look) {
   if (typeof l === 'string') return h('p', null, ink(l));
   if (Array.isArray(l)) return h('div.kv', null, h('span', null, l[0]), h('b', null, ink(l[1])));
   if (l.hand) return h('p.hand', null, l.hand);
-  if (l.who) return h('div.whois', null, h('b', null, l.who), h('p', null, l.t));
+  if (l.who) return h('div.whois' + (l.face ? '.pic' : ''), null, l.face && h('img', { src: thumb(l.face), alt: '', draggable: 'false' }), h('b', null, l.who), h('p', null, l.t));
   if (l.table) return h('table', null, h('tbody', null, l.table.map((r, i) => h('tr', null, r.map((c) => h(i ? 'td' : 'th', null, c))))));
   if (l.bars) { const top = Math.max(...l.bars.map((b) => b[1])); return h('div.bars', null, l.bars.map(([n, v]) => h('div', null, h('span', null, n), h('i', { style: `width:${(v / top) * 62}%` }), h('b', null, `${v} kWh`)))); }
   return null;
@@ -25,6 +25,7 @@ export function paper(id, small) {
   if (p.look === 'photo') return h('article.pp.photo', null, h('img', { src: src(p.img), alt: p.name, draggable: 'false' }), p.cap && h('p.hand', null, p.cap));
   return h('article.pp.' + p.look, null,
     p.clip && h('span.clip'), h('header', null, p.org && h('small', null, p.org), h('h2', null, p.title), p.sub && h('p', null, p.sub), p.no && h('em', null, p.no)),
+    p.face && h('span.mug', null, h('img', { src: src(p.face), alt: 'Photo of the missing person', draggable: 'false' })),
     p.photo && h('figure', null, h('img', { src: src(p.photo), alt: 'Scene photo', draggable: 'false' }), p.cap && h('figcaption', null, p.cap)),
     p.lines.map((l) => line(l, p.look)), p.stamp && h('span.rub.' + p.stamp.toLowerCase(), null, p.stamp), p.blood && h('span.bl.' + p.blood));
 }

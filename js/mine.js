@@ -1,6 +1,6 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
 import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, isBagged } from './state.js';
-import { WHO, RECAP } from '../cases/verity/index.js';
+import { WHO, RECAP } from '../cases/memorial/index.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
 import { todo, current, found, okIds, helpLevel, done, pointers } from './files.js';

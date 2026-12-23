@@ -1,9 +1,9 @@
-// The person on the other end of Wren's phone, tonight.
+// The person on the other end of Claire's phone, tonight.
 export const LIVE = {
   number: '(509) 555-0138',
   who: 'pryce',
   first: ['Who is holding this.', 'I can see that it is switched on.'],
-  ask1: ['Who is this?', 'Where is Wren?'],
+  ask1: ['Who is this?', 'Where is Claire?'],
   reply1: ['Some one who looks after things. That telephone belongs in the drawer.', 'She is quite comfortable. She has my mother\u2019s room.'],
   ask2: ['Let her go.', 'I know what you did to Jo.'],
   reply2: ['I can not do that. She has seen the arithmetic.', 'Every one was so kind that winter. You should have seen the flowers.'],

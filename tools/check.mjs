@@ -12,9 +12,9 @@ for (const id of read('phones/index.json')) {
 }
 for (const f of readdirSync('img/photos')) if (f.endsWith('.webp') && !existsSync(`img/photos/s/${f}`)) no(`img/photos/${f} has no small copy. Run tools/thumbs.sh`);
 const listed = read('cases/index.json');
-for (const id of readdirSync('cases', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).filter((d) => d !== 'verity')) {
+for (const id of readdirSync('cases', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).filter((d) => d !== 'memorial')) {
   console.log(`case ${id}${listed.includes(id) ? '' : ' (not in the cabinet, open it with #case-' + id + ')'}`); let c; try { c = read(`cases/${id}/case.json`); } catch (e) { no(e.message); continue; } problems(c, phones).forEach(no);
-  for (const p of c.phones || []) for (const n of [...(p.photos || []).map((x) => x[0]), ...(p.deleted || []).map((x) => x[0]), ...(p.pics || []).map((x) => x[0]), ...(p.threads || []).flatMap((t) => t.msgs.map((m) => m[3]?.img)), p.wall].filter(Boolean).concat((c.papers || []).flatMap((x) => [x.photo, x.img]).filter(Boolean))) if (!existsSync(`cases/${id}/${n}`)) no(`photo ${n} is missing`);
+  for (const p of c.phones || []) for (const n of [...(p.photos || []).map((x) => x[0]), ...(p.deleted || []).map((x) => x[0]), ...(p.pics || []).map((x) => x[0]), ...(p.threads || []).flatMap((t) => t.msgs.map((m) => m[3]?.img)), p.wall].filter(Boolean).concat((c.papers || []).flatMap((x) => [x.photo, x.img, x.face]).filter(Boolean), [...(p.feed || []), ...(p.videos || [])].map((x) => x.img).filter(Boolean))) if (!existsSync(`cases/${id}/${n}`)) no(`photo ${n} is missing`);
 }
 for (const id of listed) if (!existsSync(`cases/${id}/case.json`)) no(`cases/index.json lists "${id}", which does not exist`);
 console.log(bad ? `${bad} problem(s)` : 'All good.'); process.exit(bad ? 1 : 0);

@@ -11,7 +11,7 @@
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--paper:#dbe6d6;--ink:#1d2b22;--pen:#23377e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#262a26}
-body{background:url(../img/bodies/mat.webp) center/560px;font:400 16px/1.35 Barlow,sans-serif;color:#eee;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{font:400 16px/1.35 Barlow,sans-serif;color:#eee;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;touch-action:manipulation}
 button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offset:2px}
 [hidden]{display:none!important}img{display:block}p,h1,h2,h3{margin:0}
@@ -19,7 +19,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offs
 #here,.table,.held{position:absolute;inset:0}
 
 /* bench */
-.table{background:url(../img/bodies/mat.webp) center/560px}
+.table{}
 .table::after{content:"";position:absolute;inset:0;background:#0c0f0c;opacity:0;pointer-events:none;transition:opacity .12s}
 .top{position:absolute;z-index:3;left:18px;right:18px;top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:center;color:#c9d0c4;font:500 17px "Barlow Condensed"}
 .clock b{font-size:26px;font-weight:600;color:#f1f3ec}.opt{width:104px;height:42px;margin-right:-14px;rotate:2deg}

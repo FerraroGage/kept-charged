@@ -1,5 +1,5 @@
 // Saved progress, the item registry, and small helpers everything uses.
-import * as V from '../cases/verity/index.js';
+import * as V from '../cases/memorial/index.js';
 import { loadPhones, loadCase, listCases } from './packs.js';
 
 /* Every phone model, from phones/, and the case folder being played, if it is not the built-in one. */
@@ -23,8 +23,10 @@ export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin 
 const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-3';
 const fresh = () => ({ started: 0, stage: PACK ? 'pack' : 'first', file: 0, t: 0, beat: 0, open: {}, bag: [...(PACK?.given || [])], solved: {}, form: {}, okd: {}, read: {}, flags: {}, live: [], tt: [], ot: [], lvl: {}, airplane: 0, wrong: 0, alarms: { a1: 1, a2: 1 }, ended: '' });
 const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.getItem(k) || '{}')); } catch { return d; } };
+/* some people were renamed in December 2026. Games already started keep going */
+if (!PACK) try { const o = localStorage.getItem(KEY); if (o && /wren|pip|teddy|verity/i.test(o)) localStorage.setItem(KEY, [['Verity Hall', 'Memorial Hall'], ['Philippa', 'Katherine'], ['Pip', 'Kate'], ['pip', 'kate'], ['Wren', 'Claire'], ['wren', 'claire'], ['Teddy', 'Frank'], ['teddy', 'frank']].reduce((t, [a, b]) => t.replaceAll(a, b), o)); } catch {}
 export let S = load(KEY, fresh());
-export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2 });
+export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2, music: 0.5 });
 /* saving is put off a moment, so a burst of small changes is one write */
 let due = 0, off = false; const flush = () => { clearTimeout(due); due = 0; if (!off) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 export const save = () => { due ||= setTimeout(flush, 400); };
@@ -32,6 +34,9 @@ addEventListener('pagehide', flush); document.addEventListener('visibilitychange
 /* photos are decoded away from the main work, before they are needed */
 const warm = new Set(); export const preload = (list) => { const go = () => { const u = list.find((x) => x && !warm.has(x)); if (!u) return; warm.add(u); const i = new Image(); i.src = u; (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => (self.requestIdleCallback || setTimeout)(go)); }; (self.requestIdleCallback || setTimeout)(go); };
 export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt', JSON.stringify(OPT)); } catch {} };
+/* a checkpoint is the whole game as it was when this folder was opened. Changing the difficulty goes back to it */
+export const checkpoint = () => { const { cp, ...r } = S; S.cp = JSON.stringify(r); save(); };
+export const restore = () => { const hi = S.hi, c = JSON.parse(S.cp || '{}'); off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
 export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
 
 /* tiny event bus */
@@ -73,29 +78,30 @@ export function now() {
 /* every thing that can be bagged, by id */
 export const ITEMS = {};
 const add = (o) => { ITEMS[o.id] = o; return o; };
-const msg = (dev, id, [t, from, text, x = {}], owner, to) => add({ id, dev, kind: x.img ? 'photo' : 'text', img: x.img, when: t, text, author: from === 'me' ? owner : from, to, forged: x.forged, tic: x.tic });
+const msg = (dev, id, [t, from, text, x = {}], owner, to, app) => add({ id, dev, app, kind: x.img ? 'photo' : 'text', img: x.img, when: t, text, author: from === 'me' ? owner : from, to, forged: x.forged, tic: x.tic });
 const flipItems = (k, J, owner) => {
-  (J.inbox || []).forEach((m, i) => msg(k, `${k}.in.${i}`, m));
-  (J.sent || []).forEach(([t, to, text, x], i) => msg(k, `${k}.out.${i}`, [t, 'me', text, x], owner, to));
-  (J.drafts || []).forEach((m, i) => { const o = msg(k, `${k}.dr.${i}`, m); o.draft = 1; o.author = ''; });
-  (J.pics || []).forEach(([img, t, name]) => add({ id: `p.${img}`, dev: k, kind: 'photo', img, when: t, text: name }));
-  (J.notes || []).forEach(([id, t, name]) => add({ id, dev: k, kind: 'sound', when: t, text: name }));
-  (J.cal || []).forEach(([t, text], i) => add({ id: `${k}.cal.${i}`, dev: k, kind: 'note', when: t + 'T00:00', text }));
+  (J.inbox || []).forEach((m, i) => msg(k, `${k}.in.${i}`, m, '', '', 'Inbox'));
+  (J.sent || []).forEach(([t, to, text, x], i) => msg(k, `${k}.out.${i}`, [t, 'me', text, x], owner, to, 'Sent'));
+  (J.drafts || []).forEach((m, i) => { const o = msg(k, `${k}.dr.${i}`, m, '', '', 'Drafts'); o.draft = 1; o.author = ''; });
+  (J.pics || []).forEach(([img, t, name]) => add({ id: `p.${img}`, dev: k, app: 'Pictures', kind: 'photo', img, when: t, text: name }));
+  (J.notes || []).forEach(([id, t, name]) => add({ id, dev: k, app: 'Voice notes', kind: 'sound', when: t, text: name }));
+  (J.cal || []).forEach(([t, text], i) => add({ id: `${k}.cal.${i}`, dev: k, app: 'Calendar', kind: 'note', when: t + 'T00:00', text }));
 };
 const slabItems = (dev, D, owner) => {
-  (D.threads || []).forEach((th) => th.msgs.forEach((m, i) => { const o = msg(dev, `${dev}.${th.id}.${i}`, m, owner, th.name); if (o.img) o.id2 = `p.${o.img}`; }));
-  (D.photos || []).concat(D.deleted || []).forEach(([img, t, place]) => add({ id: `p.${img}`, dev, kind: 'photo', img, when: t, text: place }));
-  (D.notes || []).forEach(([id, t, title, body]) => add({ id, dev, kind: 'note', when: t, text: title, body }));
-  (D.memos || []).forEach(([id, t, name]) => add({ id, dev, kind: 'sound', when: t, text: name }));
-  (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
+  (D.threads || []).forEach((th) => th.msgs.forEach((m, i) => { const o = msg(dev, `${dev}.${th.id}.${i}`, m, owner, th.name, `Messages, ${th.name}`); if (o.img) o.id2 = `p.${o.img}`; }));
+  [...(D.photos || []).map((p) => [...p.slice(0, 3), 'Photos']), ...(D.deleted || []).map((p) => [p[0], p[1], p[2], 'Recently Deleted'])].forEach(([img, t, place, app]) => add({ id: `p.${img}`, dev, app, kind: 'photo', img, when: t, text: place }));
+  (D.notes || []).forEach(([id, t, title, body]) => add({ id, dev, app: 'Notes', kind: 'note', when: t, text: title, body }));
+  (D.memos || []).forEach(([id, t, name]) => add({ id, dev, app: 'Recordings', kind: 'sound', when: t, text: name }));
+  (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, app: 'Mail', kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
+  (D.feed || []).forEach((p) => (p.says || []).forEach(([id, from, , text, t, tic]) => add({ id, dev, app: 'Glance', kind: 'text', when: t, author: from, text, tic })));
 };
 for (const k in BENCH) (k === FLIP ? flipItems : slabItems)(k, BENCH[k], BENCH[k].owner_id);
 /* photos that only turn up inside a message still need a home */
 Object.values(ITEMS).forEach((i) => { if (i.id2 && !ITEMS[i.id2]) add({ ...i, id: i.id2, id2: null }); });
-if (!real) V.PHONES_IN.wh.wifi.forEach(([n, d], i) => add({ id: `wh.wifi.${i}`, dev: 'wh', kind: 'note', when: '2026-11-09T07:02', text: `Wi-Fi: ${n}. ${d}` }));
+if (!real) V.PHONES_IN.wh.wifi.forEach(([n, d], i) => add({ id: `wh.wifi.${i}`, dev: 'wh', app: 'Settings', kind: 'note', when: '2026-11-09T07:02', text: `Wi-Fi: ${n}. ${d}` }));
 for (const p of Object.values(PAPERS)) add({ id: `d.${p.id}`, dev: 'paper', kind: 'paper', when: '', text: p.name, paper: p.id });
 /* messages that arrive tonight are saved whole and registered on load */
-export const addLive = (m) => add({ id: m.id, dev: 'wh', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : 'pryce', live: 1, tic: /untill|\d\.\d/.test(m.text || '') });
+export const addLive = (m) => add({ id: m.id, dev: 'wh', app: 'Messages, tonight', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : 'pryce', live: 1, tic: /untill|\d\.\d/.test(m.text || '') });
 S.live.forEach(addLive);
 
 export const DEV = Object.fromEntries(Object.entries(BENCH).map(([k, d]) => [k, d.called || k]));

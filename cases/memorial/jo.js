@@ -1,7 +1,8 @@
 // File 1: Joanna Pruitt, 2008. Her phone, the papers in her folder and what has to be proved.
 export const phone = {
   tip: 'You have not eaten out since Nov 7, 2008.',
-  contacts: [['Curtis', '0142'], ['Kelsey', '0119'], ['MAMA', '0107'], ['Martin S', '0160'], ['Mr Pryce', '0138'], ['Ms Amberley', '0161'], ['Teddy V', '0155']],
+  game: [['CURT2214', 188], ['JO', 164], ['KELSEY', 97], ['MR SAYLE', 12]],
+  contacts: [['Curtis', '0142'], ['Kelsey', '0119'], ['MAMA', '0107'], ['Martin S', '0160'], ['Mr Pryce', '0138'], ['Ms Amberley', '0161'], ['Frank V', '0155']],
   inbox: [
     ['2008-11-19T08:12', 'mama', 'Baby I got ur messages. thank God thank God. I dont understand but I love u. call when u can. mama'],
     ['2008-11-16T21:40', 'mama', 'its cold tonight did u take ur coat'],
@@ -16,8 +17,8 @@ export const phone = {
     ['2008-11-07T21:12', 'martin', "Great house tonight!! 3rd sellout. You're a star. M"],
     ['2008-11-05T17:03', 'pryce', 'Rehearsal runs untill 9.15 on Thursday. Kindly leave the side door on the latch. A. Pryce', { tic: 1 }],
     ['2008-11-03T10:00', 'ruth', 'Joanna, the drop list is on my door. It is fixed untill December. No swaps. R. Amberley', { tic: 1 }],
-    ['2008-11-01T12:44', 'teddy', 'boiler man comes 8.15 monday let him in if im not back. ta. teddy', { tic: 1 }],
-    ['2008-10-31T19:02', 'teddy', 'dont sit in 14C. she dont like it. teddy'],
+    ['2008-11-01T12:44', 'frank', 'boiler man comes 8.15 monday let him in if im not back. ta. frank', { tic: 1 }],
+    ['2008-10-31T19:02', 'frank', 'dont sit in 14C. she dont like it. frank'],
     ['2008-10-30T09:15', 'ruth', 'Please do not prop the lobby doors. I leave at 9:30 and I will not come back to shut them. R. Amberley'],
     ['2008-10-29T20:20', 'kelsey', 'r u still goin 2 portland w me in jan'],
   ],
@@ -29,7 +30,7 @@ export const phone = {
     ['2008-11-08T16:15', 'curtis', 'ty ur the best. il get it 2moro'],
     ['2008-11-08T14:05', 'martin', 'friday drop was short AGAIN. i counted 3310 cash the slip says 2310. thats 3 times now. can we talk 2day'],
     ['2008-11-05T17:10', 'pryce', 'ok will do mr p'],
-    ['2008-10-31T19:06', 'teddy', 'ur ghost ate my sandwich'],
+    ['2008-10-31T19:06', 'frank', 'ur ghost ate my sandwich'],
     ['2008-10-29T20:24', 'kelsey', 'YES. savin every penny'],
     ['2008-10-27T22:50', 'mama', 'mama dont wait up. xo jo'],
   ],
@@ -64,8 +65,8 @@ export const phone = {
 };
 
 export const papers = [
-  { id: 'jo.report', look: 'form', name: 'Missing person report', no: 'HF-08-1174', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'CLOSED', lines: [
-    ['Name', 'PRUITT, Joanna Marie'], ['Age', '22'], ['Job', 'Box office, Verity Hall'], ['Reported by', 'Lorraine Pruitt (mother)'], ['Last seen', 'Sat Nov 8, 2008, 11:15 PM, locking the lobby'],
+  { id: 'jo.report', look: 'form', name: 'Missing person report', no: 'HF-08-1174', face: 'id_jo', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'CLOSED', lines: [
+    ['Name', 'PRUITT, Joanna Marie'], ['Born', 'Mar 3, 1986 (22)'], ['Job', 'Box office, Harrow Memorial Hall'], ['Reported by', 'Lorraine Pruitt (mother)'], ['Last seen', 'Sat Nov 8, 2008, 11:15 PM, locking the lobby'],
     'Mother states subject called every night she worked late. She called at 11:12 PM and said she would be home by midnight. She did not arrive.',
     'Coat, house keys and work badge **not located**. $214 in savings not touched. Bed not slept in.',
     'Hall searched Nov 9 by Dep. [[Marrable]]. Organ blower room was locked. Organist A. Pryce stated the key was at home and that the room is "only a fan". __Room not entered.__',
@@ -75,18 +76,18 @@ export const papers = [
     { table: [['Leaves', 'For'], ['6:15 AM', 'Spokane'], ['9:50 AM', 'Wenatchee'], ['2:20 PM', 'Spokane'], ['5:05 PM', 'Yakima. Last bus']] },
     'No service after 5:05 PM. Closed Sundays.',
     { hand: 'pulled this today. there was never a 7:40 anything. T.' } ] },
-  { id: 'jo.bank', look: 'ledger', name: 'Night deposits', title: 'HARROW FALLS SAVINGS', sub: 'Verity Hall Restoration Fund. Night deposits, fall 2008', lines: [
+  { id: 'jo.bank', look: 'ledger', name: 'Night deposits', title: 'HARROW FALLS SAVINGS', sub: 'Harrow Memorial Hall Restoration Fund. Night deposits, fall 2008', lines: [
     { table: [['Night', 'Jo counted', 'Bank got'], ['Oct 17', '$2,875', '$1,875'], ['Oct 31', '$3,020', '$2,020'], ['Nov 7', '$3,310', '$2,310']] },
     'Checks not included. Bag sealed by the box office. Carried to the slot by a volunteer from the hall.',
     { hand: '1,000 light. same every time. who carries the bag?' } ] },
   { id: 'jo.signin', look: 'lined', name: 'Search sign-in', title: 'MILLER CREEK SEARCH', sub: 'Mon Nov 10, 2008. Meet at the trailhead 8:00', lines: [
-    { hand: 'Alan Pryce, search lead' }, { hand: 'Ruth Amberley' }, { hand: 'T. Voss' }, { hand: 'Martin Sayle (till 10)' }, { hand: 'Lorraine Pruitt' }, { hand: 'C. Bell' },
+    { hand: 'Alan Pryce, search lead' }, { hand: 'Ruth Amberley' }, { hand: 'F. Voss' }, { hand: 'Martin Sayle (till 10)' }, { hand: 'Lorraine Pruitt' }, { hand: 'C. Bell' },
     'Area chosen by search lead. Nine days. Nothing found.' ] },
 ];
 
 export const file = {
-  id: 'f1', job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'jo_stage',
-  story: 'Jo sold tickets at Verity Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text saying she was fine, so the search was called off.',
+  id: 'f1', job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'id_jo',
+  story: 'Jo sold tickets at Harrow Memorial Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text saying she was fine, so the search was called off.',
   goal: 'Prove Jo didn\u2019t send that text, and find out what she knew.',
   papers: ['jo.report', 'jo.bus', 'jo.bank', 'jo.signin'],
   parts: [

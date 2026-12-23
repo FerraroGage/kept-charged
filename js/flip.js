@@ -34,15 +34,15 @@ const mark = (x, y) => { box(x, y, 11, 8, '#e3b53a'); box(x + 3, y - 3, 5, 3, '#
 /* ---- screens ---- */
 function idle() {
   return { draw() {
-    const i = img(JO.wall || 'none'); box(0, 0, W, H, '#000'); if (i.complete && i.naturalWidth) g.drawImage(i, 40, 0, 180, 240, 0, 0, W, H);
+    const i = img(JO.wall || 'none'); box(0, 0, W, H, '#000'); if (i.complete && i.naturalWidth) g.drawImage(i, 74, 0, 180, 240, 0, 0, W, H);
     status(1); const n = now(); box(0, 36, W, 58, 'rgba(0,0,0,.42)'); T(n.time, W / 2, 58, F(36, 400), '#fff', 'center'); T(`${n.wd.slice(0, 3)}, Nov ${n.d}`, W / 2, 82, F(14), '#fff', 'center');
     T('No service', W / 2, 284, F(14), '#fff', 'center'); softs('Menu', 'Contacts');
   }, key(k) { if (k === 'softL' || k === 'ok') push(menu()); if (k === 'softR') push(contacts()); if (k === 'send') push(calls()); if (k === 'down') push(contacts()); if (k === 'right') push(folder()); } };
 }
-const APPS = [['Messages', () => folder()], ['Contacts', () => contacts()], ['Calls', () => calls()], ['Pictures', () => pictures()], ['Voice notes', () => voices()], ['Calendar', () => cal()], ['Alarms', () => alarms()], ['Tip calc', () => page('Tip calc', JO.tip || 'Nothing saved.')], ['Settings', () => page('Settings', 'KESTREL K-340\nSoftware 2.04\n\nPower on time\n4,391 days\n\nCharger connected\n938 times')]];
+const APPS = [['Messages', () => folder()], ['Contacts', () => contacts()], ['Calls', () => calls()], ['Pictures', () => pictures()], ['Voice notes', () => voices()], ['Calendar', () => cal()], ['Alarms', () => alarms()], ['Games', () => games()], ['Settings', () => page('Settings', 'KESTREL K-340\nSoftware 2.04\n\nPower on time\n4,391 days\n\nCharger connected\n938 times')]];
 function glyph(i, x, y, c) {
   g.save(); g.translate(x, y); g.strokeStyle = g.fillStyle = c; g.lineWidth = 2.2; g.lineJoin = 'round'; g.beginPath();
-  [() => { g.rect(-14, -9, 28, 19); g.moveTo(-14, -9); g.lineTo(0, 3); g.lineTo(14, -9); }, () => { g.arc(0, -5, 6, 0, 7); g.moveTo(-12, 12); g.arc(0, 13, 12, Math.PI, 0); }, () => { g.lineWidth = 6; g.arc(0, -8, 14, Math.PI * .2, Math.PI * .8); }, () => { g.rect(-14, -8, 28, 18); g.moveTo(6, 1); g.arc(0, 1, 6, 0, 7); g.rect(-5, -12, 10, 4); }, () => { [4, 9, 14, 7, 12, 5].forEach((v, j) => { g.moveTo(-13 + j * 5.2, -v); g.lineTo(-13 + j * 5.2, v); }); }, () => { g.rect(-12, -9, 24, 20); g.moveTo(-12, -3); g.lineTo(12, -3); g.moveTo(-6, -13); g.lineTo(-6, -6); g.moveTo(6, -13); g.lineTo(6, -6); }, () => { g.arc(0, 1, 11, 0, 7); g.moveTo(0, -5); g.lineTo(0, 1); g.lineTo(5, 4); g.moveTo(-12, -8); g.lineTo(-7, -13); g.moveTo(12, -8); g.lineTo(7, -13); }, () => { g.rect(-10, -12, 20, 24); g.moveTo(-5, -6); g.lineTo(5, -6); g.moveTo(-5, 1); g.lineTo(-1, 1); g.moveTo(-5, 7); g.lineTo(-1, 7); g.moveTo(4, 1); g.lineTo(4, 7); }, () => { g.arc(0, 0, 5, 0, 7); for (let a = 0; a < 8; a++) { const q = a * Math.PI / 4; g.moveTo(Math.cos(q) * 9, Math.sin(q) * 9); g.lineTo(Math.cos(q) * 13, Math.sin(q) * 13); } }][i]();
+  [() => { g.rect(-14, -9, 28, 19); g.moveTo(-14, -9); g.lineTo(0, 3); g.lineTo(14, -9); }, () => { g.arc(0, -5, 6, 0, 7); g.moveTo(-12, 12); g.arc(0, 13, 12, Math.PI, 0); }, () => { g.lineWidth = 6; g.arc(0, -8, 14, Math.PI * .2, Math.PI * .8); }, () => { g.rect(-14, -8, 28, 18); g.moveTo(6, 1); g.arc(0, 1, 6, 0, 7); g.rect(-5, -12, 10, 4); }, () => { [4, 9, 14, 7, 12, 5].forEach((v, j) => { g.moveTo(-13 + j * 5.2, -v); g.lineTo(-13 + j * 5.2, v); }); }, () => { g.rect(-12, -9, 24, 20); g.moveTo(-12, -3); g.lineTo(12, -3); g.moveTo(-6, -13); g.lineTo(-6, -6); g.moveTo(6, -13); g.lineTo(6, -6); }, () => { g.arc(0, 1, 11, 0, 7); g.moveTo(0, -5); g.lineTo(0, 1); g.lineTo(5, 4); g.moveTo(-12, -8); g.lineTo(-7, -13); g.moveTo(12, -8); g.lineTo(7, -13); }, () => { g.rect(-14, -8, 28, 17); g.moveTo(-9, 0); g.lineTo(-3, 0); g.moveTo(-6, -3); g.lineTo(-6, 3); g.moveTo(6, -2); g.lineTo(6.1, -2); g.moveTo(9, 3); g.lineTo(9.1, 3); }, () => { g.arc(0, 0, 5, 0, 7); for (let a = 0; a < 8; a++) { const q = a * Math.PI / 4; g.moveTo(Math.cos(q) * 9, Math.sin(q) * 9); g.lineTo(Math.cos(q) * 13, Math.sin(q) * 13); } }][i]();
   g.stroke(); g.restore();
 }
 function menu() { let s = 0; return { draw() { box(0, 0, W, H, C.bg); status(); title(APPS[s][0]); for (let i = 0; i < 9; i++) { const x = (i % 3) * 80, y = 50 + Math.floor(i / 3) * 80; if (i === s) box(x + 5, y + 3, 70, 72, C.sel); glyph(i, x + 40, y + 39, i === s ? '#fff' : '#6d1a2a'); } softs('Select', 'Back'); },
@@ -67,7 +67,7 @@ function page(name, body, { id, head, right } = {}) {
   }, key(k) { if (k === 'softL' && id) return doBag(); if (k === 'down') y = Math.min(max, y + 42); if (k === 'up') y = Math.max(0, y - 42); if (k === 'left' && right?.prev) return right.prev(); if (k === 'right' && right?.next) return right.next(); draw(); } };
 }
 const stamp = (t) => { const w = when(t); return `${w.short} ${w.time}${w.ap[0].toLowerCase()}`; };
-const who = (k) => ({ mama: 'MAMA', pryce: 'Mr Pryce', ruth: 'Ms Amberley', teddy: 'Teddy V', martin: 'Martin S', curtis: 'Curtis', kelsey: 'Kelsey' }[k] || nameOf(k) || '(no number)');
+const who = (k) => ({ mama: 'MAMA', pryce: 'Mr Pryce', ruth: 'Ms Amberley', frank: 'Frank V', martin: 'Martin S', curtis: 'Curtis', kelsey: 'Kelsey' }[k] || nameOf(k) || '(no number)');
 function box3(name, arr, pre, lab) {
   const open = (i, rep) => { const [t, p, x] = arr[i]; const v = page(name, x, { id: `${FLIP}.${pre}.${i}`, head: [`${lab} ${who(p)}`, stamp(t)], right: { prev: i ? () => open(i - 1, 1) : null, next: i < arr.length - 1 ? () => open(i + 1, 1) : null } }); if (rep) stack.pop(); push(v); if (pre === 'dr') emit('flag', 'drafts'); };
   return list(name, arr.map(([t, p, x], i) => ({ id: `${FLIP}.${pre}.${i}`, t: who(p), r: when(t).short, s: x, go: () => open(i) })));
@@ -97,6 +97,17 @@ function voice(i) {
     T(`0:${String(Math.floor(p)).padStart(2, '0')} / 0:${String(len).padStart(2, '0')}`, W / 2, 146, F(20, 400), C.ink, 'center'); if (OPT.captions && t0) { const c = caps.filter((x) => x[0] <= p).slice(-3); c.forEach((x, j) => wrap(x[1], 220, F(15, 400)).forEach((l, q) => T(l, W / 2, 186 + j * 34 + q * 17, F(15, 400), j === c.length - 1 ? C.ink : C.dim, 'center'))); }
     if (isBagged(id)) mark(W - 22, 29); softs(t0 ? 'Stop' : 'Play', 'Back'); },
   key(k) { if (k === 'ok' || k === 'softL') { t0 ? stop() : start(); tick(); } draw(); } };
+}
+/* Worm, the game every phone had */
+const scores = () => [...(JO.game || []), ...(S.hi?.[FLIP] ? [['GUEST', S.hi[FLIP]]] : [])].sort((a, b) => b[1] - a[1]);
+const games = () => list('Games', [{ t: 'Worm', s: 'Play', go: () => push(worm()) }, { t: 'High scores', s: 'Worm', go: () => push(page('High scores', scores().map(([n, s], i) => `${i + 1}.  ${n}   ${s}`).join('\n') || 'Nobody yet.')) }], { left: 'OK' });
+function worm() {
+  const N = 20, M = 20, C1 = 12, oy = 50; let w, d, nx, f, sc, dead, id; const put = () => { do f = [Math.floor(Math.random() * N), Math.floor(Math.random() * M)]; while (w.some((p) => p[0] === f[0] && p[1] === f[1])); };
+  const reset = () => { w = [[6, 10], [5, 10], [4, 10], [3, 10]]; d = nx = [1, 0]; sc = 0; dead = 0; put(); clearInterval(id); id = setInterval(step, 150); };
+  const step = () => { if (!cv?.isConnected || cur() !== me) return; d = nx; const q = [w[0][0] + d[0], w[0][1] + d[1]]; if (q[0] < 0 || q[1] < 0 || q[0] >= N || q[1] >= M || w.some((p) => p[0] === q[0] && p[1] === q[1])) { dead = 1; clearInterval(id); snd.bad(); if (sc > (S.hi?.[FLIP] || 0)) { const b = S.hi?.[FLIP] || 0; (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b]); } return draw(); } w.unshift(q); if (q[0] === f[0] && q[1] === f[1]) { sc += 9; snd.click(2); put(); } else w.pop(); draw(); };
+  const me = { leave: () => clearInterval(id), draw() { box(0, 0, W, H, '#a9b98a'); status(); T(`Worm   ${sc}`, 8, 36, F(14), '#26301a'); T(`Best ${scores()[0]?.[1] || 0}`, W - 8, 36, F(14), '#26301a', 'right'); g.strokeStyle = '#26301a'; g.lineWidth = 2; g.strokeRect(1, oy - 2, 238, M * C1 + 4); w.forEach(([x, y]) => box(x * C1 + 1, oy + y * C1 + 1, C1 - 2, C1 - 2, '#26301a')); box(f[0] * C1 + 3, oy + f[1] * C1 + 3, C1 - 6, C1 - 6, '#26301a'); if (dead) { box(36, 130, 168, 62, '#26301a'); T('GAME OVER', W / 2, 150, F(17), '#cfdcb4', 'center'); T('OK to play again', W / 2, 174, F(14, 400), '#cfdcb4', 'center'); } softs(dead ? 'Again' : '', 'Back'); },
+    key(k) { const m = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], 2: [0, -1], 8: [0, 1], 4: [-1, 0], 6: [1, 0] }[k]; if (dead) { if (k === 'ok' || k === 'softL') { reset(); draw(); } return; } if (m && m[0] + d[0] + m[1] + d[1] !== 0) nx = m; } };
+  reset(); return me;
 }
 function ringScreen() { const a = JO.alarms.find((x) => x[0] === ringing); return { draw() { const fl = Math.floor(performance.now() / 350) % 2; box(0, 0, W, H, fl && !OPT.calm ? '#c9536a' : '#7a1c2c'); status(); T(a[1], W / 2, 120, F(44, 400), '#fff', 'center'); T(a[2], W / 2, 168, F(24), '#fff', 'center'); T('\u2665', W / 2, 206, F(26), '#fff', 'center'); softs('Off', 'Snooze'); }, key(k) { if (['softL', 'softR', 'end', 'ok', 'clr'].includes(k)) emit('hush'); } }; }
 

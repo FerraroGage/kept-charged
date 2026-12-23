@@ -1,7 +1,7 @@
 // Finds the phones in phones/ and the cases in cases/, and says plainly what is wrong with a broken one.
 const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} is missing`); try { return await r.json(); } catch (e) { throw new Error(`${u} is not valid JSON: ${e.message}`); } };
 export const SKINS = ['kestrel', 'orrin', 'pico', 'vela'];
-export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather'];
+export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'game'];
 
 export async function loadPhones() {
   const out = {};
@@ -35,6 +35,7 @@ export function evidence(c, phones) {
     if (phones[p.model]?.skin === 'kestrel') { for (const [k, a] of [['in', 'inbox'], ['out', 'sent'], ['dr', 'drafts'], ['cal', 'cal']]) (p[a] || []).forEach((_, i) => ids.add(`${p.id}.${k}.${i}`)); (p.pics || []).forEach((x) => ids.add('p.' + x[0])); (p.notes || []).forEach((x) => ids.add(x[0])); continue; }
     (p.threads || []).forEach((t) => t.msgs.forEach((m, i) => ids.add(m[3]?.img ? 'p.' + m[3].img : `${p.id}.${t.id}.${i}`)));
     [...(p.photos || []), ...(p.deleted || [])].forEach((x) => ids.add('p.' + x[0])); for (const a of ['notes', 'memos', 'mail']) (p[a] || []).forEach((x) => ids.add(x[0]));
+    (p.feed || []).forEach((f) => (f.says || []).forEach((x) => ids.add(x[0])));
   }
   (c.papers || []).forEach((p) => ids.add('d.' + p.id));
   return ids;

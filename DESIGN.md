@@ -30,7 +30,7 @@ Alan Pryce, organist and treasurer, took $1,000 at a time from the restoration f
 
 - **2008:** Jo Pruitt counts the box office and notices.
 - **2014:** Curtis Bell finds her badge behind the blower panel.
-- **2026:** Wren Halloway gets the old paperwork. She is alive, at his late mother's house.
+- **2026:** Claire Halloway gets the old paperwork. She is alive, at his late mother's house.
 
 After each one he texts the family from their phone.
 
@@ -40,16 +40,16 @@ After each one he texts the family from their phone.
 |---|---|---|
 | Alan Pryce | yes | yes |
 | Ruth Amberley | yes | no, 9:30 |
-| Teddy Voss | no | yes, 8.15 |
+| Frank Voss | no | yes, 8.15 |
 | Martin Sayle | no | no, 10:00 |
 
-Only one person has both. The victims also give themselves away: Jo says Mama, Curtis says Debs, and Wren's parents are dead.
+Only one person has both. The victims also give themselves away: Jo says Mama, Curtis says Debs, and Claire's parents are dead.
 
 Ruth kept the phones charged. She put them on the charger every Sunday in case somebody called.
 
-### Where Wren is
+### Where Claire is
 
-Curtis helped move a piano out of 41 Alder Court and took photos. Two photos in Wren's Recently Deleted show the same wall lamp and window.
+Curtis helped move a piano out of 41 Alder Court and took photos. Two photos in Claire's Recently Deleted show the same wall lamp and window.
 
 ### Fair extras
 
@@ -76,17 +76,31 @@ T. from the day shift is the tutorial and the help line, on a phone that belongs
 - "what now?" gives a hint for the box the player is on. There are three, and the last one is close to the answer, so nobody gets stuck. A player who chose no help never gets the last one.
 - "catch me up" says what has been worked out so far. "who are these people?" lists the names.
 
-| Help | T. texts first | Yellow marks | Wrong report |
-|---|---|---|---|
-| Lots | Every step, and after 45 seconds stuck | Yes | Says which box and why |
-| Some | After about three minutes stuck | No | Says which box and why |
-| None | Never | No | Only says that part of it is wrong |
+| Help | T. texts first | Yellow marks | Saved evidence says | Wrong report |
+|---|---|---|---|---|
+| Lots | Every step, and after 45 seconds stuck | Yes | Where it is from, if it was used, if it is useful now or later | Says which box and why |
+| Some | After about three minutes stuck | No | Where it is from, if it was used, if it was tried | Says which box and why |
+| None | Never | No | Where it is from, if it was used | Only says that part of it is wrong |
 
-The hints are in `cases/verity/help.js`. The timing is in `js/mine.js`.
+Changing the level goes back to the start of the folder, so nobody can peek and switch back. `checkpoint()` in `js/state.js` saves that point.
+
+The hints are in `cases/memorial/help.js`. The timing is in `js/mine.js`.
+
+## Passcodes
+
+A passcode is something a friend would guess, and the clue is on the lock screen. Claire's is her birthday, and she turned 25 yesterday. Curtis uses his locker number, which is on his report, in his posts and on the high score board of Jo's phone.
+
+## Killing time
+
+Glance, VidTube, Moth and Worm are there because phones have them. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
+
+## Sound
+
+There is one quiet piano piece, then about a minute of nothing, then the piece again. It stops for recordings, calls and the power cut. There used to be a buzzing strip light. Nobody could stand it.
 
 ## Rules
 
-- People appear only as real photos, or not at all.
+- People appear only as photos that look real, and none of them are real people. Nobody should find their own face in a missing person report.
 - Never say how many steps are left.
 - No gore. A little blood at most. The worst things are blacked out.
 - Every folder and every case has one plain goal: find them, or find out who did it. It does not have to be a murder.
@@ -95,8 +109,9 @@ The hints are in `cases/verity/help.js`. The timing is in `js/mine.js`.
 ## How it is put together
 
 - `phones/` holds the phones. `js/smart.js` runs every touch phone and `js/flip.js` runs the flip phone.
-- `cases/verity/` is the main case, one file per person. It has a timed ending in `js/night.js`, so it is code and not a `case.json`.
+- `cases/memorial/` is the main case, one file per person. It has a timed ending in `js/night.js`, so it is code and not a `case.json`.
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
+- `js/apps.js` has the photo app, the video app and Moth. Worm is in `js/flip.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
 - `js/menu.js` is the cabinet. The lower drawer shows whatever is in `cases/index.json`.

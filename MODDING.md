@@ -29,7 +29,7 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `css` | Optional file in the same folder for changes to the screens |
 | `module` | Optional script, for a device that is not a phone |
 
-Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather`. An app with nothing in it says it has no connection.
+Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game`. An app with nothing in it says it has no connection.
 
 Do not copy a real brand's name, logo or icons. Invent one.
 
@@ -100,6 +100,19 @@ Start from `cases/example`. The parts:
 
 `me` is the owner of the phone. Leave out `code` for a phone that is not locked.
 
+Make a code something a friend would guess, and put the clue on the lock screen or in the folder. A birthday text from yesterday is enough.
+
+Extras, all optional. The phone model needs the matching app (`social`, `video`, `game`) in its `apps`:
+
+```json
+"feed": [{ "id": "g1", "who": "ana", "at": "ana.r", "img": "cake.webp", "t": "2026-11-30T12:00", "text": "it's for tuesday", "likes": 4,
+  "says": [["yellow.g.0", "leo", "leo.p", "what is", "2026-11-30T12:05"]] }],
+"videos": [{ "id": "v1", "title": "How to cut a cake", "img": "cake.webp", "len": 20, "views": "3 views", "t": "2026-11-01", "lines": [[0, "hi"], [5, "get a knife"]] }],
+"game": [["leo", 40], ["ana", 12]]
+```
+
+A comment in `says` can be used as evidence. Its id is the first thing in the list.
+
 `me` can not be used as a phone id. It is the player's own phone.
 
 A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alarms` instead. The example has one.
@@ -120,6 +133,7 @@ A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alar
 | `name` | What it is called in the evidence bag |
 | `org`, `title`, `sub`, `no` | The heading, and a number in the corner |
 | `photo`, `cap` | A photo clipped into the page, and its caption |
+| `face` | A small portrait in the corner. A `who` line can have a `face` too |
 | `stamp` | A word stamped across it, such as `CLOSED` |
 | `blood` | `thumb` or `smear`. Use it once |
 | `img` | For the `photo` look only: the picture. It needs no `lines` |

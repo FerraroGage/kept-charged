@@ -12,7 +12,10 @@
     ["maps", "Maps", "map-trifold", "b5"],
     ["weather", "Weather", "cloud-sun", "b6"],
     ["camera", "Camera", "camera", "b7"],
-    ["settings", "Settings", "gear-six", "b8"]
+    ["settings", "Settings", "gear-six", "b8"],
+    ["social", "Glance", "aperture", "b10"],
+    ["video", "VidTube", "video", "b11"],
+    ["game", "Moth", "butterfly", "b12"]
   ],
   "dock": [
     ["calls", "Phone", "phone", "b5"],

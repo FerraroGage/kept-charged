@@ -1,6 +1,6 @@
-// What happens while you work: the old alarm, the man on Wren's phone, and the end of the night.
+// What happens while you work: the old alarm, the man on Claire's phone, and the end of the night.
 import { S, OPT, save, h, on, emit, now, addLive, BENCH, PACK } from './state.js';
-import { LIVE } from '../cases/verity/index.js';
+import { LIVE } from '../cases/memorial/index.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { ok, T_, quiet, lower, clearBanners } from './mine.js';
@@ -14,7 +14,7 @@ export const setup = (api) => { A = api; };
 if (BENCH.wh && !PACK) BENCH.wh.live = [{ id: 'live', live: 1, unknown: 1, name: LIVE.number, msgs: () => S.live, quick: () => (S.flags.ask && !S.airplane ? LIVE[S.flags.ask] : []), pick: (i) => answer(i), typing: () => S.flags.typing }];
 function deliver(m) { const o = { id: `live.${S.live.length}`, t: now().iso, text: m.text || '', img: m.img, me: m.me ? 1 : 0, seen: 0 }; addLive(o); S.live.push(o); save(); emit('live'); if (!o.me && !A.vela?.reading()) { snd.buzz(2); snd.hap([240, 160, 240]); toast(o); } mark(); }
 function toast(o) {
-  const t = h('button.toast', { onclick: () => { t.remove(); if (A.where() !== 'wh') A.go('wh'); A.vela.openLive('live'); } }, h('b', null, `On Wren\u2019s phone: ${LIVE.number}`), h('span', null, o.text || 'Sent a photo'));
+  const t = h('button.toast', { onclick: () => { t.remove(); if (A.where() !== 'wh') A.go('wh'); A.vela.openLive('live'); } }, h('b', null, `On Claire\u2019s phone: ${LIVE.number}`), h('span', null, o.text || 'Sent a photo'));
   document.getElementById('lines').append(t); setTimeout(() => t.remove(), 9000 * (window.__fast || 1));
 }
 async function they(list, ask) { S.queue ||= []; if (ask) list = [...list, { ask }]; S.queue.push(...list); save(); if (!S.pumping) pump(); }
@@ -36,7 +36,7 @@ const AT = [18, 47, 92, 118, 149];   // 11:10, 11:39, 12:24, 12:50, 1:21
 const all = () => S.solved.who && S.solved.place, late = () => S.solved.f3;
 const BEATS = [
   [() => S.open.cb && S.since > 40, async () => { if (!S.alarms.a1) return; ring('a1'); await wait(5); if (ringing) ok('What\u2019s that noise? Is that one of them?'); const t = setTimeout(hush, 60000); await hushed(); clearTimeout(t); await wait(1.5); ok('She set that so she wouldn\u2019t forget to call home. It\u2019s gone off every night for eighteen years.'); }],
-  [() => S.open.wh && S.since > 50, async () => { they(LIVE.first, 'ask1'); await wait(9); ok('Something just came in on Wren\u2019s phone. Do you see it?'); await wait(9); ok('If you don\u2019t want him to hear from us, there\u2019s airplane mode. Pull down from the top of her screen. Your call.'); }],
+  [() => S.open.wh && S.since > 50, async () => { they(LIVE.first, 'ask1'); await wait(9); ok('Something just came in on Claire\u2019s phone. Do you see it?'); await wait(9); ok('If you don\u2019t want him to hear from us, there\u2019s airplane mode. Pull down from the top of her screen. Your call.'); }],
   [() => late() && S.since > (all() ? 20 : 35), async () => { they(LIVE.garage); await wait(8); if (!S.airplane) { ok('That\u2019s our garage. That\u2019s right under you.'); ok('Stay in the lab. I\u2019m sending somebody. Keep working.'); } else ok('Front desk says a man in a hat asked what floor the lab is on. Do you know why?'); }],
   [() => S.since > (all() ? 20 : (S.solved.who || S.solved.place) ? 40 : 300), async () => { they(LIVE.last); await wait(8); if (!S.airplane) ok('My car\u2019s stuck behind a jackknifed truck on Route 9. Give me a name and an address and I can move everybody else.'); else ok('The stairwell alarm on your floor just reset itself. I need that name and address.'); }],
   [() => all() && S.since > 10, finale],

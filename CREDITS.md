@@ -6,7 +6,7 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 
 | In the game | Poly Haven HDRI |
 |---|---|
-| Verity Hall | Music Hall 01 |
+| Memorial Hall | Music Hall 01 |
 | Workshop and blower room | Aircraft Workshop 01 |
 | 41 Alder Court | Lebombo |
 | Miller Creek trail | Whipple Creek Regional Park 04 |
@@ -19,11 +19,17 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Field at night | Moonless Golf |
 | Lighting on the 3D phones | Studio Small 02 |
 
+The desk, and the pictures of Jo and Kelsey, Claire and Kate, and Curtis and Deb, were made with Google Gemini. Alan, Ruth, Frank and Martin were made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real.
+
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
 
 The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The evidence markers and stains in the scene photos were added by `tools/scenes.py`. They are not from real scenes.
 
 Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
+
+## Music
+
+"Mysterious Ambience" by [cynicmusic](https://opengameart.org/content/mysterious-ambience-song21) (The Cynic Project, pixelsphere.org), listed on OpenGameArt under CC0 among other licences. This copy came from [FreeBlocks](https://github.com/dorkster/freeblocks), which joined two of his pieces together. `tools/music.py` slows it down and makes it sound like it is in another room.
 
 ## Fonts and icons
 

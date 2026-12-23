@@ -29,7 +29,7 @@ with sync_playwright() as p:
     def box(k, text): clear(); tap(f'[data-k={k}] .slot, [data-k={k}] .ev'); g.locator('.chooser .ev', has_text=text).first.tap(); W(150)
     def send(q): clear(); tap(f'[data-q={q}] .send')
     def paper(name): clear(); tap(f'.thing:has-text("{name}")'); g.locator('.bagbtn').tap(); W(120); tap('.paperv .edge2')
-    shot('00-menu'); tap('.hang.pull span'); W(2600); J('window.__fast=.12'); shot('01-bench')
+    shot('00-full'); g.locator('.full .pen').first.tap(); W(200); shot('00-menu'); tap('.hang.pull span'); W(2600); J('window.__fast=.12'); shot('01-bench')
     # your phone: unlock it, say how much help you want, bag two texts
     tap('.o-me'); shot('02-lock'); code('0417', '.mine'); W(900); clear(); tap('.mine [data-app=Messages]'); tap('[data-th=t]'); shot('03-T'); tap('.quick button', 2 - HELP); W(1500); assert J('__game.OPT.help') == HELP
     tap('.mine .back'); tap('[data-th=room]'); bag('.bub:has-text("I QUIT")'); shot('04-bagged'); bag('.bub:has-text("best chilli")'); has('me.room.5'); has('me.room.3')
@@ -46,11 +46,11 @@ with sync_playwright() as p:
     # the old alarm
     J('__game.S.since=99'); g.wait_for_selector('.ringb', timeout=8000); shot('13-ringing'); g.locator('.ringb').tap(force=True); W(400); key('end'); assert not J("document.body.classList.contains('ringing')"); tap('.held:not(.off) .edge'); tap('.fh .x'); shot('13b')
     # 2026
-    clear(); tap('.fold.cur'); shot('14-wren'); tap('.ph1'); code('110808', '.held .vela'); tap('.held .vela [data-app=Messages]'); tap('.held .vela [data-th=pip]'); bag('.bub:has-text("Hello Philippa")'); bag('.bub:has-text("wren your parents are dead")'); tap('.held .gest'); tap('.held .vela [data-app=Photos]'); shot('15-photos'); tap('.del'); tap('.held .vela .ph'); clear(); tap('.held .vela .stage'); W(400); g.locator('.bagit').tap(); W(200)
-    J('__game.S.since=99'); g.wait_for_selector('.toast:has-text("Wren")', timeout=9000); shot('16-toast'); g.locator('.toast').last.tap(force=True); W(900); clear(); g.wait_for_selector('.held .quick button', timeout=9000); shot('17-live'); tap('.held .quick button', 1); W(1200)
+    clear(); tap('.fold.cur'); shot('14-claire'); tap('.ph1'); code('1116', '.held .vela'); tap('.held .vela [data-app=Messages]'); tap('.held .vela [data-th=kate]'); bag('.bub:has-text("Hello Katherine")'); bag('.bub:has-text("claire your parents are dead")'); tap('.held .gest'); tap('.held .vela [data-app=Photos]'); shot('15-photos'); tap('.del'); tap('.held .vela .ph'); clear(); tap('.held .vela .stage'); W(400); g.locator('.bagit').tap(); W(200)
+    J('__game.S.since=99'); g.wait_for_selector('.toast:has-text("Claire")', timeout=9000); shot('16-toast'); g.locator('.toast').last.tap(force=True); W(900); clear(); g.wait_for_selector('.held .quick button', timeout=9000); shot('17-live'); tap('.held .quick button', 1); W(1200)
     # ask T. in the middle of it
     clear(); tap('.tstub'); W(300); shot('18-ask'); tap('.mine .quick button', 0); W(700); shot('19-hint'); assert J('__game.S.tt.filter(m=>m.me).length') >= 2; tap('.mine .edge2'); tap('.held:not(.off) .edge')
-    box('wh1', 'Hello Philippa'); box('wh2', 'parents are dead'); box('wh3', 'No location'); send('f3'); assert J('__game.S.solved.f3'); g.wait_for_function("__game.S.file===4&&document.querySelector('.fold.cur')", timeout=20000); W(500)
+    box('wh1', 'Hello Katherine'); box('wh2', 'parents are dead'); box('wh3', 'No location'); send('f3'); assert J('__game.S.solved.f3'); g.wait_for_function("__game.S.file===4&&document.querySelector('.fold.cur')", timeout=20000); W(500)
     # all three
     clear(); shot('20-bench4'); tap('.fold.cur'); paper('Power bill'); tap('.fh .x'); tap('[data-f=f1] .job'); tap('.ph1'); clear(); key('end', 'ok', 'ok', 'ok', *['down'] * 11, 'ok', 'softL'); has('jo.in.11'); key('end'); tap('.held:not(.off) .edge'); tap('.fh .x'); tap('[data-f=f2] .job'); tap('.ph1'); clear(); tap('.hk'); tap('.hk'); clear(); tap('.orrin [data-app=Messages]'); tap('.orrin [data-th=alan]'); bag('.bub:has-text("might I borrow")'); tap('.hk'); tap('.orrin [data-app=Photos]'); tap('.orrin .ph', 5); clear(); tap('.orrin .stage'); W(400); g.locator('.bagit').tap(); has('p.cb_piano_room')
     tap('.held:not(.off) .edge'); tap('.fh .x'); tap('[data-f=f4] .job'); g.locator('select[data-k=who]').select_option('pryce'); W(200); box('s1', 'Rehearsal runs'); box('s2', 'might I borrow'); shot('21-who'); send('who'); assert J('__game.S.solved.who')
