@@ -1,0 +1,17 @@
+{
+  "name": "Tern",
+  "year": 2022,
+  "skin": "vela",
+  "case": "#cfd0cc",
+  "look": { "accent": "#7a5cb8", "soft": "#c3a9f2" },
+  "apps": [
+    ["photos", "Photos", "images-square", "b1"],
+    ["notes", "Notes", "note", "b2"],
+    ["calendar", "Calendar", "calendar-dots", "b4"],
+    ["social", "Glance", "aperture", "b10"],
+    ["weather", "Weather", "cloud-sun", "b6"],
+    ["camera", "Camera", "camera", "b7"],
+    ["game", "Moth", "butterfly", "b12"],
+    ["settings", "Settings", "gear-six", "b8"]
+  ]
+}

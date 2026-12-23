@@ -20,6 +20,14 @@ PANO = {
     "road": "filament/third_party/environments/flower_road_no_sun_2k.hdr",
     "night": "threejs/examples/textures/equirectangular/moonless_golf_1k.hdr",
     "overpass": "threejs/examples/textures/equirectangular/pedestrian_overpass_1k.hdr",
+    "quarry": "threejs/examples/textures/equirectangular/quarry_01_1k.hdr",
+    "canal": "threejs/examples/textures/equirectangular/san_giuseppe_bridge_2k.hdr",
+    "lagoon": "threejs/examples/textures/equirectangular/venice_sunset_1k.hdr",
+    "alley": "filament/third_party/environments/venetian_crossroads_2k.hdr",
+    "beach": "threejs/examples/textures/equirectangular/blouberg_sunrise_2_1k.hdr",
+    "field": "threejs/examples/textures/equirectangular/spruit_sunrise_1k.hdr",
+    "scrub": "filament/third_party/environments/syferfontein_18d_clear_2k.hdr",
+    "meadow": "filament/third_party/environments/noon_grass_2k.hdr",
 }
 _cache = {}
 

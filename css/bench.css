@@ -8,7 +8,9 @@
 @font-face{font-family:"Source Sans 3";font-weight:600;src:url(../fonts/source-sans-3-latin-600-normal.woff2)}
 @font-face{font-family:Rubik;font-weight:400;src:url(../fonts/rubik-latin-400-normal.woff2)}
 @font-face{font-family:Rubik;font-weight:500;src:url(../fonts/rubik-latin-500-normal.woff2)}
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--paper:#dbe6d6;--ink:#1d2b22;--pen:#23377e}
+/* a real phone keeps the bottom strip for its own swipe bar. Nothing of ours goes in it */
+@media(pointer:coarse){:root{--floor:22px!important}}
+:root{--st:env(safe-area-inset-top,0px);--floor:0px;--sb:max(env(safe-area-inset-bottom,0px),var(--floor));--paper:#dbe6d6;--ink:#1d2b22;--pen:#23377e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#262a26}
 body{font:400 16px/1.35 Barlow,sans-serif;color:#eee;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

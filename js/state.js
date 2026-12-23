@@ -11,13 +11,13 @@ const real = PACK && !PACK.broken;
 export const PEOPLE = { ...V.PEOPLE, ...(PACK?.people || {}) };
 /* every phone: an id, the model it is, and what is on it. 'me' is always yours */
 export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [] }, ...Object.fromEntries(PACK.phones.map((p) => [p.id, p])) } : V.PHONES_IN;
-/* the folders on the bench. A case from cases/ is one folder */
-export const FILES = real ? [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job || '', story: PACK.story || '', goal: PACK.goal || '', phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), sections: PACK.report }] : V.FILES;
+/* the folders on the bench. A case from cases/ is one folder, or a list of them */
+export const FILES = real ? (PACK.folders || [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job, story: PACK.story, goal: PACK.goal, phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), report: PACK.report }]).map((f) => ({ job: '', story: '', goal: '', year: '', ...f, sections: f.report })) : V.FILES;
 for (const f of FILES) { f.phones ||= f.phone ? [f.phone] : []; f.papers ||= []; f.sections ||= [{ id: f.id, parts: f.parts, right: f.right }]; f.sections.forEach((q, i) => { q.id ||= `${f.id}.${i}`; }); }
 export const PAPERS = Object.fromEntries((real ? PACK.papers || [] : V.PAPERS).map((p) => [p.id, p]));
 export const HELP = real ? { ...Object.fromEntries(['open', 'back', 'fill', 'send'].map((k) => [k, V.HELP[k]])), ...PACK.help } : V.HELP;
 export const photo = (n) => (PACK ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
-export const thumb = (n) => (PACK ? photo(n) : `img/photos/s/${n}.webp`);
+export const thumb = (n) => (PACK ? (PACK.small ? `cases/${PACK.id}/s/${n}` : photo(n)) : `img/photos/s/${n}.webp`);
 export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin === 'kestrel');
 
 const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-3';
@@ -69,11 +69,11 @@ export function when(iso) {
   const time = `${H % 12 || 12}:${String(M).padStart(2, '0')}`;
   return { y, m, d: dd, wd, mon: MON[m - 1], time, ap: H < 12 ? 'AM' : 'PM', full: `${MON[m - 1]} ${dd}, ${y}, ${time} ${H < 12 ? 'AM' : 'PM'}`, short: `${m}/${dd}/${String(y).slice(2)}` };
 }
-/* the lab clock starts at 10:52 pm on Tuesday, November 17, 2026 */
-export function now() {
-  const n = 22 * 60 + 52 + Math.floor(S.t); const H = Math.floor(n / 60) % 24; const M = n % 60; const late = n >= 1440;
-  return { time: `${H % 12 || 12}:${String(M).padStart(2, '0')}`, ap: H < 12 ? 'AM' : 'PM', wd: late ? 'Wednesday' : 'Tuesday', d: late ? 18 : 17, iso: `2026-11-${late ? 18 : 17}T${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}` };
-}
+/* the lab clock starts at 10:52 pm on Tuesday, November 17, 2026, or when the case says */
+const START = PACK?.now || '2026-11-17T22:52', MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const at = (min) => new Date(Date.parse(START + ':00Z') + min * 6e4).toISOString().slice(0, 16), Y0 = at(-1440).slice(0, 10);
+export const isToday = (iso) => iso.slice(0, 10) >= START.slice(0, 10), isYesterday = (iso) => iso.slice(0, 10) === Y0;
+export function now() { const iso = at(Math.floor(S.t)), w = when(iso); return { ...w, month: MONTH[w.m - 1], iso }; }
 
 /* every thing that can be bagged, by id */
 export const ITEMS = {};
@@ -93,16 +93,20 @@ const slabItems = (dev, D, owner) => {
   (D.notes || []).forEach(([id, t, title, body]) => add({ id, dev, app: 'Notes', kind: 'note', when: t, text: title, body }));
   (D.memos || []).forEach(([id, t, name]) => add({ id, dev, app: 'Recordings', kind: 'sound', when: t, text: name }));
   (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, app: 'Mail', kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
+  (D.calls || []).forEach(([t, d, n, x], i) => add({ id: `${dev}.call.${i}`, dev, app: 'Phone', kind: 'call', when: t, text: `${/Missed/.test(x) ? 'Missed call from' : d === 'out' ? 'Call to' : 'Call from'} ${n}${/Missed/.test(x) ? '' : ', ' + x}` }));
   (D.feed || []).forEach((p) => (p.says || []).forEach(([id, from, , text, t, tic]) => add({ id, dev, app: 'Glance', kind: 'text', when: t, author: from, text, tic })));
 };
 for (const k in BENCH) (k === FLIP ? flipItems : slabItems)(k, BENCH[k], BENCH[k].owner_id);
 /* photos that only turn up inside a message still need a home */
 Object.values(ITEMS).forEach((i) => { if (i.id2 && !ITEMS[i.id2]) add({ ...i, id: i.id2, id2: null }); });
-if (!real) V.PHONES_IN.wh.wifi.forEach(([n, d], i) => add({ id: `wh.wifi.${i}`, dev: 'wh', app: 'Settings', kind: 'note', when: '2026-11-09T07:02', text: `Wi-Fi: ${n}. ${d}` }));
+for (const k in BENCH) if (BENCH[k].wifi) BENCH[k].wifi.forEach(([n, d, t], i) => add({ id: `${k}.wifi.${i}`, dev: k, app: 'Settings', kind: 'note', when: t || (real ? START : '2026-11-09T07:02'), text: `${BENCH[k].wifiName || 'Wi-Fi'}: ${n}. ${d}` }));
 for (const p of Object.values(PAPERS)) add({ id: `d.${p.id}`, dev: 'paper', kind: 'paper', when: '', text: p.name, paper: p.id });
 /* messages that arrive tonight are saved whole and registered on load */
 export const addLive = (m) => add({ id: m.id, dev: 'wh', app: 'Messages, tonight', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : 'pryce', live: 1, tic: /untill|\d\.\d/.test(m.text || '') });
 S.live.forEach(addLive);
+/* the same for a conversation inside a case from cases/ */
+export const addChat = (dev, m) => add({ id: m.id, dev, app: 'Messages, tonight', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : BENCH[dev].live0?.from, live: !BENCH[dev].live0?.from, tic: m.tic });
+if (real) for (const p of PACK.phones) if (p.live) { p.live0 = p.live; p.live = null; (S.chats?.[p.id]?.m || []).forEach((m) => addChat(p.id, m)); }
 
 export const DEV = Object.fromEntries(Object.entries(BENCH).map(([k, d]) => [k, d.called || k]));
 /* what still has to be found, so the easiest setting can point at it */

@@ -70,9 +70,9 @@ function ask(i) {
   if (S.flags.askhelp) { S.flags.askhelp = 0; OPT.help = 2 - i; saveOpt(); post(T, { text: quick0[i], me: 1 }); reply(['ok. i\u2019ll walk you through it and point at things', 'ok. text me when you\u2019re stuck, i\u2019m up', 'respect. okafor won\u2019t tell you what\u2019s wrong either. i\u2019m here if you crack'][i]); setTimeout(() => emit('helpset'), 1800 * fast()); return; }
   post(T, { text: quick()[i], me: 1 });
   if (i === 0) { const k = step(); if (!k) return reply('nothing. you did it'); const n = S.lvl[k] || 0; S.lvl[k] = n + 1; save(); return reply(hint(k, helpLevel() ? n : Math.min(n, 1))); }
-  const f = Math.min(S.file, RECAP.length - 1);
-  if (i === 1) { if (PACK) return reply(PACK.story || 'read the front of the folder'); const t = todo(), left = t ? t.q.parts.filter((x) => !(x.slot ? found(x) || S.okd[x.slot] : S.form[x.pick])).map((x) => x.label.toLowerCase()) : []; return reply(RECAP[f] + (left.length ? `. still need: ${left.join(', ')}` : '. you have everything, send it')); }
-  reply(PACK ? PACK.who || 'read the texts, you\u2019ll get it' : WHO[f]);
+  const f = Math.min(S.file, RECAP.length - 1), C = current();
+  if (i === 1) { const t = todo(), left = t ? t.q.parts.filter((x) => !(x.slot ? found(x) || S.okd[x.slot] : S.form[x.pick])).map((x) => x.label.toLowerCase()) : []; return reply((PACK ? C.recap || C.story || 'read the front of the folder' : RECAP[f]) + (left.length ? `. still need: ${left.join(', ')}` : '. you have everything, send it')); }
+  reply(PACK ? C.who || PACK.who || 'read the texts, you\u2019ll get it' : WHO[f]);
 }
 const quick0 = ['a lot, i\u2019m new', 'some', 'none. let me struggle'];
 

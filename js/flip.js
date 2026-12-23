@@ -35,7 +35,7 @@ const mark = (x, y) => { box(x, y, 11, 8, '#e3b53a'); box(x + 3, y - 3, 5, 3, '#
 function idle() {
   return { draw() {
     const i = img(JO.wall || 'none'); box(0, 0, W, H, '#000'); if (i.complete && i.naturalWidth) g.drawImage(i, 74, 0, 180, 240, 0, 0, W, H);
-    status(1); const n = now(); box(0, 36, W, 58, 'rgba(0,0,0,.42)'); T(n.time, W / 2, 58, F(36, 400), '#fff', 'center'); T(`${n.wd.slice(0, 3)}, Nov ${n.d}`, W / 2, 82, F(14), '#fff', 'center');
+    status(1); const n = now(); box(0, 36, W, 58, 'rgba(0,0,0,.42)'); T(n.time, W / 2, 58, F(36, 400), '#fff', 'center'); T(`${n.wd.slice(0, 3)}, ${n.mon} ${n.d}`, W / 2, 82, F(14), '#fff', 'center');
     T('No service', W / 2, 284, F(14), '#fff', 'center'); softs('Menu', 'Contacts');
   }, key(k) { if (k === 'softL' || k === 'ok') push(menu()); if (k === 'softR') push(contacts()); if (k === 'send') push(calls()); if (k === 'down') push(contacts()); if (k === 'right') push(folder()); } };
 }
