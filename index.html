@@ -13,9 +13,26 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/bench.css">
-<link rel="stylesheet" href="css/files.css">
-<link rel="stylesheet" href="css/phones.css">
+<script>
+// If a file does not arrive, try again twice, then say so. Without this one lost file leaves an empty desk.
+(function () {
+  var hit = 0, n = 0; try { n = +sessionStorage.getItem('kc-try') || 0; } catch (e) { n = 2; }
+  function keep(v) { try { v ? sessionStorage.setItem('kc-try', v) : sessionStorage.removeItem('kc-try'); } catch (e) {} }
+  window.__jam = function (css) {
+    if (hit || window.__game && !css) return; hit = 1;
+    if (n < 2) { keep(n + 1); return setTimeout(function () { location.reload(); }, n ? 3000 : 700); }
+    keep(0); var d = document.createElement('div'); d.className = 'options full jam';
+    d.innerHTML = '<div class="sticky"><h2>drawer\u2019s stuck</h2><p>part of the game didn\u2019t download. check your signal.</p><p>nothing you did is lost.</p><button class="pen ok">try again</button></div>';
+    d.querySelector('button').onclick = function () { location.reload(); }; 
+    var put = function () { document.getElementById('stage').appendChild(d); }; document.getElementById('stage') ? put() : addEventListener('DOMContentLoaded', put);
+  };
+  addEventListener('error', function (e) { if (!e.target || e.target === window) window.__jam(); });
+  addEventListener('load', function () { setTimeout(function () { if (window.__game && !hit) keep(0); }, 1500); });
+})();
+</script>
+<link rel="stylesheet" href="css/bench.css" onerror="__jam(1)">
+<link rel="stylesheet" href="css/files.css" onerror="__jam(1)">
+<link rel="stylesheet" href="css/phones.css" onerror="__jam(1)">
 <link rel="modulepreload" href="cases/memorial/claire.js">
 <link rel="modulepreload" href="cases/memorial/curtis.js">
 <link rel="modulepreload" href="cases/memorial/hall.js">
@@ -51,6 +68,6 @@
 <body>
 <main id="stage"><div id="here"></div><div id="lines"></div></main>
 <noscript>This game needs JavaScript.</noscript>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" onerror="__jam()"></script>
 </body>
 </html>
