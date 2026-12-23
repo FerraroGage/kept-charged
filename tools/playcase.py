@@ -35,6 +35,8 @@ with sync_playwright() as p:
             for a in J(f"[...document.querySelectorAll('{root} [data-app]')].map(e=>e.dataset.app)"):
                 J(f"document.querySelector('{root} [data-app=\"{a}\"]').click()"); W(320); grab(); shot(f'{k}-{a}'); rows = J(f"document.querySelectorAll('{root} .view.in:last-child button.row, {root} .view.in:last-child .del, {root} .view.in:last-child .vr').length")
                 for i in range(rows): J(f"document.querySelectorAll('{root} .view.in:last-child button.row, {root} .view.in:last-child .del, {root} .view.in:last-child .vr')[{i}].click()"); W(320); grab(); shot(f'{k}-{a}-{i}'); J(f"document.querySelector('{root} .view:last-child .back').click()"); W(300)
+                names = J(f"a=>[...new Set([...document.querySelectorAll('{root} .view.in:last-child .gat')].map(e=>e.textContent))].filter(t=>a.includes(t))", list(d.get('people', {})))
+                for t in names: J(f"t=>[...document.querySelectorAll('{root} .view.in:last-child .gat')].find(e=>e.textContent===t).click()", t); W(320); grab(); shot(f'{k}-at-{t}'); J(f"document.querySelector('{root} .view:last-child .back').click()"); W(300)
                 J(f"document.querySelector('{root} .view:last-child .back, {root} .view:last-child .x')?.click()"); W(320)
             if d.get('live') and d['live']['after'] == 'open:' + k:
                 g.wait_for_function(f"(__game.S.chats||{{}})['{k}']?.on", timeout=60000)

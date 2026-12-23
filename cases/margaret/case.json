@@ -406,6 +406,24 @@
        "2026-06-14T12:10"
       ]
      ]
+    },
+    {
+     "id": "mg1",
+     "who": "daniel",
+     "at": "capt.daniel.reed",
+     "img": "captain.webp",
+     "t": "2026-10-03T08:00",
+     "text": "Another day on the water. Kindly be good to one another",
+     "likes": 3,
+     "says": [
+      [
+       "md.gl.2",
+       "margaret",
+       "margaret.dunn",
+       "You have a kind face",
+       "2026-10-03T08:22"
+      ]
+     ]
     }
    ],
    "game": [
@@ -417,7 +435,138 @@
      "margaretd",
      3
     ]
-   ]
+   ],
+   "people": {
+    "margaret.dunn": {
+     "who": "margaret",
+     "name": "Margaret Dunn",
+     "bio": "Roses, books, one cat. Retired",
+     "fans": 44
+    },
+    "helen.marsh": {
+     "who": "helen",
+     "name": "Helen Marsh",
+     "bio": "Margaret’s sister. The loud one",
+     "fans": 120,
+     "posts": 88
+    },
+    "p.whitcomb": {
+     "who": "paul",
+     "name": "Paul Whitcomb",
+     "bio": "Tenor. Retired accountant. Glad to help with your taxes",
+     "fans": 61
+    },
+    "capt.daniel.reed": {
+     "who": "daniel",
+     "name": "Capt. Daniel Reed",
+     "bio": "Widower. The sea is my home. Joined September 2026",
+     "fans": 4
+    }
+   },
+   "more": [
+    {
+     "id": "mg2",
+     "who": "daniel",
+     "at": "capt.daniel.reed",
+     "img": "lagoon.webp",
+     "t": "2026-09-12T19:30",
+     "text": "Sunset from my bridge",
+     "likes": 3,
+     "says": [
+      [
+       "md.gl.3",
+       "evelyn",
+       "evelyn.t",
+       "Is this the same Daniel? You stopped writing",
+       "2026-09-14T07:05"
+      ],
+      [
+       "md.gl.4",
+       "rosalind",
+       "rosalind.p",
+       "he won’t answer me either",
+       "2026-09-20T21:40"
+      ]
+     ]
+    },
+    {
+     "id": "mg3",
+     "who": "paul",
+     "at": "p.whitcomb",
+     "img": "hall.webp",
+     "t": "2026-12-12T17:15",
+     "text": "Our Christmas concert is to-morrow at 7. Kindly silence your telephones",
+     "likes": 26,
+     "says": [
+      [
+       "md.gl.5",
+       "margaret",
+       "margaret.dunn",
+       "I’ll be in the third row",
+       "2026-12-12T18:00"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    [
+     "2027-02-17T21:05",
+     "what do you wear to meet somebody",
+     "Search"
+    ],
+    [
+     "2027-01-30T16:05",
+     "How do you know if somebody is real?",
+     "plainanswers.example",
+     "real"
+    ],
+    [
+     "2026-12-24T19:10",
+     "rotterdam weather christmas",
+     "Search"
+    ],
+    [
+     "2026-11-04T09:12",
+     "why did the lights go out on orchard street",
+     "Search"
+    ],
+    [
+     "2026-10-02T10:20",
+     "how to send a gift card to a ship",
+     "Search"
+    ]
+   ],
+   "pages": {
+    "real": {
+     "t": "2027-01-30T16:05",
+     "look": "plain",
+     "site": "plainanswers.example/is-somebody-real",
+     "brand": "Plain Answers",
+     "title": "How do you know if somebody is real?",
+     "body": [
+      [
+       "p",
+       "Have you heard their voice? Has anybody you know met them?"
+      ],
+      [
+       "p",
+       "Do they always have a reason not to call? Do they always need something?"
+      ],
+      [
+       "h",
+       "Look at the pictures"
+      ],
+      [
+       "p",
+       "A picture can come from anywhere. Look for it somewhere else before you believe it."
+      ],
+      [
+       "q",
+       "If you’re asking, you already know."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "pw",
@@ -1219,7 +1368,8 @@
        "ok": [
         "md.paul.0",
         "md.paul.2",
-        "md.gl.1"
+        "md.gl.1",
+        "md.post.mg3"
        ],
        "wrong": "That doesn’t sound like Daniel. Daniel says kindly. Daniel says to-morrow."
       }
@@ -1356,7 +1506,9 @@
         "pw.list",
         "pw.end",
         "pw.evelyn.0",
-        "pw.evelyn.2"
+        "pw.evelyn.2",
+        "md.gl.3",
+        "md.gl.4"
        ],
        "wrong": "That’s about Margaret. Were there others?"
       }

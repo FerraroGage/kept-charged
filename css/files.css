@@ -221,3 +221,5 @@ body{background:#0b0806 url(../img/bodies/bench.webp) center/cover}#stage{backgr
 .held>.phone,.held>.flip{animation:tohand .3s cubic-bezier(.2,.85,.3,1)}@keyframes tohand{from{translate:0 34%;scale:.9;opacity:.2}}
 .need.ok .stamp{animation:hit .26s cubic-bezier(.3,0,.5,1)}@keyframes hit{from{scale:2.300;opacity:0}70%{scale:.94}}
 @media(prefers-reduced-motion:reduce){.held>.phone,.held>.flip,.need.ok .stamp{animation:none}}.calm .held>.phone,.calm .held>.flip{animation:none}
+.bagnote.good{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 9px rgba(0,0,0,.5)}
+.gav.big{font-size:30px!important;line-height:1}.gp.wordy .gt{font-size:19px;line-height:1.35;padding:2px 16px 4px}

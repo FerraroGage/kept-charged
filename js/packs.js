@@ -38,7 +38,7 @@ export function evidence(c, phones) {
     [...(p.photos || []), ...(p.deleted || [])].forEach((x) => ids.add('p.' + x[0])); for (const a of ['notes', 'memos', 'mail']) (p[a] || []).forEach((x) => ids.add(x[0]));
     (p.calls || []).forEach((x, i) => ids.add(`${p.id}.call.${i}`)); (p.wifi || []).forEach((x, i) => ids.add(`${p.id}.wifi.${i}`)); (p.live?.steps || []).forEach((s) => [...s.say, ...(s.pick || []).flatMap((k) => k.then || [])].forEach((m) => m.id && ids.add(m.id)));
     [...(p.shots || []), ...(p.attic?.photos || [])].forEach((x) => ids.add('p.' + x[0])); [...(p.attic?.files || []), ...(p.voicemail?.msgs || [])].forEach((x) => ids.add(x[0])); Object.keys(p.pages || {}).forEach((k) => ids.add(`${p.id}.web.${k}`));
-    [...(p.feed || []), ...(p.more || [])].forEach((f) => (f.says || []).forEach((x) => ids.add(x[0])));
+    [...(p.feed || []), ...(p.more || [])].forEach((f) => ids.add(`${p.id}.post.${f.id}`)); [...(p.feed || []), ...(p.more || [])].forEach((f) => (f.says || []).forEach((x) => ids.add(x[0])));
   }
   (c.papers || []).forEach((p) => ids.add('d.' + p.id));
   return ids;

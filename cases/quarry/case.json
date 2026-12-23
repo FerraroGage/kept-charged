@@ -17,7 +17,8 @@
   "bob": "Bob Sorensen",
   "troy": "Troy Becker",
   "erin": "Erin Becker",
-  "mail": "Harrow Tire"
+  "mail": "Harrow Tire",
+  "num": "(509) 555-0177"
  },
  "intro": [
   "Evening. New box. A man got killed on his bike on Friday and the wrong person might be in jail for it.",
@@ -306,7 +307,53 @@
      "2027-05-09",
      "mom’s. BRING PIE"
     ]
-   ]
+   ],
+   "history": [
+    [
+     "2027-05-06T23:55",
+     "How to end a song",
+     "plainanswers.example",
+     "song"
+    ],
+    [
+     "2027-05-04T10:02",
+     "what does a head cook wear",
+     "Search"
+    ],
+    [
+     "2027-05-03T09:12",
+     "flowers for mom under $20 that don’t look under $20",
+     "Search"
+    ],
+    [
+     "2027-04-30T22:10",
+     "is it theft if the sign was already loose",
+     "Search"
+    ]
+   ],
+   "pages": {
+    "song": {
+     "t": "2027-05-06T23:55",
+     "look": "plain",
+     "site": "plainanswers.example/how-to-end-a-song",
+     "brand": "Plain Answers",
+     "title": "How to end a song",
+     "body": [
+      [
+       "p",
+       "You can fade it out. You can land on the note everybody is waiting for."
+      ],
+      [
+       "p",
+       "Or you can just stop, and let people sit there."
+      ],
+      [
+       "q",
+       "The ones that just stop are the ones you remember."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "rc",
@@ -343,12 +390,12 @@
       [
        "2027-05-07T18:07",
        "me",
-       "Yes. Six of us. Neil’s off so he’ll be in a mood to lose"
+       "Yes. Six of us. Somebody’s bringing the good whiskey"
       ],
       [
        "2027-05-07T22:49",
        "me",
-       "Breaking up. Neil’s had a few. I told him sleep on the couch but he wants his own bed"
+       "Breaking up. One of them’s had a few. I told him sleep on the couch but he wants his own bed"
       ],
       [
        "2027-05-07T22:50",
@@ -403,6 +450,33 @@
      ]
     },
     {
+     "id": "num",
+     "name": "(509) 555-0177",
+     "unknown": 1,
+     "msgs": [
+      [
+       "2027-05-08T05:46",
+       "num",
+       "I go on at 6. Call it in before then, not after"
+      ],
+      [
+       "2027-05-08T05:47",
+       "me",
+       "I don’t like this"
+      ],
+      [
+       "2027-05-08T05:47",
+       "num",
+       "Nobody’s asking you to like it"
+      ],
+      [
+       "2027-05-08T11:02",
+       "num",
+       "It’s handled. That kid you fired. Don’t text me about it again"
+      ]
+     ]
+    },
+    {
      "id": "neil",
      "name": "Neil",
      "msgs": [
@@ -417,24 +491,9 @@
        "Seven. Bring money for once"
       ],
       [
-       "2027-05-08T05:46",
+       "2027-05-07T17:33",
        "neil",
-       "I go on at 6. Call it in before then, not after"
-      ],
-      [
-       "2027-05-08T05:47",
-       "me",
-       "I don’t like this"
-      ],
-      [
-       "2027-05-08T05:47",
-       "neil",
-       "Nobody’s asking you to like it"
-      ],
-      [
-       "2027-05-08T11:02",
-       "neil",
-       "It’s handled. That kid you fired. Don’t text me about it again"
+       "I’m off tonight, I’ll bring what I like"
       ]
      ]
     },
@@ -499,13 +558,13 @@
     [
      "2027-05-08T05:20",
      "out",
-     "Neil",
+     "(509) 555-0177",
      "2 min"
     ],
     [
      "2027-05-07T23:18",
      "in",
-     "Neil",
+     "(509) 555-0177",
      "6 min"
     ],
     [
@@ -548,8 +607,8 @@
     ]
    ],
    "live": {
-    "name": "Neil",
-    "from": "neil",
+    "name": "(509) 555-0177",
+    "from": "num",
     "after": "folder:f4",
     "wait": 35,
     "steps": [
@@ -615,7 +674,187 @@
       ],
       "end": true
      }
+    ],
+    "unknown": true
+   },
+   "feed": [
+    {
+     "id": "q0",
+     "who": "ray",
+     "at": "colvin.gravel",
+     "img": "quarry_day.webp",
+     "t": "2027-05-05T09:20",
+     "text": "59 years this month. Open house on the 15th. Hot dogs. Hard hats provided",
+     "likes": 38,
+     "says": [
+      [
+       "rc.gl.0",
+       "bob",
+       "bob.sorensen",
+       "tell them NOT to climb the piles",
+       "2027-05-05T09:40"
+      ],
+      [
+       "rc.gl.1",
+       "neil",
+       "n.colvin",
+       "save me two",
+       "2027-05-05T12:02"
+      ]
+     ]
+    },
+    {
+     "id": "q1",
+     "who": "denise",
+     "at": "denise.colvin",
+     "t": "2027-05-07T19:12",
+     "text": "Poker night, so I have the upstairs and a book. Do not disturb me until Sunday",
+     "likes": 12,
+     "says": [
+      [
+       "rc.gl.2",
+       "neil",
+       "n.colvin",
+       "we’ll be quiet",
+       "2027-05-07T19:20"
+      ],
+      [
+       "rc.gl.3",
+       "denise",
+       "denise.colvin",
+       "You have never once been quiet",
+       "2027-05-07T19:21"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "colvin.gravel": {
+     "who": "ray",
+     "name": "Colvin Gravel",
+     "bio": "Gravel, sand, river rock. A family since 1968",
+     "fans": 214,
+     "posts": 61
+    },
+    "denise.colvin": {
+     "who": "denise",
+     "name": "Denise Colvin",
+     "bio": "Light sleeper",
+     "fans": 97
+    },
+    "n.colvin": {
+     "who": "neil",
+     "name": "Neil Colvin",
+     "bio": "19 years with the county. Opinions are mine",
+     "fans": 143
+    },
+    "bob.sorensen": {
+     "who": "bob",
+     "name": "Bob Sorensen",
+     "bio": "days at @colvin.gravel. grandkids",
+     "fans": 52,
+     "posts": 9
+    }
+   },
+   "more": [
+    {
+     "id": "q2",
+     "who": "neil",
+     "at": "n.colvin",
+     "t": "2027-05-07T18:40",
+     "text": "Night off. Going to take my brother’s money",
+     "likes": 21,
+     "says": [
+      [
+       "rc.gl.4",
+       "ray",
+       "colvin.gravel",
+       "you lose every week",
+       "2027-05-07T18:44"
+      ]
+     ]
+    },
+    {
+     "id": "q3",
+     "who": "neil",
+     "at": "n.colvin",
+     "t": "2027-05-09T20:15",
+     "text": "Tough weekend at work. Hug your people",
+     "likes": 88,
+     "says": [
+      [
+       "rc.gl.5",
+       "bob",
+       "bob.sorensen",
+       "that poor man",
+       "2027-05-09T20:31"
+      ]
+     ]
+    },
+    {
+     "id": "q4",
+     "who": "denise",
+     "at": "denise.colvin",
+     "t": "2027-05-08T03:10",
+     "text": "Can’t sleep",
+     "likes": 2,
+     "says": []
+    }
+   ],
+   "history": [
+    [
+     "2027-05-11T23:40",
+     "is it a crime if you only moved it",
+     "Search"
+    ],
+    [
+     "2027-05-08T04:36",
+     "Reporting a stolen vehicle",
+     "plainanswers.example",
+     "stolen"
+    ],
+    [
+     "2027-05-08T04:31",
+     "how long does broken glass stay on a road",
+     "Search"
+    ],
+    [
+     "2027-05-08T00:58",
+     "can police tell who was driving a truck",
+     "Search"
+    ],
+    [
+     "2027-05-07T12:50",
+     "left headlight 2019 grey pickup",
+     "Search"
     ]
+   ],
+   "pages": {
+    "stolen": {
+     "t": "2027-05-08T04:36",
+     "look": "plain",
+     "site": "plainanswers.example/reporting-a-stolen-vehicle",
+     "brand": "Plain Answers",
+     "title": "Reporting a stolen vehicle",
+     "body": [
+      [
+       "p",
+       "Call as soon as you notice. You’ll be asked when you last saw it, where the keys were, and who else had them."
+      ],
+      [
+       "h",
+       "Keep it simple"
+      ],
+      [
+       "p",
+       "Answer what you’re asked. Don’t guess at who took it. Don’t ask questions back."
+      ],
+      [
+       "q",
+       "People who really were robbed ask about their things. They don’t ask about anybody else."
+      ]
+     ]
+    }
    }
   },
   {
@@ -1165,32 +1404,39 @@
       [
        "Deputy",
        "Fri night",
-       "Sat day"
+       "Sat day",
+       "County phone"
       ],
       [
        "Alvarez",
        "on",
-       "off"
+       "off",
+       "555-0161"
       ],
       [
        "Colvin, N.",
        "**off**",
-       "on, 6:00"
+       "on, 6:00",
+       "555-0177"
       ],
       [
        "Doyle",
        "on",
-       "off"
+       "off",
+       "555-0163"
       ],
       [
        "Tran",
        "off",
-       "on, 8:00"
+       "on, 8:00",
+       "555-0180"
       ]
      ]
     },
-    "Closest car to Quarry Road takes the first call after 6:00 AM."
-   ]
+    "Closest car to Quarry Road takes the first call after 6:00 AM.",
+    "Deputies keep their county phones when they are off duty."
+   ],
+   "sub": ""
   },
   {
    "id": "qr.who",
@@ -1363,7 +1609,7 @@
     ]
    ],
    "recap": "ray says his truck was stolen. it wasn’t. his wife heard it come home",
-   "who": "ray owns the quarry. denise is his wife. neil’s his brother and he’s a deputy. bob runs the day crew",
+   "who": "ray owns the quarry. denise is his wife. neil’s his brother. bob runs the day crew. i don’t know who the number is",
    "report": [
     {
      "id": "lie",
@@ -1544,14 +1790,41 @@
     "qr.roster"
    ],
    "say": [
-    "Now we need the driver. Four names, and one of them carries a badge, so I need this to be perfect.",
+    "Now we need the driver. I need this one to be perfect, so take your time.",
     "Everything from the other folders still counts."
    ],
-   "recap": "somebody at that card game drove home in ray’s truck. he knows something he shouldn’t",
-   "who": "ray, denise, neil, troy. there’s a who’s who in the folder. look at the shoe sizes",
+   "recap": "somebody left that card game in ray’s truck. he called ray one minute after he hit marcus",
+   "who": "ray, denise, neil, troy. there’s a who’s who in the folder",
    "report": [
     {
+     "id": "caller",
+     "title": "Who called Ray at 11:18?",
+     "ask": "On the recording somebody says “Ray, pick up”. He did pick up.",
+     "parts": [
+      {
+       "slot": "e3",
+       "label": "The call",
+       "look": "It’s on Ray’s phone. The number isn’t saved.",
+       "ok": [
+        "rc.call.2"
+       ],
+       "wrong": "That’s not the call. Marcus was hit at 11:17."
+      },
+      {
+       "slot": "e4",
+       "label": "Whose number that is",
+       "look": "Somebody has a list of numbers.",
+       "ok": [
+        "d.qr.roster"
+       ],
+       "wrong": "That doesn’t tell me who the number belongs to."
+      }
+     ],
+     "right": "That’s a county phone. That’s one of ours. I’ve had that number in my own contacts for nineteen years."
+    },
+    {
      "id": "driver",
+     "title": "Prove it",
      "parts": [
       {
        "pick": "who",
@@ -1587,21 +1860,6 @@
         "d.qr.helmet"
        ],
        "wrong": "I need the date we found it."
-      },
-      {
-       "slot": "e3",
-       "label": "Proof it wasn’t Ray",
-       "look": "Who does the driver call? Where was Ray’s phone?",
-       "ok": [
-        "mh.ride",
-        "rc.call.2",
-        "rc.wifi.0",
-        "rc.denise.2",
-        "rc.denise.4",
-        "rc.live.del",
-        "rc.live.what"
-       ],
-       "wrong": "Ray’s lawyer will say Ray was driving. Give me something that proves he wasn’t in the truck."
       }
      ],
      "right": "He wrote about the yellow helmet on Saturday morning. We didn’t find it till Sunday afternoon. The only person who knew where it was is the one who kicked gravel over it."
@@ -1743,8 +2001,8 @@
    "bag whichever one you haven’t used"
   ],
   "who": [
-   "on the recording he calls ray for help. so it isn’t ray. who left the card game?",
-   "he lives on the far side of quarry road, and his boots are size 11",
+   "you’ve got the number. whose is it?",
+   "he was off duty on friday. he was first on the scene on saturday",
    "neil. the deputy"
   ],
   "e1": [
@@ -1758,9 +2016,9 @@
    "bag the evidence log"
   ],
   "e3": [
-   "ray’s lawyer will say it was ray. show it wasn’t",
-   "the recording works. or his calls. somebody rang him at 11:18",
-   "bag marcus’s recording"
+   "somebody rang ray right after it happened",
+   "ray’s Phone app. what came in at 11:18?",
+   "the call from 555-0177"
   ],
   "last": [
    "the recording does most of it. the time card does the rest",
@@ -1771,6 +2029,11 @@
    "it’s a receipt. the name goes at the top",
    "HARROW TOWING goes across the first two",
    "corners first, then the middle"
+  ],
+  "e4": [
+   "one of the papers in this folder has phone numbers on it",
+   "what kind of person has a county phone?",
+   "bag the duty roster. 0177 is colvin"
   ]
  },
  "who": "marcus is the one who died. everybody else is in the folder"

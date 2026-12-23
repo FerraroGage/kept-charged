@@ -64,7 +64,7 @@ export function make(dev) {
   const idsOf = (t) => (t.live ? [] : t.msgs.map((m, i) => (m[3]?.img ? 'p.' + m[3].img : `${dev}.${t.id}.${i}`)));
   function messages() {
     const v = app('msgs', 'Messages', h('div.rows'));
-    v.refresh = () => { const T = [...live().filter((t) => t.msgs().length), ...(D.threads || [])]; v.querySelector('.rows').replaceChildren(...T.map((t) => { const l = lastOf(t), d = when(l.t); return h('button.row' + (l.n ? '.new' : '') + (hot(idsOf(t)) ? '.hot' : ''), { 'data-th': t.id, onclick: () => push(thread(t)) }, h('span.av', t.unknown ? { html: icon('f:user') } : null, t.unknown ? '' : t.name[0]), h('span.rt', null, h('b', null, t.name), h('small', null, l.s)), h('time', null, t.live ? d.time : `${d.mon} ${d.d}`)); })); };
+    v.refresh = () => { const T = [...live().filter((t) => t.msgs().length), ...[...(D.threads || [])].sort((a, b) => (a.msgs.at(-1)[0] < b.msgs.at(-1)[0] ? 1 : -1))]; v.querySelector('.rows').replaceChildren(...T.map((t) => { const l = lastOf(t), d = when(l.t); return h('button.row' + (l.n ? '.new' : '') + (hot(idsOf(t)) ? '.hot' : ''), { 'data-th': t.id, onclick: () => push(thread(t)) }, h('span.av', t.unknown ? { html: icon('f:user') } : null, t.unknown ? '' : t.name[0]), h('span.rt', null, h('b', null, t.name), h('small', null, l.s)), h('time', null, t.live ? d.time : `${d.mon} ${d.d}`)); })); };
     v.refresh(); return v;
   }
   function thread(t) {

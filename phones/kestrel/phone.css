@@ -2,6 +2,6 @@
 .flip{position:absolute;inset:0;margin:auto;aspect-ratio:var(--ar);height:min(100cqh - var(--st) - var(--sb),100cqw/var(--ar));touch-action:none}
 .flip>img{width:100%;height:100%;pointer-events:none}
 .lcd{position:absolute;overflow:hidden;background:#000}.lcd canvas{width:100%;height:100%;display:block}
-.lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px);pointer-events:none}
+.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.085) 0 27%,rgba(255,255,255,.02) 27.400% 44%,transparent 44.400%),url(../../img/bodies/wear.webp) center/cover,repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px);pointer-events:none}
 .k{position:absolute;border-radius:9px;touch-action:none}.k.r{border-radius:50%}.k.dn{background:rgba(0,0,0,.24)}
 

@@ -51,4 +51,4 @@ Licence texts are in `licenses/`.
 
 ## Tools
 
-The phones and cabinet were modelled and rendered with three.js (MIT). The game itself uses no libraries.
+The phones and cabinet were modelled and rendered with three.js (MIT). `tools/age.py` adds the wear. The game itself uses no libraries.

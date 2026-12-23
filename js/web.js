@@ -1,5 +1,5 @@
 // The parts of a phone you have to dig in: saved web pages, profiles, accounts behind a password, and voicemail.
-import { S, OPT, save, h, emit, when, photo, thumb, nameOf, isBagged } from './state.js';
+import { S, OPT, save, h, emit, when, START, photo, thumb, nameOf, isBagged } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
 
@@ -51,7 +51,8 @@ export function glance({ D, dev, app, push, tagd }) {
   function post(p) {
     const w = when(p.t); let on = !!S.hearts?.[p.id]; const n = h('b', null, `${p.likes + (on ? 1 : 0)} likes`);
     const heart = h('button.gh' + (on ? '.on' : ''), { 'aria-label': 'Like', onclick: () => { on = !on; (S.hearts ||= {})[p.id] = on ? 1 : 0; save(); heart.classList.toggle('on', on); n.textContent = `${p.likes + (on ? 1 : 0)} likes`; snd.click(1.6); snd.hap(8); if (on) emit('heart'); }, html: icon('f:heart') });
-    return h('article.gp', null, h('header', null, face(p.who, p.at), at(p.at, '.b'), h('time', null, `${w.mon} ${w.d}${w.y === 2026 || dev === 'cb' ? '' : ', ' + w.y}`)), p.img && h('img.gi', { src: photo(p.img), alt: 'Posted photo', loading: 'lazy', draggable: 'false' }), h('div.gr', null, heart, n), tagd(h('p.gt', null, at(p.at, '.b'), ' ', rich(p.text)), `${dev}.post.${p.id}`),
+    const words = tagd(h('p.gt', null, p.img && at(p.at, '.b'), p.img && ' ', rich(p.text)), `${dev}.post.${p.id}`);
+    return h('article.gp' + (p.img ? '' : '.wordy'), null, h('header', null, face(p.who, p.at), at(p.at, '.b'), h('time', null, `${w.mon} ${w.d}${w.y === +START.slice(0, 4) || dev === 'cb' ? '' : ', ' + w.y}`)), p.img && h('img.gi', { src: photo(p.img), alt: 'Posted photo', loading: 'lazy', draggable: 'false' }), p.img ? null : words, h('div.gr', null, heart, n), p.img ? words : null,
       (p.says || []).map(([id, k, a, t]) => tagd(h('p.gc', null, at(a, '.b'), ' ', t), id)));
   }
   function profile(t) {
