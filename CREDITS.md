@@ -24,7 +24,7 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Quarry Road and the fields | Spruit Sunrise, Syferfontein, Noon Grass |
 | Lighting on the 3D phones | Studio Small 02 |
 
-The desk, and the pictures of Jo and Kelsey, Claire and Kate, Curtis and Deb, Marcus and Andre, Margaret and Helen, and the captain, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real.
+The desk, and the pictures of Jo and Kelsey, Claire and Kate, Curtis and Deb, Marcus and Andre, Margaret and Helen, and the captain, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real. `tools/desk.py` cleared the desk.
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
 
