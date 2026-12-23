@@ -1,0 +1,58 @@
+// Finds the phones in phones/ and the cases in cases/, and says plainly what is wrong with a broken one.
+const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} is missing`); try { return await r.json(); } catch (e) { throw new Error(`${u} is not valid JSON: ${e.message}`); } };
+export const SKINS = ['kestrel', 'orrin', 'pico', 'vela'];
+export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather'];
+
+export async function loadPhones() {
+  const out = {};
+  for (const id of await json('phones/index.json')) {
+    try {
+      const m = await json(`phones/${id}/phone.json`); m.id = id; m.dir = `phones/${id}/`;
+      if (m.css && typeof document !== 'undefined') await new Promise((ok) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = m.dir + m.css; l.onload = l.onerror = ok; document.head.append(l); });
+      if (m.module) m.make = (await import(`../phones/${id}/${m.module}`)).default;
+      out[id] = m;
+    } catch (e) { console.warn(`Phone "${id}" was skipped. ${e.message}`); }
+  }
+  /* a phone that borrows a look also borrows whatever it leaves out */
+  for (const m of Object.values(out)) { const b = out[m.skin]; if (b && b !== m) for (const k of ['apps', 'dock']) m[k] ||= b[k]; }
+  return out;
+}
+
+export async function listCases() {
+  const out = []; let ids = []; try { ids = await json('cases/index.json'); } catch { return out; }
+  for (const id of ids) try { const c = await json(`cases/${id}/case.json`); out.push({ id, title: c.title, label: c.label || '' }); } catch (e) { console.warn(`Case "${id}" was skipped. ${e.message}`); }
+  return out;
+}
+
+export async function loadCase(id, phones) {
+  try { const c = await json(`cases/${id}/case.json`); c.id = id; const bad = problems(c, phones); return bad.length ? { id, broken: bad } : c; } catch (e) { return { id, broken: [e.message] }; }
+}
+
+/* every id a case makes available as evidence */
+export function evidence(c, phones) {
+  const ids = new Set();
+  for (const p of c.phones || []) {
+    if (phones[p.model]?.skin === 'kestrel') { for (const [k, a] of [['in', 'inbox'], ['out', 'sent'], ['dr', 'drafts'], ['cal', 'cal']]) (p[a] || []).forEach((_, i) => ids.add(`${p.id}.${k}.${i}`)); (p.pics || []).forEach((x) => ids.add('p.' + x[0])); (p.notes || []).forEach((x) => ids.add(x[0])); continue; }
+    (p.threads || []).forEach((t) => t.msgs.forEach((m, i) => ids.add(m[3]?.img ? 'p.' + m[3].img : `${p.id}.${t.id}.${i}`)));
+    [...(p.photos || []), ...(p.deleted || [])].forEach((x) => ids.add('p.' + x[0])); for (const a of ['notes', 'memos', 'mail']) (p[a] || []).forEach((x) => ids.add(x[0]));
+  }
+  return ids;
+}
+
+export function problems(c, phones) {
+  const out = [], say = (t) => out.push(t), P = c.people || {}, time = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
+  if (!c.title) say('The case needs a "title".'); if (!c.phones?.length) say('The case needs at least one phone in "phones".'); if (!c.report?.length) say('The case needs a "report", or it can never be solved.');
+  const seen = new Set();
+  for (const p of c.phones || []) {
+    const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);
+    if (!phones[p.model]) say(`${n}: there is no phone model called "${p.model}". Known: ${Object.keys(phones).join(', ')}.`);
+    if (!p.called) say(`${n} needs "called", such as "green phone".`); if (!P[p.owner_id]) say(`${n}: "owner_id" must be a key in "people".`);
+    if (p.code && !/^\d{4,8}$/.test(p.code)) say(`${n}: "code" must be 4 to 8 digits.`);
+    for (const t of p.threads || []) t.msgs.forEach((m, i) => { if (!time.test(m[0])) say(`${n}, thread "${t.id}", message ${i}: time "${m[0]}" should look like 2026-11-16T15:52.`); if (m[1] !== 'me' && !P[m[1]]) say(`${n}, thread "${t.id}", message ${i}: "${m[1]}" is not in "people".`); });
+  }
+  if ((c.phones || []).filter((p) => phones[p.model]?.skin === 'kestrel').length > 1) say('A case can hold one flip phone at most.');
+  const ids = evidence(c, phones);
+  (c.given || []).forEach((g) => { if (!ids.has(g)) say(`"given" names "${g}", which is not on any phone.`); });
+  (c.report || []).forEach((s, i) => { if (!s.right) say(`Report line ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`Report line ${i + 1} accepts "${g}", which is not on any phone.`); }); if (q.slot && !q.ok?.length) say(`Report line ${i + 1}: box "${q.slot}" needs "ok".`); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`Report line ${i + 1}: the answer "${q.ok}" is not one of its options.`); }); });
+  return out;
+}

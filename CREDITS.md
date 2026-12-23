@@ -1,0 +1,37 @@
+# Credits
+
+## Photos
+
+Every location photo was framed inside a 360 degree photograph from [Poly Haven](https://polyhaven.com), released under CC0. Thank you to its photographers.
+
+| In the game | Poly Haven HDRI |
+|---|---|
+| Verity Hall | Music Hall 01 |
+| Workshop and blower room | Aircraft Workshop 01 |
+| 41 Alder Court | Lebombo |
+| Miller Creek trail | Whipple Creek Regional Park 04 |
+| Creek shelter | Graffiti Shelter |
+| Colonnade | Pillars |
+| Parking garage | Parking Garage |
+| Bridge | Pedestrian Overpass |
+| Sunset | The Sky Is On Fire |
+| Field by day | Flower Road |
+| Field at night | Moonless Golf |
+| Lighting on the 3D phones | Studio Small 02 |
+
+The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
+
+The slips, rota, key log, newspaper page, badge and sticky note were made for the game.
+
+Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
+
+## Fonts and icons
+
+- Barlow, Barlow Condensed, Reenie Beanie, Source Sans 3, Rubik: SIL Open Font License
+- Phosphor Icons: MIT
+
+Licence texts are in `licenses/`.
+
+## Tools
+
+The phones and cabinet were modelled and rendered with three.js (MIT). The game itself uses no libraries.

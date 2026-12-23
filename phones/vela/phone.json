@@ -1,0 +1,23 @@
+{
+  "name": "Vela",
+  "year": 2026,
+  "skin": "vela",
+  "body": "body.webp",
+  "css": "phone.css",
+  "apps": [
+    ["photos", "Photos", "images-square", "b1"],
+    ["notes", "Notes", "note", "b2"],
+    ["sounds", "Reel", "waveform", "b3"],
+    ["calendar", "Calendar", "calendar-dots", "b4"],
+    ["maps", "Maps", "map-trifold", "b5"],
+    ["weather", "Weather", "cloud-sun", "b6"],
+    ["camera", "Camera", "camera", "b7"],
+    ["settings", "Settings", "gear-six", "b8"]
+  ],
+  "dock": [
+    ["calls", "Phone", "phone", "b5"],
+    ["messages", "Messages", "chat-circle-dots", "b9"],
+    ["mail", "Mail", "envelope-simple", "b6"],
+    ["browser", "Browser", "compass", "b1"]
+  ]
+}

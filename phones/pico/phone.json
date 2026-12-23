@@ -1,0 +1,19 @@
+{
+  "name": "Pico",
+  "year": 2018,
+  "skin": "pico",
+  "body": "body.webp",
+  "css": "phone.css",
+  "apps": [
+    ["photos", "Photos", "images-square", "c2"],
+    ["notes", "Notes", "note", "c4"],
+    ["weather", "Weather", "cloud-sun", "c5"],
+    ["maps", "Maps", "map-trifold", "c3"]
+  ],
+  "dock": [
+    ["calls", "Phone", "phone", "c3"],
+    ["messages", "Messages", "chat-circle-dots", "c1"],
+    ["browser", "Browser", "compass", "c6"],
+    ["camera", "Camera", "camera", "c7"]
+  ]
+}

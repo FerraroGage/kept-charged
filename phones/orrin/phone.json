@@ -1,0 +1,16 @@
+{
+  "name": "Orrin",
+  "year": 2014,
+  "skin": "orrin",
+  "body": "body.webp",
+  "css": "phone.css",
+  "apps": [
+    ["messages", "Messages", "chat-text", "a1"],
+    ["photos", "Photos", "image-square", "a2"],
+    ["calls", "Phone", "phone", "a3"],
+    ["notes", "Notes", "notepad", "a4"],
+    ["sounds", "Recorder", "microphone", "a5"],
+    ["settings", "Settings", "gear", "a6"]
+  ],
+  "dock": []
+}

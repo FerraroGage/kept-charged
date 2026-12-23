@@ -1,0 +1,74 @@
+// All sound is made here, in the browser. There are no audio files.
+import { OPT } from './state.js';
+let ac, out, room;
+export function wake() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    out = ac.createGain(); out.connect(ac.destination);
+    room = ac.createConvolver(); const n = ac.sampleRate * 2.6, b = ac.createBuffer(2, n, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+    room.buffer = b; const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
+  }
+  if (ac.state !== 'running') ac.resume();
+  level();
+}
+export const level = () => { if (out) out.gain.value = OPT.sound; };
+const G = (v, to = out) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
+function osc(f, type, g, t0, t1) { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(t0); o.stop(t1); return o; }
+let nb;
+function noise(g, t0, t1, f = 800, type = 'lowpass', q = 0.7) {
+  if (!nb) { nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; const l = ac.createBiquadFilter(); l.type = type; l.frequency.value = f; l.Q.value = q; s.connect(l); l.connect(g); s.start(t0, Math.random()); s.stop(t1); return l;
+}
+const env = (g, t, pts) => { g.gain.setValueAtTime(0.0001, t); pts.forEach(([dt, v]) => g.gain.linearRampToValueAtTime(v, t + dt)); };
+const safe = (f) => (...a) => { if (ac && OPT.sound > 0) try { return f(...a); } catch {} };
+
+export const click = safe((p = 1) => { const t = ac.currentTime, g = G(0); env(g, t, [[0.001, 0.12], [0.02, 0]]); noise(g, t, t + 0.03, 2600 * p, 'bandpass', 2); });
+export const key = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.002, 0.1], [0.035, 0.02], [0.05, 0]]); noise(g, t, t + 0.06, 1700, 'bandpass', 3); const b = G(0); env(b, t, [[0.002, 0.035], [0.06, 0.03], [0.08, 0]]); osc(1320, 'square', b, t, t + 0.09); });
+export const flip = safe(() => { const t = ac.currentTime; for (const d of [0, 0.09]) { const g = G(0); env(g, t + d, [[0.002, d ? 0.35 : 0.14], [0.05, 0]]); noise(g, t + d, t + d + 0.07, d ? 900 : 2200, 'bandpass', 1.4); } });
+export const bagged = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.1], [0.06, 0.03], [0.09, 0.13], [0.2, 0]]); noise(g, t, t + 0.22, 5200, 'highpass', 0.5); });
+export const buzz = safe((n = 2) => { const t = ac.currentTime; for (let i = 0; i < n; i++) { const g = G(0); env(g, t + i * 0.42, [[0.01, 0.3], [0.24, 0.3], [0.27, 0]]); const l = ac.createBiquadFilter(); l.frequency.value = 520; l.connect(g); osc(152, 'square', l, t + i * 0.42, t + i * 0.42 + 0.3); } });
+export const bad = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.12], [0.18, 0.1], [0.24, 0]]); osc(180, 'square', g, t, t + 0.25); });
+export const steps = safe((n = 6, near = 0.5) => { const t = ac.currentTime; for (let i = 0; i < n; i++) step(t + i * 0.72, near * (0.6 + i / n), room); });
+function step(t, v, to = room) { const g = G(0, to); env(g, t, [[0.004, v], [0.05, v * 0.25], [0.16, 0]]); noise(g, t, t + 0.18, 210, 'lowpass', 1); const c = G(0, to); env(c, t + 0.09, [[0.004, v * 0.35], [0.05, 0]]); noise(c, t + 0.09, t + 0.16, 900, 'bandpass', 1.5); }
+export const knock = safe((n = 3) => { const t = ac.currentTime; for (let i = 0; i < n; i++) { const s = t + i * 0.42, g = G(0, room), d = G(0); env(g, s, [[0.003, 0.9], [0.12, 0]]); env(d, s, [[0.003, 0.7], [0.09, 0]]); noise(g, s, s + 0.14, 260); osc(94, 'sine', d, s, s + 0.1); } });
+export const thud = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.004, 0.8], [0.5, 0]]); osc(48, 'sine', g, t, t + 0.6); const n = G(0, room); env(n, t, [[0.004, 0.6], [0.2, 0]]); noise(n, t, t + 0.25, 300); });
+
+export const roll = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.02, 0.09], [0.1, 0.05], [0.16, 0]]); noise(g, t, t + 0.18, 420, 'bandpass', 1.2); });
+export const latch = safe(() => { const t = ac.currentTime; for (const [d, f, v] of [[0, 900, 0.3], [0.05, 340, 0.35]]) { const g = G(0); env(g, t + d, [[0.002, v], [0.06, 0]]); noise(g, t + d, t + d + 0.08, f, 'bandpass', 3); } });
+export const thump = safe(() => { const t = ac.currentTime, g = G(0), r = G(0, room); env(g, t, [[0.003, 0.5], [0.14, 0]]); env(r, t, [[0.003, 0.4], [0.1, 0]]); noise(g, t, t + 0.16, 240); noise(r, t, t + 0.12, 700); });
+export const buzzFar = safe(() => { const t = ac.currentTime; for (let i = 0; i < 2; i++) { const l = ac.createBiquadFilter(); l.frequency.value = 260; const g = G(0); l.connect(g); env(g, t + i * 0.34, [[0.01, 0.2], [0.2, 0.2], [0.23, 0]]); osc(148, 'square', l, t + i * 0.34, t + i * 0.34 + 0.25); } });
+export const peel = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.05], [0.1, 0.12], [0.15, 0]]); const f = noise(g, t, t + 0.17, 1800, 'bandpass', 1.4); f.frequency.linearRampToValueAtTime(5200, t + 0.15); });
+export const scratch = safe(() => { const t = ac.currentTime; for (const d of [0, 0.09]) { const g = G(0); env(g, t + d, [[0.01, 0.07], [0.06, 0]]); noise(g, t + d, t + d + 0.08, 3600, 'bandpass', 2.5); } });
+export const put = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.003, 0.5], [0.07, 0]]); noise(g, t, t + 0.09, 380); const o = G(0); env(o, t, [[0.003, 0.25], [0.08, 0]]); osc(88, 'sine', o, t, t + 0.1); });
+
+/* the strip light over the bench */
+let hum;
+export const lights = safe((on) => { if (on && !hum) { const g = G(0); g.gain.linearRampToValueAtTime(0.014, ac.currentTime + 1.5); const l = ac.createBiquadFilter(); l.frequency.value = 900; l.connect(g); const o = [osc(120, 'sawtooth', l, 0, 1e6), osc(240.6, 'square', l, 0, 1e6)]; hum = { g, o }; } if (!on && hum) { hum.g.gain.cancelScheduledValues(0); hum.g.gain.value = 0; hum.o.forEach((x) => x.stop()); hum = null; } });
+
+/* the 2008 alarm tune, tinny and far too cheerful */
+let tune;
+export const alarm = safe(() => { stopAlarm(); const l = ac.createBiquadFilter(); l.type = 'bandpass'; l.frequency.value = 2100; l.Q.value = 0.6; const g = G(0.34); l.connect(g); const play = () => { let t = ac.currentTime + 0.02; for (const [n, d] of [[76, 1], [79, 1], [84, 2], [83, 1], [79, 1], [81, 2], [76, 1], [77, 1], [79, 3]]) { const e = G(0, l), len = d * 0.13; env(e, t, [[0.004, 0.5], [len * 0.7, 0.3], [len, 0]]); osc(440 * 2 ** ((n - 69) / 12), 'square', e, t, t + len); t += len; } }; play(); tune = { i: setInterval(play, 1950), g }; });
+export const stopAlarm = () => { if (tune) { clearInterval(tune.i); tune.g.gain.value = 0; tune = null; } };
+
+/* recordings found on the phones, played through a small bad speaker */
+let rec;
+export const stopRec = () => { if (rec) { rec.gain.cancelScheduledValues(0); rec.gain.value = 0; rec.disconnect(); rec = null; } };
+export const play = safe((name, secs) => {
+  stopRec(); const t = ac.currentTime + 0.05, end = t + secs; rec = G(1);
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = name === 'organ3' || name === 'room' ? 110 : 190; const lp = ac.createBiquadFilter(); lp.frequency.value = name === 'organ3' ? 5200 : 2900; hp.connect(lp); lp.connect(rec);
+  const verb = ac.createConvolver(); verb.buffer = room.buffer; const vg = G(0.55, hp); verb.connect(vg);
+  const hiss = G(0.02, hp); noise(hiss, t, end, 3000);
+  const motor = (a) => { const g = G(0, hp); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 1); noise(g, t, end, 320, 'bandpass', 3); const o = G(a * 0.35, hp); osc(116, 'sawtooth', o, t, end); };
+  const pipe = (f, a, b, v) => { const g = G(0, verb), d = G(0, hp); for (const x of [g, d]) { x.gain.setValueAtTime(0, t + a); x.gain.linearRampToValueAtTime(v, t + a + 0.25); x.gain.setValueAtTime(v, t + b); x.gain.linearRampToValueAtTime(0, t + b + 0.12); } [[1, 0.5], [2, 0.34], [3, 0.2], [4, 0.13], [6, 0.07]].forEach(([m, k]) => { const q = G(k); q.disconnect(); q.connect(g); q.connect(d); osc(f * m * (1 + (Math.random() - 0.5) * 0.002), 'sine', q, t + a, t + b + 0.2); }); };
+  const walk = (a, n, gap, v) => { for (let i = 0; i < n; i++) { step(t + a + i * gap, v * (0.4 + 0.6 * i / n), verb); step(t + a + i * gap, v * 0.7 * (0.4 + 0.6 * i / n), hp); } };
+  const breath = (a, n) => { for (let i = 0; i < n; i++) { const g = G(0, hp); env(g, t + a + i * 1.6, [[0.5, 0.1], [0.8, 0.02], [1.3, 0]]); noise(g, t + a + i * 1.6, t + a + i * 1.6 + 1.4, 1500, 'bandpass', 0.9); } };
+  if (name === 'organ') { motor(0.12); pipe(65.4, 5, 27, 0.28); pipe(98, 5.1, 27, 0.13); walk(17, 11, 0.86, 0.8); breath(30, 4); const g = G(0, verb); env(g, t + 37.4, [[0.004, 1], [0.3, 0]]); noise(g, t + 37.4, t + 37.8, 180); }
+  if (name === 'organ2') { motor(0.16); pipe(65.4, 6, 21, 0.26); pipe(98, 6.1, 21, 0.13); walk(14, 9, 0.84, 0.9); }
+  if (name === 'organ3') { [[261.6, 329.6, 392], [246.9, 329.6, 392], [220, 329.6, 440], [220, 261.6, 349.2], [196, 261.6, 329.6], [196, 246.9, 293.7]].forEach((c, i) => c.forEach((f) => pipe(f, 4 + i * 2, 5.9 + i * 2, 0.06))); pipe(130.8, 4, 16, 0.07); walk(20, 16, 0.8, 1); }
+  if (name === 'last') { pipe(65.4, 0.3, 3.2, 0.3); pipe(98, 0.4, 3.2, 0.14); }
+  if (name === 'rattle') { motor(0.16); for (let i = 0; i < 26; i++) { const s = t + 4 + i * 0.3 + Math.random() * 0.1, g = G(0, hp); env(g, s, [[0.002, 0.24], [0.05, 0]]); noise(g, s, s + 0.06, 3400, 'bandpass', 7); } }
+  if (name === 'hum') { const g = G(0, hp); env(g, t, [[1, 0.06], [secs - 1, 0.12], [secs, 0]]); noise(g, t, end, 2600, 'bandpass', 8); }
+  if (name === 'room') { const g = G(0.04, verb); noise(g, t, end, 240); }
+});
+export function hap(p) { if (OPT.buzz && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate(p); } catch {} }

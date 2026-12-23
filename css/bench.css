@@ -1,0 +1,127 @@
+@font-face{font-family:Barlow;font-weight:400;src:url(../fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(../fonts/barlow-condensed-latin-500-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(../fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:"Reenie Beanie";src:url(../fonts/reenie-beanie-latin-400-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:300;src:url(../fonts/source-sans-3-latin-300-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(../fonts/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(../fonts/source-sans-3-latin-600-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:400;src:url(../fonts/rubik-latin-400-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:500;src:url(../fonts/rubik-latin-500-normal.woff2)}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--paper:#dbe6d6;--ink:#1d2b22;--pen:#23377e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#262a26}
+body{background:url(../img/bodies/mat.webp) center/560px;font:400 16px/1.35 Barlow,sans-serif;color:#eee;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offset:2px}
+[hidden]{display:none!important}img{display:block}p,h1,h2,h3{margin:0}
+#stage{position:fixed;inset:0;margin:auto;width:100%;max-width:max(480px,60dvh);container-type:size;overflow:hidden}
+#here,.table,.held{position:absolute;inset:0}
+
+/* bench */
+.table{background:url(../img/bodies/mat.webp) center/560px}
+.table::after{content:"";position:absolute;inset:0;background:#0c0f0c;opacity:0;pointer-events:none;transition:opacity .12s}
+.top{position:absolute;z-index:3;left:18px;right:18px;top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:center;color:#c9d0c4;font:500 17px "Barlow Condensed"}
+.clock b{font-size:26px;font-weight:600;color:#f1f3ec}.opt{width:104px;height:42px;margin-right:-14px;rotate:2deg}
+.obj{position:absolute;display:block}.obj>img{width:100%;height:auto;filter:drop-shadow(5px 11px 7px rgba(0,0,0,.6))}
+.obj:active{translate:0 2px}
+.o-jo{left:7cqw;top:13cqh;width:min(39cqw,24cqh);rotate:-8deg}
+.o-cb{right:9cqw;top:10cqh;width:min(37cqw,20cqh);rotate:5deg}
+.o-wh{left:9cqw;bottom:9cqh;width:min(36cqw,19cqh);rotate:4deg}
+.o-file{right:5cqw;bottom:9cqh;width:min(45cqw,27cqh);rotate:-3deg}
+.win{position:absolute;left:25%;top:22.5%;width:50%;height:26%;display:grid;place-items:center;font:600 min(6cqw,3.6cqh) "Barlow Condensed";color:#8fb6c6}
+.tag{position:absolute;z-index:2;background:#e6dcc1;color:var(--pen);font:24px/.85 "Reenie Beanie";padding:8px 14px 6px 26px;display:grid;white-space:nowrap;box-shadow:2px 4px 4px rgba(0,0,0,.45);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 68%,0 32%)}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#2b2f2a}
+.o-jo .tag{left:12%;bottom:-23%;rotate:10deg}.o-cb .tag{right:-4%;bottom:-5%;rotate:-9deg}.o-wh .tag{left:-4%;bottom:-5%;rotate:-7deg}
+.sheet{display:grid;align-content:start;gap:5px;aspect-ratio:.76;background:var(--paper);color:var(--ink);padding:12px 12px;box-shadow:3px 8px 9px rgba(0,0,0,.5);font-size:13px;line-height:1.2}
+.sheet b{font:600 17px/1.05 "Barlow Condensed"}.sheet i{height:17px;border-bottom:1px solid #8fa891}.sheet em{font:26px/1 "Reenie Beanie";color:var(--pen);margin-top:8px}
+.glow{position:absolute;inset:2.4% 4.6%;border-radius:11%/5.4%;background:#dfe7f2;opacity:0}
+.unread .glow{animation:glow 2.6s infinite}.ringing .o-jo{animation:rattle .13s infinite}.ringing .win{background:#c9536a;color:#fff}
+@keyframes glow{0%,55%,100%{opacity:0}8%,34%{opacity:.85}}
+@keyframes rattle{0%{rotate:-8.6deg}50%{rotate:-7.4deg;translate:1px 1px}100%{rotate:-8.6deg}}
+.dark .table::after{opacity:.86}.dark .table .o-jo .win,.dark.unread .glow{z-index:9}.dark .casefile{filter:brightness(.12)}.dark .held::before{content:"";position:absolute;inset:0;background:#050605}
+.dark.ringing .o-jo{z-index:6;filter:brightness(1.1)}.dark .edge{filter:brightness(.4)}.dark .flip>img{filter:brightness(.16)}
+
+/* a strip of masking tape somebody wrote on. It is what holds a button to a phone */
+.strip{background:url(../img/bodies/tape.webp) center/100% 100%;color:#23305f;font:27px/1 "Reenie Beanie";text-align:center;filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.55));display:grid;place-items:center;padding-top:3px}
+.strip:active{translate:0 1px;filter:brightness(.88)}
+.edge{position:absolute;z-index:43;right:-7px;bottom:calc(var(--sb) + 1px);width:92px;height:40px;rotate:-4deg}
+.stub{position:absolute;z-index:43;right:88px;bottom:calc(var(--sb) + 3px);width:44px;height:40px;background:url(../img/bodies/note.webp) 50% 0/170%;color:#23305f;font:23px/40px "Reenie Beanie";text-align:center;rotate:3deg;box-shadow:1px 3px 4px rgba(0,0,0,.5)}
+.edge::after,.stub::after{content:"";position:absolute;inset:-5px}
+.ringing .held:not(:has(.flip)) .edge,.unread .held:not(:has(.vela)) .edge{animation:nudge .5s infinite}
+@keyframes nudge{50%{translate:0 -6px}}
+
+#lines{position:absolute;z-index:60;left:0;right:0;top:0;padding:calc(6px + var(--st)) 8px 0;pointer-events:none;display:grid;gap:6px;justify-items:center}
+.line{pointer-events:auto;background:#0a0b0a;color:#f2f2ee;padding:9px 14px 10px;font-size:16.5px;line-height:1.32;max-width:560px;width:100%}
+.line b{color:#a9b5a4;font-weight:600;margin-right:8px}.line.cap{color:#cfd3cb;width:auto}
+.bagnote{background:#e3b53a;color:#241b04;font:600 17px "Barlow Condensed";padding:5px 14px;animation:pop .16s}@keyframes pop{from{translate:0 -12px;opacity:0}}
+[data-id]{position:relative}[data-id].hold{animation:squeeze .43s forwards}
+[data-id].hold:not(.bagd)::after,[data-id].peel:not(.bagd)::after{content:"";position:absolute;right:5px;top:5px;width:15px;height:15px;background:#e3b53a;clip-path:polygon(30% 0,70% 0,70% 24%,100% 24%,100% 100%,0 100%,0 24%,30% 24%);animation:grow .43s forwards;transform-origin:100% 0;z-index:3}[data-id].peel::after{animation:peel .42s forwards!important}@keyframes grow{from{scale:0}}@keyframes peel{0%{scale:.55}35%{scale:.8}100%{scale:0}}@keyframes squeeze{to{scale:.955;filter:brightness(1.15)}}
+.bagd{position:relative}.bagd::after{content:"";position:absolute;right:5px;top:5px;width:15px;height:15px;background:#e3b53a;clip-path:polygon(30% 0,70% 0,70% 24%,100% 24%,100% 100%,0 100%,0 24%,30% 24%)}
+
+[data-at=jo] #lines{top:auto;bottom:0;padding:0 8px calc(10px + var(--sb))}[data-at=jo] .edge{bottom:auto;top:calc(48.500% - 20px);right:-9px}[data-at=jo] .stub{bottom:auto;top:calc(48.500% - 21px);right:auto;left:3px;rotate:-5deg}[data-at=cb] .edge{bottom:calc(var(--sb) + 11px)}[data-at=cb] .stub{bottom:calc(var(--sb) + 12px)}
+/* the cabinet */
+.cabinet{position:absolute;inset:0;z-index:50;background:#070807;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden;transition:opacity .55s,transform 1.5s cubic-bezier(.5,0,.6,1);touch-action:none}
+.drawer{--p:0;position:relative;width:min(100cqw,64cqh);flex:none;touch-action:none;display:block}.drawer.dmain{aspect-ratio:100/92;z-index:2}.drawer.dtop,.drawer.dlow{aspect-ratio:2}
+.cave{position:absolute;inset:0 1% 0;background:#030403;overflow:hidden;box-shadow:inset 0 16px 26px #000}
+.front{position:absolute;inset:0;transform:translateY(calc(var(--p)*62%)) scale(calc(1 + var(--p)*.085));transition:transform .5s cubic-bezier(.3,1.3,.5,1);filter:brightness(calc(1 + var(--p)*.12));will-change:transform}.drag .front{transition:none}.front>img{width:100%;height:100%;pointer-events:none}
+.front::before{content:"";position:absolute;left:3%;right:3%;bottom:98.6%;height:calc(var(--p)*26px);background:#1b221c}
+.card{position:absolute;display:grid;place-content:center;justify-items:center;text-align:center;color:#1e1b14;overflow:hidden}.front.dmain .card{left:17%;right:17%;top:12.5%;height:35.8%}.front.dtop .card,.front.dlow .card{left:28%;right:28%;top:20%;height:28%}
+.card h1{padding-bottom:.1em;font:600 min(13.4cqw,8.6cqh)/.82 "Barlow Condensed";letter-spacing:-.01em;margin:.06em 0 .02em}.card small{font:500 min(3.4cqw,2.2cqh)/1 "Barlow Condensed";letter-spacing:.03em}  .card i{margin-top:.12em;font:min(7.2cqw,4.6cqh)/.9 "Reenie Beanie";color:#2a3a78}
+.drawer.dmain::before{content:"";position:absolute;z-index:3;left:4%;right:4%;top:-1px;height:3px;background:#cfe0f5;box-shadow:0 0 14px 3px rgba(170,200,240,.65);opacity:.5;transition:opacity .3s;pointer-events:none}.open .drawer.dmain::before{opacity:0}
+.bz .drawer.dmain{animation:bz .62s}.bz .drawer.dmain::before{animation:seam .8s}@keyframes bz{0%,38%,54%,92%{translate:0}6%,18%,30%,60%,72%,84%{translate:1.6px 1px}12%,24%,36%,66%,78%,90%{translate:-1.6px 0}}@keyframes seam{0%,45%{opacity:1}50%{opacity:.35}55%,90%{opacity:1}}
+.hang.tease span{font-size:24px;padding-left:6px;padding-right:6px}.card h1.long{font-size:min(9.6cqw,6.1cqh);line-height:.9}.lowt{display:grid;justify-items:center;gap:3px}.hang.next{transform:translate(0,calc(min(100cqw,64cqh)*-.098))}.gut{position:absolute;width:33%;top:9%}.gut img{width:100%;height:auto}.gut.one{left:33%;top:7%;rotate:-7deg}.gut.i0:not(.one){left:4%;rotate:-6deg;top:12%}.gut.i1{left:35%;rotate:3deg}.gut.i2{left:66%;width:29%;rotate:-3deg}.gut b{position:absolute;inset:2.5% 5%;background:#dbe6f4;border-radius:9%/4.6%;animation:glow 2.1s infinite}.gut.one b{background:url(../img/photos/mt_wall.webp) center/cover}.gut.i1 b{background:url(../img/photos/home_shop.webp) center/cover!important}.gut.i2 b{background:url(../img/photos/home_hall.webp) center/cover!important}.gut.i0:not(.one) b{inset:24% 26% 52%;background:#9cc3d6}.gut.i1 b{inset:9.5% 7.2% 13%;border-radius:1px}
+.cabinet.open{transform:scale(1.7) translateY(9%)}.cabinet.away{opacity:0;pointer-events:none}
+
+.half{width:min(100cqw,64cqh);aspect-ratio:2;flex:none}.half img{width:100%;height:100%}
+.cables{position:absolute;left:70%;top:0;width:30%!important;height:auto!important;z-index:4}
+.cabinet>.hang{position:relative;z-index:6;height:0;width:0;flex:none}.hang span{position:absolute;left:0;top:0;translate:-50% 0;transform-origin:50% 5px;width:124px;height:68px;display:grid;place-items:center;padding-top:17px;background:#e2d7b8;color:#23377e;font:30px/.85 "Reenie Beanie";text-align:center;clip-path:polygon(24% 0,76% 0,100% 28%,100% 100%,0 100%,0 28%);animation:sway 3.8s ease-in-out infinite}.hang::before{content:"";position:absolute;left:-1px;top:-15px;height:27px;border-left:2px solid #b9ab86;z-index:1}.hang span::before{content:"";position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1b1d18;border:2px solid #a08a58}
+.hang{filter:drop-shadow(4px 7px 4px rgba(0,0,0,.6))}.hang.h1{transform:translate(0,calc(min(100cqw,64cqh)*-.098))}.hang.h1.two{transform:translate(-68px,calc(min(100cqw,64cqh)*-.098))}.hang.h2{transform:translate(68px,calc(min(100cqw,64cqh)*-.098))}.hang.two span,.hang.h2 span{animation-delay:-1.3s}@keyframes sway{0%,100%{rotate:-2.6deg}50%{rotate:2.2deg}}.bz .hang span{animation:sway 3.8s ease-in-out infinite,shiver .62s}@keyframes shiver{0%,100%{translate:-50% 0}20%,60%{translate:calc(-50% + 1.5px) 0}40%,80%{translate:calc(-50% - 1.5px) 0}}
+.gloom{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,38%),rgba(255,244,214,.07) 0,rgba(4,5,4,.05) 24cqh,rgba(4,5,4,.6) 40cqh,rgba(3,4,3,.93) 60cqh);animation:torch 1.1s steps(1)}@keyframes torch{0%{background:#030403}38%{background:rgba(3,4,3,.6)}44%{background:#030403}62%{background:rgba(3,4,3,.45)}66%{background:rgba(3,4,3,.9)}78%{background:none}}
+.card small+small{margin-top:4px}.front.dtop .card small,.front.dlow .card small{font-size:min(4.4cqw,2.8cqh);opacity:.82}
+
+/* the first night, first phone */
+.o-mt{left:11cqw;top:12cqh;width:min(46cqw,25cqh);rotate:-5deg;z-index:2}.o-mt .tag{left:-6%;bottom:9%;rotate:11deg}
+.o-mt .glow{background:#dfe7f2 url(../img/photos/mt_wall.webp) center/cover}.o-mt.call .glow{animation:glow 2.6s infinite}.o-mt.call{animation:jostle 2.6s infinite}@keyframes jostle{0%,34%,100%{translate:0}5%,15%,25%{translate:2px 1px}10%,20%,30%{translate:-2px 0}}
+.t1 .o-file{right:7cqw;bottom:8cqh;width:min(52cqw,31cqh)}.sheet u{text-decoration:none;font:26px/1 "Reenie Beanie";color:var(--pen);border-bottom:1px solid #8fa891}.sheet s{text-decoration:none}
+.taken{transition:translate 1.1s cubic-bezier(.6,0,.9,.5);translate:-130cqw -10cqh!important}.o-file.taken{transition-delay:.35s;translate:130cqw 0!important}
+.arrive .obj{animation:put 1s backwards cubic-bezier(.1,.8,.3,1)}.arrive .o-jo{animation-delay:0s}.arrive .o-cb{animation-delay:1.15s}.arrive .o-wh{animation-delay:2.3s}.arrive .o-file{animation-delay:3.45s}@keyframes put{0%{opacity:0;scale:1.35;translate:0 -9cqh}35%{opacity:1;scale:1;translate:0}}
+.blink #here,.blink #lines{filter:brightness(.05)}
+
+/* title, options, ending */
+.end{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:flex-start;padding:calc(24px + var(--st)) 26px calc(26px + var(--sb))}
+.end h1{font:600 clamp(74px,27cqw,140px)/.8 "Barlow Condensed";letter-spacing:-.02em;color:#f3f2ea;margin-bottom:8px}
+.end button,.wide,.send{background:#e3b53a;color:#1f1804;font-weight:600;font-size:18px;padding:15px 22px;width:100%;text-align:center}
+.end{background:#080908;justify-content:center;gap:26px}.end p{font-size:22px;line-height:1.42;max-width:22em}.end p.sm{font-size:16px;color:#a9afa4}.end button+button{background:#2b2e2a;color:#eee;margin-top:-14px}
+.options{position:absolute;inset:0;z-index:70;background:rgba(4,5,4,.45);display:grid;place-items:center;padding:14px}
+.sticky{background:url(../img/bodies/note.webp) center/100% 100%;color:#23305f;width:min(326px,100%);max-height:100%;overflow:auto;padding:20px 24px 22px;font:28px/.92 "Reenie Beanie";display:grid;gap:3px;rotate:-1.600deg;box-shadow:0 1px 2px rgba(0,0,0,.5),5px 20px 24px -6px rgba(0,0,0,.7);animation:stick .24s cubic-bezier(.2,.9,.3,1.200)}.options.off{pointer-events:none;opacity:0;transition:opacity .22s}.options.off .sticky{transition:.24s;translate:50px -90px;rotate:12deg}@keyframes stick{from{scale:1.180;rotate:5deg;translate:0 -46px;opacity:0}}
+.sticky h2{font:44px/.8 "Reenie Beanie";margin:4px 0 9px;justify-self:start;border-bottom:2.500px solid;border-radius:0 0 40% 3%/0 0 9px 3px;padding:0 12px 5px 0}
+.or{display:flex;align-items:center;gap:13px;min-height:50px;text-align:left}.or i{flex:none;width:40px}.or svg{display:block}.or small{display:block;font-size:22px;opacity:.75}.ck{stroke:#a3262a;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .2s}.or[aria-checked=true] .ck{stroke-dashoffset:0}
+.vol{display:flex;align-items:center;gap:16px;min-height:50px}.vol input{flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(#23305f,#23305f) center/100% 2.500px no-repeat;margin:0}.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;border-radius:46% 54% 50% 50%;background:#a3262a;border:0}.vol input::-moz-range-thumb{width:22px;height:30px;border-radius:46%;background:#a3262a;border:0}
+.pen{min-height:46px;text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:4px}.pen.ok{justify-self:end;font-size:40px;text-decoration:none;border:2.500px solid;border-radius:48% 52% 46% 54%/56% 44% 58% 42%;padding:2px 21px 5px;margin-top:-34px;color:#a3262a}
+.sw{flex:none;width:54px;height:32px;border-radius:16px;background:#565b54;padding:3px;transition:background .15s}.sw i{display:block;width:26px;height:26px;border-radius:13px;background:#fff;transition:translate .15s}.sw[aria-checked=true]{background:#e3b53a}.sw[aria-checked=true] i{translate:22px 0}
+
+/* cases from the cases/ folder lay their phones out here */
+.obj.plainbody>.plain{width:100%}.s1{left:9cqw;top:11cqh;width:min(38cqw,21cqh);rotate:-6deg;z-index:2}.s2{right:9cqw;top:12cqh;width:min(36cqw,20cqh);rotate:5deg}.s3{left:8cqw;bottom:8cqh;width:min(35cqw,19cqh);rotate:4deg}.obj .tag{left:-4%;bottom:7%;rotate:8deg}.o-jo .tag,.o-cb .tag,.o-wh .tag{left:auto}.o-jo .tag{left:12%}.o-wh .tag{left:-4%}.t1 .s1.solo{left:12cqw;width:min(46cqw,25cqh)}
+.broken{position:absolute;inset:0;z-index:55;background:var(--paper);color:var(--ink);padding:calc(26px + var(--st)) 22px;overflow:auto;display:grid;gap:12px;align-content:start}.broken h2{font:600 32px/1.05 "Barlow Condensed"}
+.nextcard{font:min(6.6cqw,4.2cqh)/.9 "Reenie Beanie"!important;color:#2a3a78}
+/* the report */
+.casefile{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;z-index:5}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:calc(4px + var(--st)) 18px 0;border-bottom:2px solid var(--ink);font:600 22px "Barlow Condensed"}.ch .x{width:104px;height:42px;margin:5px -14px 5px 0;rotate:1.500deg;font:27px/1 "Reenie Beanie"}
+.paper{overflow-y:auto;flex:1;padding:16px 18px calc(40px + var(--sb));-webkit-overflow-scrolling:touch}
+.head{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:18px}.head b{font:600 19px "Barlow Condensed"}
+.q{padding:18px 0 22px;border-top:1px solid #8fa891;display:grid;gap:9px}.q h2,.bagd-list h2,.desk h2{font:600 24px/1.18 "Barlow Condensed";margin-bottom:3px}.l{color:#48594c;font-size:15.5px}
+.slot{position:relative;border:1.5px dashed #6f8a74;color:#48594c;padding:15px 14px;font-size:16px;min-height:52px}
+.slot::after,.ev::after{content:"";position:absolute;right:7px;top:7px;width:15px;height:15px;background:#e3b53a;clip-path:polygon(30% 0,70% 0,70% 24%,100% 24%,100% 100%,0 100%,0 24%,30% 24%)}.slot::after{opacity:.38}.bagd-list .ev::after{display:none}.own{font-size:16px}.own b{font:25px/.9 "Reenie Beanie";color:var(--pen);margin-left:6px}.ini{font:24px/1 "Reenie Beanie";color:var(--pen);text-align:right}
+.ev{display:flex;gap:12px;align-items:center;background:#edf3e9;padding:10px 12px;width:100%;min-height:52px;position:relative}.ev img{width:58px;height:58px;object-fit:cover;flex:none}.ev img.dk{filter:brightness(.25)}
+.et{flex:1;min-width:0;display:grid;gap:3px}.ev>.et{padding-right:12px}.eq{color:var(--pen);font:25px/.88 "Reenie Beanie";overflow-wrap:anywhere}.eb{font-size:14px;line-height:1.3;color:#48594c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ev small{font-size:13.5px;color:#48594c}
+.un{width:40px;height:40px;display:grid;place-items:center;color:#5f7063;flex:none}.un svg{width:18px}
+.sel{position:relative;display:block;margin-top:8px}.sel select{appearance:none;width:100%;background:#edf3e9;border:0;border-bottom:2px solid var(--pen);border-radius:0;color:var(--pen);font:27px/1 "Reenie Beanie";padding:10px 34px 8px 12px;min-height:50px}.sel i{position:absolute;right:10px;top:17px;width:17px;rotate:90deg;color:var(--pen)}
+.send{background:var(--ink);color:#eef4ea;margin-top:5px}.send:disabled{background:#b5c4b4;color:#6d7f70}
+.stamp{justify-self:start;border:3px solid #a3262a;color:#a3262a;font:600 25px/1 "Barlow Condensed";padding:6px 13px;rotate:-3deg;margin:6px 0 0 4px}
+.bagd-list,.desk{border-top:2px solid var(--ink);padding:18px 0;display:grid;gap:8px}.bagd-list h3{font:600 16px Barlow;margin-top:10px;color:#48594c}.desk p{font-size:15.5px;line-height:1.4}.desk p b{font-weight:600}
+.chooser{position:absolute;inset:0;background:var(--paper);z-index:9;display:flex;flex-direction:column}.chooser header{display:flex;justify-content:space-between;align-items:center;padding:calc(6px + var(--st)) 10px 0 18px;border-bottom:2px solid var(--ink);font:600 22px "Barlow Condensed"}.chooser .x{width:48px;height:48px;display:grid;place-items:center}.chooser .x svg{width:21px}
+.cl{overflow-y:auto;padding:14px 18px calc(30px + var(--sb));display:grid;gap:8px;align-content:start}.none{color:#48594c;padding:20px 0}
+@media(orientation:landscape) and (max-height:480px){#stage>*{visibility:hidden}#stage::after{content:"This one is held upright.";position:absolute;inset:0;display:grid;place-items:center;font:34px "Reenie Beanie",cursive;color:#e6dcc1}}
+@media(prefers-reduced-motion:reduce){.ringing .o-jo,.edge{animation:none!important}.hang span,.gloom,.pico .face{animation:none!important}}
+.calm .o-jo{animation:none!important}

@@ -1,0 +1,81 @@
+<!doctype html><body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"/npm/node_modules/three/build/three.module.js","three/addons/":"/npm/node_modules/three/examples/jsm/"}}</script>
+<style>@font-face{font-family:K;src:url(/npm/node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2)}</style>
+<script type="module">
+import * as T from 'three'; import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+await document.fonts.load('600 20px K'); await document.fonts.ready;
+export const L = await (await fetch('/kept-charged/tools/flip-layout.json')).json();
+const env = await new HDRLoader().loadAsync('/src/filament/third_party/environments/studio_small_02_2k.hdr'); env.mapping = T.EquirectangularReflectionMapping;
+const R = new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); document.body.append(R.domElement);
+R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .95;
+const mat = (c,r,m,x={}) => new T.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,envMapIntensity:.8,...x});
+function rr(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,1.5*Math.PI);return s}
+function slab(w,h,d,r,b,m,x,y,z){const g=new T.ExtrudeGeometry(rr(w-2*b,h-2*b,Math.max(.05,r-b)),{depth:Math.max(.01,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:6,curveSegments:20});const o=new T.Mesh(g,m);o.position.set(x,y,z+b);o.castShadow=o.receiveShadow=true;return o}
+function noiseTex(n,a,sx,sy){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),d=g.createImageData(n,n);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n*n;i++){const v=128+(rnd()-.5)*a;d.data.set([v,v,v,255],i*4)}g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(sx,sy);return t}
+function decal(w,h,draw,x,y,z,o={}){const c=document.createElement('canvas');const k=o.k||40;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);draw(g);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:o.r??.6,metalness:0,depthWrite:false}));m.position.set(x,y,z);m.receiveShadow=true;return m}
+function shoot(W,H,build,px,exp=1){
+  const s=new T.Scene();s.environment=env;s.environmentIntensity=.55;s.environmentRotation=new T.Euler(1.1,.6,0);
+  const c=new T.OrthographicCamera(-W/2,W/2,H/2,-H/2,.1,400);c.position.z=200;
+  const l=new T.DirectionalLight(0xfff3e4,1.7*exp);l.position.set(-40,60,90);l.castShadow=true;l.shadow.mapSize.set(4096,4096);Object.assign(l.shadow.camera,{left:-80,right:80,top:90,bottom:-90});l.shadow.radius=3;l.shadow.normalBias=.05;s.add(l);
+  build(s);R.setSize(px,Math.round(px*H/W),false);R.setClearColor(0,0);R.render(s,c);return R.domElement.toDataURL('image/png')}
+const X=x=>x-L.w/2,Y=y=>L.h/2-y;
+window.flip=()=>shoot(L.w,L.h,s=>{
+  const paint=mat(0x6e1020,.34,.55,{clearcoat:.8,clearcoatRoughness:.22,bumpMap:noiseTex(256,40,3,3),bumpScale:.03}),black=mat(0x101012,.32,.1,{clearcoat:.5}),metal=mat(0x6f7278,.46,.92,{bumpMap:noiseTex(256,120,.02,8),bumpScale:.05});
+  s.add(slab(L.w-.6,53,7,6,1.6,paint,0,Y(26.9),0)); s.add(slab(L.w-.6,57,7,6,1.6,paint,0,Y(81.2),0));
+  const hb=mat(0x3c0911,.4,.6,{clearcoat:.4}); for(const [x,w] of [[-L.w/2+7,10],[0,24],[L.w/2-7,10]]){const g=new T.CylinderGeometry(2.6,2.6,w,40);const m=new T.Mesh(g,hb);m.rotation.z=Math.PI/2;m.position.set(x,Y(53.4),5.6);m.castShadow=m.receiveShadow=true;s.add(m)}
+  const S=L.screen; s.add(slab(S.w+4.6,S.h+5.6,1,3,.35,black,0,Y(S.y+S.h/2-1),6.6));
+  s.add(slab(10,1.1,.5,.55,.15,mat(0x2a2a2d,.6,.8),0,Y(2.5),7.5));
+  s.add(slab(L.w-4.4,53.6,.9,4.6,.3,metal,0,Y(82.0),6.7));
+  const keyM=mat(0xa9acb1,.3,.7,{clearcoat:.3}),dark=mat(0x2b2c30,.34,.4,{clearcoat:.6});
+  const ring=new T.Mesh(new T.TorusGeometry(6.1,2.05,20,80),keyM);ring.scale.z=.42;ring.position.set(X(L.nav.x),Y(L.nav.y),7.6);ring.castShadow=ring.receiveShadow=true;s.add(ring);
+  const ok=new T.Mesh(new T.SphereGeometry(3.5,40,20),dark);ok.scale.z=.3;ok.position.set(X(L.nav.x),Y(L.nav.y),7.5);ok.castShadow=ok.receiveShadow=true;s.add(ok);
+  for(const k of L.keys){s.add(slab(k.w,k.h,1.3,Math.min(2,k.h/2-.05),.42,k.dark?dark:keyM,X(k.x),Y(k.y),7.35));
+    s.add(decal(k.w,k.h,g=>{g.textBaseline='middle';g.textAlign='center';const cx=k.w/2,cy=k.h/2+.15;
+      if(k.draw==='send'||k.draw==='end'){g.strokeStyle=k.draw==='send'?'#2f9b4c':'#c2262c';g.lineWidth=1.05;g.lineCap='butt';g.beginPath();if(k.draw==='send'){g.arc(cx,cy-1.1,3.1,Math.PI*.2,Math.PI*.8)}else g.arc(cx,cy+2.2,3.1,Math.PI*1.2,Math.PI*1.8);g.stroke();return}
+      if(k.draw==='soft'){g.fillStyle='#3a3c42';g.fillRect(cx-1.6,cy-.35,3.2,.45);return}
+      g.fillStyle=k.dark?'#e9e9ec':'#101116';g.font=`600 ${k.sub?3.5:k.fs||3.2}px K`;g.fillText(k.t,k.sub?cx-2.6:cx,cy);if(k.sub){g.font='600 1.75px K';g.textAlign='left';g.fillText(k.sub,cx-.6,cy+.15)}},X(k.x),Y(k.y),8.72))}
+  // wear: chips through the paint to the plastic below
+  s.add(decal(L.w,L.h,g=>{const chips=[];for(const[x,y,r]of chips){g.fillStyle='#4a2f30';g.beginPath();for(let a=0;a<9;a++){const q=r*(.6+((a*37)%10)/16);g.lineTo(x+Math.cos(a*.7)*q,y+Math.sin(a*.7)*q)}g.fill()}g.strokeStyle='rgba(255,255,255,.13)';g.lineWidth=.07;for(let i=0;i<16;i++){const x=(i*31)%52,y=56+(i*17)%52;g.beginPath();g.moveTo(x,y);g.lineTo(x+4+(i%5),y+1-(i%3));g.stroke()}},0,0,7.02,{k:24}));
+},1040);
+window.shut=()=>shoot(52,57,s=>{
+  const paint=mat(0x6e1020,.34,.55,{clearcoat:.8,clearcoatRoughness:.2,bumpMap:noiseTex(256,40,3,3),bumpScale:.03}),black=mat(0x0c0c0e,.2,.1,{clearcoat:1});
+  s.add(slab(50.5,55.5,14,7,3.6,paint,0,0,0)); s.add(slab(26,15,1,3,.35,black,0,8,13.6));
+  const m=new T.Mesh(new T.CylinderGeometry(3.1,3.1,1.2,40),mat(0x8c8e94,.3,.95));m.rotation.x=Math.PI/2;m.position.set(0,20.5,14);s.add(m);const l=new T.Mesh(new T.CylinderGeometry(2,2,1.4,40),black);l.rotation.x=Math.PI/2;l.position.set(0,20.5,14.1);s.add(l);
+  s.add(decal(20,4,g=>{g.fillStyle='#d9b9bd';g.font='600 2.5px K';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='.8px';g.fillText('KESTREL',10,2)},0,-20,14.05));
+  s.add(decal(16,16,g=>{g.save();g.translate(8,8);g.rotate(-.2);g.fillStyle='#e8c94c';g.beginPath();for(let i=0;i<10;i++){const r=i%2?2.6:6,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();g.fillStyle='rgba(90,60,10,.35)';g.beginPath();g.moveTo(4,4);g.lineTo(6,1);g.lineTo(2,2);g.fill();g.restore()},-13,-9,14.04,{r:.45}));
+  s.add(decal(52,57,g=>{for(const[x,y,r]of[]){g.fillStyle='#4a2f30';g.beginPath();for(let a=0;a<9;a++){const q=r*(.6+((a*37)%10)/16);g.lineTo(x+Math.cos(a*.7)*q,y+Math.sin(a*.7)*q)}g.fill()}g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=.09;for(let i=0;i<13;i++){const x=(i*29)%50,y=(i*23)%54;g.beginPath();g.moveTo(x,y);g.lineTo(x+5,y+2-(i%4));g.stroke()}},0,0,14.02,{k:24}));
+},640);
+window.slab14=()=>shoot(62,124,s=>{
+  s.add(slab(60,122,8,9,1.4,mat(0x3a3f45,.38,.85),0,0,0)); s.add(slab(58.6,120.6,1.4,8.4,.5,mat(0x0b0c0e,.16,0,{clearcoat:1,clearcoatRoughness:.05}),0,0,7.2));
+  s.add(slab(53.4,95.2,.12,.6,.04,mat(0x050506,.08,0,{clearcoat:1}),0,1.4,8.55));
+  s.add(slab(16,1.1,.2,.5,.06,mat(0x4a4d52,.7,.5),0,54.6,8.55));
+  s.add(slab(15,5.4,.5,2.6,.2,mat(0x24272b,.3,.8),0,-53.8,8.5));
+  // gaffer tape on the corner. He was a stagehand.
+  const tape=slab(17,8.5,.3,.25,.08,mat(0x8d9196,.9,.1,{bumpMap:noiseTex(128,255,2,2),bumpScale:.4}),-25,-55,8.7);tape.rotation.z=-.7;s.add(tape);
+},620);
+window.modern=()=>shoot(74,150,s=>{
+  s.add(slab(73,149,9,13,1.8,mat(0xc8561c,.6,0,{bumpMap:noiseTex(128,60,4,4),bumpScale:.05}),0,0,0)); s.add(slab(69.4,145.4,1.2,11.2,.4,mat(0x1c1d20,.3,.9),0,0,8.4)); s.add(slab(68.2,144.2,.5,10.6,.15,mat(0x040405,.06,0,{clearcoat:1}),0,0,9.4));
+},620);
+window.mid=()=>shoot(72,148,s=>{
+  s.add(slab(71,147,9,9,1.9,mat(0x1f4fb0,.5,.1,{clearcoat:.3,bumpMap:noiseTex(128,60,4,4),bumpScale:.05}),0,0,0)); s.add(slab(66.6,142.6,1,6.6,.3,mat(0x0a0b0d,.12,0,{clearcoat:1}),0,0,8.6)); s.add(slab(9,1,.2,.45,.05,mat(0x3b3e44,.6,.6),0,68.4,9.5));
+},620);
+const cab=(W,H,lw,lh,ly,hw,hy)=>shoot(W,H,s=>{
+  const paint=mat(0x46574a,.46,.25,{clearcoat:.25,clearcoatRoughness:.5,bumpMap:noiseTex(256,50,4,4),bumpScale:.05}),steel=mat(0x9a9ea0,.3,.95),dark=mat(0x141714,.8,.1);
+  s.add(slab(W-1.2,H-1.2,5,1.6,1,paint,0,0,0));
+  s.add(slab(lw+4,lh+4,1.1,1.2,.4,steel,0,ly,4.9));s.add(slab(lw,lh,.3,.4,.05,mat(0x9a9278,.92,0),0,ly,5.9));for(const x of[-lw/2-1.0,lw/2+1.0]){const r=new T.Mesh(new T.SphereGeometry(.55,20,14),steel);r.position.set(x,ly,6);r.castShadow=true;s.add(r)}
+  for(const x of[-hw/2+3,hw/2-3])s.add(slab(5,7,4,1.6,.6,steel,x,hy,4.9)); s.add(slab(hw,5.4,3.6,2.6,1.3,steel,0,hy,8.2));
+  s.add(decal(W,H,g=>{g.lineCap='round';for(let i=0;i<15;i++){const x=(i*37.7)%W,y=(i*53.3)%H;g.strokeStyle=i%4?'rgba(20,26,20,.32)':'rgba(190,200,185,.28)';g.lineWidth=.05+(i%5)*.012;g.beginPath();g.moveTo(x,y);g.lineTo(x+2+(i*7)%11,y+((i*5)%7)-3);g.stroke()}},0,0,5.03,{k:14}));
+},1200);
+window.drawer=()=>cab(100,92,66,33,18,40,-24); window.drawer2=()=>cab(100,50,44,14,8,26,-11);
+// charger cables, pinched in the top of the drawer and hanging down the front
+window.cables=()=>shoot(100,170,s=>{
+  const p=new T.Mesh(new T.PlaneGeometry(200,300),new T.ShadowMaterial({opacity:.6}));p.receiveShadow=true;s.add(p);
+  const C=(pts,r,m)=>{const c=new T.CatmullRomCurve3(pts.map(([x,y,z])=>new T.Vector3(x-50,85-y,z)),false,'catmullrom',.5);const o=new T.Mesh(new T.TubeGeometry(c,240,r,14),m);o.castShadow=o.receiveShadow=true;s.add(o);return c};
+  const wht=mat(0xc9c6bb,.5,0,{clearcoat:.2}),blk=mat(0x141416,.42,0,{clearcoat:.4}),gry=mat(0x57595c,.55,0,{clearcoat:.2});
+  C([[84,-3,-2],[84.6,.5,2.4],[86,7,3.2],[88.5,24,1.3],[90.5,44,1.2],[88,62,2],[91.5,84,1.4],[90,104,1.3],[92.5,130,1.4],[90,175,1.3]],.95,wht);
+  C([[88,-3,-2],[88.6,.6,2.4],[91,8,3.6],[93.6,26,1.3],[92.4,47,3.4],[94.4,66,1.4],[90.5,86,3.5],[93.5,108,1.3],[89,132,3.4],[93.5,175,1.2]],.95,blk);
+  C([[79,-3,-2],[79.4,.4,2.2],[80.5,3.4,3.4],[86,9,4.6],[90,20,4.4],[86.8,40,1.3],[93.4,60,4.6],[88.4,78,1.4],[87,100,1.4],[90.6,120,5],[87,140,1.3],[88,175,1.3]],.75,gry);
+  // a strip of old masking tape that no longer holds all three
+  const t=slab(17,7.4,.18,.3,.05,mat(0xb5a47c,.95,0,{bumpMap:noiseTex(128,120,3,3),bumpScale:.15}),41.6,85-53,2.9);t.rotation.z=.1;t.material.transparent=true;t.material.opacity=.93;s.add(t);
+},1100);
+document.title='ready';
+</script>
