@@ -100,9 +100,21 @@ export const play = safe((name, secs) => {
     for (const s of [34.2, 34.38, 34.56, 34.74, 34.92, 35.1, 35.28]) { const g = G(0, hp); env(g, t + s, [[0.005, 0.07], [0.11, 0.07], [0.13, 0]]); osc(700 + (s * 97 % 5) * 70, 'sine', g, t + s, t + s + 0.14); osc(1209, 'sine', g, t + s, t + s + 0.14); }
     for (const s of [36.2, 38.4]) { const g = G(0, hp); env(g, t + s, [[0.02, 0.05], [1.1, 0.05], [1.2, 0]]); osc(440, 'sine', g, t + s, t + s + 1.2); osc(480, 'sine', g, t + s, t + s + 1.2); }
   }
+  if (name === 'vm') { motor(.2); noise(G(.06, hp), t, end, 1600, 'bandpass', .5); pipe(65.4, 0, secs - .6, .2); file('audio/voicemail.mp3').then((b) => { if (!rec) return; const q = ac.createBufferSource(), f = ac.createBiquadFilter(), g = G(.4, hp); q.buffer = b; f.frequency.value = 420; q.connect(f); f.connect(g); q.start(); }).catch(() => {}); }
   if (name === 'last') { pipe(65.4, 0.3, 3.2, 0.3); pipe(98, 0.4, 3.2, 0.14); }
   if (name === 'rattle') { motor(0.16); for (let i = 0; i < 26; i++) { const s = t + 4 + i * 0.3 + Math.random() * 0.1, g = G(0, hp); env(g, s, [[0.002, 0.24], [0.05, 0]]); noise(g, s, s + 0.06, 3400, 'bandpass', 7); } }
   if (name === 'hum') { const g = G(0, hp); env(g, t, [[1, 0.06], [secs - 1, 0.12], [secs, 0]]); noise(g, t, end, 2600, 'bandpass', 8); }
   if (name === 'room') { const g = G(0.04, verb); noise(g, t, end, 240); }
 });
+/* a voice under a bad line. set(0) is all noise, set(1) is all voice */
+const files = {}; const file = async (u) => (files[u] ||= await ac.decodeAudioData(await (await fetch(u)).arrayBuffer()));
+export function dial(url) {
+  if (!ac || !(OPT.sound > 0)) return null; dim(0, .2); const t = ac.currentTime, all = G(1), n = G(.2, all), v = G(0, all), end = t + 900, l = noise(n, t, end, 1100, 'bandpass', .5), hum = G(.1, all), o = osc(116, 'sawtooth', hum, t, end), lp = ac.createBiquadFilter(); lp.frequency.value = 500; lp.connect(v); let src;
+  file(url).then((b) => { if (all.dead) return; src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.connect(lp); src.start(); }).catch(() => {});
+  return { set(c) { const k = ac.currentTime; n.gain.setTargetAtTime(.2 * (1 - c) ** 1.3 + .006, k, .05); hum.gain.setTargetAtTime(.1 * (1 - c) ** 1.5, k, .05); v.gain.setTargetAtTime(.1 + 1.1 * c, k, .05); lp.frequency.setTargetAtTime(380 + 2600 * c * c, k, .05); l.frequency.setTargetAtTime(700 + 1500 * (1 - c), k, .05); }, stop() { all.dead = 1; all.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => { try { src?.stop(); o.stop(); } catch {} all.disconnect(); }, 400); if (air) dim(1, 2); } };
+}
+/* the rubber stamp */
+export const stamp = safe(() => { const t = ac.currentTime; for (const [f, v, d] of [[150, 1, .16], [70, .9, .3]]) { const g = G(0); env(g, t, [[.002, v], [d, 0]]); osc(f, 'sine', g, t, t + d + .05).frequency.exponentialRampToValueAtTime(f * .45, t + d); } const n = G(0), r = G(0, room); env(n, t, [[.002, .8], [.06, .1], [.14, 0]]); env(r, t, [[.002, .7], [.12, 0]]); noise(n, t, t + .16, 900); noise(r, t, t + .16, 500); });
+export const inkup = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[.03, .1], [.12, .03], [.2, 0]]); noise(g, t, t + .22, 1400, 'bandpass', 1.2); });
+export const kudos = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 784], [.09, 988], [.18, 1175], [.27, 1568]]) { const g = G(0); env(g, t + d, [[.006, .09], [.3, 0]]); osc(f, 'triangle', g, t + d, t + d + .32); } });
 export function hap(p) { if (OPT.buzz && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate(p); } catch {} }

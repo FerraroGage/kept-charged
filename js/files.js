@@ -2,6 +2,7 @@
 import { S, OPT, save, h, on, emit, when, ITEMS, FILES, PAPERS, PHONES, BENCH, FLIP, PACK, want, nameOf, bag, isBagged, thumb, photo, preload } from './state.js';
 import { icon } from './icons.js';
 import { paper } from './papers.js';
+import * as tools from './tools.js';
 import * as snd from './sound.js';
 
 export const current = () => FILES[Math.min(S.file, FILES.length - 1)];
@@ -10,10 +11,15 @@ export const helpLevel = () => (current().easy ? 2 : OPT.help);
 export const okIds = (q) => (q.style ? Object.values(ITEMS).filter((i) => i.author === 'pryce' && i.tic && !i.forged).map((i) => i.id) : q.ok || []);
 const locked = (f) => FILES.indexOf(f) > S.file;
 export const done = (f) => f.sections.every((q) => q.extra || S.solved[q.id]);
-/* the parts still to do in the file being worked on */
-export function todo() { const f = current(); const q = f.sections.find((x) => !S.solved[x.id] && !x.extra) || f.sections.find((x) => !S.solved[x.id]); return q ? { f, q, slots: q.parts.filter((x) => x.slot), picks: q.parts.filter((x) => x.pick) } : null; }
+/* a part is a slot for evidence, a name to pick, or a job to do by hand */
+export const key = (x) => x.slot || x.pick || x.do;
+export const filled = (x) => (x.do ? (x.tool === 'state' ? !!S.open[x.open] : S.form[x.do] != null) : !!S.form[key(x)]);
+export const right = (x) => (x.do ? tools.good(x) : x.pick ? S.form[x.pick] === x.ok : okIds(x).some((id) => (ITEMS[id]?.id2 || id) === S.form[x.slot]));
+/* the question being worked on in the current folder */
+export function todo() { const f = current(); const q = f.sections.find((x) => !S.solved[x.id] && !x.extra) || f.sections.find((x) => !S.solved[x.id]); return q ? { f, q, parts: q.parts } : null; }
 export const found = (x) => okIds(x).some((id) => isBagged(id));
-export function pointers() { want.ids = new Set(); if (helpLevel() < 2) return; const t = todo(); if (t) for (const x of t.slots) if (!found(x)) okIds(x).forEach((i) => want.ids.add(ITEMS[i]?.id2 || i)); }
+/* yellow rings. Always in the practice file. After that only on "lots", and only once T. has given a proper hint */
+export function pointers() { want.ids = new Set(); const t = todo(); if (!t || helpLevel() < 2) return; for (const x of t.parts) if (x.slot && !found(x) && (t.f.easy || (S.lvl[x.slot] || 0) > 1)) okIds(x).forEach((i) => want.ids.add(ITEMS[i]?.id2 || i)); }
 
 /* ---- what a saved thing is for ---- */
 const parts = () => FILES.flatMap((f) => f.sections.flatMap((q) => q.parts.filter((x) => x.slot).map((x) => ({ f, q, x }))));
@@ -56,19 +62,21 @@ export function open(id, go) {
 /* a small copy of a paper is drawn once and kept */
 const minis = {}; const mini = (k) => (minis[k] ||= paper(k, 1));
 let asked = 0; const later = () => { if (!asked && root?.isConnected) asked = requestAnimationFrame(() => { asked = 0; if (root.isConnected) draw(); }); };
+/* a torn paper is a job until it is whole. It can only be mended when its question comes up */
+const inBits = (k) => { const d = PAPERS[k].torn; if (!d || S.form[d]) return null; const x = FILES.flatMap((f) => f.sections).flatMap((q) => q.parts).find((x) => x.do === d); return x; };
 const isNew = (k) => !S.read[k];
 function draw() {
   if (!root) return; const f = F, y = root.querySelector('.fbody')?.scrollTop || 0; pointers();
   const phones = f.phones.map((k) => { const m = PHONES[BENCH[k].model]; return h('button.thing.ph1' + (hotPhone(k) ? '.hot' : ''), { 'data-go': k, onclick: () => G(k) }, h('span.bagp', null, m.body ? h('img', { src: m.dir + m.body, alt: '', draggable: 'false' }) : h('span.plain', { style: `--case:${m.case}` })), h('b', null, isNew(k) ? h('em') : null, BENCH[k].called), f.phoneNote && h('small', null, f.phoneNote)); });
-  const papers = f.papers.map((k, i) => h('button.thing' + (want.ids.has('d.' + k) && !isBagged('d.' + k) ? '.hot' : ''), { 'data-go': 'd:' + k, onclick: () => G('d:' + k) }, h('span.mini', { style: `rotate:${[-2.2, 1.6, -1, 2.4][i % 4]}deg` }, h('span.mi', null, mini(k)), isBagged('d.' + k) && h('i.got')), h('b', null, isNew('d.' + k) ? h('em') : null, PAPERS[k].name)));
+  const papers = f.papers.map((k, i) => h('button.thing' + (want.ids.has('d.' + k) && !isBagged('d.' + k) ? '.hot' : ''), { 'data-go': 'd:' + k, onclick: () => (inBits(k) ? tools.open(root, inBits(k), () => draw()) : G('d:' + k)) }, h('span.mini' + (inBits(k) ? '.bits' : ''), { style: `rotate:${[-2.2, 1.6, -1, 2.4][i % 4]}deg` }, h('span.mi', null, inBits(k) ? tools.scraps(k) : mini(k)), isBagged('d.' + k) && h('i.got')), h('b', null, isNew('d.' + k) ? h('em') : null, PAPERS[k].name + (inBits(k) ? ', in pieces' : ''))));
   const mine = S.bag.map((i) => ITEMS[i]).filter(Boolean);
   const all = done(f);
   root.replaceChildren(
     h('header.fh', null, h('span.tab', null, h('b', null, f.tab), h('i', null, f.year)), h('button.strip.x', { onclick: () => G('table') }, 'bench')),
     h('div.fbody', null,
-      h('section.pp.brief', null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && h('span.rub.solved', null, 'SOLVED')),
+      h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && S.flags['st_' + f.id] && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB'))),
       h('h3', null, 'In this folder'), h('div.things', null, phones, papers),
-      f.sections.map((q) => section(q)),
+      sections(f),
       mine.length ? evidence(mine) : ''));
   root.querySelector('.fbody').scrollTop = y;
 }
@@ -81,16 +89,26 @@ function evidence(mine) {
 }
 const hotPhone = (k) => [...want.ids].some((i) => !isBagged(i) && (ITEMS[i]?.dev === k));
 
-function section(q) {
+/* one question at a time: the solved ones, folded away, then the one you are on */
+function sections(f) {
+  const main = f.sections.filter((q) => !q.extra), n = main.findIndex((q) => !S.solved[q.id]), show = main.filter((q, i) => n < 0 || i <= n), left = main.length - show.length;
+  return [...show.map((q) => section(q, main.length > 1 ? `${main.indexOf(q) + 1} of ${main.length}` : '')), left > 0 && h('p.more', null, left === 1 ? 'One more question after this' : `${left} more questions after this`), ...f.sections.filter((q) => q.extra).map((q) => section(q, 'extra'))];
+}
+function section(q, no) {
   const ok = S.solved[q.id], hard = helpLevel() === 0;
+  if (ok) return h('section.need.ok', { 'data-q': q.id }, h('h3', null, q.title || 'What we need', no && h('i', null, no)), h('p.stamp', null, 'Accepted'), h('p.rt', null, q.right));
   const row = (x) => {
-    const fine = ok || S.okd[x.slot || x.pick];
+    const k = key(x), fine = S.okd[k];
+    if (x.do) {
+      const sum = tools.summary(x), wait = x.after && !S.form[x.after] && !S.okd[x.after]; if (x.tool === 'state') return h('div.box.state' + (sum ? '.fine' : ''), { 'data-k': k }, h('span.bl1', null, x.label), h('p.st1', null, sum || (hard ? 'not yet' : x.look)));
+      return h('div.box.tool' + (fine ? '.fine' : ''), { 'data-k': k }, h('span.bl1', null, x.label), h('button.toolb.i-' + x.tool, { disabled: !!fine || wait, onclick: () => tools.open(root, x, () => draw()) }, h('i'), h('span', null, wait ? x.wait || 'Find the thing above first' : sum || (hard ? x.go || 'Start' : x.look))));
+    }
     if (x.pick) return h('label.box.sel' + (fine ? '.fine' : ''), null, h('span.bl1', null, x.label), h('span.sw1', null, h('select', { 'data-k': x.pick, disabled: !!fine, 'aria-label': x.label, onchange: (e) => { S.form[x.pick] = e.target.value; save(); snd.click(1.4); draw(); } }, h('option', { value: '' }, 'choose'), x.options.map((o) => (Array.isArray(o) ? o : [o, nameOf(o)])).map(([v, t]) => h('option', { value: v, selected: S.form[x.pick] === v }, t))), h('i', { html: icon('caret-right') })));
     const it = ITEMS[S.form[x.slot]];
     return h('div.box' + (fine ? '.fine' : ''), { 'data-k': x.slot }, h('span.bl1', null, x.label), it ? card(it, fine ? null : () => choose(x)) : h('button.slot', { onclick: () => choose(x) }, hard ? 'empty' : x.look || 'empty'));
   };
-  const full = q.parts.every((x) => S.form[x.slot || x.pick]);
-  return h('section.need' + (ok ? '.ok' : ''), { 'data-q': q.id }, h('h3', null, q.title || 'What we need'), q.parts.map(row), ok ? h('p.stamp', null, 'Accepted') : h('button.send', { disabled: !full, onclick: () => emit('submit', q.id) }, full ? 'Send to Okafor' : 'Fill every box first'));
+  const full = q.parts.every(filled);
+  return h('section.need', { 'data-q': q.id }, h('h3', null, q.title || 'What we need', no && h('i', null, no)), q.ask && h('p.ask', null, q.ask), q.parts.map(row), h('button.send', { disabled: !full, onclick: () => emit('submit', q.id) }, full ? 'Send to Okafor' : 'Fill every box first'));
 }
 function choose(x) {
   /* only offer what could possibly go here, unless the player asked for no help */
@@ -104,10 +122,10 @@ on('redraw', () => { pointers(); later(); });
 
 /* ---- one paper, full size ---- */
 export function view(id, go, fid) {
-  const f = FILES.find((x) => x.id === fid) || FILES.find((x) => x.papers.includes(id)), i = f.papers.indexOf(id), k = 'd.' + id; S.read[k] = 1; save();
+  const f = FILES.find((x) => x.id === fid) || FILES.find((x) => x.papers.includes(id)), i = f.papers.indexOf(id), k = 'd.' + id; S.read[k] = 1; save(); emit('read');
   const b = h('button.bagbtn', { onclick: () => { emit('dobag', k); paint(); } }); const paint = () => { b.textContent = isBagged(k) ? 'take it out' : 'bag it'; b.classList.toggle('in', isBagged(k)); }; paint(); on('bag', paint);
   const p = paper(id); p.dataset.id = k; if (isBagged(k)) p.classList.add('bagd');
-  const nav = (d, n) => { const t = f.papers[i + d]; return h('button.nx' + (d > 0 ? '.r' : ''), { disabled: !t, onclick: () => go('d:' + t), 'aria-label': n, html: icon(d > 0 ? 'caret-right' : 'caret-left') }); };
+  const nav = (d, n) => { const t = f.papers.filter((q) => !inBits(q))[f.papers.filter((q) => !inBits(q)).indexOf(id) + d]; return h('button.nx' + (d > 0 ? '.r' : ''), { disabled: !t, onclick: () => go('d:' + t), 'aria-label': n, html: icon(d > 0 ? 'caret-right' : 'caret-left') }); };
   return h('div.paperv', null, h('div.pscroll', null, p), h('div.pbar', null, nav(-1, 'Paper before'), b, nav(1, 'Next paper')), h('button.strip.edge2', { onclick: () => go('f:' + f.id) }, 'file'));
 }
 
@@ -115,12 +133,13 @@ export function view(id, go, fid) {
 export function judge(qid) {
   const q = FILES.flatMap((f) => f.sections).find((x) => x.id === qid), bad = [], used = [];
   for (const x of q.parts) {
-    const k = x.slot || x.pick, v = S.form[k]; if (x.pick) (S.lastPick ||= {})[k] = v; let good = x.pick ? v === x.ok : okIds(x).some((id) => (ITEMS[id]?.id2 || id) === v); if (x.slot && used.includes(v)) good = false; used.push(v);
+    const k = key(x), v = S.form[k]; if (x.pick) (S.lastPick ||= {})[k] = v; let good = right(x); if (x.slot && used.includes(v)) good = false; if (x.slot) used.push(v);
     if (good) { if (helpLevel()) S.okd[k] = 1; } else { if (x.slot && v) ((S.tried ||= {})[k] ||= []).push(v); bad.push(x); if (x.cost && helpLevel() < 2) S.wrong++; }
   }
-  if (!bad.length) { S.solved[q.id] = 1; return [1, q.right]; }
-  for (const x of bad) if (helpLevel()) delete S.form[x.slot || x.pick];
-  if (!helpLevel()) return [0, bad.length === q.parts.length ? 'None of that holds up. Look again.' : 'Part of that is wrong. I can\u2019t use it.'];
-  const x = bad[0], w = typeof x.wrong === 'string' ? x.wrong : x.wrong?.[S.lastPick?.[x.pick]] || x.wrong?.['*'] || 'Not that one.';
-  return [0, w + (bad.length > 1 ? ' And another box is off too.' : q.parts.length > 1 ? ' The rest is good.' : '')];
+  if (!bad.length) { S.solved[q.id] = 1; return [1, q.right]; } S.miss = (S.miss || 0) + 1;
+  const x = bad[0], many = q.parts.length;
+  if (!helpLevel()) return [0, bad.length === many && many > 1 ? 'None of that holds up. Look again.' : bad.length === 1 && many > 1 ? 'You\u2019re close. One of those is wrong.' : many > 1 ? `${bad.length} of those are wrong.` : 'That\u2019s wrong. Look again.'];
+  const w = x.do ? [x.wrong, tools.near(x)].filter(Boolean).join(' ') : typeof x.wrong === 'string' ? x.wrong : x.wrong?.[S.lastPick?.[x.pick]] || x.wrong?.['*'] || 'Not that one.';
+  for (const y of bad) if (!y.do) delete S.form[key(y)];
+  return [0, w + (many > 1 && !/[.?!]$/.test(w) ? '.' : '') + (bad.length > 1 ? ' And another box is off too.' : many > 1 ? ' The rest is good.' : '')];
 }

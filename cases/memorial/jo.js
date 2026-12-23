@@ -28,7 +28,7 @@ export const phone = {
     ['2008-11-08T23:24', 'curtis', 'did u leave the organ on?? i can hear it. goin 2 turn it off then home'],
     ['2008-11-08T23:10', 'mama', 'closin up mama. home by 12 xo jo'],
     ['2008-11-08T16:15', 'curtis', 'ty ur the best. il get it 2moro'],
-    ['2008-11-08T14:05', 'martin', 'friday drop was short AGAIN. i counted 3310 cash the slip says 2310. thats 3 times now. can we talk 2day'],
+    ['2008-11-08T14:05', 'martin', 'friday drop was short AGAIN. what i count and what the bank says r not the same. can we talk 2day'],
     ['2008-11-05T17:10', 'pryce', 'ok will do mr p'],
     ['2008-10-31T19:06', 'frank', 'ur ghost ate my sandwich'],
     ['2008-10-29T20:24', 'kelsey', 'YES. savin every penny'],
@@ -60,7 +60,7 @@ export const phone = {
     ['jo_v1', '2008-11-08T23:33', 'VN_0008', 41, 'organ', [[1, '[a motor running]'], [5, '[one low organ note, held]'], [17, '[footsteps on boards, slow]'], [27, '[the note stops]'], [31, '[breathing, close to the phone]'], [37, '[a door]']]],
     ['jo_v0', '2008-10-31T19:10', 'VN_0007', 9, 'hum', [[1, '[humming, a kettle]']]],
   ],
-  cal: [['2008-11-07', 'GALA nite 1'], ['2008-11-08', 'GALA nite 2. ask martin abt $$'], ['2008-11-10', 'get hoodie. boiler man'], ['2008-11-27', 'thxgiving @ mamas'], ['2009-01-16', 'PORTLAND!!!']],
+  cal: [['2008-10-10', 'fri. counted 2640'], ['2008-10-17', 'fri. counted 2875'], ['2008-10-24', 'fri. counted 1990 (slow)'], ['2008-10-31', 'halloween!! counted 3020'], ['2008-11-07', 'GALA nite 1. counted 3310 !!!'], ['2008-11-08', 'GALA nite 2. ask martin abt $$'], ['2008-11-10', 'get hoodie. boiler man'], ['2008-11-27', 'thxgiving @ mamas'], ['2009-01-16', 'PORTLAND!!!']],
   alarms: [['a1', '11:10 PM', 'call mama'], ['a2', '1:25 AM', 'go 2 SLEEP jo']],
 };
 
@@ -77,9 +77,9 @@ export const papers = [
     'No service after 5:05 PM. Closed Sundays.',
     { hand: 'pulled this today. there was never a 7:40 anything. T.' } ] },
   { id: 'jo.bank', look: 'ledger', name: 'Night deposits', title: 'HARROW FALLS SAVINGS', sub: 'Harrow Memorial Hall Restoration Fund. Night deposits, fall 2008', lines: [
-    { table: [['Night', 'Jo counted', 'Bank got'], ['Oct 17', '$2,875', '$1,875'], ['Oct 31', '$3,020', '$2,020'], ['Nov 7', '$3,310', '$2,310']] },
+    { table: [['Friday', 'Cash received'], ['Oct 10', '$2,640'], ['Oct 17', '$1,875'], ['Oct 24', '$1,990'], ['Oct 31', '$2,020'], ['Nov 7', '$2,310']] },
     'Checks not included. Bag sealed by the box office. Carried to the slot by a volunteer from the hall.',
-    { hand: '1,000 light. same every time. who carries the bag?' } ] },
+    { hand: 'this is only the bank\u2019s side of it. I.O.' } ] },
   { id: 'jo.signin', look: 'lined', name: 'Search sign-in', title: 'MILLER CREEK SEARCH', sub: 'Mon Nov 10, 2008. Meet at the trailhead 8:00', lines: [
     { hand: 'Alan Pryce, search lead' }, { hand: 'Ruth Amberley' }, { hand: 'F. Voss' }, { hand: 'Martin Sayle (till 10)' }, { hand: 'Lorraine Pruitt' }, { hand: 'C. Bell' },
     'Area chosen by search lead. Nine days. Nothing found.' ] },
@@ -87,14 +87,23 @@ export const papers = [
 
 export const file = {
   id: 'f1', job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'id_jo',
-  story: 'Jo sold tickets at Harrow Memorial Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text saying she was fine, so the search was called off.',
-  goal: 'Prove Jo didn\u2019t send that text, and find out what she knew.',
-  papers: ['jo.report', 'jo.bus', 'jo.bank', 'jo.signin'],
-  parts: [
-    { slot: 'jo1', label: 'The text Jo didn\u2019t write', look: 'On her phone: Messages, Sent.', ok: ['jo.out.0', 'jo.out.1'], wrong: 'That one\u2019s really Jo. Look at what she calls her mother.' },
-    { slot: 'jo2', label: 'Something that proves it\u2019s fake', look: 'How she really writes, or a paper that catches the lie.', ok: ['d.jo.bus', 'jo.out.3', 'jo.out.9', 'jo.out.5'], wrong: 'That doesn\u2019t show the text is a lie. Read it again. When does it say she left?' },
-    { slot: 'jo3', label: 'What Jo had found out', look: 'It\u2019s about money.', ok: ['d.jo.bank', 'p.jo_slip', 'jo.out.5', 'jo.cal.1'], wrong: 'That\u2019s not what got her in trouble. What was she counting?' },
+  story: 'Jo sold tickets at Harrow Memorial Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text from Jo\u2019s phone: I am safe, my bus is at 7.40. There was never a 7:40 bus. Somebody else had the phone, and the search was called off.',
+  goal: 'Find out what Jo knew, and what happened in her last twenty minutes.',
+  papers: ['jo.report', 'jo.bank', 'jo.bus', 'jo.signin'],
+  sections: [
+    { id: 'f1a', title: 'What did she find out?', parts: [
+      { do: 'jom', tool: 'num', unit: '$', ok: 3000, label: 'How much money went missing that fall?', look: 'She counted the cash every Friday. So did the bank.', go: 'Work it out', note: 'All together, over the whole fall.', wrong: 'That\u2019s not what I get. Go Friday by Friday.' },
+      { slot: 'jo1', label: 'Jo telling somebody about it', look: 'She told one person at the hall.', ok: ['jo.out.5'], wrong: 'That isn\u2019t her telling anybody. Who would she go to about money?' } ],
+      right: 'A thousand dollars at a time, three Fridays out of five. She caught it, she said so on Saturday afternoon, and by Saturday midnight she was gone.' },
+    { id: 'f1b', title: 'Her last twenty minutes', ask: 'Everything she did after the show is on that phone or in this folder. Put it in order.', parts: [
+      { do: 'joo', tool: 'order', label: 'Saturday, November 8', look: 'Five cards. First at the top.', go: 'Put it in order', ok: ['call', 'lock', 'organ', 'pic', 'rec'], wrong: 'Not quite.', items: [
+        { id: 'pic', img: 'jo_dark', dark: 1, s: 'takes a photo', t: 'She takes a photo in the dark' }, { id: 'lock', s: 'locks the lobby', t: 'Somebody sees her lock the lobby doors' }, { id: 'rec', s: 'records the organ', t: 'She records the organ' }, { id: 'call', s: 'calls home', t: 'She calls her mother' }, { id: 'organ', s: 'texts Curtis', t: 'She asks Curtis if he left the organ on' } ] } ],
+      right: 'She was locked in with it. She heard the organ and she went back in to turn it off. Eleven thirty-three is the last thing that phone ever did for her.' },
+    { id: 'f1c', title: 'Was she alone?', parts: [
+      { slot: 'jop', label: 'The last photo she took', look: 'It\u2019s on her phone, and it\u2019s very dark.', ok: ['p.jo_dark'], wrong: 'That\u2019s not the last one. Check the dates.' },
+      { pick: 'jow', label: 'What\u2019s in it?', options: [['stage', 'An empty stage'], ['coat', 'A coat on a hook'], ['man', 'A man in a hat'], ['curtis', 'Curtis, on a ladder']], ok: 'man', wrong: { '*': 'I can\u2019t see that. Can you get more light out of it?' } },
+      { slot: 'jov', label: 'What she could hear', look: 'She recorded it two minutes later.', ok: ['jo_v1'], wrong: 'I need the sound. She was standing there with the phone in her hand.' } ],
+      right: 'He\u2019s just standing there. He let her take the picture. God.' },
   ],
-  right: 'No 7:40 bus, and she never once called her mother Mom. Somebody else had her phone. And she\u2019d caught somebody taking a thousand dollars at a time.',
-  learned: 'Jo noticed $1,000 missing from three deposits. She was gone the next night. Somebody else sent the \u201cI am safe\u201d text.',
+  learned: 'Jo noticed $3,000 missing from the hall\u2019s money. The next night she heard the organ, went back in, and took a photo of a man in a hat.',
 };

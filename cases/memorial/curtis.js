@@ -1,9 +1,10 @@
 // File 2: Curtis Bell, 2014.
 export const phone = {
-  code: '2214',
+  code: '0823',
+  voicemail: { pin: '2214', msgs: [['cb_vm', '2014-11-09T22:02', 'Memorial Hall', 13, 'vm', [[0, '[a motor running, very loud]'], [2, '[a voice under it. You can\u2019t make it out]'], [11, '[one low organ note]']]]] },
   about: [['Phone', 'Curtis\u2019s Phone'], ['Software', '7.1.2'], ['SIM', 'None'], ['Battery', '100%, charging history: 604 Sundays'], ['Storage', '9 photos, 2 recordings']],
   lock: [
-    ['deb', 'tried your voicemail pin. still your locker number, you dork. nothing on there', '2014-11-16T20:31'],
+    ['deb', 'theres one message saved on your voicemail and it wants a pin', '2014-11-16T20:31'],
     ['deb', 'please', '2014-11-14T02:12'],
     ['missed', 'Deb (14)', '2014-11-13T09:40'],
     ['deb', 'who is deborah', '2014-11-10T06:58'],
@@ -39,7 +40,8 @@ export const phone = {
       ['2014-11-10T06:58', 'deb', 'nobody calls me that. mom doesnt even call me that'],
       ['2014-11-10T06:59', 'deb', 'curtis pick up the phone'],
       ['2014-11-14T02:12', 'deb', 'please'],
-      ['2014-11-16T20:31', 'deb', 'tried your voicemail pin. still your locker number, you dork. nothing on there'],
+      ['2014-11-16T20:31', 'deb', 'theres one message saved on your voicemail and it wants a pin'],
+      ['2014-11-16T20:33', 'deb', 'i tried mine i tried moms i tried the dogs. what do you even use'],
     ] },
     { id: 'crew', name: 'Hall crew', with: 'group', msgs: [
       ['2014-11-07T09:02', 'martin', 'Gala weekend, people! Smile!'],
@@ -101,32 +103,40 @@ export const papers = [
     'Sister states he texted her a photo that night and stopped answering. At 6:55 AM he texted that he had left for work in Alaska.',
     'Locker **2214** at the hall opened by the manager. Work boots and lunch still inside. Truck still in the hall lot. Dog left inside his apartment with no food out. Sister states he "would not do that to the dog. ever."',
     'A call to this office from his phone at 9:55 PM lasted **three seconds**. Dispatcher heard [[an organ and then a man say his name]]. Not followed up.',
+    'Airlines have no passenger by his name between Nov 9 and Nov 14.',
     { hand: 'three seconds. he almost had us. I.O.' } ] },
-  { id: 'cb.air', look: 'fax', name: 'Airline reply', title: 'FAX', sub: 'From: Spokane Intl, passenger records', lines: [
-    ['Date', 'Nov 24, 2014'], ['Re', 'BELL, Curtis J.'],
-    'No passenger by that name on any departure Nov 9 to Nov 14.',
-    'First flight to Anchorage on Nov 10 left at **11:35 AM**. There is no 8:15.' ] },
-  { id: 'cb.receipt', look: 'receipt', name: 'Hardware receipt', title: 'FALLS HARDWARE', sub: '114 Main St', blood: 'thumb', lines: [
-    ['MON 11/10/14', '8:04 AM'], ['HASP LOCK HD', '18.99'], ['BLEACH 1 GAL  x3', '11.97'], ['STEEL SCREW #10', '4.49'], ['SHOP RAGS 50CT', '12.99'], ['PLASTIC SHEET 10X25', '21.99'], ['TOTAL', '70.43'], ['CASH', '80.00'],
-    { hand: 'petty cash. ok A.P.' }, 'Found folded in the hall\u2019s 2014 petty cash box. Brown mark on the corner tested positive for blood. Too old to type.' ] },
+  { id: 'cb.cal', look: 'cal', name: 'Calendar from his locker', title: 'AUGUST 2014', sub: 'Falls Hardware. 114 Main St. We cut keys', lines: [ { cal: '2014-08', ring: [23], x: [[1, 'load in'], [9, 'dentist'], [17, 'hike'], [30, 'bridge']] } ] },
+  { id: 'cb.receipt', look: 'receipt', name: 'Hardware receipt', torn: 'cbr', title: 'FALLS HARDWARE', sub: '114 Main St', blood: 'thumb', lines: [
+    ['MON 11/10/14', '8:04 AM'], ['HASP LOCK HD', '18.99'], ['BLEACH 1 GAL  x3', '11.97'], ['STEEL SCREW #10  x1', '0.49'], ['SHOP RAGS 50CT', '12.99'], ['PLASTIC SHEET 10X25', '21.99'], ['TOTAL', '66.43'], ['CASH', '80.00'],
+    { hand: 'petty cash' } ], below: 'Found torn up at the bottom of the hall\u2019s 2014 petty cash box. Brown mark on the corner tested positive for blood. Too old to type.' },
   { id: 'cb.lab', look: 'form', name: 'Blower room, this week', no: 'LAB 26-3391', title: 'SCENE REPORT', org: 'Harrow County Evidence Lab', stamp: 'OPEN', photo: 'sc_floor', cap: 'Marker 4. Part of this photo is withheld.', lines: [
     ['Place', 'Organ blower room, Harrow Memorial Hall'], ['Date', 'Mon Nov 16, 2026'],
     'Floor beside the motor was scrubbed and later painted. Under the paint: a stain about 40 cm across. **Positive for blood.** At least two people. The older sample is [[consistent with J. PRUITT]].',
     'Edge of stain is smeared toward the panel, as if [[something heavy was pulled across it]].',
-    'Four screws hold the panel. Three are old brass. One is new steel.',
+    'Four screws hold the panel. Two are old brass. Two are new steel.',
     'Behind the panel: [[remainder withheld pending family notification]]' ] },
 ];
 
 export const file = {
-  id: 'f2', job: 'MISSING PERSON. Where did he really go?', tab: 'BELL, Curtis', year: '2014', phone: 'cb', phoneNote: 'Cracked and taped. Locked: 4 numbers. His sister\u2019s text on the front says what it is.', photo: 'id_curtis',
-  story: 'Curtis ran the lights at the same hall. On November 9, 2014 he opened up the noisy blower room to fix it. He texted his sister a photo of what was inside. By morning he\u2019d \u201cmoved to Alaska\u201d.',
-  goal: 'Prove Curtis never went to Alaska, and find what he found.',
-  papers: ['cb.report', 'cb.air', 'cb.receipt', 'cb.lab'],
-  parts: [
-    { slot: 'cb1', label: 'The text Curtis didn\u2019t write', look: 'On his phone: Messages, Deb.', ok: ['cb.deb.19'], wrong: 'That\u2019s really him. Curtis never uses capitals. Find the one that does.' },
-    { slot: 'cb2', label: 'Something that proves it\u2019s fake', look: 'His sister noticed. So did the airline.', ok: ['d.cb.air', 'cb.deb.20', 'cb.deb.21', 'd.cb.report'], wrong: 'That doesn\u2019t catch the lie. He said he was on a flight.' },
-    { slot: 'cb3', label: 'What Curtis found', look: 'He took a picture of it.', ok: ['p.cb_badge', 'cb.deb.10', 'cb.deb.13'], wrong: 'That\u2019s not it. What was behind the panel?' },
+  id: 'f2', job: 'MISSING PERSON. Where did he really go?', tab: 'BELL, Curtis', year: '2014', phone: 'cb', phoneNote: 'Cracked and taped. Locked: 4 numbers.', photo: 'id_curtis',
+  story: 'Curtis ran the lights at the same hall. On November 9, 2014 he stayed late to fix a noise in the blower room, and texted his sister that he had found something. By morning he had \u201cmoved to Alaska\u201d. He left his truck, his lunch and his dog.',
+  goal: 'Find out what he found, who was there with him, and what happened to that room afterward.',
+  papers: ['cb.report', 'cb.cal', 'cb.receipt', 'cb.lab'],
+  sections: [
+    { id: 'f2a', title: 'What did he find?', parts: [
+      { slot: 'cb3', label: 'The thing behind the panel', look: 'He took a picture of it.', ok: ['p.cb_badge'], wrong: 'That\u2019s not it. What was behind the panel?' },
+      { slot: 'cbx', label: 'The page that says it was never found', look: 'Somebody was looking for this once.', ok: ['d.jo.report'], wrong: 'That page doesn\u2019t mention it. Whose badge is it? She has a folder too.' } ],
+      right: 'Jo\u2019s badge. Six years in a wall, and the search party walked past the door because it was \u201conly a fan\u201d.' },
+    { id: 'f2b', title: 'Who was there with him?', ask: 'He tried to call us at 9:55 that night. Seven minutes later somebody at the hall left him a voicemail.', parts: [
+      { slot: 'cbv', label: 'The voicemail', look: 'It wants a PIN. It isn\u2019t the same as the one on the phone.', ok: ['cb_vm'], wrong: 'That\u2019s one of his own recordings. I want the one somebody left for him.' },
+      { do: 'cbt', tool: 'tune', after: 'cbv', wait: 'Find the voicemail first', label: 'What does it say?', look: 'There\u2019s a voice under the noise.', go: 'Clean it up', done: '\u201cCurtis. Do leave that. It is a delicate instrument.\u201d', note: 'Turn the knobs. Listen for the voice, and watch the words.', sound: 'audio/voicemail.mp3', len: 12.9, knobs: ['motor', 'hiss'], at: [.78, .24], words: [[.8, '\u201cCurtis.', 1], [3, 'Do leave that.', 2.1], [6.4, 'It is a delicate instrument.\u201d', 3.6]] } ],
+      right: 'He was in the building. He rang the man\u2019s phone from thirty feet away and told him to stop. Remember how he says that.' },
+    { id: 'f2c', title: 'What happened to the room?', parts: [
+      { do: 'cbr', tool: 'torn', paper: 'cb.receipt', rows: 4, cols: 2, seed: 5, label: 'The torn receipt', look: 'Put it back together.', go: 'Put it back together', done: 'Taped back together' },
+      { slot: 'cbn', label: 'The panel, the night Curtis opened it', look: 'He wrote down what he saw.', ok: ['cb_n1'], wrong: 'That doesn\u2019t say what the panel looked like.' },
+      { slot: 'cbl', label: 'The panel, now', look: 'We looked at it on Monday.', ok: ['d.cb.lab'], wrong: 'That\u2019s not what it looks like today.' },
+      { pick: 'cbq', label: 'What on that receipt closed it again?', options: [['lock', 'The lock'], ['bleach', 'The bleach'], ['screw', 'The steel screw'], ['sheet', 'The plastic sheet']], ok: 'screw', wrong: { '*': 'One small thing changed between his note and our report. Count.' } } ],
+      right: 'Three brass and one steel when he opened it. Two and two when we did. Somebody bought one steel screw at 8:04 the next morning. And three gallons of bleach.' },
   ],
-  right: 'Jo\u2019s badge, behind the panel, six years later. He found her things, and somebody heard him find them.',
-  learned: 'Curtis found Jo\u2019s badge, keys and coat behind the blower panel. That night he heard the organ start. He never got on a plane.',
+  learned: 'Curtis found Jo\u2019s badge, keys and coat behind the blower panel. A man rang him from inside the hall and told him to leave it. By morning the panel was shut and the floor was scrubbed.',
 };

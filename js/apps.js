@@ -1,20 +1,7 @@
-// The apps people kill time in: Glance (photos), VidTube (videos) and Moth (a game).
+// The apps people kill time in: VidTube (videos) and Moth (a game).
 import { S, OPT, save, h, emit, when, photo, thumb, nameOf } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
-
-const FACE = { claire: 'id_claire', curtis: 'id_curtis', pryce: 'id_pryce', ruth: 'id_ruth', frank: 'id_frank', martin: 'id_martin', jo: 'id_jo' };
-const face = (k, at) => h('span.gav', null, FACE[k] ? h('img', { src: thumb(FACE[k]), alt: '' }) : (at || nameOf(k))[0].toUpperCase());
-
-/* ---- Glance ---- */
-export function glance({ D, app, tagd }) {
-  return app('glance', 'Glance', h('p.gnote', null, 'Saved posts. No connection.'), D.feed.map((p) => {
-    const w = when(p.t); let on = !!S.hearts?.[p.id]; const n = h('b', null, `${p.likes + (on ? 1 : 0)} likes`);
-    const heart = h('button.gh' + (on ? '.on' : ''), { 'aria-label': 'Like', onclick: () => { on = !on; (S.hearts ||= {})[p.id] = on ? 1 : 0; save(); heart.classList.toggle('on', on); n.textContent = `${p.likes + (on ? 1 : 0)} likes`; snd.click(1.6); snd.hap(8); }, html: icon('f:heart') });
-    return h('article.gp', null, h('header', null, face(p.who, p.at), h('b', null, p.at), h('time', null, `${w.mon} ${w.d}`)), h('img.gi', { src: photo(p.img), alt: 'Posted photo', loading: 'lazy', draggable: 'false' }), h('div.gr', null, heart, n), h('p', null, h('b', null, p.at), ' ', p.text),
-      (p.says || []).map(([id, k, at, t]) => tagd(h('p.gc', null, h('b', null, at), ' ', t), id)));
-  }));
-}
 
 /* ---- VidTube: a still picture, moving slowly, with her words under it ---- */
 export function vidtube({ D, app, push, bar }) {

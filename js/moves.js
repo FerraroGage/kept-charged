@@ -1,4 +1,4 @@
-// How things move on the bench: a folder comes up off the pile and its cover swings open, and a paper is lifted out of it.
+// How things move on the bench: a folder comes up off the pile, its front falls open towards you, and a paper is lifted out of it.
 import { OPT, h } from './state.js';
 const slow = () => window.__fast || 1, off = () => OPT.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OUT = 'cubic-bezier(.22,.8,.26,1)', EASE = 'cubic-bezier(.5,.05,.25,1)';
@@ -16,21 +16,35 @@ export function open(host, bench, file, id) {
   /* folders lying on top of this one slide off it */
   const over = h('div.shelf.part', { style: bench.querySelector('.shelf').getAttribute('style') }); bench.querySelectorAll('.fold').forEach((f) => { if (+f.style.getPropertyValue('--i') > i) { over.append(f.cloneNode(true)); f.style.visibility = 'hidden'; } }); host.append(over); fold.style.visibility = 'hidden';
   file.style.transform = swing.style.transform = start; requestAnimationFrame(() => requestAnimationFrame(() => { if (!file.isConnected) { swing.remove(); over.remove(); return; }
+  /* the tab is along the top, so the fold is along the bottom. Up off the pile first, then the front falls towards you */
   run(over, [{ transform: 'none' }, { transform: `translateY(${host.clientHeight * .8}px)` }], 330, { easing: 'cubic-bezier(.5,0,.8,.4)' });
-  for (const el of [file, swing]) run(el, [{ transform: start }, { transform: 'none' }], 380);
-  run(swing.querySelector('.shade1'), [{ opacity: .55 }, { opacity: 0 }], 460, { delay: 250, easing: 'ease-out' });
-  run(cover, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-112deg)' }], 520, { delay: 230, easing: EASE }).finished.catch(() => {}).then(() => { swing.remove(); over.remove(); bench.remove(); file.style.transform = ''; file.getAnimations().forEach((a) => a.cancel()); }); }));
+  const up = `translateY(-26px) ${start}`; for (const el of [file, swing]) run(el, [{ transform: start, easing: 'cubic-bezier(.3,0,.4,1)' }, { transform: up, offset: .26, easing: OUT }, { transform: 'none' }], 460);
+  run(swing.querySelector('.shade1'), [{ opacity: .6 }, { opacity: 0 }], 460, { delay: 330, easing: 'ease-out' });
+  run(cover, [{ transform: 'rotateX(0deg)', filter: 'brightness(1)' }, { transform: 'rotateX(-58deg)', filter: 'brightness(.72)', offset: .55 }, { transform: 'rotateX(-104deg)', filter: 'brightness(.4)' }], 520, { delay: 330, easing: 'cubic-bezier(.45,.02,.6,1)' }).finished.catch(() => {}).then(() => { swing.remove(); over.remove(); bench.remove(); file.style.transform = ''; file.getAnimations().forEach((a) => a.cancel()); }); }));
 }
 export function shut(host, file, bench, id) {
   const fold = bench.querySelector(`[data-f="${id}"]`), body = file.querySelector('.fbody'); if (!fold || !body || off()) return file.remove();
   const top = body.offsetTop, end = from(place(fold.querySelector('.fface'), host), host.clientWidth, top); file.style.pointerEvents = 'none'; host.append(file);
   const cover = fold.querySelector('.fface').cloneNode(true); cover.className = 'cov'; cover.append(h('span.covback')); const swing = h('div.swing', { style: 'pointer-events:none' }, h('div.hinge', { style: `top:${top}px` }, cover)); host.append(swing);
-  run(cover, [{ transform: 'rotateY(-104deg)' }, { transform: 'rotateY(0deg)' }], 250, { easing: 'cubic-bezier(.3,.3,.4,1)' });
-  for (const el of [file, swing]) run(el, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .75 }, { transform: end, opacity: 0 }], 290, { delay: 170, easing: EASE }).finished.catch(() => {}).then(() => el.remove());
+  run(cover, [{ transform: 'rotateX(-100deg)', filter: 'brightness(.45)' }, { transform: 'rotateX(0deg)', filter: 'brightness(1)' }], 280, { easing: 'cubic-bezier(.3,.2,.4,1)' });
+  for (const el of [file, swing]) run(el, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .75 }, { transform: end, opacity: 0 }], 300, { delay: 230, easing: EASE }).finished.catch(() => {}).then(() => el.remove());
 }
 /* a paper goes from its place in the folder to your hand */
 export function lift(host, r, view) {
   const p = view.querySelector('.pp'); if (!r || !p || off()) return; const q = place(p, host);
   run(p, [{ transform: `translate(${r.x - q.x}px,${r.y - q.y}px) scale(${r.w / q.w}) rotate(-2deg)`, opacity: .5 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], 300, { fill: 'none' }); p.style.transformOrigin = '0 0';
+}
+/* the big rubber stamp: down out of nowhere, a hit, ink, and away again. Resolves when the ink has been looked at */
+export async function stamp(host, sheet, snd) {
+  const s = slow(), wait = (ms) => new Promise((r) => setTimeout(r, ms * s)); const mark = h('span.bigmark', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB')); sheet.append(mark);
+  if (off()) { mark.classList.add('in'); snd.stamp(); return wait(1500); }
+  const r = place(mark, host), W = Math.min(host.clientWidth * .98, r.w * 1.5), box = h('div.stampw', { style: `left:${r.x + r.w / 2}px;top:${r.y + r.h / 2}px;width:${W}px` }, h('i.sh'), h('img', { src: 'img/bodies/stamp.webp', alt: '' })); host.append(box); const im = box.lastChild, sh = box.firstChild; await (im.decode?.() || Promise.resolve()).catch(() => {});
+  run(sh, [{ transform: 'translate(-20%,26%) scale(1.5)', opacity: 0 }, { transform: 'translate(-34%,-20%) scale(1.25)', opacity: .5, offset: .62 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: .95 }], 620, { easing: 'linear' });
+  await run(im, [{ transform: 'translate(-50%,-190%) scale(2.1) rotate(-20deg)', opacity: 1, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: 'translate(-50%,-76%) scale(1.62) rotate(-14deg)', opacity: 1, offset: .62, easing: 'cubic-bezier(.7,0,1,.6)' }, { transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)', opacity: 1 }], 620, { easing: 'linear' }).finished.catch(() => {});
+  snd.stamp(); snd.hap([70, 30, 20]); mark.classList.add('in'); host.animate([{ translate: '0 0' }, { translate: '-3px 7px' }, { translate: '2px -4px' }, { translate: '-1px 2px' }, { translate: '0 0' }], { duration: 260 * s, easing: 'ease-out' });
+  sheet.animate([{ scale: 1 }, { scale: .985 }, { scale: 1.004 }, { scale: 1 }], { duration: 300 * s });
+  for (let i = 0; i < 16; i++) { const d = h('i.drop1', { style: `left:${r.x + r.w / 2}px;top:${r.y + r.h / 2}px;width:${2 + Math.random() * 5}px` }); host.append(d); const a = Math.random() * 6.3, R = r.w * (.42 + Math.random() * .4); run(d, [{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { transform: `translate(${Math.cos(a) * R}px,${Math.sin(a) * R * .55}px)`, opacity: .85, offset: .3 }, { transform: `translate(${Math.cos(a) * R * 1.06}px,${Math.sin(a) * R * .58}px)`, opacity: 0 }], 1900).finished.catch(() => {}).then(() => d.remove()); }
+  await wait(240); snd.inkup(); run(sh, [{ transform: 'translate(-50%,-50%)', opacity: .95 }, { transform: 'translate(-20%,30%) scale(1.6)', opacity: 0 }], 520);
+  await run(im, [{ transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)' }, { transform: 'translate(-49%,-55%) scale(1.05) rotate(-5deg)', offset: .25 }, { transform: 'translate(-30%,-230%) scale(2.2) rotate(9deg)' }], 560, { easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.catch(() => {}); box.remove(); await wait(1500);
 }
 export const where = place;

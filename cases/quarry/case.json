@@ -1,0 +1,1766 @@
+{
+ "title": "Quarry Road",
+ "label": "HIT AND RUN",
+ "note": "who was driving",
+ "date": "May 2027",
+ "now": "2027-05-12T21:20",
+ "small": true,
+ "goal": "Find out who was driving the truck that killed Marcus Hale.",
+ "people": {
+  "marcus": "Marcus Hale",
+  "andre": "Andre Hale",
+  "dana": "Dana Ruiz",
+  "lou": "Lou Petrakis",
+  "ray": "Raymond Colvin",
+  "denise": "Denise Colvin",
+  "neil": "Neil Colvin",
+  "bob": "Bob Sorensen",
+  "troy": "Troy Becker",
+  "erin": "Erin Becker",
+  "mail": "Harrow Tire"
+ },
+ "intro": [
+  "Evening. New box. A man got killed on his bike on Friday and the wrong person might be in jail for it.",
+  "He sees a judge at nine tomorrow morning. So we’ve got tonight.",
+  [
+   "T.",
+   "folder’s on your bench. start with the bike"
+  ]
+ ],
+ "phones": [
+  {
+   "id": "mh",
+   "model": "pico",
+   "called": "blue phone",
+   "owner_id": "marcus",
+   "code": "1180",
+   "wall": "us_marcus.webp",
+   "tag": [
+    "Marcus Hale"
+   ],
+   "lock": [
+    [
+     "andre",
+     "pick up",
+     "2027-05-08T01:22"
+    ],
+    [
+     "andre",
+     "marcus",
+     "2027-05-08T01:05"
+    ],
+    [
+     "andre",
+     "where are you",
+     "2027-05-08T00:20"
+    ],
+    [
+     "andre",
+     "lou says somebody stole the 1180 off the front of the diner. it was you wasn’t it",
+     "2027-05-07T15:40"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "andre",
+     "name": "Andre",
+     "msgs": [
+      [
+       "2027-05-06T20:14",
+       "me",
+       "",
+       {
+        "img": "road_dusk.webp"
+       }
+      ],
+      [
+       "2027-05-06T20:15",
+       "me",
+       "look at this. i get to ride home through this"
+      ],
+      [
+       "2027-05-06T20:19",
+       "andre",
+       "ok that’s annoying. it’s beautiful"
+      ],
+      [
+       "2027-05-07T15:38",
+       "me",
+       "on at 4, off at 11. save me a plate"
+      ],
+      [
+       "2027-05-07T15:39",
+       "andre",
+       "you COOK for a living"
+      ],
+      [
+       "2027-05-07T15:39",
+       "me",
+       "exactly. i’m off duty"
+      ],
+      [
+       "2027-05-07T15:40",
+       "andre",
+       "lou says somebody stole the 1180 off the front of the diner. it was you wasn’t it"
+      ],
+      [
+       "2027-05-07T15:41",
+       "me",
+       "it’s over my bed. it’s ART"
+      ],
+      [
+       "2027-05-07T22:54",
+       "me",
+       "clocked out. taking quarry road, route 9’s all trucks"
+      ],
+      [
+       "2027-05-07T22:55",
+       "andre",
+       "quarry has zero lights man"
+      ],
+      [
+       "2027-05-07T22:55",
+       "me",
+       "i have a light. i have the yellow helmet you hate. i have a song in my head"
+      ],
+      [
+       "2027-05-07T22:56",
+       "andre",
+       "send me the song"
+      ],
+      [
+       "2027-05-07T23:16",
+       "me",
+       "recording it right now. don’t laugh"
+      ],
+      [
+       "2027-05-07T23:41",
+       "andre",
+       "well?"
+      ],
+      [
+       "2027-05-08T00:20",
+       "andre",
+       "where are you"
+      ],
+      [
+       "2027-05-08T01:05",
+       "andre",
+       "marcus"
+      ],
+      [
+       "2027-05-08T01:22",
+       "andre",
+       "pick up"
+      ],
+      [
+       "2027-05-08T01:24",
+       "andre",
+       "i’m getting in the car"
+      ]
+     ]
+    },
+    {
+     "id": "dana",
+     "name": "Dana (work)",
+     "msgs": [
+      [
+       "2027-05-07T22:31",
+       "dana",
+       "table 6 wants to know if you’re single"
+      ],
+      [
+       "2027-05-07T22:31",
+       "me",
+       "table 6 is a church group"
+      ],
+      [
+       "2027-05-07T22:32",
+       "dana",
+       "table 6 wants to know if you’re single and saved"
+      ],
+      [
+       "2027-05-07T22:47",
+       "dana",
+       "go home, i’ll close. tell your mom happy mothers day"
+      ],
+      [
+       "2027-05-07T22:48",
+       "me",
+       "you’re the best one here and i’m including the pie"
+      ]
+     ]
+    },
+    {
+     "id": "lou",
+     "name": "Lou",
+     "msgs": [
+      [
+       "2027-05-04T09:10",
+       "lou",
+       "Marcus. I put you down for head cook. Its only a dollar more but its a hat"
+      ],
+      [
+       "2027-05-04T09:26",
+       "me",
+       "lou. i’ll take the hat"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "quarry_set.webp",
+     "2027-05-06T20:22",
+     "Quarry Rd"
+    ],
+    [
+     "road_dusk.webp",
+     "2027-05-06T20:14",
+     "Quarry Rd"
+    ],
+    [
+     "field.webp",
+     "2027-05-02T07:40",
+     "Harrow Falls"
+    ],
+    [
+     "us_marcus.webp",
+     "2027-04-30T19:55",
+     "Route 9"
+    ]
+   ],
+   "notes": [
+    [
+     "mh.songs",
+     "2027-05-03T23:50",
+     "songs i’ll finish",
+     "songs i’ll finish\n\nthe one about dad’s truck\npie for table 6\nslow down (it’s about andre)\nquarry road <- this one"
+    ],
+    [
+     "mh.pie",
+     "2027-05-07T14:02",
+     "sunday",
+     "sunday\n\nflowers\npie (the good one, not ours)\nmake andre wear a shirt with a collar"
+    ]
+   ],
+   "memos": [
+    [
+     "mh.ride",
+     "2027-05-07T23:17",
+     "quarry road, idea",
+     40,
+     "ride",
+     [
+      [
+       0,
+       "[wind, a bike chain, a man humming]"
+      ],
+      [
+       8,
+       "[he laughs] \"no. slower\""
+      ],
+      [
+       14,
+       "[an engine, a long way behind him]"
+      ],
+      [
+       19,
+       "[it’s getting closer. It isn’t slowing down]"
+      ],
+      [
+       22.5,
+       "[a crash. The humming stops]"
+      ],
+      [
+       26,
+       "[an engine, idling. A door opens]"
+      ],
+      [
+       29,
+       "[boots on gravel. They stop] \"Oh no. No, no, no.\""
+      ],
+      [
+       34,
+       "[a phone, dialing] \"Ray. Ray, pick up.\""
+      ]
+     ]
+    ]
+   ],
+   "calls": [
+    [
+     "2027-05-08T01:23",
+     "in",
+     "Andre",
+     "Missed (9)"
+    ],
+    [
+     "2027-05-07T12:10",
+     "in",
+     "Mom",
+     "14 min"
+    ]
+   ],
+   "cal": [
+    [
+     "2027-05-09",
+     "mom’s. BRING PIE"
+    ]
+   ]
+  },
+  {
+   "id": "rc",
+   "model": "dune",
+   "called": "yellow phone",
+   "owner_id": "ray",
+   "code": "1968",
+   "wall": "home_quarry.webp",
+   "tag": [
+    "Raymond Colvin"
+   ],
+   "lock": [
+    [
+     "denise",
+     "The lawyer says don’t talk to anybody. Call me",
+     "2027-05-12T15:10"
+    ],
+    [
+     "denise",
+     "The sign shop called. Your banner is ready. 59 YEARS OF COLVIN GRAVEL. I told them to keep it",
+     "2027-05-11T09:02"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "denise",
+     "name": "Denise",
+     "msgs": [
+      [
+       "2027-05-07T18:05",
+       "denise",
+       "Is it poker tonight"
+      ],
+      [
+       "2027-05-07T18:07",
+       "me",
+       "Yes. Six of us. Neil’s off so he’ll be in a mood to lose"
+      ],
+      [
+       "2027-05-07T22:49",
+       "me",
+       "Breaking up. Neil’s had a few. I told him sleep on the couch but he wants his own bed"
+      ],
+      [
+       "2027-05-07T22:50",
+       "denise",
+       "Is he driving?? In what"
+      ],
+      [
+       "2027-05-07T22:58",
+       "me",
+       "It’s ten minutes, Denise"
+      ],
+      [
+       "2027-05-08T00:12",
+       "denise",
+       "I just heard the truck come up the drive. Why has it only got one headlight on"
+      ],
+      [
+       "2027-05-08T00:14",
+       "me",
+       "Go to sleep"
+      ],
+      [
+       "2027-05-08T00:41",
+       "denise",
+       "Who are you talking to in the garage"
+      ],
+      [
+       "2027-05-08T00:42",
+       "me",
+       "Go to sleep Denise"
+      ],
+      [
+       "2027-05-08T07:15",
+       "denise",
+       "There’s police at the quarry gate. Ray what happened"
+      ],
+      [
+       "2027-05-08T07:16",
+       "me",
+       "Somebody stole the truck and hit a man with it. It’s terrible"
+      ],
+      [
+       "2027-05-08T07:18",
+       "denise",
+       "It was here at midnight. I heard it"
+      ],
+      [
+       "2027-05-08T07:18",
+       "me",
+       "No you didn’t"
+      ]
+     ]
+    },
+    {
+     "id": "neil",
+     "name": "Neil",
+     "msgs": [
+      [
+       "2027-05-07T17:30",
+       "neil",
+       "What time is cards"
+      ],
+      [
+       "2027-05-07T17:31",
+       "me",
+       "Seven. Bring money for once"
+      ],
+      [
+       "2027-05-08T05:46",
+       "neil",
+       "I go on at 6. Call it in before then, not after"
+      ],
+      [
+       "2027-05-08T05:47",
+       "me",
+       "I don’t like this"
+      ],
+      [
+       "2027-05-08T05:47",
+       "neil",
+       "Nobody’s asking you to like it"
+      ],
+      [
+       "2027-05-08T11:02",
+       "neil",
+       "It’s handled. That kid you fired. Don’t text me about it again"
+      ]
+     ]
+    },
+    {
+     "id": "bob",
+     "name": "Bob (days)",
+     "msgs": [
+      [
+       "2027-04-26T07:02",
+       "bob",
+       "Becker didn’t take it well"
+      ],
+      [
+       "2027-04-26T07:05",
+       "me",
+       "He’ll land somewhere. He’s a good kid. We just don’t have the work"
+      ],
+      [
+       "2027-05-08T06:24",
+       "bob",
+       "Ray call me. There’s a man on the road by the gate. I think he’s dead"
+      ],
+      [
+       "2027-05-10T07:10",
+       "bob",
+       "Machine shop’s locked and none of our keys work. Did you change it"
+      ],
+      [
+       "2027-05-10T07:31",
+       "me",
+       "Leave the machine shop alone this week"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "quarry_day.webp",
+     "2027-05-05T09:12",
+     "Colvin Gravel"
+    ],
+    [
+     "shop_day.webp",
+     "2027-04-19T14:40",
+     "Colvin Gravel, machine shop"
+    ]
+   ],
+   "deleted": [
+    [
+     "shop_night.webp",
+     "2027-05-08T05:14",
+     "Colvin Gravel, machine shop"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-05-08T06:05",
+     "out",
+     "911",
+     "3 min"
+    ],
+    [
+     "2027-05-08T05:20",
+     "out",
+     "Neil",
+     "2 min"
+    ],
+    [
+     "2027-05-07T23:18",
+     "in",
+     "Neil",
+     "6 min"
+    ],
+    [
+     "2027-05-07T13:30",
+     "out",
+     "Harrow Tire",
+     "4 min"
+    ]
+   ],
+   "wifiName": "Bluetooth",
+   "wifi": [
+    [
+     "COLVIN TRUCK",
+     "Last connected May 7, 5:12 PM",
+     "2027-05-07T17:12"
+    ],
+    [
+     "Kitchen speaker",
+     "Last connected May 11, 8:20 AM",
+     "2027-05-11T08:20"
+    ]
+   ],
+   "mail": [
+    [
+     "rc.m1",
+     "2027-05-07T10:15",
+     "mail",
+     "Your order",
+     "Mr. Colvin,\n\nLeft headlight for the grey pickup is NOT in stock like you asked in March. Do you still want us to call around?\n\nHarrow Tire"
+    ]
+   ],
+   "cal": [
+    [
+     "2027-05-07",
+     "cards, 7:00"
+    ],
+    [
+     "2027-05-09",
+     "Mother’s Day. Call the florist"
+    ]
+   ],
+   "live": {
+    "name": "Neil",
+    "from": "neil",
+    "after": "folder:f4",
+    "wait": 35,
+    "steps": [
+     {
+      "say": [
+       "Where are you",
+       "Denise says they took your phone. Tell me that isn’t true"
+      ],
+      "pick": [
+       {
+        "text": "No. I’ve still got it.",
+        "then": [
+         "Good",
+         {
+          "id": "rc.live.del",
+          "text": "Then delete the call. 11:18. And the pictures of the shop. Do it now while I’m typing"
+         }
+        ]
+       },
+       {
+        "text": "Who is this?",
+        "flag": "spooked",
+        "then": [
+         "Ray",
+         "That’s not funny"
+        ]
+       },
+       {
+        "text": "What did you do, Neil?",
+        "then": [
+         {
+          "id": "rc.live.what",
+          "text": "You know what I did. You put the tarp on it"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": [
+       "I’m going to go get the box from the lab myself. Then there’s nothing"
+      ],
+      "pick": [
+       {
+        "text": "Don’t. Just turn yourself in.",
+        "then": [
+         "You’d never say that",
+         "Who has this phone"
+        ],
+        "flag": "spooked"
+       },
+       {
+        "text": "Which lab?",
+        "then": [
+         "County. Third floor. One person on at night"
+        ]
+       }
+      ]
+     },
+     {
+      "say": [
+       "Stay off this phone"
+      ],
+      "end": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "tb",
+   "model": "kestrel",
+   "called": "red flip phone",
+   "owner_id": "troy",
+   "wall": "tb_wall.webp",
+   "tag": [
+    "Troy Becker"
+   ],
+   "contacts": [
+    [
+     "Bob S",
+     "0171"
+    ],
+    [
+     "Erin",
+     "0166"
+    ],
+    [
+     "Mom",
+     "0121"
+    ],
+    [
+     "Mr Colvin",
+     "0170"
+    ]
+   ],
+   "inbox": [
+    [
+     "2027-05-08T08:30",
+     "erin",
+     "Good morning! Did you sleep? Tell me the address of your friend’s place so I can mail you a blanket"
+    ],
+    [
+     "2027-05-07T23:26",
+     "erin",
+     "ok good. Whose roof is that?? It looks haunted"
+    ],
+    [
+     "2027-05-06T19:02",
+     "erin",
+     "You are 29 years old you can tell Mom you lost the apartment"
+    ],
+    [
+     "2027-05-05T12:20",
+     "",
+     "HARROW TOWING: Blue hatchback removed from 14 MILLER ST. $240 plus $35 a day."
+    ],
+    [
+     "2027-04-23T16:15",
+     "bob",
+     "sorry kid. wasnt my call. ill keep an ear out"
+    ]
+   ],
+   "sent": [
+    [
+     "2027-05-07T23:21",
+     "erin",
+     "im inside. dont worry. sending you a pic of my new roof ha"
+    ],
+    [
+     "2027-05-06T19:10",
+     "erin",
+     "please dont tell mom. ill have it fixed by summer"
+    ],
+    [
+     "2027-05-05T12:31",
+     "erin",
+     "they took my car too. its fine i have legs"
+    ],
+    [
+     "2027-04-23T16:40",
+     "bob",
+     "its ok bob. thanks for the boots"
+    ]
+   ],
+   "drafts": [
+    [
+     "2027-05-06T22:15",
+     "",
+     "mom i messed up a little"
+    ]
+   ],
+   "pics": [
+    [
+     "tb_shelter.webp",
+     "2027-05-07T23:20",
+     "MY NEW ROOF",
+     {
+      "cap": "Sent to Erin"
+     }
+    ],
+    [
+     "tb_bench.webp",
+     "2027-05-04T06:10",
+     "MORNING"
+    ],
+    [
+     "tb_quarry.webp",
+     "2027-04-22T12:05",
+     "LAST WEEK OF WORK"
+    ]
+   ],
+   "cal": [
+    [
+     "2027-05-10",
+     "job thing, tire place, 9:00. SHAVE"
+    ]
+   ],
+   "alarms": [
+    [
+     "b1",
+     "6:00 AM",
+     "up. walk to town"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-05-08T10:40",
+     "in",
+     "(no number)",
+     "Harrow Co. Sheriff, 1 min"
+    ]
+   ],
+   "game": [
+    [
+     "ERIN",
+     140
+    ],
+    [
+     "TROY",
+     131
+    ],
+    [
+     "BOB S",
+     22
+    ]
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "qr.report",
+   "look": "form",
+   "name": "Death report",
+   "no": "HF-27-0211",
+   "face": "id_marcus.webp",
+   "title": "TRAFFIC DEATH",
+   "org": "Harrow County Sheriff",
+   "stamp": "OPEN",
+   "lines": [
+    [
+     "Name",
+     "HALE, Marcus Anthony"
+    ],
+    [
+     "Born",
+     "Aug 19, 1990 (36)"
+    ],
+    [
+     "Job",
+     "Cook, Route 9 Diner"
+    ],
+    [
+     "Found",
+     "Sat May 8, 6:20 AM, Quarry Road, by a quarry worker"
+    ],
+    "Rode home from work every night by the same road. Lights on the bike were working. Lights still on when he was found.",
+    "Struck from behind. [[Injuries listed on page 2. Page 2 held back for the family.]]",
+    "Medical examiner puts it between 11:00 PM and midnight. **He did not die right away.** Somebody could have called.",
+    {
+     "hand": "i keep reading that line. I.O."
+    }
+   ]
+  },
+  {
+   "id": "qr.scene",
+   "look": "form",
+   "name": "Scene report",
+   "no": "LAB 27-0874",
+   "title": "SCENE REPORT",
+   "org": "Harrow County Evidence Lab",
+   "photo": "scene_road.webp",
+   "cap": "Marker 1 and 2. Part of this photo is withheld.",
+   "blood": "smear",
+   "lines": [
+    [
+     "Place",
+     "Quarry Road, 400 yards short of the gate"
+    ],
+    [
+     "Date",
+     "Sat May 8, 2027"
+    ],
+    "No skid marks before the bicycle. Skid marks begin **after** it.",
+    "Tire tracks stop on the right shoulder. Boot prints, about size 11, go from the driver’s side back to where he lay. They stand there. [[They kneel once.]] Then they go back to the driver’s side.",
+    "One person. Nobody else got out."
+   ]
+  },
+  {
+   "id": "qr.glass",
+   "look": "print",
+   "name": "Glass and paint",
+   "title": "GLASS AND PAINT",
+   "sub": "Lab 27-0874, items 4 to 9",
+   "clip": 1,
+   "lines": [
+    [
+     "Glass",
+     "Left headlight. All of it. It isn’t on that truck any more"
+    ],
+    [
+     "Paint",
+     "Dark grey, on the bicycle’s back wheel"
+    ],
+    [
+     "Truck",
+     "Full-size pickup, 2018 to 2021"
+    ],
+    "There are four like that in the county. One of them was reported stolen on Saturday morning.",
+    {
+     "hand": "guess whose. T."
+    }
+   ]
+  },
+  {
+   "id": "qr.card",
+   "look": "ledger",
+   "name": "Time card",
+   "title": "ROUTE 9 DINER",
+   "sub": "1180 Route 9, Harrow Falls. Week of May 3",
+   "lines": [
+    {
+     "table": [
+      [
+       "Day",
+       "In",
+       "Out"
+      ],
+      [
+       "Tue",
+       "3:58",
+       "11:04"
+      ],
+      [
+       "Wed",
+       "4:01",
+       "10:58"
+      ],
+      [
+       "Thu",
+       "3:55",
+       "7:45"
+      ],
+      [
+       "Fri",
+       "3:57",
+       "10:52"
+      ]
+     ]
+    },
+    "M. HALE, cook",
+    {
+     "hand": "best cook I ever had. he hummed. Lou"
+    }
+   ]
+  },
+  {
+   "id": "qr.911",
+   "look": "print",
+   "name": "911 call",
+   "title": "911 CALL",
+   "sub": "Sat May 8, 2027, 6:05 AM. Caller: R. Colvin",
+   "lines": [
+    "**911:** What’s your emergency?",
+    "**CALLER:** Somebody stole my truck. In the night. The grey one.",
+    "**911:** Okay. When did you last see it?",
+    "**CALLER:** Last night, about eleven. Is he, is anybody hurt?",
+    "**911:** Why would anybody be hurt, sir?",
+    "**CALLER:** I just mean. If they were driving crazy.",
+    "**911:** Nobody’s reported anything, sir.",
+    {
+     "hand": "Marcus was found at 6:20. fifteen minutes later. I.O."
+    }
+   ]
+  },
+  {
+   "id": "qr.stolen",
+   "look": "form",
+   "name": "Stolen truck report",
+   "no": "HF-27-0210",
+   "face": "id_ray.webp",
+   "title": "STOLEN VEHICLE",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    [
+     "Owner",
+     "COLVIN, Raymond J., 56"
+    ],
+    [
+     "Company",
+     "Colvin Gravel. Family owned since 1968"
+    ],
+    [
+     "Truck",
+     "2019 pickup, dark grey"
+    ],
+    [
+     "Last seen",
+     "Fri May 7, about 11:00 PM, own driveway"
+    ],
+    [
+     "Keys",
+     "\"On the hook. They must have come in\""
+    ],
+    "Owner states an employee he let go in April, Troy BECKER, was angry and knew where the keys were kept.",
+    {
+     "hand": "taken by Dep. N. Colvin. his BROTHER took the report?? I.O."
+    }
+   ]
+  },
+  {
+   "id": "qr.gate",
+   "look": "ledger",
+   "name": "Gate log",
+   "title": "COLVIN GRAVEL",
+   "sub": "Gate log, May 7 and 8. Each person has a code",
+   "lines": [
+    {
+     "table": [
+      [
+       "Time",
+       "Way",
+       "Code"
+      ],
+      [
+       "Fri 5:20 PM",
+       "out",
+       "R. Colvin"
+      ],
+      [
+       "Sat 5:02 AM",
+       "in",
+       "R. Colvin"
+      ],
+      [
+       "Sat 5:31 AM",
+       "out",
+       "R. Colvin"
+      ],
+      [
+       "Sat 6:12 AM",
+       "in",
+       "B. Sorensen"
+      ]
+     ]
+    },
+    "The quarry opens at 6:00. Nobody works Saturdays at five.",
+    {
+     "hand": "in at 5:02 with a truck. out at 5:31 without one? T."
+    }
+   ]
+  },
+  {
+   "id": "qr.search",
+   "look": "form",
+   "name": "Car search report",
+   "no": "HF-27-0214",
+   "title": "VEHICLE SEARCH",
+   "org": "Harrow County Sheriff",
+   "face": "id_troy.webp",
+   "stamp": "ARREST",
+   "lines": [
+    [
+     "Suspect",
+     "BECKER, Troy Alan, 29"
+    ],
+    [
+     "Date",
+     "Sat May 8, 10:15 AM"
+    ],
+    [
+     "Place",
+     "Outside 14 Miller St."
+    ],
+    [
+     "Car",
+     "Blue hatchback, his"
+    ],
+    "Deputy searched the vehicle, which was parked in front of the suspect’s building. **Under the driver’s seat: one truck key with a COLVIN GRAVEL tag.**",
+    "Suspect was not at home. Picked up on foot at 10:50 AM on Route 9. Would not say where he had slept.",
+    [
+     "Signed",
+     "Dep. N. Colvin"
+    ]
+   ]
+  },
+  {
+   "id": "qr.tow",
+   "look": "receipt",
+   "name": "Towing receipt",
+   "title": "HARROW TOWING",
+   "sub": "24 hours. Cash or card",
+   "lines": [
+    [
+     "BLUE HATCHBACK",
+     "14 MILLER ST"
+    ],
+    [
+     "TOWED",
+     "WED 05/05/27 11:50A"
+    ],
+    [
+     "RELEASED",
+     "TUE 05/11/27 2:15P"
+    ],
+    [
+     "6 DAYS @ 35",
+     "210.00"
+    ],
+    [
+     "TOW",
+     "240.00"
+    ],
+    [
+     "TOTAL",
+     "450.00"
+    ],
+    "PAID BY E. BECKER",
+    {
+     "hand": "thank you for waiting, Erin"
+    }
+   ],
+   "torn": "bits",
+   "below": "Found in the trash at the sheriff’s station. Somebody tore it up. T."
+  },
+  {
+   "id": "qr.talk",
+   "look": "lined",
+   "name": "Interview with Troy",
+   "title": "TROY BECKER",
+   "sub": "Sat May 8, 1:10 PM. My notes. Okafor",
+   "lines": [
+    "Says he didn’t do it. Says it very quietly.",
+    "Asked where he was at eleven Friday night. Won’t say. Asked again. \"Inside.\" Inside where? \"Just inside.\"",
+    "Asked if he’s protecting somebody. He laughed. \"No ma’am. It’s just embarrassing.\"",
+    "Boots are size 9.",
+    {
+     "hand": "what’s so embarrassing you’d go to prison for it?"
+    }
+   ]
+  },
+  {
+   "id": "qr.first",
+   "look": "form",
+   "name": "First deputy’s report",
+   "no": "HF-27-0211A",
+   "title": "FIRST ON SCENE",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    [
+     "Deputy",
+     "N. Colvin"
+    ],
+    [
+     "Arrived",
+     "Sat May 8, 6:31 AM"
+    ],
+    [
+     "Written",
+     "Sat May 8, 8:15 AM"
+    ],
+    "I came on duty at 6:00 AM and was the first deputy to arrive. The male was on the right shoulder and was cold to the touch.",
+    "The bicycle was in the ditch on the right side. **His yellow helmet had been thrown over the fence and was in the gravel by the gate.**",
+    "It was my first time on Quarry Road that week.",
+    [
+     "Signed",
+     "Dep. N. Colvin"
+    ]
+   ]
+  },
+  {
+   "id": "qr.helmet",
+   "look": "ledger",
+   "name": "Evidence log",
+   "title": "EVIDENCE LOG",
+   "sub": "Quarry Road. Everything we picked up, and when",
+   "clip": 1,
+   "lines": [
+    {
+     "table": [
+      [
+       "Item",
+       "Found",
+       "By"
+      ],
+      [
+       "Bicycle",
+       "Sat 7:05 AM",
+       "lab"
+      ],
+      [
+       "Glass",
+       "Sat 7:20 AM",
+       "lab"
+      ],
+      [
+       "Left shoe",
+       "Sat 9:40 AM",
+       "lab"
+      ],
+      [
+       "Yellow helmet",
+       "**Sun 2:40 PM**",
+       "volunteers"
+      ]
+     ]
+    },
+    "Helmet was **under** loose gravel by the gate, about 60 yards from the road. Took eleven people most of Sunday to find.",
+    {
+     "hand": "under it. somebody kicked gravel over it. in the dark. I.O."
+    }
+   ]
+  },
+  {
+   "id": "qr.roster",
+   "look": "form",
+   "name": "Duty roster",
+   "title": "DUTY ROSTER",
+   "org": "Harrow County Sheriff, May 7 and 8",
+   "lines": [
+    {
+     "table": [
+      [
+       "Deputy",
+       "Fri night",
+       "Sat day"
+      ],
+      [
+       "Alvarez",
+       "on",
+       "off"
+      ],
+      [
+       "Colvin, N.",
+       "**off**",
+       "on, 6:00"
+      ],
+      [
+       "Doyle",
+       "on",
+       "off"
+      ],
+      [
+       "Tran",
+       "off",
+       "on, 8:00"
+      ]
+     ]
+    },
+    "Closest car to Quarry Road takes the first call after 6:00 AM."
+   ]
+  },
+  {
+   "id": "qr.who",
+   "look": "form",
+   "name": "Who’s who",
+   "no": "1 of 1",
+   "title": "WHO COULD HAVE DRIVEN IT",
+   "org": "People with a reason to be near that truck",
+   "lines": [
+    {
+     "who": "Raymond Colvin, 56",
+     "face": "id_ray.webp",
+     "t": "Owns the truck and the quarry. Played cards at home till about eleven. Size 12 boot. Says he went to bed."
+    },
+    {
+     "who": "Denise Colvin, 53",
+     "face": "id_denise.webp",
+     "t": "His wife. Home all night. Hears everything. Has stopped answering our calls."
+    },
+    {
+     "who": "Neil Colvin, 47",
+     "face": "id_neil.webp",
+     "t": "His brother. A deputy for nineteen years. At the card game, off duty. Size 11 boot. Lives ten minutes away, on the far side of Quarry Road."
+    },
+    {
+     "who": "Troy Becker, 29",
+     "face": "id_troy.webp",
+     "t": "Used to work at the quarry. In a cell since Saturday."
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "HALE, Marcus",
+   "year": "2027",
+   "job": "HIT AND RUN. What happened to him?",
+   "phones": [
+    "mh"
+   ],
+   "phoneNote": "Cracked. Locked: 4 numbers.",
+   "photo": "id_marcus.webp",
+   "story": "Marcus was a cook. On Friday, May 7 he rode his bike home from the diner, like every night. Somebody hit him from behind on Quarry Road, and drove away.",
+   "goal": "Find out when it happened, what hit him, and if the driver stopped.",
+   "papers": [
+    "qr.report",
+    "qr.card",
+    "qr.scene",
+    "qr.glass"
+   ],
+   "recap": "marcus was riding home. somebody hit him, got out, looked at him, and left",
+   "who": "andre’s his brother. dana and lou are from the diner. marcus was about to get promoted. i hate this one",
+   "report": [
+    {
+     "id": "ride",
+     "title": "His last hour",
+     "ask": "He was on his phone the whole way. Listen to everything.",
+     "parts": [
+      {
+       "slot": "q1",
+       "label": "Proof of the exact time",
+       "look": "He was recording something while he rode.",
+       "ok": [
+        "mh.ride"
+       ],
+       "wrong": "That doesn’t give me the minute. What was he doing on his phone when it happened?"
+      },
+      {
+       "do": "last",
+       "tool": "order",
+       "label": "Friday, May 7",
+       "look": "Six cards. First at the top.",
+       "go": "Put it in order",
+       "ok": [
+        "out",
+        "text",
+        "rec",
+        "hit",
+        "boots",
+        "call"
+       ],
+       "wrong": "Not quite.",
+       "items": [
+        {
+         "id": "hit",
+         "s": "the crash",
+         "t": "The humming stops"
+        },
+        {
+         "id": "text",
+         "s": "texts Andre",
+         "t": "He tells his brother which way he’s going"
+        },
+        {
+         "id": "call",
+         "s": "“Ray, pick up”",
+         "t": "Somebody calls a man named Ray"
+        },
+        {
+         "id": "rec",
+         "s": "records a song",
+         "t": "He starts recording a song"
+        },
+        {
+         "id": "boots",
+         "s": "boots",
+         "t": "Boots on gravel. They stop"
+        },
+        {
+         "id": "out",
+         "s": "clocks out",
+         "t": "He clocks out at the diner"
+        }
+       ]
+      }
+     ],
+     "right": "11:17 at night. Somebody got out, and stood there, and called a man named Ray. He didn’t call us."
+    },
+    {
+     "id": "hit",
+     "title": "What hit him?",
+     "parts": [
+      {
+       "slot": "q2",
+       "label": "What hit him",
+       "look": "It left pieces of itself behind.",
+       "ok": [
+        "d.qr.glass"
+       ],
+       "wrong": "I need to know what kind of car. The lab has the pieces."
+      },
+      {
+       "slot": "q3",
+       "label": "Proof the driver got out",
+       "look": "Somebody left boot prints.",
+       "ok": [
+        "d.qr.scene"
+       ],
+       "wrong": "That doesn’t put anybody on the road. Look at the ground."
+      }
+     ],
+     "right": "A grey pickup. The driver got out, he stood there, he knelt down, and then he left him. All right. Let’s find the truck."
+    }
+   ],
+   "learned": "Marcus was hit at 11:17 PM by a grey pickup. The driver got out, knelt next to him, called somebody named Ray, and drove away."
+  },
+  {
+   "id": "f2",
+   "tab": "COLVIN, Raymond",
+   "year": "2027",
+   "job": "STOLEN TRUCK. Or was it?",
+   "phones": [
+    "rc"
+   ],
+   "phoneNote": "Still online. Locked: 4 numbers.",
+   "photo": "id_ray.webp",
+   "story": "Ray Colvin owns a gravel quarry and a grey pickup. On Saturday at 6:05 AM he called 911 to say it was stolen in the night. Nobody has seen it since.",
+   "goal": "Prove the truck was never stolen, and find it.",
+   "papers": [
+    "qr.911",
+    "qr.stolen",
+    "qr.gate"
+   ],
+   "say": [
+    "Ray Colvin says somebody took his truck. He was very quick to say who. Go through his phone.",
+    [
+     "T.",
+     "a gravel guy. i bet there’s gravel on his gravel"
+    ]
+   ],
+   "recap": "ray says his truck was stolen. it wasn’t. his wife heard it come home",
+   "who": "ray owns the quarry. denise is his wife. neil’s his brother and he’s a deputy. bob runs the day crew",
+   "report": [
+    {
+     "id": "lie",
+     "title": "Was it stolen?",
+     "parts": [
+      {
+       "slot": "q4",
+       "label": "Something he said too early",
+       "look": "Read the 911 call. Check the time.",
+       "ok": [
+        "d.qr.911"
+       ],
+       "wrong": "That’s not it. What did he ask before anybody had found Marcus?"
+      },
+      {
+       "slot": "q5",
+       "label": "Proof the truck came home that night",
+       "look": "Somebody in the house heard it.",
+       "ok": [
+        "rc.denise.5",
+        "rc.denise.11"
+       ],
+       "wrong": "That doesn’t put the truck at his house. Who was awake at midnight?"
+      }
+     ],
+     "right": "He asked if anybody was hurt, fifteen minutes before anybody found Marcus. And his wife heard the truck come home."
+    },
+    {
+     "id": "truck",
+     "title": "Where is it now?",
+     "parts": [
+      {
+       "pick": "spot",
+       "label": "Where is the truck now?",
+       "options": [
+        [
+         "creek",
+         "In Miller Creek"
+        ],
+        [
+         "shop",
+         "The quarry’s machine shop"
+        ],
+        [
+         "tow",
+         "The county tow yard"
+        ],
+        [
+         "drive",
+         "Ray’s own driveway"
+        ]
+       ],
+       "ok": "shop",
+       "wrong": {
+        "creek": "We dragged the creek. It’s three feet deep.",
+        "tow": "Everything in the tow yard is on a list. It isn’t there.",
+        "drive": "We’ve been to the house. No truck."
+       }
+      },
+      {
+       "slot": "q6",
+       "label": "Proof it’s there",
+       "look": "He went somewhere at five in the morning.",
+       "ok": [
+        "p.shop_night.webp",
+        "d.qr.gate",
+        "rc.bob.3",
+        "rc.bob.4"
+       ],
+       "wrong": "That doesn’t tell me where it is. Where did he go before the sun came up?"
+      }
+     ],
+     "right": "It’s in the machine shop, under a tarp, with no left headlight. Nobody stole it. But I don’t think Ray was driving."
+    }
+   ],
+   "learned": "The truck came home at 12:12 AM with one headlight. Before dawn Ray hid it in the machine shop, and then he called 911 and said it was stolen."
+  },
+  {
+   "id": "f3",
+   "tab": "BECKER, Troy",
+   "year": "2027",
+   "job": "WRONG MAN? Clear him, or charge him.",
+   "phones": [
+    "tb"
+   ],
+   "phoneNote": "Prepaid flip phone. Buttons only. Not locked.",
+   "photo": "id_troy.webp",
+   "story": "Troy got laid off from the quarry in April. On Saturday a deputy found the truck’s key in Troy’s car, so he’s been in a cell for four days. He won’t say where he was on Friday night.",
+   "goal": "Find out where Troy was, and what’s wrong with the evidence against him.",
+   "papers": [
+    "qr.search",
+    "qr.tow",
+    "qr.talk"
+   ],
+   "say": [
+    "This is the one that’s in jail. I don’t like it. The key was in his car, but he won’t tell me where he was, and he won’t tell me why.",
+    [
+     "T.",
+     "flip phone. arrows and the middle button, same as the other one"
+    ]
+   ],
+   "recap": "troy’s in jail because a key turned up in his car. but where was his car?",
+   "who": "troy lost his job and then his apartment. erin’s his sister. he doesn’t want his mom to know",
+   "report": [
+    {
+     "id": "troy",
+     "title": "Where was he?",
+     "parts": [
+      {
+       "slot": "q7",
+       "label": "Proof he was somewhere else at 11:17",
+       "look": "He sent his sister a picture.",
+       "ok": [
+        "p.tb_shelter.webp",
+        "tb.out.0"
+       ],
+       "wrong": "That doesn’t cover 11:17 on Friday night. What did he send, and who to?"
+      }
+     ],
+     "right": "He was sleeping in the shelter at Miller Creek. That’s what was so embarrassing. He’d rather sit in a cell than have his mother find out."
+    },
+    {
+     "id": "key",
+     "title": "Then how did the key get there?",
+     "ask": "Two papers about his car can’t both be true. One of them is in pieces.",
+     "parts": [
+      {
+       "do": "bits",
+       "tool": "torn",
+       "paper": "qr.tow",
+       "rows": 4,
+       "cols": 2,
+       "seed": 8,
+       "label": "The torn receipt",
+       "look": "Put it back together.",
+       "go": "Put it back together",
+       "done": "Taped back together"
+      },
+      {
+       "slot": "q8",
+       "label": "Two papers that can’t both be true",
+       "look": "Both of them are about his car.",
+       "ok": [
+        "d.qr.search",
+        "d.qr.tow"
+       ],
+       "wrong": "No. Where was his car on Saturday morning? Two papers say two different things."
+      },
+      {
+       "slot": "q9",
+       "label": "The other one",
+       "look": "The other paper about his car.",
+       "ok": [
+        "d.qr.search",
+        "d.qr.tow"
+       ],
+       "wrong": "I need the second paper about his car."
+      }
+     ],
+     "right": "His car had been in the tow yard since Wednesday, so nobody found a key in it on Saturday. Look who signed that search. And look where that receipt was found."
+    }
+   ],
+   "learned": "Troy was nine miles away, sleeping in a park shelter. His car was in the tow yard. The deputy who said he found the key there was lying."
+  },
+  {
+   "id": "f4",
+   "tab": "QUARRY ROAD",
+   "year": "May 7",
+   "job": "WHO DID IT? Who was driving?",
+   "phones": [],
+   "photo": "tracks.webp",
+   "story": "The truck was never stolen, and Troy was never near it. Somebody left Ray’s card game at eleven o’clock and drove home by Quarry Road.",
+   "goal": "Name the driver, and prove it.",
+   "papers": [
+    "qr.who",
+    "qr.first",
+    "qr.helmet",
+    "qr.roster"
+   ],
+   "say": [
+    "Now we need the driver. Four names, and one of them carries a badge, so I need this to be perfect.",
+    "Everything from the other folders still counts."
+   ],
+   "recap": "somebody at that card game drove home in ray’s truck. he knows something he shouldn’t",
+   "who": "ray, denise, neil, troy. there’s a who’s who in the folder. look at the shoe sizes",
+   "report": [
+    {
+     "id": "driver",
+     "parts": [
+      {
+       "pick": "who",
+       "label": "Who was driving?",
+       "options": [
+        "ray",
+        "denise",
+        "neil",
+        "troy"
+       ],
+       "ok": "neil",
+       "cost": 1,
+       "wrong": {
+        "ray": "On the recording the driver is calling Ray. You don’t call yourself.",
+        "denise": "She was home texting her husband when the truck came up the drive.",
+        "troy": "We just cleared him. He was nine miles away with no car."
+       }
+      },
+      {
+       "slot": "e1",
+       "label": "Something he couldn’t have known yet",
+       "look": "Read his report. Then check when that thing was found.",
+       "ok": [
+        "d.qr.first"
+       ],
+       "wrong": "That isn’t it. What’s in his report that nobody had found yet?"
+      },
+      {
+       "slot": "e2",
+       "label": "When it was really found",
+       "look": "There’s a log of everything we picked up.",
+       "ok": [
+        "d.qr.helmet"
+       ],
+       "wrong": "I need the date we found it."
+      },
+      {
+       "slot": "e3",
+       "label": "Proof it wasn’t Ray",
+       "look": "Who does the driver call? Where was Ray’s phone?",
+       "ok": [
+        "mh.ride",
+        "rc.call.2",
+        "rc.wifi.0",
+        "rc.denise.2",
+        "rc.denise.4",
+        "rc.live.del",
+        "rc.live.what"
+       ],
+       "wrong": "Ray’s lawyer will say Ray was driving. Give me something that proves he wasn’t in the truck."
+      }
+     ],
+     "right": "He wrote about the yellow helmet on Saturday morning. We didn’t find it till Sunday afternoon. The only person who knew where it was is the one who kicked gravel over it."
+    }
+   ],
+   "learned": "Neil Colvin was drunk, and driving his brother’s truck. In the morning he put his uniform on, went back, and wrote the report himself."
+  }
+ ],
+ "events": [
+  {
+   "after": "open:mh",
+   "wait": 70,
+   "say": [
+    [
+     "T.",
+     "if you find a recording on there, sit down first"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 120,
+   "say": [
+    [
+     "T.",
+     "hey the front desk says there’s a deputy here for the quarry road box. says okafor sent him"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 128,
+   "say": [
+    "I didn’t send anybody. What’s on his name tag?",
+    [
+     "T.",
+     "colvin"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 142,
+   "sound": "steps",
+   "say": [
+    "Lock your door. Finish the form. I have state police ten minutes away and I need a name on paper."
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 200,
+   "sound": "knock"
+  },
+  {
+   "after": "folder:f4",
+   "wait": 206,
+   "say": [
+    "Don’t answer that."
+   ]
+  }
+ ],
+ "outro": [
+  "That was the state police on your stairs. He was standing outside your door in uniform. He said there’d been a mix-up about a box.",
+  "He asked them to be quick, because his brother would worry."
+ ],
+ "ending": [
+  "Neil Colvin, 47, was arrested in the hallway of the county building. He had written reports for that hallway for nineteen years.",
+  [
+   "scene_road.webp",
+   "Raymond Colvin gave a statement at four in the morning. He said he knew it was wrong the whole time. He said it was his little brother."
+  ],
+  "Troy Becker was let out at eight. His sister was asleep in her car outside. The county paid for the tow, and Lou Petrakis gave him a job washing dishes, and a hat.",
+  {
+   "if": "spooked",
+   "then": "The texts from Neil’s phone stopped that night when he worked out who was answering. It didn’t matter. He’d already typed enough.",
+   "else": "The last text on Raymond’s phone says: stay off this phone. It’s in evidence. So is the phone."
+  },
+  "Andre Hale asked if he could have the recording. We told him where it stops being a song. He said he only wanted the first fourteen seconds. He’s learning the rest."
+ ],
+ "help": {
+  "lock.mh": [
+   "there’s a number on the front of that phone",
+   "he stole it off the front of the diner and hung it over his bed",
+   "1180"
+  ],
+  "q1": [
+   "he told andre he was recording a song. find the recording",
+   "open Recorder on the blue phone. there’s only one in there",
+   "the one from friday, 11:17. listen to it, then tap it and tap bag it. sorry in advance"
+  ],
+  "q2": [
+   "what kind of car was it? the lab got glass and paint off the road",
+   "there’s a paper called glass and paint",
+   "bag the glass and paint paper"
+  ],
+  "q3": [
+   "did he stop? look at the ground",
+   "the scene report talks about boots",
+   "bag the scene report"
+  ],
+  "lock.rc": [
+   "what’s the one thing ray’s proud of?",
+   "59 years. count back. or look at the stolen truck report, under Company",
+   "1968"
+  ],
+  "q4": [
+   "read his 911 call. he asks a really weird question",
+   "he asks if anybody’s hurt. nobody had found marcus yet",
+   "bag the 911 call"
+  ],
+  "q5": [
+   "his wife was awake. look at their texts, around midnight",
+   "Messages, Denise. she heard something in the driveway",
+   "the one about only one headlight, 12:12 AM"
+  ],
+  "spot": [
+   "where would you hide a truck if you owned a quarry?",
+   "bob can’t get into one of the buildings",
+   "the machine shop"
+  ],
+  "q6": [
+   "he was somewhere at five in the morning. there’s a gate log, and he deleted a photo",
+   "Photos, scroll down, Recently Deleted",
+   "bag the gate log, or that deleted photo"
+  ],
+  "q7": [
+   "what was troy doing at 11:17? he was texting his sister",
+   "Pictures, on the flip phone. look at the times",
+   "the picture called MY NEW ROOF. open it and press the button under Bag"
+  ],
+  "q8": [
+   "they say they found the key in his car. so where was his car?",
+   "one paper says it was parked on miller street on saturday. the other one was in pieces",
+   "bag the car search report and the towing receipt"
+  ],
+  "q9": [
+   "now the other one. you need both",
+   "car search, and towing receipt",
+   "bag whichever one you haven’t used"
+  ],
+  "who": [
+   "on the recording he calls ray for help. so it isn’t ray. who left the card game?",
+   "he lives on the far side of quarry road, and his boots are size 11",
+   "neil. the deputy"
+  ],
+  "e1": [
+   "neil wrote the first report. there’s something in it he couldn’t know",
+   "what color was the helmet? and when did he write that?",
+   "bag the first deputy’s report"
+  ],
+  "e2": [
+   "when did we actually find the helmet?",
+   "the evidence log has a day for everything",
+   "bag the evidence log"
+  ],
+  "e3": [
+   "ray’s lawyer will say it was ray. show it wasn’t",
+   "the recording works. or his calls. somebody rang him at 11:18",
+   "bag marcus’s recording"
+  ],
+  "last": [
+   "the recording does most of it. the time card does the rest",
+   "he clocks out, he texts, he records. then listen",
+   "clocks out, texts andre, starts the song, the crash, boots, ray"
+  ],
+  "bits": [
+   "it’s a receipt. the name goes at the top",
+   "HARROW TOWING goes across the first two",
+   "corners first, then the middle"
+  ]
+ },
+ "who": "marcus is the one who died. everybody else is in the folder"
+}

@@ -16,16 +16,18 @@ function line(l, look) {
   if (Array.isArray(l)) return h('div.kv', null, h('span', null, l[0]), h('b', null, ink(l[1])));
   if (l.hand) return h('p.hand', null, l.hand);
   if (l.who) return h('div.whois' + (l.face ? '.pic' : ''), null, l.face && h('img', { src: thumb(l.face), alt: '', draggable: 'false' }), h('b', null, l.who), h('p', null, l.t));
-  if (l.table) return h('table', null, h('tbody', null, l.table.map((r, i) => h('tr', null, r.map((c) => h(i ? 'td' : 'th', null, c))))));
+  if (l.table) return h('table', null, h('tbody', null, l.table.map((r, i) => h('tr', null, r.map((c) => h(i ? 'td' : 'th', null, ink(String(c))))))));
   if (l.bars) { const top = Math.max(...l.bars.map((b) => b[1])); return h('div.bars', null, l.bars.map(([n, v]) => h('div', null, h('span', null, n), h('i', { style: `width:${(v / top) * 62}%` }), h('b', null, `${v} kWh`)))); }
+  if (l.cal) { const [y, m] = l.cal.split('-').map(Number), first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), x = Object.fromEntries(l.x || []); const cells = [...Array(first).fill(0), ...Array.from({ length: n }, (_, i) => i + 1)]; while (cells.length % 7) cells.push(0);
+    return h('div.calg', null, ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => h('b', null, d)), cells.map((d) => h('span', null, d || '', x[d] && h('i', null, x[d]), l.ring?.includes(d) && h('u', { html: '<svg viewBox="0 0 60 50" fill="none" stroke="#b3202a" stroke-width="2.600" stroke-linecap="round"><path d="M30 5C12 4 4 15 5 27S20 46 35 44S57 33 54 20S36 3 22 8"/><path d="M33 3C15 2 3 13 4 28S19 48 36 46S59 31 55 17S38 4 26 6" stroke-width="1.900"/><path d="M27 7C11 9 6 18 8 30S24 45 39 42S56 28 51 16S40 6 31 5" stroke-width="1.500"/></svg>' })))); }
   return null;
 }
-export function paper(id, small) {
+export function paper(id, small, bare) {
   const p = PAPERS[id], src = small ? thumb : photo;
   if (p.look === 'photo') return h('article.pp.photo', null, h('img', { src: src(p.img), alt: p.name, draggable: 'false' }), p.cap && h('p.hand', null, p.cap));
   return h('article.pp.' + p.look, null,
     p.clip && h('span.clip'), h('header', null, p.org && h('small', null, p.org), h('h2', null, p.title), p.sub && h('p', null, p.sub), p.no && h('em', null, p.no)),
     p.face && h('span.mug', null, h('img', { src: src(p.face), alt: 'Photo of the missing person', draggable: 'false' })),
     p.photo && h('figure', null, h('img', { src: src(p.photo), alt: 'Scene photo', draggable: 'false' }), p.cap && h('figcaption', null, p.cap)),
-    p.lines.map((l) => line(l, p.look)), p.stamp && h('span.rub.' + p.stamp.toLowerCase(), null, p.stamp), p.blood && h('span.bl.' + p.blood));
+    p.lines.map((l) => line(l, p.look)), p.below && !bare && h('p.below', null, p.below), p.stamp && h('span.rub.' + p.stamp.toLowerCase(), null, p.stamp), p.blood && h('span.bl.' + p.blood));
 }

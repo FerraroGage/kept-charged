@@ -1,4 +1,5 @@
 // File 3: Claire Halloway, nine days ago.
+import { MAP } from './map.js';
 export const phone = {
   code: '1116',
   lock: [
@@ -26,7 +27,7 @@ export const phone = {
       ['2026-11-09T07:15', 'kate', 'claire your parents are dead'],
       ['2026-11-09T07:15', 'kate', 'who is this'],
       ['2026-11-09T07:16', 'kate', 'WHO IS THIS', { read: '7:16 AM' }],
-      ['2026-11-13T19:20', 'kate', 'got into your ipad. who uses their birthday as a passcode. you absolute ghoul. come home'],
+      ['2026-11-13T19:20', 'kate', 'i fed your sourdough. it hates me. come home'],
       ['2026-11-16T08:00', 'kate', 'happy birthday claire. 25. i got the cake anyway'],
       ['2026-11-16T22:04', 'kate', 'if a cop is reading this CALL ME'],
     ] },
@@ -57,7 +58,11 @@ export const phone = {
     ['wr_clip', '2026-11-03T14:02', 'Harrow Library'], ['wr_shop', '2026-10-31T13:15', 'Memorial Hall'], ['wr_hall', '2026-10-31T13:02', 'Memorial Hall'],
     ['wr_pillars', '2026-10-24T11:10', 'Founders Colonnade'], ['wr_night', '2026-10-17T23:36', 'Harrow Falls'],
   ],
-  deleted: [['wr_sconce', '2026-11-09T08:13', 'No location'], ['wr_floor', '2026-11-09T08:12', 'No location']],
+  wiped: 'Nothing here. 2 items were removed for good on Nov 9 at 8:41 AM.',
+  shots: [['ws_comment', '2026-10-26T01:12', 'Glance', { author: 'pryce', tic: 1 }], ['ws_fund', '2026-11-06T18:20', 'Browser']],
+  attic: { name: 'Attic', user: 'dead.air.pod', code: ['gerald2021'], hint: 'best roommate i ever had + the year he moved in', note: 'Attic can\u2019t reset the password on a backup. Your hint is the one you wrote.', log: 'Last backup from this phone: Nov 9, 8:13 AM, on Wi-Fi ALDER. 2 photos.',
+    photos: [['wr_sconce', '2026-11-09T08:13', 'No location'], ['wr_floor', '2026-11-09T08:12', 'No location']],
+    files: [['wa1', '2026-11-08T17:58', 'ep 4 cold open (final final)', 'ep 4 cold open (final final)\n\nhi. it\u2019s claire. this is dead air.\n\ntwo people went missing from the same building, six years apart, on the same weekend. both of them sent a text to say they were fine.\n\ni read those two texts next to each other last night, out loud, to an empty kitchen.\n\nthey\u2019re the same person.'], ['wa2', '2026-10-26T01:20', 'things to ask', 'things to ask\n\nsomebody left a comment on ep 2 and took it down four minutes later. i have the screenshot\n\ni keep reading it. something in it is wrong and i can\u2019t see what']] },
   notes: [
     ['wn1', '2026-11-08T17:50', 'ep 4: the night jo left', 'ep 4: the night jo left\n\njo wrote mama. every time. so who wrote mom?\n\n$1,000 missing from the fri drop. third time. she tells martin sat afternoon. gone sat night.\n\nwho knew she was counting?\n\nask ruth: who had the bag that night\nask deb bell: "deborah"\n\nthe text people sound the same. same person?? different phones, six years apart. same TYPING'],
     ['wn2', '2026-11-05T17:20', 'miller creek', 'miller creek\n\nwalked the search route. 2 hrs. there is nothing out here. there was never anything out here. who picked this trail'],
@@ -73,10 +78,30 @@ export const phone = {
   ],
   history: [
     ['2026-11-08T18:31', 'how much is a restoration fund allowed to lose', 'Search'], ['2026-11-08T18:29', 'who audits a nonprofit in washington', 'Search'],
-    ['2026-11-06T18:02', 'what does an organ blower room look like', 'Search'], ['2026-11-04T21:15', 'can you tell who wrote a text message', 'Search'],
-    ['2026-11-03T14:20', 'Harrow Falls Ledger, archive: November 2008', 'harrowlibrary.example'], ['2026-10-28T22:40', 'why is seat 14C always down', 'Search'],
+    ['2026-11-06T18:19', 'Charity register: Harrow Memorial Hall', 'charities.example', 'fund'], ['2026-11-06T18:02', 'what does an organ blower room look like', 'Search'],
+    ['2026-11-04T21:17', 'Can you tell who wrote it?', 'plainanswers.example', 'who'], ['2026-11-04T21:15', 'can you tell who wrote a text message', 'Search'],
+    ['2026-11-03T14:20', 'Harrow Falls Ledger, November 2008', 'harrowlibrary.example', 'ledger'], ['2026-11-01T22:06', 'attic: forgot password', 'help.attic.example', 'attic'], ['2026-10-29T19:12', 'Our people', 'harrowmemorialhall.example', 'staff'], ['2026-10-28T22:40', 'why is seat 14C always down', 'Search'],
   ],
   cal: [['2026-11-08', 'hall, after close. bring the good mic'], ['2026-11-12', 'dentist (moved AGAIN)'], ['2026-11-15', 'ep 4 out'], ['2026-11-16', 'me!! 25!! gross'], ['2026-11-26', 'thanksgiving, kate\u2019s mom']],
+  /* Glance: the people. A profile opens when you tap a name */
+  people: {
+    'kate.okada': { who: 'kate', name: 'Kate Okada', bio: 'pastry. bad knees. lives with @claire.halloway against her will', fans: 212 },
+    'claire.halloway': { who: 'claire', name: 'claire', bio: 'private-ish. the podcast is @dead.air.pod', fans: 88 },
+    'dead.air.pod': { who: 'claire', name: 'Dead Air', bio: 'a podcast about one building. made by @claire.halloway in a closet', fans: 11 },
+    'alan.pryce.organ': { who: 'pryce', name: 'Alan Pryce', bio: 'Organist, Harrow Memorial Hall. Recitals on Sundays. My mother\u2019s son.', fans: 41 },
+    'frank.voss': { who: 'frank', name: 'Frank Voss', bio: 'ghost tours sat 8.30. bring a coat', fans: 160 },
+    'ruth.amberley': { who: 'ruth', name: 'Ruth Amberley', bio: 'House manager. Lost and found is open 9 to 9:30.', fans: 9, posts: 0 },
+    'harrow.memorial.hall': { who: 'martin', name: 'Harrow Memorial Hall', bio: 'Est. 1911!! Shows!! Weddings!!', fans: 1204, posts: 318 },
+  },
+  /* posts you only see on somebody\u2019s own page */
+  more: [
+    { id: 'gm1', who: 'claire', at: 'claire.halloway', img: 'wr_trail', t: '2025-08-17T18:40', text: 'rip gerald. four years is a lot for a county fair goldfish. best roommate i ever had. we did a small service at the creek', likes: 41, says: [['wh.gm.0', 'kate', 'kate.okada', 'i live here too', '2025-08-17T18:52'], ['wh.gm.1', 'claire', 'claire.halloway', 'and yet', '2025-08-17T18:53']] },
+    { id: 'gm2', who: 'claire', at: 'claire.halloway', img: 'wr_pillars', t: '2026-10-24T11:20', text: 'found the only good bench in harrow falls', likes: 17, says: [] },
+    { id: 'gm3', who: 'claire', at: 'claire.halloway', img: 'wr_night', t: '2026-10-17T23:50', text: 'can\u2019t sleep, went for a drive, there is nothing here', likes: 9, says: [['wh.gm.2', 'kate', 'kate.okada', 'you took MY car', '2026-10-18T08:02']] },
+    { id: 'gm4', who: 'pryce', at: 'alan.pryce.organ', img: 'cb_piano_room', t: '2026-04-05T10:30', text: 'Mother\u2019s front room on a Sunday. I keep it just as she left it. One can not sell the light.', likes: 6, says: [['wh.gm.3', 'ruth', 'ruth.amberley', 'You should let it go, Alan.', '2026-04-05T12:00']] },
+    { id: 'gm5', who: 'frank', at: 'frank.voss', img: 'wr_shop', t: '2026-10-31T21:10', text: 'tour was sold out. 11 people. 1 fainted. 5 stars', likes: 33, says: [] },
+    { id: 'gm6', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-05-02T20:15', text: 'she made me hike for this', likes: 64, says: [['wh.gm.4', 'claire', 'claire.halloway', 'it was a hill', '2026-05-02T20:20']] },
+  ],
   /* Glance: the photo app. [who, handle, picture, date, words, likes, comments] */
   feed: [
     { id: 'gl0', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-11-10T09:12', text: 'HAVE YOU SEEN CLAIRE. last seen sunday night at memorial hall, 9:30. red hair, jean jacket. she did NOT go to her parents. please share', likes: 412, says: [
@@ -92,6 +117,13 @@ export const phone = {
     { id: 'vt1', title: 'Dead Air ep 1: hello is this on', img: 'wr_hall', len: 16, views: '9 views', t: '2026-10-18', lines: [[0, 'hi. i\u2019m claire. this is dead air.'], [4, 'it\u2019s about one building where people keep leaving without saying goodbye.'], [11, 'kate, stop laughing. kate.']] },
   ],
   game: [['kate_o', 58], ['claireh', 41], ['ep4soon', 40]],
+  pages: {
+    ledger: { t: '2026-11-03T14:20', look: 'news', site: 'harrowlibrary.example/ledger/2008-11-20', brand: 'Harrow Falls Ledger, archive', title: 'Search ends after missing clerk texts home', sub: 'Thursday, November 20, 2008', body: [['p', 'Volunteers walked the Miller Creek trail for nine days before a message arrived on Tuesday evening from the phone of Joanna Pruitt, 22.'], ['p', 'Alan Pryce, who chose the search area, called the news an answered prayer.'], ['p', 'Asked whether the hall itself had been searched, Sheriff Lyle Oakes said every room had been, apart from one used for machinery.'], ['p', 'The Founders Gala raised a record sum for the restoration fund. The treasurer declined to give a figure.'], ['a', 'Also in this issue: who runs Memorial Hall?', 'staff']] },
+    staff: { t: '2026-10-29T19:12', look: 'hall', site: 'harrowmemorialhall.example/people', brand: 'Harrow Memorial Hall', title: 'Our people', body: [['who', 'id_martin', ['Martin Sayle, Managing Director', 'Twenty galas and counting! Martin signs the checks and leads the conga.']], ['who', 'id_pryce', ['Alan Pryce, Organist and Treasurer', 'At the organ since 1989. Alan looks after the restoration fund and the blower room, and asks that nobody else does.']], ['who', 'id_ruth', ['Ruth Amberley, House Manager', 'Ruth runs the front of house and the lost and found. She has never been late.']], ['who', 'id_frank', ['Frank Voss, Caretaker', 'If it is broken, Frank knows. If it is haunted, Frank knows that too.']]] },
+    fund: { t: '2026-11-06T18:19', look: 'gov', site: 'charities.example/r/0088214', brand: 'State charity register', title: 'Harrow Memorial Hall Restoration Fund', sub: 'Filings, 2006 to 2026', body: [['t', [['Year', 'Reported'], ['2008', '$61,200'], ['2014', '$58,900'], ['2020', 'closed'], ['2025', '$47,300']]], ['p', 'Two signatures are required on every filing: the director and the treasurer.'], ['p', 'Director: M. Sayle. Treasurer: A. Pryce, every year since 1994.'], ['p', 'No audit has been requested.']] },
+    who: { t: '2026-11-04T21:17', look: 'plain', site: 'plainanswers.example/can-you-tell-who-wrote-it', brand: 'Plain Answers', title: 'Can you tell who wrote it?', body: [['p', 'Often, yes. People can change their name and their tone. They forget the small habits.'], ['h', 'Look at the boring parts'], ['p', 'How do they write the time? Do they double a letter that should be single? Do they split a word in two?'], ['p', 'One habit means nothing. Half the town may share it. Two habits together, every time, is a person.'], ['q', 'Nobody disguises what they do not know they do.']] },
+    attic: { t: '2026-11-01T22:06', look: 'plain', site: 'help.attic.example/password', brand: 'Attic help', title: 'I forgot my password', body: [['p', 'We can\u2019t see it and we can\u2019t reset it. That\u2019s the point of a backup.'], ['p', 'When you signed up you wrote yourself a hint. It shows under the box if you get the password wrong.'], ['p', 'Deleted a photo from your phone? Attic keeps its copy for 60 days.']] },
+  },
   places: [['Memorial Hall', '2.1 miles'], ['Miller Creek trailhead', '3.4 miles'], ['Founders Colonnade', '1.2 miles'], ['Harrow Falls Library', '1.8 miles']],
   wifi: [['ALDER', 'Joined Nov 9, 7:02 AM'], ['MemorialHall_Staff', 'Joined Nov 8, 6:41 PM'], ['kate + claire', 'Home'], ['HarrowLibrary', 'Joined Nov 3']],
 };
@@ -100,30 +132,40 @@ export const papers = [
   { id: 'wh.report', look: 'form', name: 'Missing person report', no: 'HF-26-0418', face: 'id_claire', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'OPEN', lines: [
     ['Name', 'HALLOWAY, Claire Elise'], ['Born', 'Nov 16, 2001 (24)'], ['Job', 'Makes a podcast about the hall'], ['Reported by', 'Katherine Okada (roommate)'], ['Last seen', 'Sun Nov 8, 2026, 9:35 PM, going into the hall'],
     'Roommate received a text at 7:14 AM Nov 9 saying subject had gone to stay with her parents.',
-    'Both parents died in 2019.',
+    'Both parents died in 2019. There is no 9:20 train.',
     'Bicycle still chained outside the stage door. Inhaler still in the basket.',
     { hand: 'this one is not closed. not this time. Okafor' } ] },
-  { id: 'wh.train', look: 'print', name: 'Train times', title: 'EMPIRE LINE', sub: 'Harrow Falls. November 2026', clip: 1, lines: [
-    { table: [['Leaves', 'For'], ['1:25 AM', 'Seattle'], ['1:52 AM', 'Chicago']] }, 'Two trains a day. Both at night.', { hand: '9.20 my foot. T.' } ] },
+  { id: 'wh.towers', look: 'fax', name: 'Phone company reply', title: 'FAX', sub: 'From: Northline Wireless, legal desk', lines: [
+    ['Re', 'Phone of C. HALLOWAY'], ['When', 'Mon Nov 9, 2026, 7:14 AM'],
+    'The text was sent on Wi-Fi, but the phone still checked in with three towers. Distance from each:',
+    { table: [['Tower', 'Distance'], ['A. Memorial Hall roof', '2.80 miles'], ['B. River Road', '1.85 miles'], ['C. Route 9', '2.70 miles']] },
+    'We can not give a direction, only how far.' ] },
   { id: 'wh.scene', look: 'form', name: 'Workshop scene report', no: 'LAB 26-3388', title: 'SCENE REPORT', org: 'Harrow County Evidence Lab', stamp: 'OPEN', photo: 'sc_drops', cap: 'Markers 5 and 6. Walking toward the back door.', lines: [
     ['Place', 'Scene shop, Harrow Memorial Hall'], ['Date', 'Mon Nov 16, 2026'],
     'Four drops on the floor, each about the size of a dime, a step apart. They lead from the blower room to the loading door. Round, so she was **upright and walking**.',
     'Type O positive. W. Halloway is O positive.',
     'A dish towel was found in the bin by the door, folded, [[with hair on it]]. Somebody had tried to stop the bleeding.',
-    'Loading door camera, 10:12 PM: a man in a hat helps a second person into a car. The second person is [[leaning on him and not speaking]].' ] },
+    'The shop has one camera. The recording from 10:12 PM is badly damaged. **Most frames show nothing.** We have not had time to go through it.' ] },
   { id: 'wh.rota', look: 'photo', name: 'Who carried the bag, 2008', img: 'wr_rota', cap: 'Copy of the night drop list Ruth Amberley gave to Claire.' },
 ];
 
 export const file = {
-  id: 'f3', job: 'MISSING PERSON. Is she alive?', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers. Read the texts on the front.', photo: 'id_claire',
-  story: 'Claire was making a podcast about Jo and Curtis. Nine days ago she heard the organ playing in an empty hall and went in to say hi. There was a little blood on the floor. Not enough to give up on her.',
-  goal: 'Prove Claire didn\u2019t leave, and that she was alive the next morning.',
-  papers: ['wh.report', 'wh.scene', 'wh.train', 'wh.rota'],
-  parts: [
-    { slot: 'wh1', label: 'The text Claire didn\u2019t write', look: 'On her phone: Messages, Kate.', ok: ['wh.kate.14'], wrong: 'That\u2019s really Claire. She types all in lower case and says lol.' },
-    { slot: 'wh2', label: 'Something that proves it\u2019s fake', look: 'Who does it say she\u2019s staying with?', ok: ['wh.kate.15', 'd.wh.report', 'd.wh.train'], wrong: 'That doesn\u2019t catch the lie. Who did it say she went to stay with?' },
-    { slot: 'wh3', label: 'A photo taken after she vanished', look: 'Somebody deleted it. Check the dates.', ok: ['p.wr_sconce', 'p.wr_floor'], wrong: 'Check the date on it. She went missing the night of November 8.' },
+  id: 'f3', job: 'MISSING PERSON. Is she alive?', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers.', photo: 'id_claire',
+  story: 'Claire was making a podcast about Jo and Curtis. Nine days ago she heard the organ playing in an empty hall and went in to say hi. In the morning her roommate got a text: Claire had gone to stay with her parents. Her parents are dead.',
+  goal: 'Find out if she was alive the next morning, and where that phone was.',
+  papers: ['wh.report', 'wh.scene', 'wh.towers', 'wh.rota'],
+  sections: [
+    { id: 'f3a', title: 'What did he delete?', ask: 'Two photos were wiped off this phone the morning after she vanished. Phones back things up.', parts: [
+      { do: 'wha', tool: 'state', open: 'wh.attic', label: 'Get into her backup', look: 'There\u2019s an account on her phone that keeps copies.', done: 'You\u2019re in' },
+      { slot: 'wh3', label: 'A photo taken after she vanished', look: 'Check the dates.', ok: ['p.wr_sconce', 'p.wr_floor'], wrong: 'Check the date on it. She went missing the night of November 8.' } ],
+      right: 'Eight thirteen in the morning. She was awake, she had her phone, and she was in a room I don\u2019t recognize.' },
+    { id: 'f3b', title: 'Where was the phone?', parts: [
+      { do: 'whr', tool: 'rings', map: MAP, label: 'Where the 7:14 text came from', look: 'Three towers heard it. The phone company sent the distances.', go: 'Open the map', at: [418, 196], r: 30, note: 'Set how far each tower was. Then drop a pin where they agree.', towers: [{ k: 'A', at: [250, 420] }, { k: 'B', at: [520, 350] }, { k: 'C', at: [160, 110] }], wrong: 'I sent a car there. Nothing. All three distances have to meet at the same place.' } ],
+      right: 'Three little dead-end streets up behind St Anne\u2019s. Nothing there but houses. That\u2019s not the hall and it\u2019s not the creek.' },
+    { id: 'f3c', title: 'Who took her out of there?', parts: [
+      { do: 'whc', tool: 'scrub', sheet: 'cctv', cols: 6, n: 24, ok: [12, 13], label: 'One clear frame from the shop camera', look: 'The recording is a mess. There may be one good frame.', go: 'Watch the recording', note: 'Scene shop camera, November 8, 10:12 PM.', wrong: 'I can\u2019t show that to anybody. Is there a clearer one?' },
+      { slot: 'whh', label: 'The same man, eighteen years earlier', look: 'You have seen him before.', ok: ['p.jo_dark'], wrong: 'I don\u2019t see him in that. Look at the shape of him in the frame you printed.' } ],
+      right: 'Same coat. Same hat. It\u2019s the same man, eighteen years apart, and he\u2019s holding her up.' },
   ],
-  right: 'Her parents are dead, and she took a photo the next morning in a room I don\u2019t recognize. She\u2019s alive. Or she was.',
-  learned: 'Claire was taken from the hall at 10:12 PM by a man in a hat. The next morning she took two photos in an empty house. Somebody deleted them.',
+  learned: 'A man in a hat walked Claire out of the hall at 10:12 PM. By 7:14 the next morning her phone was in a dead-end street behind St Anne\u2019s. She was alive at 8:13.',
 };

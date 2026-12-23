@@ -1,7 +1,9 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
 import { S, OPT, save, h, on, emit, when, now, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, want } from './state.js';
 import { icon } from './icons.js';
-import { glance, vidtube, moth } from './apps.js';
+import { vidtube, moth } from './apps.js';
+import { glance, browser as web, attic, voicemail } from './web.js';
+import { kudosApp } from './kudos.js';
 import * as snd from './sound.js';
 
 const I = (n) => h('i.ic', { html: icon(n) });
@@ -16,6 +18,8 @@ export function make(dev) {
   /* navigation */
   const push = (v, kind = 'slide') => { v.classList.add('view', kind); stack.at(-1)?.classList.add('under'); views.append(v); stack.push(v); v.getBoundingClientRect(); v.classList.add('in'); v.dispatchEvent(new Event('shown')); };
   const pop = () => { if (stack.length < 2) return; const v = stack.pop(); stop(); v.classList.remove('in'); stack.at(-1).classList.remove('under'); stack.at(-1).refresh?.(); setTimeout(() => v.remove(), 260); };
+  /* put one screen where another was, without the slide */
+  const swap = (v) => { const o = stack.pop(); v.classList.add('view', 'slide', 'in'); views.append(v); stack.push(v); setTimeout(() => o.remove(), 60); };
   const home = () => { while (stack.length > 2) stack.pop().remove(); pop(); };
   const bar = (t, sub) => h('header.bar', null, h('button.back', { onclick: pop, 'aria-label': 'Back' }, I(old ? 'l:caret-left' : 'caret-left')), h('div.tt', null, h('b', null, t), sub && h('small', null, sub)));
   const app = (cls, t, ...body) => h('section.app.' + cls, null, bar(t), h('div.body', null, ...body));
@@ -27,7 +31,7 @@ export function make(dev) {
     const paint = () => dots.replaceChildren(...Array.from({ length: need }, (_, i) => h('i' + (i < code.length ? '.on' : ''))));
     const tap = (n) => { if (wait) return; snd.click(1.2); snd.hap(6); if (n === '<') code = code.slice(0, -1); else if (code.length < need) code += n; paint(); if (code.length === need) setTimeout(check, 130); };
     const check = () => { if (code === D.code) { S.open[dev] = 1; save(); v.classList.add('gone'); setTimeout(() => { v.remove(); }, 320); stack = []; push(homeScreen(), 'zoom'); emit('open', dev); return; }
-      code = ''; paint(); bad++; snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); if (bad % 5 === 0) { wait = 15; const t = setInterval(() => { wait--; msg.textContent = wait ? `Try again in ${wait}` : 'Enter passcode'; if (!wait) clearInterval(t); }, 1000); } };
+      code = ''; paint(); bad++; emit('badcode'); snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); if (bad % 5 === 0) { wait = 15; const t = setInterval(() => { wait--; msg.textContent = wait ? `Try again in ${wait}` : 'Enter passcode'; if (!wait) clearInterval(t); }, 1000); } };
     v.digit = tap; paint();
     const pad = h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? 'Delete' : n) : h('span')));
     const face = h('div.face', null, ...(old ? [h('time.big', null, now().time), h('p.date', null, `${now().wd}, ${now().month} ${now().d}`)] : [h('p.date', null, `${now().wd}, ${now().month} ${now().d}`), h('time.big', null, now().time)]), h('div.notes', null, (D.lock || []).map(([k, t, d]) => h('div.nt', null, h('span.ni', { html: icon(w8 + (k === 'missed' ? 'phone' : old ? 'chat-text' : 'chat-circle-dots')) }), h('div', null, h('b', null, k === 'missed' ? 'Missed call' : nameOf(k).split(' ')[0]), h('p', null, t)), h('small', null, isToday(d) ? when(d).time : isYesterday(d) ? 'Yesterday' : `${when(d).mon} ${when(d).d}`)))), h('button.unlock', { onclick: () => v.classList.add('ask') }, old ? 'slide up to unlock' : neu ? 'Swipe up to open' : ''), neu && h('div.corner', null, h('span', { html: icon('f:flashlight') }), h('span', { html: icon('f:camera') })));
@@ -39,21 +43,21 @@ export function make(dev) {
   /* home screen */
   const offline = (t) => () => { const v = app('off', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
   function homeScreen() {
-    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, app, tagd }), video: () => vidtube({ D, app, push, bar }), game: () => moth({ D, dev, app }) };
-    const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos' };
-    const A = [M.apps, M.dock || []].map((a) => a.map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
+    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), game: () => moth({ D, dev, app }) };
+    const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos', attic: 'attic' };
+    const A = [M.apps, M.dock || []].map((a) => a.filter((x) => x[0] !== 'attic' || D.attic).map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
     const v = h('section.home');
     v.refresh = () => {
       const un = live().reduce((n, t) => n + t.msgs().filter((m) => !m.me && !m.seen).length, 0);
       const HOT = { messages: () => (D.threads || []).some((t) => hot(idsOf(t))), photos: () => hot([...(D.photos || []), ...(D.deleted || [])].map((p) => 'p.' + p[0])), mail: () => hot((D.mail || []).map((m) => m[0])), notes: () => hot((D.notes || []).map((m) => m[0])), social: () => false };
-      const btn = ([n, i, f, c, k]) => h('button.appi' + (HOT[k]?.() ? '.hot' : ''), { 'data-app': n, onclick: () => { snd.click(1); push(f(), 'zoom'); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
+      const btn = ([n, i, f, c, k]) => h('button.appi' + (HOT[k]?.() ? '.hot' : ''), { 'data-app': n, onclick: () => { snd.click(1); push(f(), 'zoom'); emit('app', [dev, k, A.flat().map((a) => a[4])]); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
       v.replaceChildren(...[h('div.wall'), !old && h('div.hero', null, h('time', null, now().time), h('p', null, `${now().wd}, ${now().month} ${now().d}`)), neu && D.cal?.length && h('button.wid', { onclick: () => push(calendar(), 'zoom') }, h('small', null, `${when(D.cal[0][0]).wd}, ${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).d}`), h('b', null, D.cal[0][1])), h('div.grid', null, A[0].map(btn)), A[1].length ? h('div.dock', null, A[1].map(btn)) : ''].filter(Boolean));
     };
     v.refresh(); return v;
   }
   const calendar = () => app('calls', `${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).y}`, h('div.rows', null, D.cal.map(([t, x]) => { const w = when(t); return h('div.row', null, h('span.cd', null, h('small', null, w.wd.slice(0, 3)), h('b', null, String(w.d))), h('span.rt', null, h('b', null, x))); })));
   const maps = () => app('calls', 'Saved places', h('p.hint', null, 'Map tiles can\u2019t load on this network.'), h('div.rows', null, D.places.map(([a, b]) => h('div.row', null, I('f:map-trifold'), h('span.rt', null, h('b', null, a), h('small', null, b))))));
-  const browser = () => app('calls', 'History', h('div.rows', null, D.history.map(([t, a, b]) => h('div.row', null, I('f:magnifying-glass'), h('span.rt', null, h('b.wrap', null, a), h('small', null, b)), h('time', null, `${when(t).mon} ${when(t).d}`)))));
+  const browser = () => web({ D, dev, app, push, bar, tagd });
 
   /* messages */
   const lastOf = (t) => { if (t.live) { const m = t.msgs().at(-1); return { t: m.t, s: m.text || 'Photo', n: t.msgs().some((x) => !x.me && !x.seen) }; } const m = t.msgs.at(-1); return { t: m[0], s: m[2] || 'Photo' }; };
@@ -77,7 +81,7 @@ export function make(dev) {
         if (x.read) out.push(h('p.read', null, 'Read ' + x.read)); day = dkey; prev = stampd; pf = from;
       }
       list.replaceChildren(...out);
-      if (t.live) { t.msgs().forEach((m) => { m.seen = 1; }); save(); const q = t.quick?.() || []; if (q.length) list.append(h('div.quick' + (t.stack ? '.stack' : ''), null, q.map((s, i) => h('button', { onclick: () => t.pick(i) }, s)))); if (t.typing?.()) list.append(h('div.m', null, h('div.bub.dots3', null, h('i'), h('i'), h('i')))); }
+      if (t.live) { t.msgs().forEach((m) => { m.seen = 1; }); save(); const q = t.quick?.() || []; if (q.length) list.append(h('div.quick' + (t.stack ? '.stack' : ''), null, q.map((s, i) => h('button', { onclick: () => t.pick(i, s) }, s)))); if (t.typing?.()) list.append(h('div.m', null, h('div.bub.dots3', null, h('i'), h('i'), h('i')))); }
       else v.querySelector('.compose')?.remove(), v.append(h('div.compose', null, !old && I('plus'), h('span', null, (air0 && S.airplane) || old ? 'No service' : mid ? 'Text message' : 'Message')));
       const b = v.querySelector('.body'); b.scrollTop = b.scrollHeight; requestAnimationFrame(() => { b.scrollTop = b.scrollHeight; });
     };
@@ -85,11 +89,13 @@ export function make(dev) {
   }
 
   /* photos */
+  const cell = (arr, [p, t], i) => tagd(h('button.ph', { onclick: () => push(viewer(arr, i), 'zoom'), 'aria-label': when(t).full }, h('img', { src: thumb(p), alt: '', loading: 'lazy', draggable: 'false' })), 'p.' + p);
   function photos() {
-    const cell = (arr) => arr.map(([p, t], i) => { const b = h('button.ph', { onclick: () => push(viewer(arr, i), 'zoom'), 'aria-label': when(t).full }, h('img', { src: thumb(p), alt: '', loading: 'lazy', draggable: 'false' })); return tagd(b, 'p.' + p); });
+    const cells = (arr) => arr.map((p, i) => cell(arr, p, i));
     const groups = {}; D.photos.forEach((p) => { const w = when(p[1]); (groups[old ? `${w.mon} ${w.y}` : `${w.mon} ${w.d}`] ||= []).push(p); });
-    const parts = Object.entries(groups).flatMap(([k, a]) => [h('h3', null, k), h('div.pg', null, cell(D.photos).filter((_, i) => a.includes(D.photos[i])))]);
-    const v = app('photos', 'Photos', ...parts, D.deleted && h('button.del' + (hot(D.deleted.map((p) => 'p.' + p[0])) ? '.hot' : ''), { onclick: () => { emit('seen', 'deleted'); push(app('photos', 'Recently Deleted', h('p.hint', null, 'Kept for 30 days. 21 days left.'), h('div.pg', null, cell(D.deleted)))); } }, I('f:trash'), h('span', null, 'Recently Deleted'), h('small', null, String(D.deleted.length))));
+    const parts = Object.entries(groups).flatMap(([k, a]) => [h('h3', null, k), h('div.pg', null, cells(D.photos).filter((_, i) => a.includes(D.photos[i])))]);
+    const album = (t, ic, L, note) => h('button.del' + (hot(L.map((p) => 'p.' + p[0])) ? '.hot' : ''), { onclick: () => push(app('photos', t, note && h('p.hint', null, note), h('div.pg' + (t === 'Screenshots' ? '.tall' : ''), null, cells(L)))) }, I(ic), h('span', null, t), h('small', null, String(L.length)));
+    const v = app('photos', 'Photos', D.shots && album('Screenshots', 'f:image', D.shots), ...parts, D.wiped && h('button.del', { onclick: () => { emit('seen', 'deleted'); push(app('photos', 'Recently Deleted', h('p.wiped', null, D.wiped))); } }, I('f:trash'), h('span', null, 'Recently Deleted'), h('small', null, '0')), D.deleted && h('button.del' + (hot(D.deleted.map((p) => 'p.' + p[0])) ? '.hot' : ''), { onclick: () => { emit('seen', 'deleted'); push(app('photos', 'Recently Deleted', h('p.hint', null, 'Kept for 30 days. 21 days left.'), h('div.pg', null, cells(D.deleted)))); } }, I('f:trash'), h('span', null, 'Recently Deleted'), h('small', null, String(D.deleted.length))));
     return v;
   }
   function viewer(arr, i0, id0) {
@@ -105,17 +111,18 @@ export function make(dev) {
   }
 
   /* everything else */
-  const calls = () => app('calls', 'Recents', h('div.rows', null, D.calls.map(([t, d, n, x], i) => { const w = when(t); return tagd(h('div.row' + (/Missed/.test(x) ? '.miss' : ''), null, h('span.rt', null, h('b', null, n), h('small', null, (d === 'out' ? 'Outgoing. ' : '') + x)), h('time', null, `${w.mon} ${w.d}`, h('br'), `${w.time} ${w.ap}`)), `${dev}.call.${i}`); })));
+  const calls = () => app('calls', 'Recents', D.voicemail && h('button.row.vmr', { onclick: () => push(voicemail({ D, dev, app, player: memoRows, swap })) }, I(old ? 'l:phone' : 'f:voicemail'), h('span.rt', null, h('b', null, 'Voicemail'), h('small', null, `${D.voicemail.msgs.length} saved`))), h('div.rows', null, D.calls.map(([t, d, n, x], i) => { const w = when(t); return tagd(h('div.row' + (/Missed/.test(x) ? '.miss' : ''), null, h('span.rt', null, h('b', null, n), h('small', null, (d === 'out' ? 'Outgoing. ' : '') + x)), h('time', null, `${w.mon} ${w.d}`, h('br'), `${w.time} ${w.ap}`)), `${dev}.call.${i}`); })));
   const doc = (cls, id, t, title, body, from) => { const w = when(t); const a = h('article', null, from && h('p.fr', null, h('b', null, from), h('br'), 'to me'), h('p.dt', null, w.full), body.split('\n').map((l, i) => h(i === 0 && !from ? 'h2' : 'p', null, l || '\u00a0'))); const v = h('section.app.' + cls, null, bar(from ? title : ''), h('div.body', null, tagd(a, id))); return v; };
   const notes = () => app('notes', 'Notes', h('div.rows', null, D.notes.map(([id, t, title, body]) => h('button.row', { onclick: () => push(doc('note', id, t, title, body)) }, h('span.rt', null, h('b', null, title), h('small', null, body.split('\n').slice(2).join(' ').trim())), h('time', null, `${when(t).mon} ${when(t).d}`)))));
   const mail = () => app('mail', 'Inbox', h('div.rows', null, D.mail.map(([id, t, f, s, b]) => h('button.row', { onclick: () => push(doc('letter', id, t, s, b, nameOf(f))) }, h('span.rt', null, h('b', null, nameOf(f)), h('span', null, s), h('small', null, b.split('\n').slice(2).join(' ').trim())), h('time', null, `${when(t).mon} ${when(t).d}`)))));
   function stop() { if (playing) { clearInterval(playing.i); playing.off(); playing = null; } snd.stopRec(); }
-  const sounds = () => app('sounds', [...M.apps, ...(M.dock || [])].find((a) => a[0] === 'sounds')?.[1] || 'Recordings', h('div.rows', null, (D.memos || []).map(([id, t, n, len, kind, caps]) => {
+  const sounds = () => app('sounds', [...M.apps, ...(M.dock || [])].find((a) => a[0] === 'sounds')?.[1] || 'Recordings', h('div.rows', null, memoRows(D.memos || [])));
+  const memoRows = (L) => L.map(([id, t, n, len, kind, caps]) => {
     const w = when(t), line = h('p.cc'), pg = h('i'), btn = h('button.pl', { 'aria-label': 'Play ' + n }, I(w8 + 'play'));
     const wave = h('div.wv', null, Array.from({ length: 48 }, (_, k) => h('u', { style: `height:${10 + Math.abs(Math.sin(k * 1.3 + len) * Math.cos(k * 0.5)) * 88}%` })), pg);
     btn.onclick = () => { const was = playing?.id === id; stop(); if (was) return; snd.play(kind, len); const t0 = performance.now(); btn.innerHTML = icon(w8 + 'stop'); playing = { id, off: () => { btn.innerHTML = icon(w8 + 'play'); pg.style.width = 0; line.textContent = ''; }, i: setInterval(() => { const s = (performance.now() - t0) / 1000; pg.style.width = `${Math.min(100, s / len * 100)}%`; if (OPT.captions) line.textContent = caps.filter((c) => c[0] <= s).at(-1)?.[1] || ''; if (s > len) { stop(); emit('seen', id); } }, 120) }; };
     return tagd(h('div.rec', null, btn, h('div.rb', null, h('b', null, n), h('small', null, `${w.mon} ${w.d}, ${w.time} ${w.ap}, 0:${String(len).padStart(2, '0')}`), wave, line)), id);
-  })));
+  });
   const air = () => { S.airplane = S.airplane ? 0 : 1; save(); snd.click(1); bars(); root.querySelectorAll('[data-air]').forEach((x) => { x.setAttribute(x.classList.contains('sw') ? 'aria-checked' : 'aria-pressed', S.airplane ? 'true' : 'false'); }); emit('air'); };
   const airSw = () => h('button.sw', { role: 'switch', 'aria-checked': S.airplane ? 'true' : 'false', 'aria-label': 'Airplane mode', 'data-air': '1', onclick: air }, h('i'));
   /* quick settings, pulled down from the top edge */
@@ -135,9 +142,8 @@ export function make(dev) {
 
   /* shell */
   const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, !old && I(air0 && S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), '100%', h('i.bat')));
-  const crack = () => { let r = 11; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; let d = ''; for (let a = 0; a < 15; a++) { let x = 84, y = 14, an = a * 0.42 + R() * 0.3, len = 6 + R() * (a % 3 ? 22 : 50); d += `M${x} ${y}`; for (let s = 0; s < 6; s++) { an += (R() - 0.5) * 0.5; x += Math.cos(an) * len / 6; y += Math.sin(an) * len / 6; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } } return `<svg viewBox="0 0 100 178" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".5" transform="translate(.25 .3)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width=".28"/></svg>`; };
   function build() {
-    stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && h('div.crack', { html: crack() }));
+    stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && h('i.crack', { style: `background-image:url("${new URL(D.crack ? src(D.crack) : M.crack ? M.dir + M.crack : 'img/bodies/crack.webp', location.href)}")` }), h('i.wear'));
     if (mid) root = h('div.phone.pico', null, scr, h('div.soft', null, h('button', { onclick: pop, 'aria-label': 'Back' }, I('caret-left')), h('button', { onclick: () => home(), 'aria-label': 'Home' }, I('circle')), h('span', null, I('square'))));
     else root = old ? h('div.phone.orrin', null, h('div.ear'), scr, h('button.hk', { onclick: () => { snd.click(0.6); snd.hap(12); home(); }, 'aria-label': 'Home button' }), h('div.gaffer')) : h('div.phone.vela', null, scr, h('button.gest', { 'aria-label': 'Home', onclick: () => home() }, h('i')));
     if (!old) { const edge = h('div.eb'); let x0 = null; edge.addEventListener('pointerdown', (e) => { x0 = e.clientX; edge.setPointerCapture(e.pointerId); }); edge.addEventListener('pointerup', (e) => { if (x0 != null && e.clientX - x0 > 46) pop(); x0 = null; }); scr.append(edge); }
@@ -151,6 +157,6 @@ export function make(dev) {
   on('minute', () => { if (alive()) { bars(); stack[0]?.tickClock?.(); if (stack.length === 1) stack[0]?.refresh?.(); } });
   on('bag', (id) => { if (!alive()) return; root.querySelectorAll('[data-id]').forEach((e) => { const k = e.dataset.id; e.classList.toggle('bagd', isBagged(k) || (e.querySelector?.('img') && isBagged(id) && e.querySelector('img').src.includes(id.replace('p.', '') + '.webp'))); }); });
   on('live', () => { if (!alive() || !D.live) return; const v = stack.at(-1); if (v?.live) v.redraw(); else v?.refresh?.(); });
-  const api = { build, leave: stop, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && stack.at(-1)?.live, openLive: (id) => { const t = live().find((x) => !id || x.id === id); if (!t || stack.at(-1)?.live === t.id || !stack.at(-1)?.classList) return; if (stack[0]?.digit) return; home(); setTimeout(() => push(thread(t)), 10); }, fresh: () => { if (stack.length === 1) stack[0]?.refresh?.(); else stack.at(-1)?.refresh?.(); }, unlocked: () => !stack[0]?.digit, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
+  const api = { build, leave: stop, openApp: (id) => { if (stack[0]?.digit) return; home(); setTimeout(() => root.querySelector(`[data-app="${[...M.apps, ...(M.dock || [])].find((a) => a[0] === id)?.[1]}"]`)?.click(), 40); }, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && stack.at(-1)?.live, openLive: (id) => { const t = live().find((x) => !id || x.id === id); if (!t || stack.at(-1)?.live === t.id || !stack.at(-1)?.classList) return; if (stack[0]?.digit) return; home(); setTimeout(() => push(thread(t)), 10); }, fresh: () => { if (stack.length === 1) stack[0]?.refresh?.(); else stack.at(-1)?.refresh?.(); }, unlocked: () => !stack[0]?.digit, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
   return api;
 }

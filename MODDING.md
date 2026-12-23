@@ -27,9 +27,10 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `look` | `accent` main colour, `soft` lighter one for links, `font` a font name |
 | `apps`, `dock` | Optional. Lists of `[app, label, icon, colour class]`. Left out, it uses the ones from its skin |
 | `css` | Optional file in the same folder for changes to the screens |
+| `crack` | Optional picture of broken glass for an `orrin` phone. A phone in a case can have its own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one |
 | `module` | Optional script, for a device that is not a phone |
 
-Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game`. An app with nothing in it says it has no connection.
+Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game` `attic`. An app with nothing in it says it has no connection.
 
 Do not copy a real brand's name, logo or icons. Invent one.
 
@@ -67,7 +68,10 @@ Start from `cases/example`. The parts:
 | `story` | What happened, in two or three sentences |
 | `date` | Written on the folder tab |
 | `people` | Everyone, as `"key": "Full Name"` |
-| `phones` | One to three phones. One of them can be a flip phone |
+| `phones` | The phones. One of them can be a flip phone |
+| `folders` | Optional. A list of folders, solved one after another. Each has its own `id`, `tab`, `job`, `story`, `goal`, `phones`, `papers`, `report`, `learned`, and `say` for what Okafor texts when it lands |
+| `now` | The date and time in the lab, such as `2027-05-12T21:20` |
+| `small` | `true` if there are small copies of the photos in a folder called `s` |
 | `papers` | Reports, receipts and photos in the folder |
 | `given` | Evidence that is already bagged |
 | `intro`, `outro` | Lines from Okafor |
@@ -100,7 +104,7 @@ Start from `cases/example`. The parts:
 
 `me` is the owner of the phone. Leave out `code` for a phone that is not locked.
 
-Make a code something a friend would guess, and put the clue on the lock screen or in the folder. A birthday text from yesterday is enough.
+Make a code something a friend would guess, and put the clue on the lock screen or in the folder. A birthday text from yesterday is enough. So is a ring round a day on a calendar. Do not have anybody say what the code is.
 
 Extras, all optional. The phone model needs the matching app (`social`, `video`, `game`) in its `apps`:
 
@@ -112,6 +116,22 @@ Extras, all optional. The phone model needs the matching app (`social`, `video`,
 ```
 
 A comment in `says` can be used as evidence. Its id is the first thing in the list.
+
+Things to dig in:
+
+```json
+"people": { "ana.r": { "who": "ana", "name": "Ana", "bio": "sister of @leo.p", "fans": 40 } },
+"more": [{ "id": "g2", "who": "ana", "at": "ana.r", "t": "2025-06-01T10:00", "text": "a post only on her own page", "likes": 2 }],
+"shots": [["screenshot.webp", "2026-11-30T12:00", "Glance"]],
+"history": [["2026-11-30T09:00", "How to say sorry", "plainanswers.example", "sorry"]],
+"pages": { "sorry": { "site": "plainanswers.example/sorry", "title": "How to say sorry", "body": [["p", "Mean it."], ["h", "Then"], ["p", "Bring cake."]] } },
+"voicemail": { "pin": "0102", "msgs": [["vm1", "2026-11-30T14:00", "Bakery", 12, "vm", [[0, "[a voice]"]]]] },
+"attic": { "name": "Attic", "user": "leo.p", "hint": "first pet", "code": ["biscuit"], "photos": [["gone.webp", "2026-11-30T12:41", "No location"]], "files": [] }
+```
+
+A tap on a name in Glance opens that person. The hint for `attic` only shows after one wrong password.
+
+A phone can also have a `live` conversation. `cases/margaret` has one.
 
 `me` can not be used as a phone id. It is the player's own phone.
 
@@ -129,7 +149,7 @@ A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alar
 
 | Key | What it does |
 |---|---|
-| `look` | `form` `print` `ledger` `lined` `receipt` `fax` `bill` `photo` |
+| `look` | `form` `print` `ledger` `lined` `receipt` `fax` `bill` `cal` `photo` |
 | `name` | What it is called in the evidence bag |
 | `org`, `title`, `sub`, `no` | The heading, and a number in the corner |
 | `photo`, `cap` | A photo clipped into the page, and its caption |
@@ -138,7 +158,9 @@ A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alar
 | `blood` | `thumb` or `smear`. Use it once |
 | `img` | For the `photo` look only: the picture. It needs no `lines` |
 
-A line can be text, `["Label", "value"]`, `{ "hand": "..." }` for handwriting, `{ "who": "Name", "t": "..." }` for a statement, or `{ "table": [["Date", "Amount"], ["Nov 2", "$40"]] }`. The first row of a table is its heading.
+A line can be text, `["Label", "value"]`, `{ "hand": "..." }` for handwriting, `{ "who": "Name", "t": "..." }` for a statement, or `{ "table": [["Date", "Amount"], ["Nov 2", "$40"]] }`. The first row of a table is its heading. `{ "cal": "2014-08", "ring": [23], "x": [[9, "dentist"]] }` is a month with a day ringed and a note.
+
+To tear a paper up, give it `"torn": "<box name>"` and add a `torn` job for it to the report. `below` is a line from the police that is not on the torn part.
 
 Inside text, `**this**` is bold, `__this__` is underlined and `[[this]]` is blacked out. Black out the worst part instead of writing it.
 
@@ -149,12 +171,15 @@ Inside text, `**this**` is bold, `__this__` is underlined and `[[this]]` is blac
 | A message | `<phone>.<thread>.<number>`, counting from 0. `yellow.ana.1` is "What cake!!" |
 | A flip phone message | `<phone>.in.0`, `<phone>.out.0`, `<phone>.dr.0` |
 | A photo | `p.<file name>` |
-| A note or a mail | Its own id |
+| A note, a mail, a recording, a voicemail | Its own id |
+| A call, a remembered Wi-Fi | `<phone>.call.0`, `<phone>.wifi.0` |
+| A saved web page | `<phone>.web.<page>` |
+| A post on Glance | `<phone>.post.<post id>` |
 | A paper | `d.<paper id>` |
 
 ### The report
 
-Each entry is one block with a send button. Each part is a box: a `slot` for evidence or a `pick` from a list.
+Each entry is one block with a send button. Only one block shows at a time, unless it has `"extra": true`. Each part is a box: a `slot` for evidence, a `pick` from a list, or a `do`, which is a job to do by hand.
 
 ```json
 {
@@ -173,13 +198,29 @@ Each entry is one block with a send button. Each part is a box: a `slot` for evi
 
 Ask for a name and for proof in the same block. Otherwise people guess.
 
+### Jobs
+
+`{ "do": "sum", "tool": "num", "label": "...", "look": "...", "wrong": "...", ... }`
+
+| Tool | What the player does | Needs |
+|---|---|---|
+| `num` | Works out a number on a calculator | `ok`, and `unit` such as `$` |
+| `order` | Drags cards into order | `items` with `id`, `t` and a short `s`. `ok` is the ids in order |
+| `torn` | Puts a paper back together | `paper`, `rows`, `cols`, `seed` |
+| `rings` | Sets three distances and drops a pin | `map`, `towers`, `at`, `r` |
+| `scrub` | Finds one clear frame | `sheet`, `cols`, `n`, `ok` |
+| `tune` | Turns two knobs until a voice clears | `sound`, `len`, `knobs`, `at`, `words` |
+| `state` | Gets into an account | `open`, such as `yellow.attic` or `yellow.vm` |
+
+Do not use the same tool in two folders running.
+
 ### Help
 
 ```json
 "help": { "said": ["he said it to ana", "the yellow phone, Messages, Ana. the last one"] }
 ```
 
-The key is the box. Write up to three hints, and make the last one close to the answer.
+The key is the box, or `lock.<phone>`, `lock.<phone>.attic` and `lock.<phone>.vm` for a password. Write up to three hints, and make the last one close to the answer.
 
 ### Events
 
@@ -187,7 +228,7 @@ The key is the box. Write up to three hints, and make the last one close to the 
 { "after": "open:yellow", "wait": 25, "say": ["A line from Okafor."] }
 ```
 
-`after` is `start`, `open:<phone>`, `bag:<evidence id>` or `solved:<report line, from 1>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`.
+`after` is `start`, `open:<phone>`, `bag:<evidence id>`, `folder:<folder id>`, `chat:<phone>` or `solved:<report id>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`.
 
 ## Photos
 

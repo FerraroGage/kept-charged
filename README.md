@@ -6,7 +6,9 @@ Three phones turned up in one drawer in the lost and found of an old music hall:
 
 Every missing person has a folder. The front page says what happened and what you have to find out. Behind it are their phone and the police papers: reports, receipts, bank records and scene photos with the worst parts blacked out.
 
-![The menu, the stack of folders, an open folder, a lab report, the 2014 phone and the flip phone](docs-img/screens.webp)
+![The folders, a missing person, a photo on a flip phone, a map with three phone towers, a security camera and a text from an unknown number](docs-img/screens.webp)
+
+The drawer underneath holds two more cases. **Dear Margaret** is a missing person and a theft. **Quarry Road** is a hit and run.
 
 It is made for a phone held upright. It also runs on a computer.
 
@@ -19,19 +21,21 @@ Open it on your phone. For full screen, add it to your home screen:
 - iPhone: Share, then Add to Home Screen
 - Android: browser menu, then Install app or Add to Home screen
 
-Use headphones. It takes about 45 minutes and saves as you go.
+Use headphones. The first case takes an hour or two and saves as you go. The others are shorter.
 
 It is scary in places. A few papers show or describe a little blood, and the rest is blacked out. Options has captions for sounds and a setting that removes flashing and gives you more time.
 
-You have a phone of your own. T. from the day shift is on it. The first folder is a small prank that shows you how things work. If you get stuck after that, pick up your phone and text T. "what now?", "catch me up" or "who are these people?"
+You have a phone of your own. T. from the day shift is on it. The first folder is a small prank that shows you how things work. If you get stuck after that, pick up your phone and text T. You can also ask about whatever has just turned up, or send T. a piece of evidence.
 
 T. asks how much help you want. You can change it in options at any time. The folder you are on starts over when you do:
 
-- Lots: T. tells you each next step, marks what matters in yellow, and says which saved evidence is useful.
+- Lots: T. nudges you if you go quiet, and the evidence bag says what is useful.
 - Some: T. waits until you have been stuck for a while.
-- None: T. only answers when you ask, with smaller hints, and wrong reports are not explained.
+- None: no hints at all, and wrong answers are not explained.
 
-The phones have things to poke at besides evidence: photo posts, a podcast, and two small games. One of the high score boards is worth a look.
+Nobody gives you the answer until you have been stuck on it for a few minutes. Finishing on one setting without changing it is an achievement. They are in the Kudos app on your own phone.
+
+The phones have things to poke at besides evidence: photo posts, profiles, saved web pages, a podcast and two small games. Some of it matters more than it looks.
 
 On a computer the flip phone uses the arrow keys, Enter, Backspace, Esc and the number keys. `B` bags what is on its screen.
 
@@ -45,11 +49,11 @@ python3 -m http.server
 
 Then open `http://localhost:8000`.
 
-`python3 tools/playtest.py clean 2` plays the whole case through the real buttons and reports errors. It needs Playwright. `heard` plays the worse ending. The number is how much help T. gives, from 2 to 0.
+`python3 tools/playtest.py clean 2` plays the whole case through the real buttons and reports errors. It needs Playwright. `heard` plays the worse ending. The number is how much help T. gives, from 2 to 0. `python3 tools/playcase.py quarry 2` does the same for a case in `cases/`.
 
 ## More cases and phones
 
-This is the first case. More cases and more phones are coming, and you can add your own.
+More cases and more phones are coming, and you can add your own.
 
 - A phone is a folder in `phones/`. A name, a colour and a look are enough.
 - A case is a folder in `cases/` with one `case.json` and its photos. No code needed. It does not have to be a murder. A theft, a blackmailer or a missing person works, as long as there is something to find out.

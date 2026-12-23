@@ -77,5 +77,15 @@ window.cables=()=>shoot(100,170,s=>{
   // a strip of old masking tape that no longer holds all three
   const t=slab(17,7.4,.18,.3,.05,mat(0xb5a47c,.95,0,{bumpMap:noiseTex(128,120,3,3),bumpScale:.15}),41.6,85-53,2.9);t.rotation.z=.1;t.material.transparent=true;t.material.opacity=.93;s.add(t);
 },1100);
+// the big rubber stamp, seen from above with the handle leaning up out of the picture
+window.stamp=()=>shoot(120,84,s=>{
+  const wt=(sx,sy)=>{const c=document.createElement('canvas');c.width=256;c.height=1024;const g=c.getContext('2d');g.fillStyle='#8a4a22';g.fillRect(0,0,256,1024);let r=5;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<520;i++){g.strokeStyle=`rgba(${R()>.5?'46,20,8':'176,104,54'},${R()*.3})`;g.lineWidth=R()*3;const x=R()*256;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+R()*22-11,340,x+R()*22-11,680,x+R()*16-8,1024);g.stroke()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(sx,sy);t.anisotropy=8;return t};
+  const w1=mat(0x9a6a48,.6,0,{map:(t=>{t.rotation=Math.PI/2;t.center.set(.5,.5);return t})(wt(.0125,.0066)),envMapIntensity:.3}),w2=mat(0xffffff,.3,0,{map:wt(2,1),clearcoat:.7,clearcoatRoughness:.18}),brass=mat(0x8f6a26,.42,.75,{envMapIntensity:.55,bumpMap:noiseTex(128,90,3,3),bumpScale:.12});
+  s.add(slab(112,62,4,2,.6,mat(0x7a2226,.85,0),0,0,0)); s.add(slab(110,60,13,3,1.6,w1,0,0,4));
+  s.add(slab(34,8,.7,.8,.2,brass,0,-21.5,17)); s.add(decal(34,8,g=>{g.fillStyle='#2e210a';g.font='600 4.4px K';g.textAlign='center';g.textBaseline='middle';g.letterSpacing='.6px';g.fillText('SOLVED',17,4.3)},0,-21.5,17.75));
+  const P=[[0,0],[15,0],[16,2],[15,4.5],[9,7],[7,13],[7.4,21],[11,29],[15,37],[16.4,44],[15,51],[10,56],[4,58],[0,58.4]].map(([x,y])=>new T.Vector2(x,y)),curve=new T.SplineCurve(P),k=new T.Mesh(new T.LatheGeometry(curve.getPoints(90),64),w2);k.rotation.x=Math.PI/2;k.position.set(0,5,16.6);k.castShadow=k.receiveShadow=true;s.add(k);
+  const f=new T.Mesh(new T.CylinderGeometry(9.2,9.2,1.6,48),brass);f.rotation.x=Math.PI/2;f.position.set(0,5,24);s.add(f);
+  s.add(decal(110,60,g=>{g.strokeStyle='rgba(30,12,4,.4)';for(let i=0;i<9;i++){g.lineWidth=.12;const x=(i*41)%106,y=(i*17)%56;g.beginPath();g.moveTo(x,y);g.lineTo(x+7,y+2-i%4);g.stroke()}},0,0,17.04,{k:16}));
+},980);
 document.title='ready';
 </script>

@@ -5,7 +5,8 @@ import * as curtis from './curtis.js';
 import * as claire from './claire.js';
 import * as hall from './hall.js';
 export { LIVE } from './tonight.js';
-export { HELP, WHO, RECAP } from './help.js';
+export { HELP, RECAP } from './help.js';
+export { TALK, SHOW, SHRUG, WAIT, NONE } from './talk.js';
 
 export const PEOPLE = {
   tee: 'T. (day shift)', okafor: 'Det. Okafor', dev: 'Dev Tull', cole: 'Cole Baird', gina: 'Gina Salerno',

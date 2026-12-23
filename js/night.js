@@ -33,7 +33,7 @@ const hushed = () => new Promise((r) => { if (!ringing) r('ok'); else on('hushed
 
 /* ---- the evening ---- */
 const AT = [18, 47, 92, 118, 149];   // 11:10, 11:39, 12:24, 12:50, 1:21
-const all = () => S.solved.who && S.solved.place, late = () => S.solved.f3;
+const all = () => S.solved.who && S.solved.place, late = () => S.file > 3;
 const BEATS = [
   [() => S.open.cb && S.since > 40, async () => { if (!S.alarms.a1) return; ring('a1'); await wait(5); if (ringing) ok('What\u2019s that noise? Is that one of them?'); const t = setTimeout(hush, 60000); await hushed(); clearTimeout(t); await wait(1.5); ok('She set that so she wouldn\u2019t forget to call home. It\u2019s gone off every night for eighteen years.'); }],
   [() => S.open.wh && S.since > 50, async () => { they(LIVE.first, 'ask1'); await wait(9); ok('Something just came in on Claire\u2019s phone. Do you see it?'); await wait(9); ok('If you don\u2019t want him to hear from us, there\u2019s airplane mode. Swipe down on her home screen. Your call.'); }],
@@ -58,5 +58,5 @@ async function finale() {
   snd.steps(5, 0.3); await wait(3.5); document.body.classList.remove('dark'); snd.lights(true); snd.thud(); quiet.on = false;
   ok(heard ? 'He ran when they hit the lobby. You can open the door. It\u2019s us.' : 'We\u2019ve got him. He was standing outside your door with his hat in his hands. You can open it. It\u2019s us.'); await wait(7);
   ok('Alder Court just called in. Upstairs, at the back. She\u2019s alive. She asked them what day it is.'); await wait(5); T_('oh thank god. go home. i mean it'); await wait(5);
-  S.ended = heard ? 'heard' : 'clean'; save(); A.ending();
+  S.ended = heard ? 'heard' : 'clean'; save(); emit('ended', S.ended); A.ending();
 }

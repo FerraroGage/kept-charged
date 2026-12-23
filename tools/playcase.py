@@ -1,0 +1,68 @@
+"""Plays a case from cases/ through its real buttons. python3 tools/playcase.py <id> [help 0-2] [wrong]   SHOTS=dir saves pictures, H=height."""
+import http.server, threading, sys, os, json
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ID = sys.argv[1]; HELP = int(sys.argv[2]) if len(sys.argv) > 2 else 2; C = json.load(open(f'{ROOT}/cases/{ID}/case.json'))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def __init__(s, *a): super().__init__(*a, directory=ROOT)
+    def log_message(*a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Q); threading.Thread(target=srv.serve_forever, daemon=True).start(); errs = []; SHOT = os.environ.get('SHOTS')
+MODELS = {m: json.load(open(f'{ROOT}/phones/{m}/phone.json')) for m in json.load(open(f'{ROOT}/phones/index.json'))}
+F = C.get('folders') or [dict(id='case', phones=[p['id'] for p in C['phones']], papers=[p['id'] for p in C.get('papers', [])], report=C['report'])]; PH = {p['id']: p for p in C['phones']}
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport=dict(width=390, height=int(os.environ.get('H', 844))), device_scale_factor=2, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(9000)
+    g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else 0); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(f'http://127.0.0.1:{srv.server_port}/#case-{ID}'); W = g.wait_for_timeout; J = g.evaluate; W(1300); n = [0]
+    def shot(x): n[0] += 1; SHOT and g.screenshot(path=f'{SHOT}/{n[0]:02d}-{x}.png')
+    def clear():
+        for _ in range(8):
+            if not J("(b => (b && b.click(), !!b))(document.querySelector('.tban,.toast'))") : return
+            W(50)
+    def tap(sel, i=-1): clear(); el = g.locator(sel); el = el.last if i < 0 else el.nth(i); el.scroll_into_view_if_needed(); el.tap(force=True); W(300)
+    g.locator('.full .pen').first.tap(); W(200); shot('menu'); g.locator('.hang.pull span').tap(force=True); W(2600); J(f"window.__fast=.05;__game.OPT.help={HELP}"); W(300); shot('bench'); seen = set()
+    for fi, f in enumerate(F):
+        g.wait_for_function(f"__game.S.file==={fi}&&!!document.querySelector('[data-f=\"{f['id']}\"].cur')", timeout=20000); tap(f'[data-f="{f["id"]}"] .job'); W(300); clear(); shot(f'{f["id"]}-open')
+        for k in f.get('papers', []): J(f"__game.S.form['{next((y.get('torn') for y in C['papers'] if y['id'] == k), None) or '_'}']||__game.go('d:{k}')"); W(180); shot('paper-' + k); J(f"__game.go('f:{f['id']}')"); W(60)
+        for k in f.get('phones', []):
+            d = PH[k]; m = MODELS[d['model']]; tap(f'[data-go="{k}"]'); W(250); clear(); shot(k + '-front')
+            if m['skin'] == 'kestrel': J(f"__game.go('f:{f['id']}')"); W(100); continue
+            root = f'.held:not(.off) .{m["skin"]}'
+            if d.get('code'):
+                g.locator(root + ' .unlock').tap(force=True); W(300)
+                for x in d['code']: g.locator(f'{root} .pad button:text-is("{x}")').tap(force=True)
+                W(500); assert J(f"!!__game.S.open.{k}"), 'code ' + k
+            clear(); shot(k + '-home')
+            # look in every app, and in everything inside it, and note what can be bagged there
+            grab = lambda: seen.update(J("[...document.querySelectorAll('.held:not(.off) [data-id]')].flatMap(e=>[e.dataset.id,__game.ITEMS[e.dataset.id]?.id2]).filter(Boolean)"))
+            for a in J(f"[...document.querySelectorAll('{root} [data-app]')].map(e=>e.dataset.app)"):
+                J(f"document.querySelector('{root} [data-app=\"{a}\"]').click()"); W(320); grab(); shot(f'{k}-{a}'); rows = J(f"document.querySelectorAll('{root} .view.in:last-child button.row, {root} .view.in:last-child .del, {root} .view.in:last-child .vr').length")
+                for i in range(rows): J(f"document.querySelectorAll('{root} .view.in:last-child button.row, {root} .view.in:last-child .del, {root} .view.in:last-child .vr')[{i}].click()"); W(320); grab(); shot(f'{k}-{a}-{i}'); J(f"document.querySelector('{root} .view:last-child .back').click()"); W(300)
+                J(f"document.querySelector('{root} .view:last-child .back, {root} .view:last-child .x')?.click()"); W(320)
+            if d.get('live') and d['live']['after'] == 'open:' + k:
+                g.wait_for_function(f"(__game.S.chats||{{}})['{k}']?.on", timeout=60000)
+                for st in d['live']['steps']:
+                    if not st.get('pick'): continue
+                    g.wait_for_function(f"__game.S.chats['{k}'].ask===1", timeout=60000); clear(); J(f"__game.phoneOf('{k}').openLive('live')"); W(300); shot('chat'); g.locator('.held:not(.off) .quick button').nth(0 if len(sys.argv) < 4 else len(st['pick']) - 1).tap(); W(200)
+                g.wait_for_function(f"__game.S.chats['{k}'].end===1", timeout=60000); W(300); grab(); shot('chat-end')
+            J(f"__game.go('f:{f['id']}')"); W(100)
+        for q in sorted(f['report'], key=lambda q: 0 if q.get('extra') else 1):
+            if q.get('extra') and len(sys.argv) > 3: continue
+            used = set()
+            for x in q['parts']:
+                if 'do' in x:
+                    clear(); J(f"document.querySelector('[data-k=\"{x['do']}\"] .toolb').click()"); W(350); shot('tool-' + x['do'])
+                    if x['tool'] == 'num': [g.locator('.ck button', has_text=ch).first.tap() for ch in str(x['ok'])]
+                    if x['tool'] in ('num', 'scrub', 'rings'): g.locator('.work footer .send').tap()
+                    else: J(f"__game.S.form['{x['do']}']={json.dumps(x['ok'] if x['tool'] == 'order' else 1)}"); J("document.querySelector('.work .strip').click()")
+                    W(250); continue
+                if 'pick' in x: g.locator(f'[data-k="{x["pick"]}"]').select_option(x['ok']); W(80); continue
+                for i in x['ok']:
+                    if i.startswith('d.') or PH.get(i.split('.')[0], {}).get('model') == 'kestrel' or any(i[2:] == y[0] for z in PH.values() for y in z.get('pics', [])): continue
+                    if i.split('.')[1:2] != ['live']: assert i in seen, f'{i} can not be reached'
+                ok = next(i for i in x['ok'] if i not in used and '.live.' not in i); used.add(ok); J(f"__game.isBagged('{ok}')||__game.bag('{ok}')"); W(120); clear(); tap(f'[data-k="{x["slot"]}"] .slot, [data-k="{x["slot"]}"] .ev'); W(100)
+                txt = J(f"__game.ITEMS['{ok}'].text || __game.ITEMS['{ok}'].img"); J("(t=>{const e=[...document.querySelectorAll('.chooser .ev')].find(e=>e.textContent.includes(t));if(!e)throw Error('not offered: '+t);e.click()})(" + json.dumps(txt[:40]) + ")"); W(120)
+            clear(); shot(f'{q["id"]}-full'); tap(f'[data-q="{q["id"]}"] .send'); assert J(f"!!__game.S.solved['{q['id']}']"), f'{q["id"]} was refused'
+    g.wait_for_selector('.end', timeout=60000)
+    for i in range(12):
+        W(300); shot('end'); 
+        if J("!!document.querySelector('.end h1')"): break
+        g.locator('.end button').first.tap()
+    print(f'finished: {ID} help {HELP} | reachable {len(seen)} | errors: {errs}')

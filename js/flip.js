@@ -81,7 +81,7 @@ const pictures = () => list('Pictures', JO.pics.map(([p, t, n, x = {}], i) => ({
 function picture(i0) {
   let i = i0, b = 0; const px = document.createElement('canvas'); px.width = 240; px.height = 180; const q = px.getContext('2d', { willReadFrequently: true });
   return { get item() { return `p.${JO.pics[i][0]}`; }, get bright() { return b; }, draw() {
-    const [p, t, n, x = {}] = JO.pics[i], m = img(p); box(0, 0, W, H, '#000'); status(1);
+    const [p, t, n, x = {}] = JO.pics[i], m = img(p); if (this.sn !== p) { this.sn = p; emit('seen', 'p.' + p); } box(0, 0, W, H, '#000'); status(1);
     if (m.naturalWidth) { q.drawImage(m, 0, 0, 240, 180); const gain = (x.dark ? 0.045 : 1) * 2 ** (b * (x.dark ? 0.9 : 0.35)); if (gain !== 1) { const d = q.getImageData(0, 0, 240, 180), a = d.data; for (let k = 0; k < a.length; k += 4) { const nz = x.dark ? (Math.random() - 0.5) * b * 5 : 0; a[k] = a[k] * gain + nz; a[k + 1] = a[k + 1] * gain + nz; a[k + 2] = a[k + 2] * gain + nz * 1.4; } q.putImageData(d, 0, 0); } g.drawImage(px, 0, 44); }
     T(n + '.JPG', 8, 238, F(14), '#fff'); T(stamp(t), 8, 256, F(13, 400), '#b9bcc6'); T('Bright', W - 96, 247, F(13), '#fff', 'right'); for (let k = 0; k < 6; k++) box(W - 88 + k * 14, 252 - k * 2.5, 10, 3 + k * 2.5, k < b ? '#e8b7c0' : '#3a3c44');
     if (isBagged(this.item)) mark(W - 20, 29); T('\u25C4 \u25BA light    \u25B2 \u25BC next', W / 2, 282, F(12, 400), '#8d909b', 'center'); softs(isBagged(this.item) ? 'Take out' : 'Bag', 'Back');

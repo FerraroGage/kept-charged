@@ -18,24 +18,25 @@ export const papers = [
     ['Found', 'Bottom drawer, lost and found, Memorial Hall'], ['By', 'R. Amberley, who called us'],
     'Three phones on one power strip, wrapped in a clean tea towel. All at 100%.',
     'Red phone has been charged **938 times**, about once a week, for eighteen years. Always on a Sunday.',
-    'There are six messages on the red phone that were typed and never sent. They are not from the person we want.' ] },
+    'There are six messages on the red phone that were typed and never sent. They are **not** from the person we want.' ] },
 ];
 
 export const file = {
   id: 'f4', job: 'WHO DID IT? And where is she?', tab: 'MEMORIAL HALL', year: 'all three', papers: ['hall.style', 'hall.people', 'hall.power', 'hall.drawer'],
-  story: 'Same hall, same weekend, same kind of text. One person did all three, and he knows them. Claire has been gone nine days and somebody is keeping a house warm.',
+  story: 'Same hall, same weekend, same hat. One man sent all three of those texts, and everybody in this folder knows him. Claire has been gone nine days, and somebody is keeping a house warm.',
   goal: 'Name him. Find her.',
   sections: [
     { id: 'who', title: 'Who wrote the three texts?', parts: [
       { pick: 'who', label: 'Name', options: ['martin', 'pryce', 'ruth', 'frank'], ok: 'pryce', wrong: {
         ruth: 'She spells it \u201cuntill\u201d too, I\u2019ll give you that. But she writes 9:30 like a normal person. It\u2019s not her.', frank: 'He writes his times like that, sure. But he never spells it that way. Not Frank.', martin: 'Sayle is only hiding that he signs things without reading them. Forty people saw him.' } },
-      { slot: 's1', label: 'A text or mail he signed himself, with the same mistakes', look: 'All three phones have something from him.', style: 1, wrong: 'I need something he wrote as himself, with \u201cuntill\u201d or a time with a dot in it.' },
-      { slot: 's2', label: 'One more', look: 'A different one.', style: 1, wrong: 'I need a second one he wrote as himself, with the same slips in it.' } ],
-      right: 'Pryce. He ran the search party. He sat with her mother. Oh, that\u2019s cold.' },
+      { slot: 's1', label: 'Something he wrote as himself, with the same habits', look: 'He\u2019s on all three phones.', style: 1, wrong: 'I need something he wrote as himself, with \u201cuntill\u201d or a time with a dot in it.' },
+      { slot: 's2', label: 'The words from the voicemail, in writing', look: 'He has said it before.', ok: ['cb.crew.5'], wrong: 'Those aren\u2019t the same words. Think about what the voice said.' },
+      { slot: 's3', label: 'Something only the man in the photo could know', look: 'He knew what time it was.', ok: ['p.ws_comment'], wrong: 'Anybody could know that. The last person to see Jo saw her at 11:15.' } ],
+      right: 'Eleven thirty. Nobody knew that but her and him. He ran the search party. He sat with her mother. Oh, that\u2019s cold.' },
     { id: 'place', title: 'Where is Claire?', parts: [
-      { pick: 'place', label: 'Place', options: [['blower', 'Blower room, Memorial Hall'], ['shop', 'Scene shop, Memorial Hall'], ['trail', 'Miller Creek trail'], ['shelter', 'The creek shelter'], ['colonnade', 'Founders Colonnade'], ['alder', '41 Alder Court']], ok: 'alder', wrong: { '*': 'I sent a car. Nobody\u2019s there. Think of a house, with a lamp on the wall.' }, cost: 1 },
-      { slot: 'r1', label: 'A photo from inside that house', look: 'Curtis moved a piano there once.', ok: ['p.cb_piano_room', 'p.cb_piano_door'], wrong: 'That isn\u2019t the house. Curtis took pictures of it in October 2014.' },
-      { slot: 'r2', label: 'Proof she\u2019s there now', look: 'The same lamp, or a bill.', ok: ['p.wr_sconce', 'p.wr_floor', 'd.hall.power'], wrong: 'That doesn\u2019t put her there. Look at the lamp in the photo she took.' } ],
+      { pick: 'place', label: 'Place', options: [['blower', 'Blower room, Memorial Hall'], ['shop', 'Scene shop, Memorial Hall'], ['trail', 'Miller Creek trail'], ['shelter', 'The creek shelter'], ['colonnade', 'Founders Colonnade'], ['alder', '41 Alder Court']], ok: 'alder', wrong: { '*': 'I sent a car. Nobody\u2019s there. Think about where that pin was. Think about the lamp on the wall.' }, cost: 1 },
+      { slot: 'r1', label: 'A photo from inside that house', look: 'Somebody has been in there before her.', ok: ['p.cb_piano_room', 'p.cb_piano_door'], wrong: 'That isn\u2019t the house. Look at the lamp on her wall, then look for another one like it.' },
+      { slot: 'r2', label: 'Proof she\u2019s there now', look: 'A picture, or a bill.', ok: ['p.wr_sconce', 'p.wr_floor', 'd.hall.power'], wrong: 'That doesn\u2019t put her there. Look at the lamp in the photo she took.' } ],
       right: 'Same lamp, same window. That\u2019s his mother\u2019s house. I have units moving now.' },
     { id: 'keeper', extra: 1, title: 'And who kept the phones charged?', parts: [
       { pick: 'keeper', label: 'Name', options: ['martin', 'pryce', 'ruth', 'frank'], ok: 'ruth', wrong: { '*': 'I don\u2019t think so. Whoever it was wanted these found. Read the drafts on the red phone.' } } ],

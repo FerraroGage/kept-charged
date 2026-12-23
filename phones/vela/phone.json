@@ -15,7 +15,8 @@
     ["settings", "Settings", "gear-six", "b8"],
     ["social", "Glance", "aperture", "b10"],
     ["video", "VidTube", "video", "b11"],
-    ["game", "Moth", "butterfly", "b12"]
+    ["game", "Moth", "butterfly", "b12"],
+    ["attic", "Attic", "cloud", "b13"]
   ],
   "dock": [
     ["calls", "Phone", "phone", "b5"],

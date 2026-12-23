@@ -1,9 +1,10 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
-import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, isBagged } from './state.js';
-import { WHO, RECAP } from '../cases/memorial/index.js';
+import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
+import { RECAP, TALK, SHOW, SHRUG, WAIT, NONE } from '../cases/memorial/index.js';
+import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
-import { todo, current, found, okIds, helpLevel, done, pointers } from './files.js';
+import { todo, current, found, okIds, helpLevel, done, pointers, card, use, filled, key } from './files.js';
 import * as snd from './sound.js';
 
 const fast = () => window.__fast || 1, T = 't', O = 'ok';
@@ -11,9 +12,18 @@ let shown = null, up = false, place = () => '', stage = null, last = 0;
 export const quiet = { on: false };
 
 /* ---- threads that fill up while you play ---- */
-const quick = () => (S.flags.askhelp ? ['a lot, i\u2019m new', 'some', 'none. let me struggle'] : S.started && !S.ended ? ['what now?', 'catch me up', 'who are these people?'] : []);
+const C = { get file() { return PACK ? -1 : S.file; }, has: (id) => S.bag.includes(ITEMS[id]?.id2 || id), sol: (id) => !!S.solved[id] || FILES.some((f, i) => f.id === id && i < S.file), open: (id) => !!S.open[id], said: (id) => (S.said?.[id] || 0) };
+/* what you could say right now: help first, then things that have just come up, then small talk. Never more than four */
+function lines() {
+  if (S.flags.askhelp) return quick0.map((t) => ({ t })); if (!S.started || S.ended) return [];
+  if (S.flags.sub) { const n = TALK.find((x) => x.id === S.flags.sub); if (n) return n.more.map((m) => ({ t: m.q, m })); }
+  const L = [{ t: 'what now?', now: 1 }], f = current().id; if (!C.said('recap.' + f + (todo()?.q.id || '')) && (S.stuck?.n || 0) > 40) L.push({ t: 'catch me up', recap: 1 });
+  if (PACK) { if (!C.said('who.' + f)) L.push({ t: 'who are these people?', who: 1 }); return L; }
+  const T1 = TALK.filter((x) => !C.said(x.id) && x.on(S, C)); return [...L, ...T1.filter((x) => !x.small).reverse().slice(0, 2), ...T1.filter((x) => x.small).slice(0, 1)].slice(0, 4).map((x) => (x.q ? { t: x.q, x } : x));
+}
+const quick = () => { const L = lines().map((x) => x.t); return S.bag.length && S.started && !S.ended && !S.flags.askhelp && !S.flags.sub ? [...L, '+ show T. something'] : L; };
 BENCH.me.live = [
-  { id: T, live: 1, stack: 1, name: 'T. (day shift)', msgs: () => S.tt, quick, pick: (i) => ask(i), typing: () => S.flags.ttype },
+  { id: T, live: 1, stack: 1, name: 'T. (day shift)', msgs: () => S.tt, quick, pick: (i, s) => ask(i, s), typing: () => S.flags.ttype },
   { id: O, live: 1, name: 'Det. Okafor', msgs: () => S.ot },
 ];
 export const phone = make('me');
@@ -55,33 +65,54 @@ export function step() {
   if (!S.open.me && !PACK) return S.flags.f_me ? 'unlock' : 'pickup';
   if (S.flags.askhelp) return 'choose';
   const t = todo(); if (!t || t.q.extra && done(t.f)) return t?.q.extra && S.ended === '' && !done(t.f) ? 'keeper' : null;
-  for (const x of t.slots) {
-    if (S.okd[x.slot] || found(x)) continue; const on = okIds(x), dev = t.f.phones.find((k) => on.some((i) => i.startsWith(k + '.') || i.startsWith('p.'))); const d = dev && BENCH[dev];
-    if (d?.code && !S.open[dev] && !on.some((i) => i.startsWith('d.') && t.f.papers.includes(i.slice(2)))) return S.flags['s_' + t.f.id] || place() !== 'table' ? 'lock.' + dev : 'open'; return place() === 'table' && !S.flags['s_' + t.f.id] ? 'open' : x.slot;
+  if (place() === 'table' && !S.flags['s_' + t.f.id]) return 'open';
+  for (const x of t.parts) {
+    const k = key(x); if (S.okd[k] || filled(x) || x.slot && found(x)) continue;
+    if (x.slot) { const on = okIds(x), here = on.map((i) => ITEMS[i]).filter(Boolean), gate = here.length && here.every((i) => i.gate && !S.open[i.gate]) && here[0].gate, dev = here.length && here.every((i) => i.dev !== 'paper') && here[0].dev; if (dev && BENCH[dev]?.code && !S.open[dev]) return 'lock.' + dev; if (gate) return 'lock.' + gate; }
+    if (x.tool === 'state') { const dev = x.open.split('.')[0]; return BENCH[dev]?.code && !S.open[dev] ? 'lock.' + dev : 'lock.' + x.open; }
+    return HELP[k] || !x.pick ? k : 'fill';
   }
-  for (const x of t.picks) if (!S.form[x.pick] && !S.okd[x.pick]) return HELP[x.pick] ? x.pick : 'fill';
-  return t.q.parts.every((x) => S.form[x.slot || x.pick]) ? 'send' : 'fill';
+  return t.parts.every(filled) ? 'send' : 'fill';
 }
-function part(k) { return FILES.flatMap((f) => f.sections).flatMap((s) => s.parts).find((x) => (x.slot || x.pick) === k); }
-export function hint(k, n) { const own = HELP[k]; if (own) return fill(own[Math.min(n, own.length - 1)]); const p = part(k); return p?.look ? p.look : 'honestly? open everything in the folder and read it twice'; }
-function reply(t) { S.flags.ttype = 1; emit('live'); setTimeout(() => { S.flags.ttype = 0; T_(t); }, (700 + t.length * 9) * fast()); }
-function ask(i) {
-  if (S.flags.ttype) return;
-  if (S.flags.askhelp) { S.flags.askhelp = 0; OPT.help = 2 - i; saveOpt(); post(T, { text: quick0[i], me: 1 }); reply(['ok. i\u2019ll walk you through it and point at things', 'ok. text me when you\u2019re stuck, i\u2019m up', 'respect. okafor won\u2019t tell you what\u2019s wrong either. i\u2019m here if you crack'][i]); setTimeout(() => emit('helpset'), 1800 * fast()); return; }
-  post(T, { text: quick()[i], me: 1 });
-  if (i === 0) { const k = step(); if (!k) return reply('nothing. you did it'); const n = S.lvl[k] || 0; S.lvl[k] = n + 1; save(); return reply(hint(k, helpLevel() ? n : Math.min(n, 1))); }
-  const f = Math.min(S.file, RECAP.length - 1), C = current();
-  if (i === 1) { const t = todo(), left = t ? t.q.parts.filter((x) => !(x.slot ? found(x) || S.okd[x.slot] : S.form[x.pick])).map((x) => x.label.toLowerCase()) : []; return reply((PACK ? C.recap || C.story || 'read the front of the folder' : RECAP[f]) + (left.length ? `. still need: ${left.join(', ')}` : '. you have everything, send it')); }
-  reply(PACK ? C.who || PACK.who || 'read the texts, you\u2019ll get it' : WHO[f]);
+function part(k) { return FILES.flatMap((f) => f.sections).flatMap((s) => s.parts).find((x) => key(x) === k); }
+export function hint(k, n) { const own = HELP[k]; if (own) return fill(own[Math.min(n, own.length - 1)]); const p = part(k); return p?.look ? p.look[0].toLowerCase() + p.look.slice(1) : 'honestly? open everything in the folder and read it twice'; }
+function reply(t, then) { const L = [].concat(t); S.flags.ttype = 1; emit('live'); const go = () => { const x = L.shift(); setTimeout(() => { S.flags.ttype = L.length ? 1 : 0; T_(x); if (L.length) go(); else { then?.(); emit('live'); } }, (700 + x.length * 13) * fast()); }; go(); }
+const say = (id) => { (S.said ||= {})[id] = Math.max(1, S.file); save(); };
+const pick1 = (list, k) => { const n = (S.turn ||= {})[k] = ((S.turn?.[k] ?? -1) + 1) % list.length; return list[n]; };
+/* T. will give a nudge at any time, a pointer once you have been stuck a while, and the answer only after a long one */
+const GATE = { 2: [0, 75, 260], 1: [0, 170, 520] };
+function help() {
+  const k = step(); if (!k) return reply('nothing. you did it'); const f = current(), t = S.stuck?.k === k ? S.stuck.n : 0; tally('now.' + f.id); const free = f.easy || ['open', 'back', 'fill', 'send', 'keeper'].includes(k); if (k.startsWith('lock.')) say(k);
+  const own = HELP[k], n = Math.min(S.lvl[k] || 0, (own?.length || 1) - 1); if (!free && helpLevel() === 0) return reply(pick1(NONE, 'none')); if (!free && t < GATE[helpLevel()][n]) return reply(pick1(WAIT, 'wait'));
+  S.lvl[k] = (S.lvl[k] || 0) + 1; save(); pointers(); emit('redraw'); reply(hint(k, n));
+}
+function ask(i, s) {
+  if (S.flags.ttype) return; const L = lines();
+  if (S.flags.askhelp) { S.flags.askhelp = 0; OPT.help = 2 - i; saveOpt(); post(T, { text: quick0[i], me: 1 }); reply(['ok. i won\u2019t just hand you answers, but i\u2019ll nudge you if you go quiet', 'ok. text me when you\u2019re stuck, i\u2019m up', 'respect. okafor won\u2019t tell you what\u2019s wrong either. good luck'][i]); setTimeout(() => emit('helpset'), 1800 * fast()); return; }
+  if (s?.[0] === '+') return showIt(); const c = L.find((x) => x.t === s) || L[i]; if (!c) return; post(T, { text: c.t, me: 1 }); const f = Math.min(S.file, RECAP.length - 1), F = current();
+  if (c.now) return help();
+  if (c.recap) { const t = todo(); say('recap.' + F.id + (t?.q.id || '')); const left = t ? t.parts.filter((x) => !(S.okd[key(x)] || filled(x) || x.slot && found(x))).map((x) => x.label[0].toLowerCase() + x.label.slice(1)) : []; return reply([PACK ? F.recap || F.story || 'read the front of the folder' : RECAP[f], left.length ? `still open: ${left.join('. ')}` : 'you have everything. fill the boxes and send it']); }
+  if (c.who) { say('who.' + F.id); return reply(F.who || PACK.who || 'read the texts, you\u2019ll get it'); }
+  if (c.m) { S.flags.sub = ''; if (c.m.set) { S.flags[c.m.set[0]] = c.m.set[1]; if (c.m.set[1] === 'pryce' && S.file < 4) S.flags.called = 1; } return reply(c.m.a); }
+  say(c.x.id); if (c.x.small && tally('small') >= 10) award('chatty'); reply(c.x.a, () => { if (c.x.more) { S.flags.sub = c.x.id; save(); } });
 }
 const quick0 = ['a lot, i\u2019m new', 'some', 'none. let me struggle'];
-
-/* T. speaks up by himself: every new step on the easiest setting, only when you go quiet on the middle one */
-let prev = '', since = 0;
-export function tick(busy) {
-  if (!S.started || S.ended || busy || stage.querySelector('.cabinet')) { since = 0; return; } const k = step(); if (!k) return;
-  if (k !== prev) { prev = k; since = 0; if (helpLevel() === 2 && !S.flags['h_' + k] && !['open', 'pickup', 'unlock', 'choose', 'fill'].includes(k)) { S.flags['h_' + k] = 1; S.lvl[k] = Math.max(S.lvl[k] || 0, 1); T_(hint(k, 0)); } return; }
-  since++; const lim = helpLevel() === 2 ? 45 : helpLevel() === 1 ? 160 : 1e9;
-  if (since > lim && !up && !['choose', 'pickup', 'unlock'].includes(k)) { since = 0; const n = S.lvl[k] || 0; if (n > 2) return; S.lvl[k] = n + 1; T_(hint(k, n)); }
+/* hand T. something out of the bag */
+function showIt() {
+  const list = S.bag.map((i) => ITEMS[i]).filter(Boolean).reverse(); const sh = h('div.showt', null, h('header', null, h('b', null, 'Send to T.'), h('button', { onclick: () => sh.remove(), 'aria-label': 'Close', html: icon('x') })), h('div.cl', null, list.map((it) => card(it, () => { sh.remove(); give(it); }, null, 1)))); shown.querySelector('.screen').append(sh);
 }
-export const poke = () => { since = Math.min(since, 20); };
+function give(it) {
+  const id = ITEMS[it.id]?.id2 || it.id; post(T, it.img && it.kind === 'photo' ? { img: it.img, me: 1 } : { text: it.kind === 'paper' ? `[${PAPERS[it.paper].name}]` : it.kind === 'sound' ? `[recording: ${it.text}]` : `\u201c${it.text}\u201d`, me: 1 });
+  const again = S.shown?.includes(id); (S.shown ||= []).push(id); const u = use(id)?.[0], line = SHOW[id] && !PACK ? SHOW[id] : pick1(SHRUG[it.kind] || SHRUG.other, 'shrug'); if (!PACK && new Set(S.shown).size >= 10) award('show');
+  const tail = again ? null : u === 'used' ? 'okafor has that one already' : helpLevel() === 2 && u === 'now' ? 'i\u2019d hang on to that one' : null; reply(again ? 'you showed me that. it\u2019s still weird' : [line, tail].filter(Boolean));
+}
+
+/* T. speaks up by himself when you go quiet: once on "some", now and then on "lots". Always a nudge, never the answer */
+export function tick(busy) {
+  audit(); if (!S.started || S.ended || busy || stage.querySelector('.cabinet')) return; const k = step(); if (!k) return; if (S.stuck?.k !== k) S.stuck = { k, n: 0 }; S.stuck.n++;
+  if (['choose', 'pickup', 'unlock'].includes(k)) return; const easy = current().easy, n = S.stuck.n;
+  if (easy) { if ((n === 2 && !S.flags['h_' + k] && !['open', 'fill'].includes(k)) || (n > 40 && n % 40 === 0 && !up)) { S.flags['h_' + k] = 1; const l = S.lvl[k] || 0; if (l < 3) { S.lvl[k] = l + 1; pointers(); T_(hint(k, l)); } } return; }
+  const at = helpLevel() === 2 ? 110 : helpLevel() === 1 ? 300 : 0; if (at && n === at && !up && !(S.lvl[k] > 0)) { S.lvl[k] = 1; T_(hint(k, 0)); }
+}
+on('openkudos', () => { if (!up) raise(); setTimeout(() => phone.openApp?.('kudos'), 350); });
+export const poke = () => {};

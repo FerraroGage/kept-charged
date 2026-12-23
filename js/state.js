@@ -26,6 +26,8 @@ const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.g
 /* some people were renamed in December 2026. Games already started keep going */
 if (!PACK) try { const o = localStorage.getItem(KEY); if (o && /wren|pip|teddy|verity/i.test(o)) localStorage.setItem(KEY, [['Verity Hall', 'Memorial Hall'], ['Philippa', 'Katherine'], ['Pip', 'Kate'], ['pip', 'kate'], ['Wren', 'Claire'], ['wren', 'claire'], ['Teddy', 'Frank'], ['teddy', 'frank']].reduce((t, [a, b]) => t.replaceAll(a, b), o)); } catch {}
 export let S = load(KEY, fresh());
+/* folders finished before their questions were rewritten stay finished */
+for (let i = 0; i < Math.min(S.file, FILES.length); i++) FILES[i].sections.forEach((q) => { if (!q.extra) S.solved[q.id] = 1; });
 export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2, music: 0.5 });
 /* saving is put off a moment, so a burst of small changes is one write */
 let due = 0, off = false; const flush = () => { clearTimeout(due); due = 0; if (!off) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -36,7 +38,7 @@ const warm = new Set(); export const preload = (list) => { const go = () => { co
 export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt', JSON.stringify(OPT)); } catch {} };
 /* a checkpoint is the whole game as it was when this folder was opened. Changing the difficulty goes back to it */
 export const checkpoint = () => { const { cp, ...r } = S; S.cp = JSON.stringify(r); save(); };
-export const restore = () => { const hi = S.hi, c = JSON.parse(S.cp || '{}'); off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
+export const restore = () => { const hi = S.hi, c = { ...JSON.parse(S.cp || '{}'), mixed: 1, tally: S.tally }; off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
 export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
 
 /* tiny event bus */
@@ -70,7 +72,7 @@ export function when(iso) {
   return { y, m, d: dd, wd, mon: MON[m - 1], time, ap: H < 12 ? 'AM' : 'PM', full: `${MON[m - 1]} ${dd}, ${y}, ${time} ${H < 12 ? 'AM' : 'PM'}`, short: `${m}/${dd}/${String(y).slice(2)}` };
 }
 /* the lab clock starts at 10:52 pm on Tuesday, November 17, 2026, or when the case says */
-const START = PACK?.now || '2026-11-17T22:52', MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const START = PACK?.now || '2026-11-17T22:52', MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const at = (min) => new Date(Date.parse(START + ':00Z') + min * 6e4).toISOString().slice(0, 16), Y0 = at(-1440).slice(0, 10);
 export const isToday = (iso) => iso.slice(0, 10) >= START.slice(0, 10), isYesterday = (iso) => iso.slice(0, 10) === Y0;
 export function now() { const iso = at(Math.floor(S.t)), w = when(iso); return { ...w, month: MONTH[w.m - 1], iso }; }
@@ -89,12 +91,16 @@ const flipItems = (k, J, owner) => {
 };
 const slabItems = (dev, D, owner) => {
   (D.threads || []).forEach((th) => th.msgs.forEach((m, i) => { const o = msg(dev, `${dev}.${th.id}.${i}`, m, owner, th.name, `Messages, ${th.name}`); if (o.img) o.id2 = `p.${o.img}`; }));
-  [...(D.photos || []).map((p) => [...p.slice(0, 3), 'Photos']), ...(D.deleted || []).map((p) => [p[0], p[1], p[2], 'Recently Deleted'])].forEach(([img, t, place, app]) => add({ id: `p.${img}`, dev, app, kind: 'photo', img, when: t, text: place }));
+  [...(D.photos || []).map((p) => [...p.slice(0, 3), 'Photos']), ...(D.deleted || []).map((p) => [p[0], p[1], p[2], 'Recently Deleted']), ...(D.shots || []).map((p) => [p[0], p[1], p[2], 'Screenshots', p[3]]), ...(D.attic?.photos || []).map((p) => [p[0], p[1], p[2], D.attic.name, { gate: `${dev}.attic` }])].forEach(([img, t, place, app, x = {}]) => add({ id: `p.${img}`, dev, app, kind: 'photo', img, when: t, text: place, author: x.author, tic: x.tic, gate: x.gate }));
+  (D.attic?.files || []).forEach(([id, t, title, body]) => add({ id, dev, app: D.attic.name, kind: 'note', when: t, text: title, body, gate: `${dev}.attic` }));
+  (D.voicemail?.msgs || []).forEach(([id, t, from]) => add({ id, dev, app: 'Voicemail', kind: 'sound', when: t, text: from, gate: `${dev}.vm` }));
+  Object.entries(D.pages || {}).forEach(([id, p]) => add({ id: `${dev}.web.${id}`, dev, app: 'Browser', kind: 'note', when: p.t || START, text: p.title, body: p.site }));
+  [...(D.feed || []), ...(D.more || [])].forEach((p) => add({ id: `${dev}.post.${p.id}`, dev, app: 'Glance', kind: 'text', when: p.t, author: p.who, text: p.text }));
   (D.notes || []).forEach(([id, t, title, body]) => add({ id, dev, app: 'Notes', kind: 'note', when: t, text: title, body }));
   (D.memos || []).forEach(([id, t, name]) => add({ id, dev, app: 'Recordings', kind: 'sound', when: t, text: name }));
   (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, app: 'Mail', kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
   (D.calls || []).forEach(([t, d, n, x], i) => add({ id: `${dev}.call.${i}`, dev, app: 'Phone', kind: 'call', when: t, text: `${/Missed/.test(x) ? 'Missed call from' : d === 'out' ? 'Call to' : 'Call from'} ${n}${/Missed/.test(x) ? '' : ', ' + x}` }));
-  (D.feed || []).forEach((p) => (p.says || []).forEach(([id, from, , text, t, tic]) => add({ id, dev, app: 'Glance', kind: 'text', when: t, author: from, text, tic })));
+  [...(D.feed || []), ...(D.more || [])].forEach((p) => (p.says || []).forEach(([id, from, , text, t, tic]) => add({ id, dev, app: 'Glance', kind: 'text', when: t, author: from, text, tic })));
 };
 for (const k in BENCH) (k === FLIP ? flipItems : slabItems)(k, BENCH[k], BENCH[k].owner_id);
 /* photos that only turn up inside a message still need a home */

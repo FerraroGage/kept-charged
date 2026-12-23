@@ -6,11 +6,14 @@ import { make } from './smart.js';
 import { menu } from './menu.js';
 import { holdScreen, askFull, canFull, toggleFull } from './hold.js';
 import * as moves from './moves.js';
-import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel } from './files.js';
+import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, todo, okIds } from './files.js';
+import { award } from './kudos.js';
 import * as mine from './mine.js';
 import * as night from './night.js';
 import * as chat from './chat.js';
 
+/* the stage itself never scrolls, whatever is inside it */
+for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
 const stage = document.getElementById('stage'), here = document.getElementById('here'), $ = (q) => stage.querySelector(q);
 const kit = { S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS };
 // One of these per phone in the folders. A phone with its own module builds itself.
@@ -69,9 +72,9 @@ function doBag(id) {
   pointers(); const real = ITEMS[id]?.id2 || id, t = usefulNow(real), inb = bag(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
   const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? 'Bagged. That\u2019s one we need' : 'Bagged') : 'Taken out'); document.getElementById('lines').append(b); setTimeout(() => b.remove(), t ? 2100 : 1200); emit('redraw'); mine.poke();
 }
-const usefulNow = (id) => helpLevel() > 0 && current().sections.some((q) => !S.solved[q.id] && q.parts.some((x) => x.slot && !S.okd[x.slot] && (x.style ? ITEMS[id]?.author === 'pryce' && ITEMS[id]?.tic && !ITEMS[id]?.forged : x.ok.some((o) => (ITEMS[o]?.id2 || o) === id))));
+const usefulNow = (id) => { const t = helpLevel() > 1 && todo(); return !!t && t.parts.some((x) => x.slot && !S.okd[x.slot] && okIds(x).some((o) => (ITEMS[o]?.id2 || o) === id)); };
 on('dobag', doBag);
-let pokes = 0; on('poke', () => { if (++pokes === 2) T_('no touchscreen on that one haha. use the buttons'); });
+on('poke', () => { if (S.flags.poked) return; S.flags.poked = 1; save(); setTimeout(() => T_('did you just tap the screen. it\u2019s from 2008. it has BUTTONS'), 900 * (window.__fast || 1)); });
 
 /* ------------------------------------------------------------ options --- */
 // Options are written on a sticky note, stuck over whatever is in front of you.
@@ -85,7 +88,7 @@ function options() {
   const m = h('div.options', { role: 'dialog', 'aria-label': 'Options', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('h2', null, 'options'),
     h('label.vol', null, h('span', null, 'sound'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.sound, oninput: (e) => { OPT.sound = +e.target.value; saveOpt(); snd.level(); }, onchange: () => snd.click() })),
     h('label.vol', null, h('span', null, 'music'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.music, 'aria-label': 'Music', oninput: (e) => { OPT.music = +e.target.value; saveOpt(); snd.musicLevel(); } })),
-    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren('this folder starts over, so it\u2019s fair. ', h('button.pen', { onclick: () => { set(); restore(); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
+    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren('this folder starts over, and this run won\u2019t count for a difficulty in Kudos. ', h('button.pen', { onclick: () => { set(); restore(); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
     canFull() && act('full screen', toggleFull),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
@@ -96,15 +99,20 @@ function options() {
 
 /* ------------------------------------------------- handing in a form --- */
 on('submit', (id) => {
-  const [good, words] = judge(id), practice = current().easy; snd[good ? 'thud' : 'bad'](); snd.hap(good ? 40 : [30, 50, 30]); save(); (practice ? T_ : ok)(words); emit('redraw'); if (!good) return;
-  const f = current(); if (!done(f)) return;
-  if (PACK && S.file === FILES.length - 1) { setTimeout(closePack, 3200 * (window.__fast || 1)); return; }
-  if (S.file < FILES.length - 1 && f.sections.some((q) => q.id === id)) setTimeout(nextFile, 4200 * (window.__fast || 1));
+  const [good, words] = judge(id), f = current(), F = window.__fast || 1; if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
+  emit('solved', id); if (id === 'who' && S.flags.called) award('called'); save();
+  if (f.sections.find((q) => q.id === id)?.extra || !done(f)) { snd.thud(); snd.hap(40); (f.easy ? T_ : ok)(words); emit('redraw'); setTimeout(() => { const b = $('.fbody'), q = $(`[data-q="${id}"]`); if (b && q) b.scrollTo({ top: q.offsetTop - 12, behavior: 'smooth' }); }, 80); if (PACK) checkpoint(); return; }
+  emit('solvedfile', f); solvedFile(f, words);
 });
+/* the last question of a folder is right: the stamp comes down, the folder shuts, and you are back at the bench */
+async function solvedFile(f, words) {
+  stage.classList.add('busy'); emit('redraw'); await wait(.25); const body = $('.fbody'); if (body) { body.scrollTo({ top: 0, behavior: 'smooth' }); await wait(.45); await moves.stamp(stage, $('.pp.brief'), snd); S.flags['st_' + f.id] = 1; save(); } stage.classList.remove('busy');
+  const last = S.file === FILES.length - 1; (f.easy ? T_ : ok)(words); if (!PACK && last) return; if (where !== 'table') go('table'); await wait(PACK && last ? 2.6 : 2.2); if (PACK && last) return closePack(); nextFile();
+}
 /* a file is finished: the next folder lands on the bench */
 async function nextFile() {
   const from = S.file; if (!done(FILES[from])) return; S.file++; S.since = 0; save();
-  if (PACK) { where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9); talk(FILES[S.file].say || []); checkpoint(); return; }
+  S.miss = 0; if (PACK) { where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9); talk(FILES[S.file].say || []); checkpoint(); return; }
   if (from === 0) { T_('ok, warm-up\u2019s over. okafor\u2019s got the real thing'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
   where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9);
   ok([,
@@ -120,7 +128,7 @@ function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me =
 const clock = () => { const c = $('.clock'); if (c) c.replaceChildren(h('b', null, now().time), ' ' + now().ap); };
 function ending() {
   mine.clearBanners(); mine.lower();
-  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
+  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
     ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
@@ -147,7 +155,7 @@ function packTick() {
   (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
 }
 on('talk', (l) => talk(l));
-async function closePack() { go('table'); document.body.classList.remove('dark'); if (PACK.outro) talk(PACK.outro); await wait(1.5 + (PACK.outro || []).length * 3.6); S.ended = 'clean'; save(); ending(); }
+async function closePack() { go('table'); document.body.classList.remove('dark'); if (PACK.outro) talk(PACK.outro); await wait(1.5 + (PACK.outro || []).length * 3.6); S.ended = 'clean'; save(); emit('ended', 'clean'); ending(); }
 
 /* -------------------------------------------------------------- start --- */
 night.setup({ go, where: () => where, vela: PH.wh, cap, clock, ending });

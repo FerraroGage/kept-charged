@@ -1,0 +1,1507 @@
+{
+ "title": "Dear Margaret",
+ "label": "MISSING TONIGHT",
+ "note": "find her first",
+ "date": "Feb 2027",
+ "now": "2027-02-18T19:40",
+ "small": true,
+ "goal": "Find Margaret Dunn tonight, and find out who Daniel really is.",
+ "people": {
+  "margaret": "Margaret Dunn",
+  "helen": "Helen Marsh",
+  "daniel": "Daniel Reed",
+  "paul": "Paul Whitcomb",
+  "joanne": "Joanne Fields",
+  "kyle": "Kyle Marsh",
+  "victor": "Victor Lane",
+  "evelyn": "Evelyn T.",
+  "rosalind": "Rosalind P.",
+  "box": "Mail & More"
+ },
+ "intro": [
+  "This one’s live. Margaret Dunn, sixty-eight. She got on a bus this morning to meet a man from the internet and nobody knows where she got off.",
+  "It’s twenty-six degrees and dropping. She has a raincoat.",
+  [
+   "T.",
+   "i’ve got her phone on your bench. go"
+  ]
+ ],
+ "phones": [
+  {
+   "id": "md",
+   "model": "tern",
+   "called": "white phone",
+   "owner_id": "margaret",
+   "code": "0614",
+   "wall": "us_margaret.webp",
+   "tag": [
+    "Margaret Dunn"
+   ],
+   "lock": [
+    [
+     "helen",
+     "Margaret please",
+     "2027-02-18T15:05"
+    ],
+    [
+     "helen",
+     "I’m at your house. Your phone is on the kitchen table. Walter would be so cross. 47 years this June",
+     "2027-02-18T13:20"
+    ],
+    [
+     "daniel",
+     "Soon my love",
+     "2027-02-18T07:12"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "daniel",
+     "name": "Daniel",
+     "msgs": [
+      [
+       "2026-09-14T20:02",
+       "daniel",
+       "Good evening Margaret. Your picture with the roses made me smile. I am a ship’s captain, so I do not see many roses"
+      ],
+      [
+       "2026-09-14T20:31",
+       "me",
+       "Oh! Hello. Thank you. They were my husband’s roses, really"
+      ],
+      [
+       "2026-09-14T20:33",
+       "daniel",
+       "Then he was a lucky man"
+      ],
+      [
+       "2026-10-02T21:10",
+       "daniel",
+       "",
+       {
+        "img": "captain.webp"
+       }
+      ],
+      [
+       "2026-10-02T21:10",
+       "daniel",
+       "This is me last summer. I am not so handsome in the mornings"
+      ],
+      [
+       "2026-10-02T21:14",
+       "me",
+       "I think you look very kind"
+      ],
+      [
+       "2026-10-19T19:45",
+       "daniel",
+       "My love, there is a problem with customs in Rotterdam. They hold my pay until a fee is cleared. It is only $2,000. I am ashamed to ask"
+      ],
+      [
+       "2026-10-19T19:58",
+       "me",
+       "Don’t be ashamed. Tell me how"
+      ],
+      [
+       "2026-10-19T20:01",
+       "daniel",
+       "You are an angel. Kindly do not tell your sister. She will not understand us"
+      ],
+      [
+       "2026-11-03T21:12",
+       "daniel",
+       "I hope your lights came back on, my love. I hate to think of you sitting in the dark"
+      ],
+      [
+       "2026-11-03T21:20",
+       "me",
+       "They did, just this minute! How sweet of you to worry"
+      ],
+      [
+       "2026-12-24T18:30",
+       "daniel",
+       "",
+       {
+        "img": "canal.webp"
+       }
+      ],
+      [
+       "2026-12-24T18:31",
+       "daniel",
+       "My view in Rotterdam to-night. I wish you were beside me"
+      ],
+      [
+       "2026-12-24T18:41",
+       "me",
+       "It’s lovely. It looks so warm for December!"
+      ],
+      [
+       "2026-12-24T18:42",
+       "daniel",
+       "It is only the lights"
+      ],
+      [
+       "2027-01-21T10:05",
+       "me",
+       "The girl at the bank asked me a lot of questions today"
+      ],
+      [
+       "2027-01-21T10:20",
+       "daniel",
+       "Banks do not like love. From now on kindly send it as cash, to the box. Wrap it in a magazine"
+      ],
+      [
+       "2027-02-10T19:30",
+       "daniel",
+       "I have leave from the ship at last. I am mailing you a new telephone, so nobody can bother us. Leave the old one at home"
+      ],
+      [
+       "2027-02-17T21:00",
+       "daniel",
+       "To-morrow, my love. Take the 11:40 bus. I will tell you where on the new telephone"
+      ],
+      [
+       "2027-02-17T21:04",
+       "me",
+       "I bought a raincoat"
+      ],
+      [
+       "2027-02-18T07:12",
+       "daniel",
+       "Soon my love"
+      ],
+      [
+       "2027-02-18T07:30",
+       "me",
+       "I’m so nervous I put my shoes on the wrong feet. I’m bringing Walter’s good thermos"
+      ]
+     ]
+    },
+    {
+     "id": "helen",
+     "name": "Helen",
+     "msgs": [
+      [
+       "2026-11-03T21:25",
+       "helen",
+       "Half of the east side was out! Are you all right?"
+      ],
+      [
+       "2026-11-03T21:27",
+       "me",
+       "Just me and a candle. I didn’t tell a soul, I didn’t want a fuss"
+      ],
+      [
+       "2026-12-26T11:02",
+       "helen",
+       "Kyle says you asked him how to send money overseas"
+      ],
+      [
+       "2026-12-26T11:15",
+       "me",
+       "It’s for a friend"
+      ],
+      [
+       "2026-12-26T11:16",
+       "helen",
+       "What friend?"
+      ],
+      [
+       "2027-01-22T17:40",
+       "helen",
+       "Margaret, have you ever talked to him? With your ears? On the telephone?"
+      ],
+      [
+       "2027-01-22T18:02",
+       "me",
+       "The connection is bad at sea"
+      ],
+      [
+       "2027-01-22T18:03",
+       "helen",
+       "Oh honey"
+      ],
+      [
+       "2027-02-14T09:00",
+       "helen",
+       "I’m sorry I yelled. Come for supper Thursday. Bring your appetite and don’t bring your phone"
+      ],
+      [
+       "2027-02-14T09:30",
+       "me",
+       "I may be away Thursday. Love you"
+      ],
+      [
+       "2027-02-18T13:20",
+       "helen",
+       "I’m at your house. Your phone is on the kitchen table. Walter would be so cross. 47 years this June"
+      ],
+      [
+       "2027-02-18T15:05",
+       "helen",
+       "Margaret please"
+      ]
+     ]
+    },
+    {
+     "id": "paul",
+     "name": "Paul (choir)",
+     "msgs": [
+      [
+       "2026-04-11T10:02",
+       "paul",
+       "Dear Margaret, your taxes are filed. No charge for a fellow alto. Kindly keep the blue folder somewhere safe"
+      ],
+      [
+       "2026-04-11T10:40",
+       "me",
+       "Paul you are a treasure"
+      ],
+      [
+       "2026-09-08T16:30",
+       "paul",
+       "Choir begins again to-morrow at 7. Kindly bring a pencil"
+      ],
+      [
+       "2026-12-02T12:15",
+       "paul",
+       "The Christmas music is by the door. How are you keeping? You seemed far away on Wednesday"
+      ],
+      [
+       "2026-12-02T12:30",
+       "me",
+       "I’m very well! Happier than I’ve been in years, if you can believe it"
+      ],
+      [
+       "2026-12-02T12:31",
+       "paul",
+       "I can"
+      ]
+     ]
+    },
+    {
+     "id": "kyle",
+     "name": "Kyle",
+     "msgs": [
+      [
+       "2026-12-26T10:15",
+       "kyle",
+       "aunt m who is asking you for money"
+      ],
+      [
+       "2026-12-26T10:22",
+       "me",
+       "Nobody dear. How is the warehouse"
+      ],
+      [
+       "2026-12-26T10:23",
+       "kyle",
+       "its nights and its cold. dont change the subject"
+      ]
+     ]
+    },
+    {
+     "id": "victor",
+     "name": "Victor (fence)",
+     "msgs": [
+      [
+       "2027-01-12T08:30",
+       "victor",
+       "Mrs D, the fence is done. You already paid me twice, im sending one back"
+      ],
+      [
+       "2027-01-12T09:10",
+       "me",
+       "Oh dear, thank you Victor. My head’s in the clouds"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "us_margaret.webp",
+     "2026-08-30T14:12",
+     "Sandhurst"
+    ],
+    [
+     "garden.webp",
+     "2026-06-14T11:00",
+     "Harrow Falls"
+    ],
+    [
+     "hall.webp",
+     "2026-12-13T18:45",
+     "Harrow Memorial Hall"
+    ]
+   ],
+   "notes": [
+    [
+     "md.list",
+     "2027-02-17T22:10",
+     "For tomorrow",
+     "For tomorrow\n\nraincoat\nWalter’s thermos\nthe green scarf (he said he likes green)\nLEAVE PHONE\ndon’t tell Helen until after"
+    ],
+    [
+     "md.sums",
+     "2027-01-30T16:00",
+     "sums",
+     "sums\n\n2,000 and 9,400 and\n\nI am not going to finish this"
+    ]
+   ],
+   "mail": [
+    [
+     "md.m1",
+     "2027-01-21T09:50",
+     "joanne",
+     "From your bank",
+     "Dear Mrs. Dunn,\n\nI hope you don’t mind me writing. I’m the one who asked all the questions this morning. If somebody you’ve never met is asking you for money, please talk to me first. Or anyone. You don’t have to give a name.\n\nJoanne Fields\nHarrow Falls Savings"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-02-18T15:04",
+     "in",
+     "Helen",
+     "Missed (14)"
+    ],
+    [
+     "2027-02-14T08:40",
+     "in",
+     "Helen",
+     "9 min"
+    ]
+   ],
+   "cal": [
+    [
+     "2027-02-18",
+     "him. 11:40 bus"
+    ],
+    [
+     "2027-02-24",
+     "choir, 7:00"
+    ]
+   ],
+   "feed": [
+    {
+     "id": "mg0",
+     "who": "margaret",
+     "at": "margaret.dunn",
+     "img": "garden.webp",
+     "t": "2026-06-14T11:05",
+     "text": "Would have been 46 years today. The roses don’t know that, and came up anyway.",
+     "likes": 31,
+     "says": [
+      [
+       "md.gl.0",
+       "helen",
+       "helen.marsh",
+       "He’d be so annoyed they look better than when he did it",
+       "2026-06-14T11:30"
+      ],
+      [
+       "md.gl.1",
+       "paul",
+       "p.whitcomb",
+       "A lovely tribute. Kindly save me a cutting",
+       "2026-06-14T12:10"
+      ]
+     ]
+    }
+   ],
+   "game": [
+    [
+     "helenm",
+     19
+    ],
+    [
+     "margaretd",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "pw",
+   "model": "orrin",
+   "called": "taped phone",
+   "owner_id": "paul",
+   "code": "0118",
+   "wall": "choir_home.webp",
+   "tag": [
+    "Paul Whitcomb"
+   ],
+   "about": [
+    [
+     "Phone",
+     "New Phone"
+    ],
+    [
+     "Software",
+     "7.1.2"
+    ],
+    [
+     "Signal",
+     "Prepaid"
+    ],
+    [
+     "Contacts",
+     "0"
+    ]
+   ],
+   "lock": [
+    [
+     "box",
+     "MAIL & MORE: Rent is due on your box, no. 0118. Thank you Mr. Reed!",
+     "2027-02-16T09:00"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "new",
+     "name": "M. new phone",
+     "msgs": [
+      [
+       "2027-02-18T11:02",
+       "me",
+       "Good morning, my love. Take the 11:40 to the coast and stay on until the last stop"
+      ],
+      [
+       "2027-02-18T11:03",
+       "margaret",
+       "Yes! I’m at the station. I’m wearing the green scarf"
+      ],
+      [
+       "2027-02-18T16:55",
+       "margaret",
+       "I’m at the last stop. There’s nobody here. Everything’s shut"
+      ],
+      [
+       "2027-02-18T17:01",
+       "me",
+       "Kindly walk along the sand, away from the shops. My boat comes in there at first light"
+      ],
+      [
+       "2027-02-18T17:03",
+       "margaret",
+       "Tonight? It’s very cold Daniel"
+      ],
+      [
+       "2027-02-18T17:04",
+       "me",
+       "Love is patient"
+      ],
+      [
+       "2027-02-18T18:20",
+       "margaret",
+       "I’m walking. I can see the two tall buildings but they never get any closer"
+      ]
+     ]
+    },
+    {
+     "id": "evelyn",
+     "name": "E.",
+     "msgs": [
+      [
+       "2026-05-02T14:00",
+       "evelyn",
+       "I had to sell the car. Will you still be able to come in June?"
+      ],
+      [
+       "2026-05-02T14:10",
+       "me",
+       "Kindly be patient my love. One more fee"
+      ],
+      [
+       "2026-06-30T09:12",
+       "evelyn",
+       "Daniel?"
+      ],
+      [
+       "2026-07-15T09:20",
+       "evelyn",
+       "I just want to know you’re safe"
+      ]
+     ]
+    },
+    {
+     "id": "ros",
+     "name": "R.",
+     "msgs": [
+      [
+       "2025-11-20T18:00",
+       "rosalind",
+       "Is this the same Daniel who wrote to my friend Evelyn?"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "captain.webp",
+     "2025-03-02T10:10",
+     "Saved from the internet"
+    ],
+    [
+     "canal.webp",
+     "2026-12-20T15:00",
+     "Saved from the internet"
+    ],
+    [
+     "lagoon.webp",
+     "2026-12-20T15:02",
+     "Saved from the internet"
+    ],
+    [
+     "beach_towers.webp",
+     "2027-02-06T13:40",
+     "Sandhurst"
+    ],
+    [
+     "beach_day.webp",
+     "2027-02-06T13:22",
+     "Sandhurst"
+    ]
+   ],
+   "notes": [
+    [
+     "pw.script",
+     "2025-02-28T21:00",
+     "letters",
+     "letters\n\nday 1. say something about the photo. NOT how she looks\nday 5. ask about the husband. be sad for her\nday 10. my love\nday 30. customs\nif she asks to talk: bad connection\nif family: they will not understand us"
+    ],
+    [
+     "pw.list",
+     "2027-02-12T19:30",
+     "accounts",
+     "accounts\n\nEvelyn T. 12,000. finished\nRosalind P. 40,500. finished\nJune A. 8,200. finished\nMargaret D. 86,400. bank is asking. finish"
+    ],
+    [
+     "pw.end",
+     "2027-02-12T19:44",
+     "how to finish",
+     "how to finish\n\nsend her somewhere far and dont come. they are always too ashamed to tell anybody after that\nit has worked 3 times"
+    ]
+   ],
+   "calls": [],
+   "game": [],
+   "feed": [],
+   "live": {
+    "name": "M. new phone",
+    "from": "margaret",
+    "after": "open:pw",
+    "wait": 22,
+    "steps": [
+     {
+      "say": [
+       "Daniel? My feet are wet. The sea came up further than I thought",
+       "Are you still coming?"
+      ],
+      "pick": [
+       {
+        "text": "Yes. Tell me what you can see.",
+        "then": [
+         {
+          "id": "pw.live.towers",
+          "text": "Two tall buildings with no lights on. And nothing. Just sand, both ways"
+         }
+        ],
+        "say": [
+         [
+          "T.",
+          "ok. she thinks you’re him. use it. keep her talking"
+         ]
+        ]
+       },
+       {
+        "text": "Margaret, this isn’t Daniel. I’m with the police. We’re coming.",
+        "flag": "truth",
+        "then": [
+         "I don’t understand",
+         "Who is this? Where’s Daniel?",
+         {
+          "id": "pw.live.towers",
+          "text": "There are two tall buildings with no lights on. Is that where you are?"
+         }
+        ],
+        "say": [
+         "All right. It’s done. Be gentle with her."
+        ]
+       },
+       {
+        "text": "Go back to the road. Please.",
+        "then": [
+         "I can’t find the road, love. It’s all just sand",
+         {
+          "id": "pw.live.towers",
+          "text": "I can only see the two tall buildings and they’ve got no lights on"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "say": [
+       {
+        "pause": 6
+       },
+       "I sat down for a minute. Just a minute",
+       {
+        "id": "pw.live.photo",
+        "img": "beach_dark.webp",
+        "text": ""
+       }
+      ],
+      "pick": [
+       {
+        "text": "Stand up. Keep walking and keep typing.",
+        "then": [
+         "All right. Walter used to say that. Not in those words"
+        ]
+       },
+       {
+        "text": "What’s in the thermos?",
+        "then": [
+         "Tea. It’s still a little warm. I forgot I had it",
+         "That’s better"
+        ]
+       },
+       {
+        "text": "Turn your phone light on and hold it up.",
+        "flag": "light",
+        "then": [
+         "Oh. I didn’t know it did that",
+         "It’s very bright. I’ll hold it as long as I can"
+        ]
+       }
+      ]
+     },
+     {
+      "say": [
+       {
+        "pause": 8
+       },
+       "There’s nobody coming, is there"
+      ],
+      "pick": [
+       {
+        "text": "Somebody is. I promise.",
+        "then": [
+         "You sound different tonight",
+         "I like it better"
+        ]
+       },
+       {
+        "text": "Daniel isn’t real. But I am, and I’m staying right here.",
+        "flag": "truth",
+        "then": [
+         {
+          "pause": 4
+         },
+         "I think I knew that",
+         "I think I knew when the lights went out"
+        ]
+       },
+       {
+        "text": "Tell me about Walter.",
+        "then": [
+         "He was very bad at gardening and he did it every single day",
+         "He’d have come and got me by now. He’d be so cross"
+        ]
+       }
+      ]
+     },
+     {
+      "say": [
+       {
+        "pause": 5
+       },
+       "The battery’s gone red. I’ll keep holding it up"
+      ],
+      "end": true
+     }
+    ]
+   },
+   "crack": "crack.webp"
+  }
+ ],
+ "papers": [
+  {
+   "id": "mg.report",
+   "look": "form",
+   "name": "Missing person report",
+   "no": "HF-27-0077",
+   "face": "id_margaret.webp",
+   "title": "MISSING PERSON",
+   "org": "Harrow County Sheriff",
+   "stamp": "OPEN",
+   "lines": [
+    [
+     "Name",
+     "DUNN, Margaret Rose"
+    ],
+    [
+     "Born",
+     "May 9, 1958 (68)"
+    ],
+    [
+     "Reported by",
+     "Helen Marsh (sister)"
+    ],
+    [
+     "Last seen",
+     "Thu Feb 18, 2027, 11:35 AM, Harrow Falls bus station"
+    ],
+    "Widow. Retired school librarian. Lives alone on Orchard Street, on the east side.",
+    "Ticket clerk says she bought a one-way ticket for the coast line. Navy raincoat, green scarf. \"She looked like she was going to a wedding.\"",
+    "Left her own phone on the kitchen table.",
+    {
+     "hand": "low tonight is 24. she can’t be outside. I.O."
+    }
+   ]
+  },
+  {
+   "id": "mg.photo",
+   "look": "lined",
+   "name": "Back of a wedding photo",
+   "title": "Walter and Margaret",
+   "lines": [
+    {
+     "hand": "June 14, 1980"
+    },
+    {
+     "hand": "Rained all day. She said it was good luck and I believed her. W."
+    }
+   ]
+  },
+  {
+   "id": "mg.ad",
+   "look": "print",
+   "name": "Travel ad",
+   "title": "VENICE IN SPRING",
+   "sub": "Sunrise Travel, Route 9. From $899",
+   "photo": "canal2.webp",
+   "cap": "Your view, seven nights",
+   "lines": [
+    "Flights, breakfast and a room on the canal. Ask for Marie.",
+    {
+     "hand": "this was in her kitchen drawer. she’d cut out the coupon. T."
+    }
+   ]
+  },
+  {
+   "id": "mg.power",
+   "look": "bill",
+   "name": "Power cut notice",
+   "title": "FALLS POWER & LIGHT",
+   "sub": "Service note",
+   "lines": [
+    [
+     "Date",
+     "Tue Nov 3, 2026"
+    ],
+    [
+     "Off",
+     "8:51 PM"
+    ],
+    [
+     "Back on",
+     "9:14 PM"
+    ],
+    [
+     "Where",
+     "Harrow Falls, east side only. 212 homes"
+    ],
+    "A tree came down on Orchard Street. No storm. It was not on the news.",
+    {
+     "hand": "212 houses knew about this. and a man in Rotterdam. I.O."
+    }
+   ]
+  },
+  {
+   "id": "mg.bank",
+   "look": "ledger",
+   "name": "Payments",
+   "title": "HARROW FALLS SAVINGS",
+   "sub": "M. R. Dunn. October to February",
+   "lines": [
+    {
+     "table": [
+      [
+       "When",
+       "How",
+       "Amount"
+      ],
+      [
+       "Oct",
+       "Gift cards",
+       "$2,000"
+      ],
+      [
+       "Nov",
+       "Gift cards",
+       "$9,400"
+      ],
+      [
+       "Dec",
+       "Money orders",
+       "$21,000"
+      ],
+      [
+       "Jan",
+       "Cash",
+       "$34,000"
+      ],
+      [
+       "Feb",
+       "Cash",
+       "$20,000"
+      ]
+     ]
+    },
+    [
+     "Left in account",
+     "$311.08"
+    ],
+    {
+     "hand": "He knew exactly how much there was. to the dollar. I.O."
+    }
+   ]
+  },
+  {
+   "id": "mg.box",
+   "look": "form",
+   "name": "Mailbox form",
+   "no": "BOX 0118",
+   "title": "MAILBOX RENTAL",
+   "org": "Mail & More, Route 9",
+   "lines": [
+    [
+     "Name",
+     "D. Reed"
+    ],
+    [
+     "ID shown",
+     "[[withheld by the owner’s lawyer]]"
+    ],
+    [
+     "Paid",
+     "Cash, one year"
+    ],
+    "Clerk remembers him. \"Older. Very polite. He always hums. He never takes his gloves off.\"",
+    "All the cash went to this box."
+   ]
+  },
+  {
+   "id": "mg.pick",
+   "look": "ledger",
+   "name": "Pickup times",
+   "title": "BOX 0118",
+   "sub": "From the door camera at Mail & More. You can only see his back",
+   "clip": 1,
+   "lines": [
+    {
+     "table": [
+      [
+       "Date",
+       "Time"
+      ],
+      [
+       "Tue Jan 26",
+       "12:15 PM"
+      ],
+      [
+       "Fri Jan 29",
+       "5:40 PM"
+      ],
+      [
+       "Thu Feb 4",
+       "9:20 AM"
+      ],
+      [
+       "Wed Feb 10",
+       "3:05 PM"
+      ]
+     ]
+    },
+    "Same man all four times. Whoever he is, he was free at **all four** of these.",
+    {
+     "hand": "four times. four people. cross them off. T."
+    }
+   ]
+  },
+  {
+   "id": "mg.where",
+   "look": "lined",
+   "name": "Where they were",
+   "title": "WHERE WERE THEY?",
+   "sub": "Everybody who knew she had money. My notes. Okafor",
+   "lines": [
+    {
+     "who": "Joanne Fields, 44",
+     "face": "id_joanne.webp",
+     "t": "Works at the bank. Badge says she’s inside 8:30 to 5:00 every weekday. Lunch is 12:00 to 12:30, two doors from Mail & More."
+    },
+    {
+     "who": "Kyle Marsh, 33",
+     "face": "id_kyle.webp",
+     "t": "Helen’s son. Works nights, sleeps till four. On a training course in Spokane February 1 to 6. The hotel checked."
+    },
+    {
+     "who": "Victor Lane, 51",
+     "face": "id_victor.webp",
+     "t": "Fixed her fence. On January 29 he was under Helen’s sink from four until seven. Helen held the flashlight."
+    },
+    {
+     "who": "Paul Whitcomb, 66",
+     "face": "id_paul.webp",
+     "t": "Retired accountant. Sings in her choir. Did her taxes for free. \"I’m afraid I’m always at home. Nobody ever checks on me.\""
+    }
+   ]
+  },
+  {
+   "id": "mg.bus",
+   "look": "print",
+   "name": "Coast bus times",
+   "title": "COAST LINE",
+   "sub": "Harrow Falls to the sea. Winter",
+   "lines": [
+    {
+     "table": [
+      [
+       "Stop",
+       "Arrives"
+      ],
+      [
+       "Harrow Falls",
+       "11:40 AM"
+      ],
+      [
+       "Dunmore",
+       "1:25 PM"
+      ],
+      [
+       "Heron Point",
+       "2:50 PM"
+      ],
+      [
+       "Ferry Landing",
+       "3:35 PM"
+      ],
+      [
+       "Sandhurst. Last stop",
+       "4:45 PM"
+      ]
+     ]
+    },
+    "One bus a day in winter. It turns around and leaves at 4:50. There isn’t another one until morning.",
+    {
+     "hand": "she was out there with the driver’s tail lights going away. T."
+    }
+   ]
+  },
+  {
+   "id": "mg.coast",
+   "look": "form",
+   "name": "Coast rescue sheet",
+   "title": "THREE BEACHES",
+   "org": "Coast Rescue, south station",
+   "lines": [
+    [
+     "Heron Point",
+     "Rocks and a lighthouse. Light is on all night"
+    ],
+    [
+     "Ferry Landing",
+     "A pier, a cafe, street lights. Police box"
+    ],
+    [
+     "Sandhurst",
+     "Four miles of open sand. Two empty apartment towers. No lights, no phones, no houses. Closed until May"
+    ],
+    "We have **one** helicopter tonight. We can search one beach. Tell us which."
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "DUNN, Margaret",
+   "year": "2027",
+   "job": "MISSING PERSON. Who did she go to meet?",
+   "phones": [
+    "md"
+   ],
+   "phoneNote": "Left at home. Locked: 4 numbers.",
+   "photo": "id_margaret.webp",
+   "story": "Margaret is sixty-eight. Since September she’s been writing to a ship’s captain named Daniel, and sending him money. This morning she left her phone on the table and took a bus to meet him.",
+   "goal": "Prove Daniel isn’t who he says he is, and find out where he really lives.",
+   "papers": [
+    "mg.report",
+    "mg.photo",
+    "mg.ad",
+    "mg.power"
+   ],
+   "recap": "margaret’s been sending money to a captain she’s never met. he says he’s in rotterdam",
+   "who": "helen’s her sister. kyle’s helen’s son. paul’s from her choir. victor fixed the fence. daniel’s daniel",
+   "report": [
+    {
+     "id": "lies",
+     "title": "What is he lying about?",
+     "parts": [
+      {
+       "slot": "m1",
+       "label": "A picture that’s a lie",
+       "look": "He says it’s Rotterdam at Christmas.",
+       "ok": [
+        "p.canal.webp",
+        "md.daniel.12"
+       ],
+       "wrong": "That one doesn’t prove anything. Which picture isn’t where he says it is?"
+      },
+      {
+       "slot": "m2",
+       "label": "Where he got it",
+       "look": "She had the same picture in a drawer.",
+       "ok": [
+        "d.mg.ad"
+       ],
+       "wrong": "That’s not where it’s from. Look at the papers. You’ve seen that canal."
+      }
+     ],
+     "right": "That’s Venice, off a travel ad. He never took that picture. I don’t think he’s ever been on a ship either."
+    },
+    {
+     "id": "daniel",
+     "title": "So where is he?",
+     "parts": [
+      {
+       "slot": "m3",
+       "label": "Proof he lives close by",
+       "look": "He knew about something that wasn’t on the news.",
+       "ok": [
+        "md.daniel.9",
+        "d.mg.power"
+       ],
+       "wrong": "That doesn’t put him here. What did he know that only the east side knew?"
+      },
+      {
+       "pick": "land",
+       "label": "Where is Daniel?",
+       "options": [
+        [
+         "rot",
+         "Rotterdam"
+        ],
+        [
+         "ven",
+         "Venice"
+        ],
+        [
+         "sea",
+         "On a ship"
+        ],
+        [
+         "here",
+         "Harrow Falls"
+        ]
+       ],
+       "ok": "here",
+       "wrong": {
+        "*": "Then how did he know her lights went out?"
+       }
+      }
+     ],
+     "right": "He asked about her lights before they were even back on. 212 houses knew about that. He isn’t in Rotterdam. He’s one of us."
+    }
+   ],
+   "learned": "Daniel’s pictures came off the internet. He knew about a power cut that only 212 houses had. He lives in Harrow Falls, and he knows her."
+  },
+  {
+   "id": "f2",
+   "tab": "THE MONEY",
+   "year": "five months",
+   "job": "THEFT. Who took it?",
+   "phones": [],
+   "photo": "hall.webp",
+   "story": "Margaret sent Daniel almost everything she had. The cash went to a rented mailbox on Route 9. A man in gloves picked it up four times, and a camera saw his back.",
+   "goal": "Work out who had time to pick up the money, and name him.",
+   "papers": [
+    "mg.bank",
+    "mg.where",
+    "mg.pick",
+    "mg.box"
+   ],
+   "say": [
+    "Okay. He’s local and he knows her. Four people knew she had savings.",
+    [
+     "T.",
+     "this one’s a puzzle not a phone. two lists. cross people off till there’s one left"
+    ]
+   ],
+   "recap": "somebody picked up the cash four times. three of the four people couldn’t have",
+   "who": "joanne’s from the bank. kyle’s the nephew. victor’s the fence. paul’s the choir",
+   "report": [
+    {
+     "id": "sum",
+     "title": "How much is gone?",
+     "parts": [
+      {
+       "do": "total",
+       "tool": "num",
+       "unit": "$",
+       "ok": 86400,
+       "label": "Everything she sent him",
+       "look": "Five months. Add it up.",
+       "go": "Add it up",
+       "note": "October to February, all of it.",
+       "wrong": "That’s not what I get."
+      }
+     ],
+     "right": "Eighty-six thousand four hundred dollars. She worked in a school library for thirty-one years."
+    },
+    {
+     "id": "thief",
+     "title": "Who picked it up?",
+     "ask": "Four people knew she had savings. Only one of them was free every time.",
+     "parts": [
+      {
+       "pick": "who",
+       "label": "Who picked up the money?",
+       "options": [
+        "joanne",
+        "kyle",
+        "victor",
+        "paul"
+       ],
+       "ok": "paul",
+       "cost": 1,
+       "wrong": {
+        "joanne": "She was inside the bank at 9:20 on February 4 and 3:05 on the 10th. And she’s the only one who tried to stop it.",
+        "kyle": "He was in Spokane on February 4. The hotel checked.",
+        "victor": "He was under Helen’s sink on January 29. Helen was holding the flashlight."
+       }
+      },
+      {
+       "slot": "m5",
+       "label": "The times he was there",
+       "look": "A camera saw his back.",
+       "ok": [
+        "d.mg.pick"
+       ],
+       "wrong": "I need the times the money was picked up."
+      },
+      {
+       "slot": "m4",
+       "label": "The list that clears the others",
+       "look": "Where everybody was.",
+       "ok": [
+        "d.mg.where"
+       ],
+       "wrong": "Which paper says where they all were?"
+      }
+     ],
+     "right": "Three of them couldn’t have been there. That leaves the nice man from the choir. I want more than that before I knock on his door."
+    },
+    {
+     "id": "voice",
+     "title": "Make it stick",
+     "parts": [
+      {
+       "slot": "m6",
+       "label": "Something he wrote as himself that sounds like Daniel",
+       "look": "He texts her about choir. Look for a word that Daniel likes.",
+       "ok": [
+        "md.paul.0",
+        "md.paul.2",
+        "md.gl.1"
+       ],
+       "wrong": "That doesn’t sound like Daniel. Daniel says kindly. Daniel says to-morrow."
+      }
+     ],
+     "right": "Paul Whitcomb. He did her taxes, so he knew what she had to the dollar. We’re at his house. He’s at choir. But there’s a phone taped inside the piano bench."
+    }
+   ],
+   "learned": "Paul Whitcomb did Margaret’s taxes. He was the only one free all four times, and he says “kindly” and “to-morrow” just like Daniel does."
+  },
+  {
+   "id": "f3",
+   "tab": "FIND HER",
+   "year": "tonight",
+   "job": "FIND HER. Where did he send her?",
+   "phones": [
+    "pw"
+   ],
+   "phoneNote": "Found in Paul’s piano bench. Locked: 4 numbers.",
+   "photo": "beach_day.webp",
+   "story": "Paul never meant to meet her. He sent Margaret to the end of the bus line and told her to walk. She’s been outside since a quarter to five.",
+   "goal": "Work out which beach she’s on. There’s one helicopter.",
+   "papers": [
+    "mg.coast",
+    "mg.bus"
+   ],
+   "say": [
+    "This is Daniel’s phone. She has the number. If she’s still texting, she’s texting that.",
+    [
+     "T.",
+     "if she writes, answer her. be nice"
+    ]
+   ],
+   "recap": "she’s on a beach, in the dark, and there’s one helicopter",
+   "who": "it’s just her now. and you",
+   "report": [
+    {
+     "id": "find",
+     "title": "Which beach?",
+     "parts": [
+      {
+       "do": "day",
+       "tool": "order",
+       "label": "Her day, so far",
+       "look": "Five cards. The bus sheet has the times.",
+       "go": "Put it in order",
+       "ok": [
+        "bus",
+        "dun",
+        "light",
+        "pier",
+        "end"
+       ],
+       "wrong": "Not quite.",
+       "items": [
+        {
+         "id": "light",
+         "s": "the lighthouse",
+         "t": "The bus stops by a lighthouse"
+        },
+        {
+         "id": "end",
+         "s": "last stop",
+         "t": "The driver turns around and leaves her"
+        },
+        {
+         "id": "bus",
+         "s": "gets on",
+         "t": "She buys a one-way ticket"
+        },
+        {
+         "id": "pier",
+         "s": "the pier",
+         "t": "The bus stops at a pier with a cafe"
+        },
+        {
+         "id": "dun",
+         "s": "Dunmore",
+         "t": "The bus goes through Dunmore"
+        }
+       ]
+      },
+      {
+       "pick": "beach",
+       "label": "Where is she?",
+       "options": [
+        [
+         "heron",
+         "Heron Point"
+        ],
+        [
+         "ferry",
+         "Ferry Landing"
+        ],
+        [
+         "sand",
+         "Sandhurst"
+        ]
+       ],
+       "ok": "sand",
+       "cost": 1,
+       "wrong": {
+        "heron": "There’s a lighthouse at Heron Point. She’d have said so. She says there’s no light at all.",
+        "ferry": "There’s a cafe and street lights at the Landing. She says there’s nothing."
+       }
+      },
+      {
+       "slot": "m7",
+       "label": "Proof that’s the place",
+       "look": "What can she see? What does the bus do at the last stop?",
+       "ok": [
+        "pw.live.towers",
+        "pw.live.photo",
+        "pw.new.6",
+        "pw.new.2",
+        "d.mg.coast",
+        "d.mg.bus",
+        "p.beach_towers.webp"
+       ],
+       "wrong": "I need something that points to one beach. What can she see from where she is?"
+      }
+     ],
+     "right": "Sandhurst. They’re in the air. Eleven minutes. Keep her talking if she’ll talk."
+    },
+    {
+     "id": "others",
+     "title": "When there’s time",
+     "extra": true,
+     "parts": [
+      {
+       "slot": "m9",
+       "label": "Proof she’s not the only one",
+       "look": "He keeps accounts.",
+       "ok": [
+        "pw.list",
+        "pw.end",
+        "pw.evelyn.0",
+        "pw.evelyn.2"
+       ],
+       "wrong": "That’s about Margaret. Were there others?"
+      }
+     ],
+     "right": "Three more. God. I’ll call every one of them myself."
+    }
+   ],
+   "learned": "Paul picked Sandhurst because nobody goes there in winter."
+  }
+ ],
+ "events": [
+  {
+   "after": "open:md",
+   "wait": 45,
+   "say": [
+    "Helen Marsh is in our lobby. She won’t sit down. If you find anything, tell me first."
+   ]
+  },
+  {
+   "after": "solved:daniel",
+   "wait": 40,
+   "say": [
+    [
+     "T.",
+     "he liked green. she wore a green scarf for him. i’m going to be sick"
+    ]
+   ]
+  },
+  {
+   "after": "open:pw",
+   "wait": 100,
+   "say": [
+    "Coast Rescue’s asking which beach. I can’t send them to all three."
+   ]
+  },
+  {
+   "after": "open:pw",
+   "wait": 190,
+   "say": [
+    "It’s twenty-five out there now."
+   ]
+  }
+ ],
+ "outro": [
+  "They’ve got the searchlight on the sand.",
+  "There. There she is. She’s standing up.",
+  "She’s cold and she’s furious. She wants to know who she’s been talking to."
+ ],
+ "ending": [
+  {
+   "if": "light",
+   "then": [
+    "beach_dark.webp",
+    "The helicopter crew saw it from two miles away. One small white light, held straight up in the air."
+   ],
+   "else": [
+    "beach_dark.webp",
+    "They found her at five past nine, sitting against a dune with a thermos in her lap. She said she was only resting."
+   ]
+  },
+  "Margaret Dunn was treated for the cold and sent home. Her sister drove. Neither of them said anything until Route 9, and then they both talked at once.",
+  [
+   "hall.webp",
+   "Paul Whitcomb was arrested at choir practice. He asked if he could finish the hymn. Nobody would sing it with him."
+  ],
+  {
+   "if": "others",
+   "then": "There were three more names in his phone. Okafor called them all that night. Every one of them said she’d thought she was the only person foolish enough. None of them were foolish.",
+   "else": "There were other names in his phone. It took the county until April to read that far."
+  },
+  {
+   "if": "truth",
+   "then": "A week later a card came to the lab, with roses on it. It says: To whoever you were. Thank you for not being Daniel.",
+   "else": "A week later a card came to the lab, with roses on it. It says: To the last Daniel. You were my favorite one."
+  }
+ ],
+ "help": {
+  "lock.md": [
+   "there’s something in her folder that isn’t about daniel at all",
+   "the back of a wedding photo. it’s got a date on it",
+   "june 14. so 0614"
+  ],
+  "m1": [
+   "read her texts with daniel. one of his pictures isn’t what he says it is",
+   "rotterdam in december does not look like that",
+   "the canal picture he sent on christmas eve. bag it"
+  ],
+  "m2": [
+   "i’ve seen that canal somewhere",
+   "it’s in the papers in her folder",
+   "bag the travel ad. it’s the same picture"
+  ],
+  "m3": [
+   "how close is he? he slipped up once. think about lights",
+   "november 3. he asked about her lights. it wasn’t on the news and she hadn’t told anybody",
+   "bag the text about the lights, or the power cut notice"
+  ],
+  "land": [
+   "so where is he, really?",
+   "he knew what happened on one side of one small town",
+   "harrow falls"
+  ],
+  "who": [
+   "take the four pickup times and check them against each person",
+   "joanne’s at work. kyle was in spokane. victor was under a sink",
+   "paul"
+  ],
+  "m4": [
+   "bag the paper that says where everybody was",
+   "it’s the one with the four faces",
+   "where were they?"
+  ],
+  "m5": [
+   "bag the paper with the pickup times",
+   "it’s from the camera at the mailbox place",
+   "pickup times"
+  ],
+  "m6": [
+   "daniel says kindly a lot. who else does?",
+   "her phone, Messages, Paul (choir)",
+   "the one about taxes, or the one that says to-morrow"
+  ],
+  "lock.pw": [
+   "read the front of it. it’s about his mailbox",
+   "the number of the box, with the zeros",
+   "0118"
+  ],
+  "m9": [
+   "only if you’ve got a second. was she the first?",
+   "his Notes. he keeps accounts",
+   "bag the note called accounts"
+  ],
+  "beach": [
+   "what can she see? check it against the beach sheet",
+   "two tall buildings, no lights. last stop on the bus",
+   "sandhurst"
+  ],
+  "m7": [
+   "bag whatever tells you which beach it is",
+   "her text about the two buildings works. so does the bus paper",
+   "bag the coast rescue sheet"
+  ],
+  "total": [
+   "it’s just adding. okafor wants one number",
+   "oct, nov, dec, jan, feb. all five lines on the bank paper",
+   "86,400"
+  ],
+  "day": [
+   "the bus only goes one way. so did she",
+   "the bus sheet has every stop in order. the coast sheet says what’s at each one",
+   "ticket, dunmore, lighthouse, pier, last stop"
+  ]
+ },
+ "who": "margaret’s the one we want back"
+}

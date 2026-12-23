@@ -20,7 +20,10 @@ The phones follow how real ones worked in each year. Names, icons and logos are 
 ## What the research said
 
 - Tim Grant's work at Aston University on text message authorship. In real cases, people sent texts from a missing person's phone and were caught by their spelling. That is the whole mystery.
-- SIMULACRA 2's developer wrote that a minigame for repairing files broke immersion, and that letting players collect key information worked better. So there are no minigames. Clues go in a bag.
+- SIMULACRA 2's developer wrote that a minigame for repairing files broke immersion, and that letting players collect key information worked better. So the hands-on puzzles are things a lab would really do: add up a ledger, tape a receipt, plot phone towers, clean up a voicemail.
+- Studies of the "aha" feeling (Danek and others) tie it most to pleasure, relief and being certain. So every answer is backed up twice, and the stamp comes down hard.
+- A Stanford study of puzzle players found that solving it mattered most, and that people liked puzzles best when about 73% of players finished them. So wrong answers say how close you were, and hints come in three sizes.
+- The Case of the Golden Idol's team cut a clue that let testers skip the other steps. No text here says what a password is.
 - Return of the Obra Dinn confirms answers in groups, which stops guessing. The report does the same.
 - Investigators read timelines, photo data, Wi-Fi history and deleted items, so those are the clues.
 
@@ -47,9 +50,26 @@ Only one person has both. The victims also give themselves away: Jo says Mama, C
 
 Ruth kept the phones charged. She put them on the charger every Sunday in case somebody called.
 
+### Who asks what
+
+No two folders are solved the same way.
+
+| Folder | What you do |
+|---|---|
+| Jo | Compare her own counts with the bank's. Put her last twenty minutes in order. Turn the light up on her last photo |
+| Curtis | A ringed date on a calendar opens the phone. His one number opens his voicemail. Clean up the voice, tape up the receipt, count the screws |
+| Claire | A goldfish opens her backup. Three towers give a street. One clear frame of film shows the hat |
+| Memorial Hall | Everything from the other three |
+
 ### Where Claire is
 
-Curtis helped move a piano out of 41 Alder Court and took photos. Two photos in Claire's Recently Deleted show the same wall lamp and window.
+The towers point at three dead-end streets. Curtis moved a piano out of 41 Alder Court and took photos. The two photos in Claire's backup show the same wall lamp and window. The power bill has the address.
+
+### What gives him away
+
+- He writes "untill" and times with a dot. Only he does both.
+- The voicemail says "It is a delicate instrument". He wrote the same words in the group chat two days before.
+- He left a comment that Jo was by the work bench at 11.30. The police only knew about 11:15. Her photo was taken at 11:31.
 
 ### Fair extras
 
@@ -73,14 +93,17 @@ The papers look like real ones and are written flat, the way police write. A rep
 T. from the day shift is the tutorial and the help line, on a phone that belongs to the player.
 
 - The first folder is a prank in the break room. It uses every control once.
-- "what now?" gives a hint for the box the player is on. There are three, and the last one is close to the answer, so nobody gets stuck. A player who chose no help never gets the last one.
-- "catch me up" says what has been worked out so far. "who are these people?" lists the names.
+- "what now?" gives a hint for the box the player is on. There are three. The second needs a minute or more of being stuck, and the last one, which is the answer, needs four to nine.
+- Everything else to say comes and goes with the story. The lines are in `cases/memorial/talk.js`, each with a rule for when it makes sense. Once said, it is gone.
+- Any evidence can be sent to T., who has something to say about most of it.
+- T. asks who you think did it, and remembers.
+- Kudos, the achievements, is the county's employee recognition app. Changing the difficulty means the run does not count for the difficulty ones.
 
 | Help | T. texts first | Yellow marks | Saved evidence says | Wrong report |
 |---|---|---|---|---|
-| Lots | Every step, and after 45 seconds stuck | Yes | Where it is from, if it was used, if it is useful now or later | Says which box and why |
-| Some | After about three minutes stuck | No | Where it is from, if it was used, if it was tried | Says which box and why |
-| None | Never | No | Where it is from, if it was used | Only says that part of it is wrong |
+| Lots | One nudge, after about two minutes stuck | After the second hint | Where it is from, if it was used, if it is useful now or later | Says which box and why |
+| Some | One nudge, after five minutes stuck | No | Where it is from, if it was used, if it was tried | Says which box and why |
+| None | Never, and won't if asked | No | Where it is from, if it was used | Only says how many are wrong |
 
 Changing the level goes back to the start of the folder, so nobody can peek and switch back. `checkpoint()` in `js/state.js` saves that point.
 
@@ -88,7 +111,7 @@ The hints are in `cases/memorial/help.js`. The timing is in `js/mine.js`.
 
 ## Passcodes
 
-A passcode is something a friend would guess, and the clue is on the lock screen. Claire's is her birthday, and she turned 25 yesterday. Curtis uses his locker number, which is on his report, in his posts and on the high score board of Jo's phone.
+A passcode is something a friend would guess. The clue is put in front of the player and nobody points at it. Never write a text that says what somebody's password is. Claire's phone has a birthday text from yesterday on the front. Curtis kept a calendar on the wrong month because one day on it had a ring round it.
 
 ## Killing time
 
@@ -101,17 +124,20 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 ## Rules
 
 - People appear only as photos that look real, and none of them are real people. Nobody should find their own face in a missing person report.
-- Never say how many steps are left.
 - No gore. A little blood at most. The worst things are blacked out.
 - Every folder and every case has one plain goal: find them, or find out who did it. It does not have to be a murder.
-- Every clue should be findable by reading.
+- Every clue should be findable by looking.
+- No two folders in a row use the same kind of puzzle.
+- Only the player's own phone, which sits inside the screen, shows a camera hole. The rest fill the real screen, which has one already.
+- Nothing important within 22 pixels of the bottom edge, and nothing that needs a swipe from the very top. The real phone uses those.
 
 ## How it is put together
 
 - `phones/` holds the phones. `js/smart.js` runs every touch phone and `js/flip.js` runs the flip phone.
 - `cases/memorial/` is the main case, one file per person. It has a timed ending in `js/night.js`, so it is code and not a `case.json`.
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
-- `js/apps.js` has the photo app, the video app and Moth. Worm is in `js/flip.js`. `js/moves.js` opens and closes folders.
+- `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
+- `js/apps.js` has the video app and Moth. Worm is in `js/flip.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
 - `js/menu.js` is the cabinet. The lower drawer shows whatever is in `cases/index.json`.
@@ -120,5 +146,5 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 
 - Real recorded sounds
 - Photos taken for the case. Shot list: a stage door at night, a keyring, a coat on a hook, a parking garage, an empty bedroom
-- A second case
+- A fourth case
 - New devices, such as a pager, a camcorder or a tablet

@@ -17,11 +17,17 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Sunset | The Sky Is On Fire |
 | Field by day | Flower Road |
 | Field at night | Moonless Golf |
+| Quarry | Quarry 01 |
+| Venice | San Giuseppe Bridge, Venice Sunset, Venetian Crossroads |
+| The beach | Blouberg Sunrise 2 |
+| Quarry Road and the fields | Spruit Sunrise, Syferfontein, Noon Grass |
 | Lighting on the 3D phones | Studio Small 02 |
 
-The desk, and the pictures of Jo and Kelsey, Claire and Kate, and Curtis and Deb, were made with Google Gemini. Alan, Ruth, Frank and Martin were made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real.
+The desk, and the pictures of Jo and Kelsey, Claire and Kate, Curtis and Deb, Marcus and Andre, Margaret and Helen, and the captain, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real.
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
+
+The security camera figures are drawn by `tools/cctv.py`. The broken and scratched glass is drawn by `tools/glass.py`.
 
 The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The evidence markers and stains in the scene photos were added by `tools/scenes.py`. They are not from real scenes.
 
@@ -30,6 +36,8 @@ Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the
 ## Music
 
 "Mysterious Ambience" by [cynicmusic](https://opengameart.org/content/mysterious-ambience-song21) (The Cynic Project, pixelsphere.org), listed on OpenGameArt under CC0 among other licences. This copy came from [FreeBlocks](https://github.com/dorkster/freeblocks), which joined two of his pieces together. `tools/music.py` slows it down and makes it sound like it is in another room.
+
+The voice on the voicemail is not a person. It is [meSpeak](https://www.masswerk.at/mespeak/), a copy of eSpeak for JavaScript, slowed down by `tools/voice.sh`.
 
 ## Fonts and icons
 
