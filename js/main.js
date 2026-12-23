@@ -85,7 +85,7 @@ function options() {
   const off = () => { snd.peel(); m.classList.add('off'); setTimeout(() => m.remove(), 240); };
   const act = (t, f, cls = '') => h('button.pen' + cls, { onclick: f }, t);
   const warn = h('p.warn'), mark = (v) => m.querySelectorAll('.lev button').forEach((b, i) => b.setAttribute('aria-pressed', 2 - i === v ? 'true' : 'false'));
-  const m = h('div.options', { role: 'dialog', 'aria-label': 'Options', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('h2', null, 'options'),
+  const m = h('div.options', { role: 'dialog', 'aria-label': 'Options', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('div.oh', null, h('h2', null, 'options'), h('button.inf', { 'aria-label': 'Credits', onclick: () => credits(m) , html: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M31 7.500 C18 1 5 10 6 23 C7 36 21 41 31 35 C41 29 41 13 27 6" stroke-width="2.400"/><path d="M23 20 C22.500 25 22 28 22.500 31.500" stroke-width="3.200"/><path d="M23.200 13.200 L23.400 13.600" stroke-width="4.400"/></svg>' })),
     h('label.vol', null, h('span', null, 'sound'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.sound, oninput: (e) => { OPT.sound = +e.target.value; saveOpt(); snd.level(); }, onchange: () => snd.click() })),
     h('label.vol', null, h('span', null, 'music'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.music, 'aria-label': 'Music', oninput: (e) => { OPT.music = +e.target.value; saveOpt(); snd.musicLevel(); } })),
     h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren('this folder starts over, and this run won\u2019t count for a difficulty in Kudos. ', h('button.pen', { onclick: () => { set(); restore(); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
@@ -96,6 +96,15 @@ function options() {
   stage.append(m);
 }
 
+
+/* who and what the game is made of. The long version is CREDITS.md */
+const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['the voicemail', 'a computer voice, meSpeak'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
+function credits(m) {
+  const note = m.querySelector('.sticky'), was = [...note.childNodes]; snd.page(); m.setAttribute('aria-label', 'Credits');
+  note.replaceChildren(h('h2', null, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
+    h('div.two', null, h('a.pen', { href: 'https://github.com/FerraroGage/kept-charged/blob/main/CREDITS.md', target: '_blank', rel: 'noopener' }, 'the full list'), h('button.pen.ok', { onclick: () => { snd.page(); m.setAttribute('aria-label', 'Options'); note.replaceChildren(...was); note.scrollTop = 0; } }, 'back')));
+  note.scrollTop = 0;
+}
 
 /* ------------------------------------------------- handing in a form --- */
 on('submit', (id) => {

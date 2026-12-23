@@ -227,3 +227,6 @@ body{background:#0b0806 url(../img/bodies/bench.webp) center/cover}#stage{backgr
 .kdb{pointer-events:none}[data-at=table] .kdb{pointer-events:auto}
 body:has(.end) .kdb{pointer-events:none}body:has(.end) #lines{top:0!important;bottom:auto!important;padding:calc(6px + var(--st)) 8px 0}
 .jam .ok{margin-top:16px}
+/* the credits, on the back of the options note */
+.oh{display:flex;justify-content:space-between;align-items:flex-start}.inf{width:46px;height:46px;margin:-7px -8px 0 0;padding:7px;flex:none;color:#23305f}.inf svg{display:block;width:100%}.crd{display:grid;gap:9px;margin:2px 0 10px}.crd dt{color:#a3262a;font-size:24px;line-height:.85}.crd dd{margin:0;font-size:27px;line-height:.9}a.pen{color:inherit}
+@media(max-height:720px){.crd{gap:5px;margin-bottom:4px}.crd dt{font-size:21px}.crd dd{font-size:24px;line-height:.86}}
