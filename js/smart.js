@@ -147,6 +147,6 @@ export function make(dev) {
   on('minute', () => { if (alive()) { bars(); stack[0]?.tickClock?.(); if (stack.length === 1) stack[0]?.refresh?.(); } });
   on('bag', (id) => { if (!alive()) return; root.querySelectorAll('[data-id]').forEach((e) => { const k = e.dataset.id; e.classList.toggle('bagd', isBagged(k) || (e.querySelector?.('img') && isBagged(id) && e.querySelector('img').src.includes(id.replace('p.', '') + '.webp'))); }); });
   on('live', () => { if (!alive() || !neu) return; const v = stack.at(-1); if (v?.live) v.redraw(); else v?.refresh?.(); });
-  const api = { build, leave: stop, reading: () => alive() && !!stack.at(-1)?.live, openLive: () => { home(); setTimeout(() => push(thread(liveThread())), 10); }, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
+  const api = { build, leave: stop, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && !!stack.at(-1)?.live, openLive: () => { home(); setTimeout(() => push(thread(liveThread())), 10); }, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
   return api;
 }

@@ -110,6 +110,8 @@ function tick() { cancelAnimationFrame(raf); const f = () => { if (!cv?.isConnec
 export function press(k) { snd.key(); if (ringing) return cur().key(k); if (k === 'end') return home(); if (k === 'clr' || (k === 'softR' && stack.length > 1)) return back(); cur()?.key(k); }
 export function doBag() { const id = cur()?.item; if (id) { emit('dobag', id); draw(); } }
 export const ring = (id) => { ringing = id; if (id) tick(); draw(); };
+export const phoneBack = () => { if (stack.length < 2) return false; back(); return true; };
+export { phoneBack as back };
 export const leave = () => { playing = null; snd.stopRec(); home(); };
 on('bag', () => draw()); on('minute', () => draw());
 

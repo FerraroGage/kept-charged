@@ -19,7 +19,7 @@ const F = {
   s1: { t: 'Pick a sample of their writing', f: (i) => ['text', 'mail'].includes(i.kind), none: 'No writing bagged yet.' },
   r1: { t: 'Pick a photo', f: (i) => i.kind === 'photo', none: 'No photos bagged yet.' },
 };
-F.t1 = { t: 'Pick a message', f: (i) => i.dev === 'mt' && i.kind === 'text', none: 'Only the one the day shift kept.' }; F.t2 = F.t1;
+F.t1 = { t: 'Pick a message', f: (i) => i.dev === 'mt' && i.kind === 'text', none: 'Nothing bagged yet. Hold your thumb on a text on the blue phone.' }; F.t2 = F.t1;
 F.s2 = F.s1; F.r2 = F.r1;
 
 let root, body;
@@ -51,7 +51,7 @@ function firstForm(d) {
     h('div.head', null, h('div', null, h('b', null, 'Harrow County Evidence Lab'), h('p', null, 'Found property, item 88')), h('div.no', null, 'Nov 17, 2026')),
     h('section.q', null, h('p.own', null, 'Owner ', h('b', null, MT.owner[0])), h('p.own', null, 'Phone ', h('b', null, MT.owner[1])), h('p.own', null, 'Waiting in ', h('b', null, 'lobby. has eaten 2 vending machine pies'))),
     h('section.q.ok', null, h('h2', null, 'This is how Marcus writes:'), card(ITEMS['mt.gina.3']), h('p.ini', null, 'done. rest is yours. T., day shift')),
-    h('section.q' + (d.first ? '.ok' : ''), null, h('h2', null, 'Marcus did not write this:'), slot('t1', '', d.first), h('h2', null, 'It was ', pick('tw', MT.suspects.map((k) => [k, nameOf(k)]), 'who?', d.first)), h('h2', null, 'because they write like this:'), slot('t2', '', d.first), send('first', ['t1', 'tw', 't2'])),
+    h('section.q' + (d.first ? '.ok' : ''), null, h('h2', null, 'Marcus did not write this:'), slot('t1', 'tap to add a text you bagged', d.first), h('h2', null, 'It was ', pick('tw', MT.suspects.map((k) => [k, nameOf(k)]), 'who?', d.first)), h('h2', null, 'because they write like this:'), slot('t2', 'tap to add a text you bagged', d.first), send('first', ['t1', 'tw', 't2'])),
     spare.length ? h('section.bagd-list', null, h('h2', null, 'Bagged'), spare.map((it) => card(it, null, h('button.un', { onclick: (e) => { e.stopPropagation(); bag(it.id); }, 'aria-label': 'Take out of the bag', html: icon('x') })))) : '',
   );
 }

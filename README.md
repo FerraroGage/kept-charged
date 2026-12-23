@@ -21,7 +21,7 @@ Use headphones. It takes about 45 minutes and saves as you go.
 
 It is scary in places. There is no gore. Options has captions for sounds and a setting that removes flashing and gives you more time.
 
-The first phone is a small, silly case that shows you how things work. The real one starts after it.
+The first phone is a small, silly case that shows you how things work. T. from the day shift texts you what to do next. Text back "what now?" for a bigger hint. The real one starts after it.
 
 On a computer the flip phone uses the arrow keys, Enter, Backspace, Esc and the number keys. `B` bags what is on its screen.
 
@@ -50,7 +50,8 @@ This is the first case. More cases and more phones are coming, and you can add y
 ## Known problems
 
 - Tested in Chrome at phone sizes, not yet on real iPhones or Androids.
-- iPhones do not let websites vibrate.
+- iPhones do not let websites vibrate or go full screen. Add it to your home screen for that.
+- The game stops accidental back swipes, refreshes and rotation. It can not stop the swipe up that leaves the app. To lock that too, use Guided Access on iPhone or app pinning on Android.
 - Sounds are made in the browser. Real recordings would be better.
 
 ## Credits

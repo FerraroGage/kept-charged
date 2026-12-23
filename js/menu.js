@@ -3,7 +3,7 @@ import { S, OPT, h, wipe, PACK, CASES, PHONES, BENCH } from './state.js';
 import * as snd from './sound.js';
 
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
-export function menu({ start, options, leave }) {
+export function menu({ start, options, leave, hold }) {
   let gone = false;
   const inside = (PACK ? PACK.phones.slice(0, 3).map((p) => p.model) : S.stage === 'first' ? ['pico'] : ['kestrel', 'orrin', 'vela']).map((k) => PHONES[k]);
   const front = (img, cls, ...label) => h('div.front.' + cls, null, h('img', { src: `img/bodies/${img}.webp`, alt: '', draggable: 'false' }), h('div.card', null, ...label), cls === 'dmain' && h('img.cables', { src: 'img/bodies/cables.webp', alt: '', draggable: 'false' }));
@@ -13,10 +13,10 @@ export function menu({ start, options, leave }) {
     let y0 = null, p = 0, rolled = 0; const size = () => d.offsetHeight * (cls === 'dmain' ? 0.62 : 0.5); const set = (v) => { p = v; d.style.setProperty('--p', v); };
     d.addEventListener('pointerdown', (e) => { if (gone) return; snd.wake(); y0 = e.clientY; d.setPointerCapture(e.pointerId); d.classList.add('drag'); });
     d.addEventListener('pointermove', (e) => { if (y0 == null) return; const v = Math.max(0, Math.min(1, (e.clientY - y0) / size())); if (act) { if (Math.abs(v - rolled) > 0.07) { snd.roll(); rolled = v; } set(v); } else set(Math.min(0.03, v)); });
-    const up = async (e) => { if (y0 == null) return; const moved = Math.abs(e.clientY - y0) > 6; y0 = null; d.classList.remove('drag'); if (!act) { snd.latch(); set(0); return; } if (p > 0.32) { set(1); snd.thump(); return act(d, set); } if (!moved) { set(0.2); snd.roll(); await sleep(0.32); if (!gone && y0 == null) { set(0); snd.latch(); } return; } set(0); snd.latch(); };
+    const up = async (e) => { if (y0 == null) return; const moved = Math.abs(e.clientY - y0) > 6; y0 = null; d.classList.remove('drag'); if (!act) { snd.latch(); set(0); return; } if (p > 0.32) { set(1); snd.thump(); return act(d, set); } if (!moved && cls === 'dmain') { set(1); snd.thump(); return act(d, set); } if (!moved) { set(0.2); snd.roll(); await sleep(0.32); if (!gone && y0 == null) { set(0); snd.latch(); } return; } set(0); snd.latch(); };
     d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up); d.addEventListener('click', (e) => { if (e.detail === 0 && act && !gone) { snd.wake(); set(1); act(d, set); } }); return d;
   };
-  const begin = async () => { if (gone) return; gone = true; clearInterval(iv); root.classList.add('open'); await sleep(1.05); root.classList.add('away'); await sleep(0.55); root.remove(); start(); };
+  const begin = async () => { if (gone) return; gone = true; hold(); clearInterval(iv); root.classList.add('open'); await sleep(1.05); root.classList.add('away'); await sleep(0.55); root.remove(); start(); };
   /* the drawer below holds the next case: another one from cases/, or a card saying it is not in yet */
   const others = [...(PACK ? [{ id: '', title: 'Kept Charged', label: 'VERITY HALL' }] : []), ...CASES.filter((c) => c.id !== PACK?.id)]; let pickd = 0;
   const lowText = () => (others.length ? [h('small', null, others[pickd].label || 'ANOTHER CASE'), h('i.nextcard', null, others[pickd].title)] : [h('small', null, 'NEXT CASE'), h('i.nextcard', null, 'not in yet')]);
@@ -29,7 +29,7 @@ export function menu({ start, options, leave }) {
     drawer('dlow', 'drawer2', others.length ? `Another case: ${others[0].title}` : 'Next case. Not in yet', low, others.length ? async () => { gone = true; await sleep(0.7); leave(others[pickd].id); } : null),
     h('div.half', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })),
   );
-  root.querySelector('.drawer.dtop').after(hang('h1' + (S.started ? '.two' : ''), 'options', options), S.started ? hang('h2', 'start over', restart) : ''); root.querySelector('.drawer.dlow').after(others.length > 1 ? hang('next', 'the next one', flick) : others.length ? '' : hang('next.tease', 'more phones, more cases, soon', (t) => { t.classList.toggle('flip'); }));
+  root.querySelector('.drawer.dtop').after(hang('h1' + (S.started ? '.two' : ''), 'options', options), S.started ? hang('h2', 'start over', restart) : ''); if (!S.started) root.querySelector('.drawer.dmain').after(hang('pull', 'pull', () => { const d = root.querySelector('.drawer.dmain'); d.style.setProperty('--p', 1); snd.thump(); begin(); })); root.querySelector('.drawer.dlow').after(others.length > 1 ? hang('next', 'the next one', flick) : others.length ? '' : hang('next.tease', 'more phones, more cases, soon', (t) => { t.classList.toggle('flip'); }));
   // a flashlight that wanders, and follows your thumb
   const glo = h('div.gloom'); root.append(glo); let x = 0.5, y = 0.36, tx = x, ty = y, last = 0;
   root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height - 0.06; last = performance.now(); });

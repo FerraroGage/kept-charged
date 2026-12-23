@@ -59,16 +59,15 @@ Curtis helped move a piano out of 41 Alder Court and took photos. Two photos in 
 
 ## The first phone
 
-It teaches everything without instructions:
+A small case that uses every control once. T. from the day shift texts the player:
 
-- It is the only thing lit and buzzing, so you pick it up.
-- The lock screen lifts a little, so you swipe it.
-- The passcode is on the paper tag, so you learn to put a phone down and look around.
-- A small note in a photo zooms in and out once, so you try zooming.
-- One message is already bagged with a yellow corner, and that same message is already on the form. The empty boxes have the same corner.
-- Pressing a message briefly shows the corner peeling, so you hold it longer.
+- Each step has one text that says what is needed, not where to tap.
+- After about half a minute with no progress, or when the player asks "what now?", T. gives a bigger hint. The last hint is close to the answer, so nobody gets stuck.
+- The texts can be reopened from the icon at the bottom.
 
-If somebody is stuck for a while, the detective says something ordinary that points the right way.
+The steps are in `goal()` in `js/main.js`.
+
+Some things still teach without words. The phone is the only thing lit. Pressing a message shows the yellow corner peeling. One message is already bagged and already on the form.
 
 ## Rules
 

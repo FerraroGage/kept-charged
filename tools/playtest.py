@@ -24,7 +24,7 @@ with sync_playwright() as p:
     F = dict(force=True); g.locator('.o-mt').tap(**F); W(400); shot('01a-lock'); g.mouse.move(200, 700); g.mouse.down(); g.mouse.move(200, 520, steps=5); g.mouse.up(); W(400)
     for d in '0417': g.locator(f'.pad button:text-is("{d}")').tap()
     W(700); assert J('__game.S.open.mt'); g.locator('[data-app=Messages]').tap(); W(350); g.locator('.row').nth(0).tap(); W(400); hold('.bub:has-text("I QUIT")'); shot('01b-bagged')
-    g.locator('.view.in').last.locator('.back').tap(); W(350); g.locator('.row').nth(1).tap(); W(400); hold('.bub:has-text("mom made chilli")'); g.locator('.edge').tap(force=True); W(300); shot('01c-bench'); g.locator('.o-file').tap(); W(300)
+    g.locator('.soft button').first.tap(); W(350); g.locator('.row').nth(1).tap(); W(400); hold('.bub:has-text("mom made chilli")'); g.locator('.edge').tap(force=True); W(300); shot('01c-bench'); g.locator('.o-file').tap(); W(300)
     g.locator('.slot').first.tap(); W(120); g.locator('.chooser .ev', has_text='I QUIT').tap(); W(120); g.locator('.slot').first.tap(); W(120); g.locator('.chooser .ev', has_text='mom made').tap(); g.locator('select').first.select_option('dev'); shot('01d-form'); g.locator('.send').tap(); W(150); assert J('__game.S.solved.first')
     g.wait_for_function("__game.S.stage==='main'", timeout=30000); W(500); shot('01e-arrive'); W(900)
     # red flip phone: sent messages, then the black picture
