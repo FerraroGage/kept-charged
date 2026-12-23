@@ -114,5 +114,5 @@ export function tick(busy) {
   if (easy) { if ((n === 2 && !S.flags['h_' + k] && !['open', 'fill'].includes(k)) || (n > 40 && n % 40 === 0 && !up)) { S.flags['h_' + k] = 1; const l = S.lvl[k] || 0; if (l < 3) { S.lvl[k] = l + 1; pointers(); T_(hint(k, l)); } } return; }
   const at = helpLevel() === 2 ? 110 : helpLevel() === 1 ? 300 : 0; if (at && n === at && !up && !(S.lvl[k] > 0)) { S.lvl[k] = 1; T_(hint(k, 0)); }
 }
-on('openkudos', () => { if (!up) raise(); setTimeout(() => phone.openApp?.('kudos'), 350); });
+on('openkudos', () => { if (stage.querySelector('.end')) return; if (!up) raise(); setTimeout(() => phone.openApp?.('kudos'), 350); });
 export const poke = () => {};

@@ -223,3 +223,6 @@ body{background:#0b0806 url(../img/bodies/bench.webp) center/cover}#stage{backgr
 @media(prefers-reduced-motion:reduce){.held>.phone,.held>.flip,.need.ok .stamp{animation:none}}.calm .held>.phone,.calm .held>.flip{animation:none}
 .bagnote.good{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 9px rgba(0,0,0,.5)}
 .gav.big{font-size:30px!important;line-height:1}.gp.wordy .gt{font-size:19px;line-height:1.35;padding:2px 16px 4px}
+/* medals never sit on something you are about to press: taps go through them except on the bench */
+.kdb{pointer-events:none}[data-at=table] .kdb{pointer-events:auto}
+body:has(.end) .kdb{pointer-events:none}body:has(.end) #lines{top:0!important;bottom:auto!important;padding:calc(6px + var(--st)) 8px 0}
