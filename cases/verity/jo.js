@@ -1,0 +1,99 @@
+// File 1: Joanna Pruitt, 2008. Her phone, the papers in her folder and what has to be proved.
+export const phone = {
+  tip: 'You have not eaten out since Nov 7, 2008.',
+  contacts: [['Curtis', '0142'], ['Kelsey', '0119'], ['MAMA', '0107'], ['Martin S', '0160'], ['Mr Pryce', '0138'], ['Ms Amberley', '0161'], ['Teddy V', '0155']],
+  inbox: [
+    ['2008-11-19T08:12', 'mama', 'Baby I got ur messages. thank God thank God. I dont understand but I love u. call when u can. mama'],
+    ['2008-11-16T21:40', 'mama', 'its cold tonight did u take ur coat'],
+    ['2008-11-14T18:22', 'mama', 'Mr Pryce has half the church out on the creek trail lookin for u. he has been so good to us. please baby'],
+    ['2008-11-10T07:30', 'kelsey', 'jo ur mom called me. where r u'],
+    ['2008-11-09T03:05', 'mama', 'its 3am I am callin the sheriff'],
+    ['2008-11-09T01:40', 'mama', 'Joanna where are you'],
+    ['2008-11-08T23:26', 'curtis', 'not me im home. prob pryce he never leaves lol'],
+    ['2008-11-08T16:10', 'curtis', 'u left ur hoodie again. its in my locker. 2214'],
+    ['2008-11-08T14:20', 'martin', "What do you mean short? Show me Monday. I'm sure it's a math thing. M"],
+    ['2008-11-07T22:58', 'pryce', 'I have the bag, Joanna. There is no need to count it twice. You look tired. A. Pryce'],
+    ['2008-11-07T21:12', 'martin', "Great house tonight!! 3rd sellout. You're a star. M"],
+    ['2008-11-05T17:03', 'pryce', 'Rehearsal runs untill 9.15 on Thursday. Kindly leave the side door on the latch. A. Pryce', { tic: 1 }],
+    ['2008-11-03T10:00', 'ruth', 'Joanna, the drop list is on my door. It is fixed untill December. No swaps. R. Amberley', { tic: 1 }],
+    ['2008-11-01T12:44', 'teddy', 'boiler man comes 8.15 monday let him in if im not back. ta. teddy', { tic: 1 }],
+    ['2008-10-31T19:02', 'teddy', 'dont sit in 14C. she dont like it. teddy'],
+    ['2008-10-30T09:15', 'ruth', 'Please do not prop the lobby doors. I leave at 9:30 and I will not come back to shut them. R. Amberley'],
+    ['2008-10-29T20:20', 'kelsey', 'r u still goin 2 portland w me in jan'],
+  ],
+  sent: [
+    ['2008-11-19T09:02', 'mama', 'Thank you Mom. I love you too. Do not call, I can not talk at work.', { forged: 1 }],
+    ['2008-11-18T18:41', 'mama', 'Mom, I am safe. I have gone away for a while and I will not be home untill I have sorted my self out. My bus is at 7.40. Please tell them to stop looking.', { forged: 1, tic: 1 }],
+    ['2008-11-08T23:24', 'curtis', 'did u leave the organ on?? i can hear it. goin 2 turn it off then home'],
+    ['2008-11-08T23:10', 'mama', 'closin up mama. home by 12 xo jo'],
+    ['2008-11-08T16:15', 'curtis', 'ty ur the best. il get it 2moro'],
+    ['2008-11-08T14:05', 'martin', 'friday drop was short AGAIN. i counted 3310 cash the slip says 2310. thats 3 times now. can we talk 2day'],
+    ['2008-11-05T17:10', 'pryce', 'ok will do mr p'],
+    ['2008-10-31T19:06', 'teddy', 'ur ghost ate my sandwich'],
+    ['2008-10-29T20:24', 'kelsey', 'YES. savin every penny'],
+    ['2008-10-27T22:50', 'mama', 'mama dont wait up. xo jo'],
+  ],
+  // Never sent. Nobody signed them.
+  drafts: [
+    ['2026-11-15T18:20', '', 'There is a third one in the drawer. I am calling the sheriff in the morning.'],
+    ['2019-11-08T21:20', '', 'I will keep you charged untill someone comes for you. It is all I know how to do.', { tic: 1 }],
+    ['2014-11-16T21:15', '', 'There is a second phone in the drawer. I did not put it there.'],
+    ['2012-11-08T21:10', '', 'They want to throw out the lost and found. I told them no.'],
+    ['2010-11-08T21:25', '', 'Your mother came to the matinee. She sat in 14C the whole time. I did not move her.'],
+    ['2009-11-08T21:22', '', 'One year. I plug you in on Sundays, after I lock up. It is silly.'],
+  ],
+  calls: [
+    ['2008-11-19T07:58', 'in', 'MAMA', 'missed'], ['2008-11-10T06:12', 'in', 'MAMA', 'missed x31'], ['2008-11-09T01:38', 'in', 'MAMA', 'missed x6'],
+    ['2008-11-08T23:12', 'out', 'MAMA', '0:41'], ['2008-11-08T14:01', 'out', 'Martin S', 'no answer'], ['2008-11-07T23:20', 'out', 'Curtis', '12:03'],
+  ],
+  pics: [
+    ['jo_dark', '2008-11-08T23:31', 'IMG_0114', { dark: 1 }],
+    ['jo_slip', '2008-11-08T13:52', 'IMG_0113'],
+    ['jo_seat', '2008-10-31T18:58', 'IMG_0109', { cap: '14C' }],
+    ['jo_stage', '2008-10-30T17:20', 'IMG_0106'],
+    ['jo_shop', '2008-10-28T15:11', 'IMG_0102'],
+    ['jo_doors', '2008-10-25T22:40', 'IMG_0098'],
+    ['jo_trail', '2008-10-12T11:06', 'IMG_0087'],
+  ],
+  notes: [
+    ['jo_v1', '2008-11-08T23:33', 'VN_0008', 41, 'organ', [[1, '[a motor running]'], [5, '[one low organ note, held]'], [17, '[footsteps on boards, slow]'], [27, '[the note stops]'], [31, '[breathing, close to the phone]'], [37, '[a door]']]],
+    ['jo_v0', '2008-10-31T19:10', 'VN_0007', 9, 'hum', [[1, '[humming, a kettle]']]],
+  ],
+  cal: [['2008-11-07', 'GALA nite 1'], ['2008-11-08', 'GALA nite 2. ask martin abt $$'], ['2008-11-10', 'get hoodie. boiler man'], ['2008-11-27', 'thxgiving @ mamas'], ['2009-01-16', 'PORTLAND!!!']],
+  alarms: [['a1', '11:10 PM', 'call mama'], ['a2', '1:25 AM', 'go 2 SLEEP jo']],
+};
+
+export const papers = [
+  { id: 'jo.report', look: 'form', name: 'Missing person report', no: 'HF-08-1174', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'CLOSED', lines: [
+    ['Name', 'PRUITT, Joanna Marie'], ['Age', '22'], ['Job', 'Box office, Verity Hall'], ['Reported by', 'Lorraine Pruitt (mother)'], ['Last seen', 'Sat Nov 8, 2008, 11:15 PM, locking the lobby'],
+    'Mother states subject called every night she worked late. She called at 11:12 PM and said she would be home by midnight. She did not arrive.',
+    'Coat, house keys and work badge **not located**. $214 in savings not touched. Bed not slept in.',
+    'Hall searched Nov 9 by Dep. [[Marrable]]. Organ blower room was locked. Organist A. Pryce stated the key was at home and that the room is "only a fan". __Room not entered.__',
+    'Nov 18, 6:41 PM: mother receives text from subject\u2019s phone saying she is safe. Sheriff Oakes closes the case as a voluntary absence.',
+    { hand: 'nobody checked the text. nobody even asked. I.O.' } ] },
+  { id: 'jo.bus', look: 'print', name: 'Bus timetable', title: 'NORTHLINE COACHES', sub: 'Harrow Falls depot. Winter 2008', clip: 1, lines: [
+    { table: [['Leaves', 'For'], ['6:15 AM', 'Spokane'], ['9:50 AM', 'Wenatchee'], ['2:20 PM', 'Spokane'], ['5:05 PM', 'Yakima. Last bus']] },
+    'No service after 5:05 PM. Closed Sundays.',
+    { hand: 'pulled this today. there was never a 7:40 anything. T.' } ] },
+  { id: 'jo.bank', look: 'ledger', name: 'Night deposits', title: 'HARROW FALLS SAVINGS', sub: 'Verity Hall Restoration Fund. Night deposits, fall 2008', lines: [
+    { table: [['Night', 'Jo counted', 'Bank got'], ['Oct 17', '$2,875', '$1,875'], ['Oct 31', '$3,020', '$2,020'], ['Nov 7', '$3,310', '$2,310']] },
+    'Checks not included. Bag sealed by the box office. Carried to the slot by a volunteer from the hall.',
+    { hand: '1,000 light. same every time. who carries the bag?' } ] },
+  { id: 'jo.signin', look: 'lined', name: 'Search sign-in', title: 'MILLER CREEK SEARCH', sub: 'Mon Nov 10, 2008. Meet at the trailhead 8:00', lines: [
+    { hand: 'Alan Pryce, search lead' }, { hand: 'Ruth Amberley' }, { hand: 'T. Voss' }, { hand: 'Martin Sayle (till 10)' }, { hand: 'Lorraine Pruitt' }, { hand: 'C. Bell' },
+    'Area chosen by search lead. Nine days. Nothing found.' ] },
+];
+
+export const file = {
+  id: 'f1', job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'jo_stage',
+  story: 'Jo sold tickets at Verity Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text saying she was fine, so the search was called off.',
+  goal: 'Prove Jo didn\u2019t send that text, and find out what she knew.',
+  papers: ['jo.report', 'jo.bus', 'jo.bank', 'jo.signin'],
+  parts: [
+    { slot: 'jo1', label: 'The text Jo didn\u2019t write', look: 'On her phone: Messages, Sent.', ok: ['jo.out.0', 'jo.out.1'], wrong: 'That one\u2019s really Jo. Look at what she calls her mother.' },
+    { slot: 'jo2', label: 'Something that proves it\u2019s fake', look: 'How she really writes, or a paper that catches the lie.', ok: ['d.jo.bus', 'jo.out.3', 'jo.out.9', 'jo.out.5'], wrong: 'That doesn\u2019t show the text is a lie. Read it again. When does it say she left?' },
+    { slot: 'jo3', label: 'What Jo had found out', look: 'It\u2019s about money.', ok: ['d.jo.bank', 'p.jo_slip', 'jo.out.5', 'jo.cal.1'], wrong: 'That\u2019s not what got her in trouble. What was she counting?' },
+  ],
+  right: 'No 7:40 bus, and she never once called her mother Mom. Somebody else had her phone. And she\u2019d caught somebody taking a thousand dollars at a time.',
+  learned: 'Jo noticed $1,000 missing from three deposits. She was gone the next night. Somebody else sent the \u201cI am safe\u201d text.',
+};

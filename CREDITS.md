@@ -21,13 +21,13 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
 
-The slips, rota, key log, newspaper page, badge and sticky note were made for the game.
+The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The evidence markers and stains in the scene photos were added by `tools/scenes.py`. They are not from real scenes.
 
 Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
 
 ## Fonts and icons
 
-- Barlow, Barlow Condensed, Reenie Beanie, Source Sans 3, Rubik: SIL Open Font License
+- Barlow, Barlow Condensed, Courier Prime, Reenie Beanie, Source Sans 3, Rubik: SIL Open Font License
 - Phosphor Icons: MIT
 
 Licence texts are in `licenses/`.

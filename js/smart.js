@@ -1,13 +1,14 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
-import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo as src, BENCH, PHONES } from './state.js';
-import { LIVE } from './case.js';
+import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, want } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
 
 const I = (n) => h('i.ic', { html: icon(n) });
 
 export function make(dev) {
-  const D = BENCH[dev], M = PHONES[D.model], old = M.skin === 'orrin', mid = M.skin === 'pico', neu = M.skin === 'vela', w8 = old ? 'l:' : 'f:';
+  const D = BENCH[dev], M = PHONES[D.model], old = M.skin === 'orrin', mid = M.skin === 'pico', neu = M.skin === 'vela', w8 = old ? 'l:' : 'f:', air0 = dev === 'wh';
+  const live = () => D.live || [];
+  const hot = (ids) => ids.some((id) => want.ids.has(id) && !isBagged(id));
   let root, views, stack = [], sb, playing = null;
   const tagd = (el, id) => { el.dataset.id = id; if (isBagged(id)) el.classList.add('bagd'); return el; };
 
@@ -42,8 +43,9 @@ export function make(dev) {
     const A = [M.apps, M.dock || []].map((a) => a.map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
     const v = h('section.home');
     v.refresh = () => {
-      const un = neu ? S.live.filter((m) => !m.me && !m.seen).length : 0;
-      const btn = ([n, i, f, c, k]) => h('button.appi', { 'data-app': n, onclick: () => { snd.click(1); push(f(), 'zoom'); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
+      const un = live().reduce((n, t) => n + t.msgs().filter((m) => !m.me && !m.seen).length, 0);
+      const HOT = { messages: () => (D.threads || []).some((t) => hot(idsOf(t))), photos: () => hot([...(D.photos || []), ...(D.deleted || [])].map((p) => 'p.' + p[0])), mail: () => hot((D.mail || []).map((m) => m[0])), notes: () => hot((D.notes || []).map((m) => m[0])) };
+      const btn = ([n, i, f, c, k]) => h('button.appi' + (HOT[k]?.() ? '.hot' : ''), { 'data-app': n, onclick: () => { snd.click(1); push(f(), 'zoom'); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
       v.replaceChildren(...[h('div.wall'), !old && h('div.hero', null, h('time', null, now().time), h('p', null, `${now().wd}, November ${now().d}`)), neu && D.cal?.length && h('button.wid', { onclick: () => push(calendar(), 'zoom') }, h('small', null, `${when(D.cal[0][0]).wd}, ${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).d}`), h('b', null, D.cal[0][1])), h('div.grid', null, A[0].map(btn)), A[1].length ? h('div.dock', null, A[1].map(btn)) : ''].filter(Boolean));
     };
     v.refresh(); return v;
@@ -53,20 +55,20 @@ export function make(dev) {
   const browser = () => app('calls', 'History', h('div.rows', null, D.history.map(([t, a, b]) => h('div.row', null, I('f:magnifying-glass'), h('span.rt', null, h('b.wrap', null, a), h('small', null, b)), h('time', null, `${when(t).mon} ${when(t).d}`)))));
 
   /* messages */
-  const liveThread = () => ({ id: 'live', name: LIVE.number, live: 1, msgs: S.live });
-  const last = (t) => { const m = t.msgs.at(-1); return t.live ? { t: m.t, s: m.text || 'Photo', n: S.live.some((x) => !x.me && !x.seen) } : { t: m[0], s: m[2] || 'Photo' }; };
+  const lastOf = (t) => { if (t.live) { const m = t.msgs().at(-1); return { t: m.t, s: m.text || 'Photo', n: t.msgs().some((x) => !x.me && !x.seen) }; } const m = t.msgs.at(-1); return { t: m[0], s: m[2] || 'Photo' }; };
+  const idsOf = (t) => (t.live ? [] : t.msgs.map((m, i) => (m[3]?.img ? 'p.' + m[3].img : `${dev}.${t.id}.${i}`)));
   function messages() {
     const v = app('msgs', 'Messages', h('div.rows'));
-    v.refresh = () => { const T = [...(neu && S.live.length ? [liveThread()] : []), ...D.threads]; v.querySelector('.rows').replaceChildren(...T.map((t) => { const l = last(t), d = when(l.t); return h('button.row' + (l.n ? '.new' : ''), { onclick: () => push(thread(t)) }, h('span.av', t.live ? { html: icon('f:user') } : null, t.live ? '' : t.name[0]), h('span.rt', null, h('b', null, t.name), h('small', null, l.s)), h('time', null, t.live ? d.time : `${d.mon} ${d.d}`)); })); };
+    v.refresh = () => { const T = [...live().filter((t) => t.msgs().length), ...(D.threads || [])]; v.querySelector('.rows').replaceChildren(...T.map((t) => { const l = lastOf(t), d = when(l.t); return h('button.row' + (l.n ? '.new' : '') + (hot(idsOf(t)) ? '.hot' : ''), { 'data-th': t.id, onclick: () => push(thread(t)) }, h('span.av', t.unknown ? { html: icon('f:user') } : null, t.unknown ? '' : t.name[0]), h('span.rt', null, h('b', null, t.name), h('small', null, l.s)), h('time', null, t.live ? d.time : `${d.mon} ${d.d}`)); })); };
     v.refresh(); return v;
   }
   function thread(t) {
-    const list = h('div.chat'); const hd = bar(t.name, t.live ? 'Not in contacts' : null); if (neu) hd.querySelector('.tt').prepend(h('span.av', t.live ? { html: icon('f:user') } : null, t.live ? '' : t.name[0])); const v = h('section.app.thread', null, hd, h('div.body', null, list));
+    const list = h('div.chat'); const hd = bar(t.name, t.unknown ? 'Not in contacts' : null); if (neu) hd.querySelector('.tt').prepend(h('span.av', t.unknown ? { html: icon('f:user') } : null, t.unknown ? '' : t.name[0])); const v = h('section.app.thread', null, hd, h('div.body', null, list));
     const draw = () => {
       let day = '', prev = 0, pf = ''; const out = [];
-      const ms = t.live ? S.live.map((m) => [m.t, m.me ? 'me' : 'pryce', m.text, { img: m.img }, m.id]) : t.msgs.map((m, i) => [...m.slice(0, 3), m[3] || {}, `${dev}.${t.id}.${i}`]);
+      const ms = t.live ? t.msgs().map((m) => [m.t, m.me ? 'me' : 'them', m.text, { img: m.img }, m.id]) : t.msgs.map((m, i) => [...m.slice(0, 3), m[3] || {}, `${dev}.${t.id}.${i}`]);
       for (const [iso, from, text, x = {}, id] of ms) {
-        const w = when(iso), mine = from === 'me' || (neu && from === 'wren'), stampd = Date.parse(iso + 'Z'); const dkey = iso.slice(0, 10);
+        const w = when(iso), mine = from === 'me' || (from === D.owner_id), stampd = Date.parse(iso + 'Z'); const dkey = iso.slice(0, 10);
         if (dkey !== day || stampd - prev > 36e5) out.push(h('p.ds', null, h('b', null, dkey === '2026-11-17' || dkey === '2026-11-18' ? 'Today' : `${w.wd.slice(0, 3)}, ${w.mon} ${w.d}${dkey === day ? '' : ', ' + w.y}`), ` ${w.time} ${w.ap}`));
         if (t.with === 'group' && !mine && (from !== pf || dkey !== day)) out.push(h('p.from', null, nameOf(from).split(' ')[0]));
         const b = x.img ? h('div.bub.pic', { onclick: () => push(viewer([[x.img, iso, '']], 0, id), 'zoom') }, h('img', { src: src(x.img), alt: 'Photo', draggable: 'false' })) : h('div.bub', null, text);
@@ -74,19 +76,19 @@ export function make(dev) {
         if (x.read) out.push(h('p.read', null, 'Read ' + x.read)); day = dkey; prev = stampd; pf = from;
       }
       list.replaceChildren(...out);
-      if (t.live) { S.live.forEach((m) => { m.seen = 1; }); save(); const q = S.flags.ask && !S.airplane && LIVE[S.flags.ask]; if (q) list.append(h('div.quick', null, q.map((s, i) => h('button', { onclick: () => emit('reply', i) }, s)))); if (S.flags.typing) list.append(h('div.m', null, h('div.bub.dots3', null, h('i'), h('i'), h('i')))); }
-      else v.querySelector('.compose')?.remove(), v.append(h('div.compose', null, !old && I('plus'), h('span', null, (neu && S.airplane) || old ? 'No service' : mid ? 'Text message' : 'Message')));
+      if (t.live) { t.msgs().forEach((m) => { m.seen = 1; }); save(); const q = t.quick?.() || []; if (q.length) list.append(h('div.quick' + (t.stack ? '.stack' : ''), null, q.map((s, i) => h('button', { onclick: () => t.pick(i) }, s)))); if (t.typing?.()) list.append(h('div.m', null, h('div.bub.dots3', null, h('i'), h('i'), h('i')))); }
+      else v.querySelector('.compose')?.remove(), v.append(h('div.compose', null, !old && I('plus'), h('span', null, (air0 && S.airplane) || old ? 'No service' : mid ? 'Text message' : 'Message')));
       const b = v.querySelector('.body'); b.scrollTop = b.scrollHeight; requestAnimationFrame(() => { b.scrollTop = b.scrollHeight; });
     };
-    v.live = t.live; v.redraw = draw; v.addEventListener('shown', draw); draw(); if (!t.live) emit('seen', `${dev}.${t.id}`); return v;
+    v.live = t.live ? t.id : ''; v.redraw = draw; v.addEventListener('shown', draw); draw(); if (!t.live) emit('seen', `${dev}.${t.id}`); return v;
   }
 
   /* photos */
   function photos() {
-    const cell = (arr) => arr.map(([p, t], i) => { const b = h('button.ph', { onclick: () => push(viewer(arr, i), 'zoom'), 'aria-label': when(t).full }, h('img', { src: src(p), alt: '', loading: 'lazy', draggable: 'false' })); return tagd(b, 'p.' + p); });
+    const cell = (arr) => arr.map(([p, t], i) => { const b = h('button.ph', { onclick: () => push(viewer(arr, i), 'zoom'), 'aria-label': when(t).full }, h('img', { src: thumb(p), alt: '', loading: 'lazy', draggable: 'false' })); return tagd(b, 'p.' + p); });
     const groups = {}; D.photos.forEach((p) => { const w = when(p[1]); (groups[old ? `${w.mon} ${w.y}` : `${w.mon} ${w.d}`] ||= []).push(p); });
     const parts = Object.entries(groups).flatMap(([k, a]) => [h('h3', null, k), h('div.pg', null, cell(D.photos).filter((_, i) => a.includes(D.photos[i])))]);
-    const v = app('photos', 'Photos', ...parts, D.deleted && h('button.del', { onclick: () => { emit('seen', 'deleted'); push(app('photos', 'Recently Deleted', h('p.hint', null, 'Kept for 30 days. 21 days left.'), h('div.pg', null, cell(D.deleted)))); } }, I('f:trash'), h('span', null, 'Recently Deleted'), h('small', null, String(D.deleted.length))));
+    const v = app('photos', 'Photos', ...parts, D.deleted && h('button.del' + (hot(D.deleted.map((p) => 'p.' + p[0])) ? '.hot' : ''), { onclick: () => { emit('seen', 'deleted'); push(app('photos', 'Recently Deleted', h('p.hint', null, 'Kept for 30 days. 21 days left.'), h('div.pg', null, cell(D.deleted)))); } }, I('f:trash'), h('span', null, 'Recently Deleted'), h('small', null, String(D.deleted.length))));
     return v;
   }
   function viewer(arr, i0, id0) {
@@ -119,8 +121,8 @@ export function make(dev) {
   function shade() {
     if (root.querySelector('.shade')) return; const scr = root.querySelector('.screen'); const off = () => { sh.classList.remove('in'); setTimeout(() => sh.remove(), 260); };
     const tile = (i, t, sub, on, f, x = {}) => { const b = h('button.tile', { 'aria-pressed': on ? 'true' : 'false', ...x, onclick: f || (() => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); snd.click(1); }) }, h('i', { html: icon('f:' + i) }), h('span', null, h('b', null, t), h('small', null, sub))); return b; };
-    const nt = S.live.filter((m) => !m.me).slice(-1).map((m) => h('button.nt', { onclick: () => { off(); api.openLive(); } }, h('span.ni', { html: icon('f:chat-circle-dots') }), h('div', null, h('b', null, LIVE.number), h('p', null, m.text || 'Sent a photo')), h('small', null, when(m.t).time)));
-    const sh = h('div.shade', null, h('div.sbk', { onclick: off }), h('div.spn', null, h('p.st', null, h('b', null, now().time), ` ${now().wd.slice(0, 3)}, Nov ${now().d}`), h('div.tiles', null, tile('wifi-high', 'Wi-Fi', 'HCSO-EVIDENCE', 1, () => {}), tile('airplane-tilt', 'Airplane', 'mode', S.airplane, air, { 'data-air': '1' }), tile('bluetooth', 'Bluetooth', 'No devices', 0), tile('flashlight', 'Flashlight', 'Off', 0)), h('input.bri', { type: 'range', min: 0.35, max: 1, step: 0.01, value: S.bri || 1, 'aria-label': 'Brightness', oninput: (e) => { S.bri = +e.target.value; dim(); } }), nt.length ? nt : h('p.nn', null, 'No notifications')));
+    const nt = live().flatMap((t) => t.msgs().filter((m) => !m.me).slice(-1).map((m) => [t, m])).map(([t, m]) => h('button.nt', { onclick: () => { off(); api.openLive(t.id); } }, h('span.ni', { html: icon('f:chat-circle-dots') }), h('div', null, h('b', null, t.name), h('p', null, m.text || 'Sent a photo')), h('small', null, when(m.t).time)));
+    const sh = h('div.shade', null, h('div.sbk', { onclick: off }), h('div.spn', null, h('p.st', null, h('b', null, now().time), ` ${now().wd.slice(0, 3)}, Nov ${now().d}`), h('div.tiles', null, tile('wifi-high', 'Wi-Fi', 'HCSO-EVIDENCE', 1, () => {}), tile('airplane-tilt', 'Airplane', 'mode', air0 && S.airplane, air0 ? air : null, air0 ? { 'data-air': '1' } : {}), tile('bluetooth', 'Bluetooth', 'No devices', 0), tile('flashlight', 'Flashlight', 'Off', 0)), h('input.bri', { type: 'range', min: 0.35, max: 1, step: 0.01, value: S.bri || 1, 'aria-label': 'Brightness', oninput: (e) => { S.bri = +e.target.value; dim(); } }), nt.length ? nt : h('p.nn', null, 'No notifications')));
     let y0 = 0; sh.addEventListener('pointerdown', (e) => { y0 = e.clientY; }); sh.addEventListener('pointerup', (e) => { if (y0 - e.clientY > 50) off(); }); scr.append(sh); sh.getBoundingClientRect(); sh.classList.add('in');
   }
   const dim = () => { const v = root.querySelector('.views'); v.style.filter = S.bri && S.bri < 1 ? `brightness(${S.bri})` : ''; };
@@ -131,7 +133,7 @@ export function make(dev) {
   }
 
   /* shell */
-  const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, !old && I(S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), '100%', h('i.bat')));
+  const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, !old && I(air0 && S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), '100%', h('i.bat')));
   const crack = () => { let r = 11; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; let d = ''; for (let a = 0; a < 15; a++) { let x = 84, y = 14, an = a * 0.42 + R() * 0.3, len = 6 + R() * (a % 3 ? 22 : 50); d += `M${x} ${y}`; for (let s = 0; s < 6; s++) { an += (R() - 0.5) * 0.5; x += Math.cos(an) * len / 6; y += Math.sin(an) * len / 6; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } } return `<svg viewBox="0 0 100 178" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".5" transform="translate(.25 .3)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width=".28"/></svg>`; };
   function build() {
     stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && h('div.crack', { html: crack() }));
@@ -140,13 +142,13 @@ export function make(dev) {
     if (!old) { const edge = h('div.eb'); let x0 = null; edge.addEventListener('pointerdown', (e) => { x0 = e.clientX; edge.setPointerCapture(e.pointerId); }); edge.addEventListener('pointerup', (e) => { if (x0 != null && e.clientX - x0 > 46) pop(); x0 = null; }); scr.append(edge); }
     if (neu) { const pull = h('button.pull', { 'aria-label': 'Quick settings', onclick: shade }); let y1 = null; pull.addEventListener('pointerdown', (e) => { y1 = e.clientY; pull.setPointerCapture(e.pointerId); }); pull.addEventListener('pointermove', (e) => { if (y1 != null && e.clientY - y1 > 26) { y1 = null; shade(); } }); scr.append(pull); dim(); }
     const g = root.querySelector('.gest'); if (g) { let y0 = null; g.addEventListener('pointerdown', (e) => { y0 = e.clientY; g.setPointerCapture(e.pointerId); }); g.addEventListener('pointerup', (e) => { if (y0 != null && y0 - e.clientY > 24) home(); y0 = null; }); }
-    bars(); root.style.setProperty('--wall', D.wall ? `url("${new URL(src(D.wall), location.href)}")` : 'none'); const look = { ...M.look, ...D.look }; for (const [k, v] of Object.entries({ accent: look.accent, soft: look.soft, face: look.font })) if (v) root.style.setProperty('--' + k, v);
+    bars(); root.dataset.dev = dev; root.style.setProperty('--wall', D.wall ? `url("${new URL(src(D.wall), location.href)}")` : 'none'); const look = { ...M.look, ...D.look }; for (const [k, v] of Object.entries({ accent: look.accent, soft: look.soft, face: look.font })) if (v) root.style.setProperty('--' + k, v);
     if (S.open[dev] || !D.code) push(homeScreen(), 'zoom'); else { const l = lock(); views.append(l); stack.push(l); } return root;
   }
   const alive = () => root?.isConnected;
   on('minute', () => { if (alive()) { bars(); stack[0]?.tickClock?.(); if (stack.length === 1) stack[0]?.refresh?.(); } });
   on('bag', (id) => { if (!alive()) return; root.querySelectorAll('[data-id]').forEach((e) => { const k = e.dataset.id; e.classList.toggle('bagd', isBagged(k) || (e.querySelector?.('img') && isBagged(id) && e.querySelector('img').src.includes(id.replace('p.', '') + '.webp'))); }); });
-  on('live', () => { if (!alive() || !neu) return; const v = stack.at(-1); if (v?.live) v.redraw(); else v?.refresh?.(); });
-  const api = { build, leave: stop, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && !!stack.at(-1)?.live, openLive: () => { home(); setTimeout(() => push(thread(liveThread())), 10); }, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
+  on('live', () => { if (!alive() || !D.live) return; const v = stack.at(-1); if (v?.live) v.redraw(); else v?.refresh?.(); });
+  const api = { build, leave: stop, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && stack.at(-1)?.live, openLive: (id) => { const t = live().find((x) => !id || x.id === id); if (!t || stack.at(-1)?.live === t.id || !stack.at(-1)?.classList) return; if (stack[0]?.digit) return; home(); setTimeout(() => push(thread(t)), 10); }, fresh: () => { if (stack.length === 1) stack[0]?.refresh?.(); else stack.at(-1)?.refresh?.(); }, unlocked: () => !stack[0]?.digit, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
   return api;
 }

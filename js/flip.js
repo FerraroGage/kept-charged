@@ -27,7 +27,7 @@ function status(light) {
   T(now().time + (now().ap === 'AM' ? 'a' : 'p'), W / 2, 11, F(13), c, 'center'); if (JO.alarms.some((a) => S.alarms[a[0]])) { g.beginPath(); g.arc(188, 10, 4.4, 0, 7); g.moveTo(188, 7); g.lineTo(188, 10); g.lineTo(190, 11.5); g.stroke(); }
   g.strokeRect(206, 5.5, 24, 10); box(231, 8, 2.5, 5, c); box(208, 7.5, 20, 6, c);
 }
-function softs(l, r) { box(0, 296, W, 24, '#2b0c13'); T(l || '', 8, 309, F(14), '#fff'); T(r || '', W - 8, 309, F(14), '#fff', 'right'); }
+function softs(l, r) { box(0, 296, W, 24, '#2b0c13'); if (l === 'Bag') { box(0, 296, 46, 24, '#e3b53a'); T(l, 8, 309, F(15), '#241b04'); } else T(l || '', 8, 309, F(14), '#fff'); T(r || '', W - 8, 309, F(14), '#fff', 'right'); }
 function title(t) { box(0, 20, W, 24, C.bar); T(t, 8, 32.5, F(15), '#fff'); }
 const mark = (x, y) => { box(x, y, 11, 8, '#e3b53a'); box(x + 3, y - 3, 5, 3, '#e3b53a'); };
 
@@ -63,8 +63,8 @@ function page(name, body, { id, head, right } = {}) {
   let y = 0, max = 0; return { item: id, draw() {
     box(0, 0, W, H, C.bg); const ls = wrap(body, W - 18, F(17, 400)); let o = 54 - y; if (head) { box(0, 44 - y, W, head.length * 18 + 8, '#dde0e8'); head.forEach((x, i) => T(x, 8, 57 + i * 18 - y, F(13), C.dim)); o += head.length * 18 + 8; }
     ls.forEach((l, i) => T(l, 9, o + 10 + i * 21, F(17, 400))); max = Math.max(0, o + y + ls.length * 21 + 12 - 296); if (max) { box(W - 4, 44, 4, 252, C.line); box(W - 4, 44 + (252 - 60) * (y / max || 0), 4, 60, C.sel); }
-    status(); title(name); if (id && isBagged(id)) mark(W - 22, 29); softs('', 'Back');
-  }, key(k) { if (k === 'down') y = Math.min(max, y + 42); if (k === 'up') y = Math.max(0, y - 42); if (k === 'left' && right?.prev) return right.prev(); if (k === 'right' && right?.next) return right.next(); draw(); } };
+    status(); title(name); if (id && isBagged(id)) mark(W - 22, 29); softs(id ? (isBagged(id) ? 'Take out' : 'Bag') : '', 'Back');
+  }, key(k) { if (k === 'softL' && id) return doBag(); if (k === 'down') y = Math.min(max, y + 42); if (k === 'up') y = Math.max(0, y - 42); if (k === 'left' && right?.prev) return right.prev(); if (k === 'right' && right?.next) return right.next(); draw(); } };
 }
 const stamp = (t) => { const w = when(t); return `${w.short} ${w.time}${w.ap[0].toLowerCase()}`; };
 const who = (k) => ({ mama: 'MAMA', pryce: 'Mr Pryce', ruth: 'Ms Amberley', teddy: 'Teddy V', martin: 'Martin S', curtis: 'Curtis', kelsey: 'Kelsey' }[k] || nameOf(k) || '(no number)');
@@ -75,7 +75,7 @@ function box3(name, arr, pre, lab) {
 const folder = () => list('Messages', [['Inbox', JO.inbox, 'in', 'From'], ['Sent', JO.sent, 'out', 'To'], ['Drafts', JO.drafts, 'dr', 'To']].map(([n, a, p, l]) => ({ t: `${n} (${a.length})`, go: () => push(box3(n, a, p, l)) })), { two: false });
 const contacts = () => list('Contacts', JO.contacts.map(([n, d]) => ({ t: n, s: `(509) 555-${d}`, go: () => push(page(n, `(509) 555-${d}\n\nNo service.\nCan not place call.`)) })));
 const calls = () => list('Calls', JO.calls.map(([t, d, n, x]) => ({ t: (d === 'in' ? '\u2193 ' : '\u2191 ') + n, r: when(t).short, s: `${when(t).time} ${when(t).ap}  ${x}` })), { left: '' });
-const cal = () => list('Calendar', JO.cal.map(([t, x], i) => ({ id: `${FLIP}.cal.${i}`, t: x, s: `${when(t).wd}, ${when(t).short}` })), { left: '' });
+const cal = () => list('Calendar', JO.cal.map(([t, x], i) => ({ id: `${FLIP}.cal.${i}`, t: x, s: `${when(t).wd}, ${when(t).short}`, go: () => doBag() })), { left: 'Bag' });
 const alarms = () => { const rows = () => JO.alarms.map(([id, t, x]) => ({ t: `${t}   ${S.alarms[id] ? 'ON' : 'off'}`, s: x, go: () => { S.alarms[id] = S.alarms[id] ? 0 : 1; save(); stack.pop(); push(alarms()); } })); return list('Alarms', rows(), { left: 'On/Off' }); };
 const pictures = () => list('Pictures', JO.pics.map(([p, t, n, x = {}], i) => ({ id: `p.${p}`, pic: p, dark: x.dark, t: n, r: when(t).short, s: x.cap || `${when(t).time} ${when(t).ap}`, go: () => push(picture(i)) })));
 function picture(i0) {
@@ -84,8 +84,8 @@ function picture(i0) {
     const [p, t, n, x = {}] = JO.pics[i], m = img(p); box(0, 0, W, H, '#000'); status(1);
     if (m.naturalWidth) { q.drawImage(m, 0, 0, 240, 180); const gain = (x.dark ? 0.045 : 1) * 2 ** (b * (x.dark ? 0.9 : 0.35)); if (gain !== 1) { const d = q.getImageData(0, 0, 240, 180), a = d.data; for (let k = 0; k < a.length; k += 4) { const nz = x.dark ? (Math.random() - 0.5) * b * 5 : 0; a[k] = a[k] * gain + nz; a[k + 1] = a[k + 1] * gain + nz; a[k + 2] = a[k + 2] * gain + nz * 1.4; } q.putImageData(d, 0, 0); } g.drawImage(px, 0, 44); }
     T(n + '.JPG', 8, 238, F(14), '#fff'); T(stamp(t), 8, 256, F(13, 400), '#b9bcc6'); T('Bright', W - 96, 247, F(13), '#fff', 'right'); for (let k = 0; k < 6; k++) box(W - 88 + k * 14, 252 - k * 2.5, 10, 3 + k * 2.5, k < b ? '#e8b7c0' : '#3a3c44');
-    if (isBagged(this.item)) mark(W - 20, 29); T('\u25C4 \u25BA light    \u25B2 \u25BC next', W / 2, 282, F(12, 400), '#8d909b', 'center'); softs('', 'Back');
-  }, key(k) { if (k === 'left') b = Math.max(0, b - 1); if (k === 'right') { b = Math.min(6, b + 1); if (JO.pics[i][3]?.dark && b === 5 && !S.flags.dark) { S.flags.dark = 1; save(); emit('flag', 'dark'); } } if (k === 'up') { i = (i + JO.pics.length - 1) % JO.pics.length; b = 0; } if (k === 'down') { i = (i + 1) % JO.pics.length; b = 0; } draw(); } };
+    if (isBagged(this.item)) mark(W - 20, 29); T('\u25C4 \u25BA light    \u25B2 \u25BC next', W / 2, 282, F(12, 400), '#8d909b', 'center'); softs(isBagged(this.item) ? 'Take out' : 'Bag', 'Back');
+  }, key(k) { if (k === 'softL') return doBag(); if (k === 'left') b = Math.max(0, b - 1); if (k === 'right') { b = Math.min(6, b + 1); if (JO.pics[i][3]?.dark && b === 5 && !S.flags.dark) { S.flags.dark = 1; save(); emit('flag', 'dark'); } } if (k === 'up') { i = (i + JO.pics.length - 1) % JO.pics.length; b = 0; } if (k === 'down') { i = (i + 1) % JO.pics.length; b = 0; } draw(); } };
 }
 const voices = () => list('Voice notes', JO.notes.map(([id, t, n, len], i) => ({ id, t: n + '.AMR', r: `0:${String(len).padStart(2, '0')}`, s: stamp(t), go: () => push(voice(i)) })));
 function voice(i) {

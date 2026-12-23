@@ -4,7 +4,9 @@ A crime game you play inside other people's phones.
 
 Three phones turned up in one drawer in the lost and found of an old music hall: a flip phone from 2008, a cracked touchscreen from 2014 and a new phone from this month. Each owner went missing. Each one texted home to say they were fine. When the drawer was opened, all three phones were at 100%.
 
-![The menu, the flip phone, the 2026 phone and the report form](docs-img/screens.webp)
+Every missing person has a folder. The front page says what happened and what you have to find out. Behind it are their phone and the police papers: reports, receipts, bank records and scene photos with the worst parts blacked out.
+
+![The menu, the stack of folders, an open folder, a lab report and the flip phone](docs-img/screens.webp)
 
 It is made for a phone held upright. It also runs on a computer.
 
@@ -19,9 +21,15 @@ Open it on your phone. For full screen, add it to your home screen:
 
 Use headphones. It takes about 45 minutes and saves as you go.
 
-It is scary in places. There is no gore. Options has captions for sounds and a setting that removes flashing and gives you more time.
+It is scary in places. A few papers show or describe a little blood, and the rest is blacked out. Options has captions for sounds and a setting that removes flashing and gives you more time.
 
-The first phone is a small, silly case that shows you how things work. T. from the day shift texts you what to do next. Text back "what now?" for a bigger hint. The real one starts after it.
+You have a phone of your own. T. from the day shift is on it. The first folder is a small prank that shows you how things work. If you get stuck after that, pick up your phone and text T. "what now?", "catch me up" or "who are these people?"
+
+T. asks how much help you want. You can change it in options at any time:
+
+- Lots: T. tells you each next step and marks what matters in yellow.
+- Some: T. waits until you have been stuck for a while.
+- None: T. only answers when you ask, with smaller hints, and wrong reports are not explained.
 
 On a computer the flip phone uses the arrow keys, Enter, Backspace, Esc and the number keys. `B` bags what is on its screen.
 
@@ -35,14 +43,14 @@ python3 -m http.server
 
 Then open `http://localhost:8000`.
 
-`python3 tools/playtest.py clean` plays the whole case through the real buttons and reports errors. It needs Playwright. `heard` plays the worse ending.
+`python3 tools/playtest.py clean 2` plays the whole case through the real buttons and reports errors. It needs Playwright. `heard` plays the worse ending. The number is how much help T. gives, from 2 to 0.
 
 ## More cases and phones
 
 This is the first case. More cases and more phones are coming, and you can add your own.
 
 - A phone is a folder in `phones/`. A name, a colour and a look are enough.
-- A case is a folder in `cases/` with one `case.json` and its photos. No code needed.
+- A case is a folder in `cases/` with one `case.json` and its photos. No code needed. It does not have to be a murder. A theft, a blackmailer or a missing person works, as long as there is something to find out.
 - New kinds of device, such as a pager or a camcorder, can bring their own script.
 
 `MODDING.md` has the format. There is a small working example: open the game with `#case-example` on the end of the address.

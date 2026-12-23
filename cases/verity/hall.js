@@ -1,0 +1,44 @@
+// File 4: everything together. Who did it, and where is she?
+export const papers = [
+  { id: 'hall.people', look: 'form', name: 'Who\u2019s who', no: '1 of 1', title: 'PEOPLE AT THE HALL', org: 'Interviews, Nov 10 to 16, 2026', lines: [
+    { who: 'Alan Pryce, 71', t: 'Organist and treasurer. Has the only blower room key. Led the 2008 search. Says he was "at the organ" all three nights.' },
+    { who: 'Ruth Amberley, 68', t: 'House manager. Runs the lost and found. Goes home at 9:30 every night. Turned in all three phones.' },
+    { who: 'Teddy Voss, 59', t: 'Caretaker. Gives ghost tours. Lives across the road. Says he was asleep, and that the hall is hungry.' },
+    { who: 'Martin Sayle, 63', t: 'Runs the hall. Signs the money papers. Says he never read them. At the gala party till 2:00 each year. Forty people saw him.' } ] },
+  { id: 'hall.power', look: 'bill', name: 'Power bill', title: 'FALLS POWER & LIGHT', sub: 'Statement, Nov 14, 2026', lines: [
+    ['Account', 'Estate of Margaret PRYCE'], ['Service at', '41 Alder Court'], ['Status', 'House empty since 2014'],
+    { bars: [['Sep', 9], ['Oct', 10], ['Nov 1-8', 9], ['Nov 9-14', 78]] },
+    'Use this week is nine times higher than normal. If you did not expect this, check for a heater left on.',
+    { hand: 'nobody lives there. so who\u2019s warm? T.' } ] },
+  { id: 'hall.style', look: 'lined', name: 'How the texts are written', title: 'THREE TEXTS, ONE WRITER?', sub: 'From the lab. Read the odd bits out loud', lines: [
+    { table: [['2008', '2014', '2026'], ['untill', 'untill', 'untill'], ['7.40', '8.15', '9.20'], ['my self', '\u2014', 'can not']] },
+    'Two habits in all three. "Until" with two Ls. Times written with a **dot**, not two dots.',
+    { hand: 'plenty of people do one. find the one who does both' } ] },
+  { id: 'hall.drawer', look: 'form', name: 'The drawer', no: 'ITEM 1', title: 'PROPERTY REPORT', org: 'Harrow County Evidence Lab', lines: [
+    ['Found', 'Bottom drawer, lost and found, Verity Hall'], ['By', 'R. Amberley, who called us'],
+    'Three phones on one power strip, wrapped in a clean tea towel. All at 100%.',
+    'Red phone has been charged **938 times**, about once a week, for eighteen years. Always on a Sunday.',
+    'There are six messages on the red phone that were typed and never sent. They are not from the person we want.' ] },
+];
+
+export const file = {
+  id: 'f4', job: 'WHO DID IT? And where is she?', tab: 'VERITY HALL', year: 'all three', papers: ['hall.style', 'hall.people', 'hall.power', 'hall.drawer'],
+  story: 'Same hall, same weekend, same kind of text. One person did all three, and he knows them. Wren has been gone nine days and somebody is keeping a house warm.',
+  goal: 'Name him. Find her.',
+  sections: [
+    { id: 'who', title: 'Who wrote the three texts?', parts: [
+      { pick: 'who', label: 'Name', options: ['martin', 'pryce', 'ruth', 'teddy'], ok: 'pryce', wrong: {
+        ruth: 'She spells it \u201cuntill\u201d too, I\u2019ll give you that. But she writes 9:30 like a normal person. It\u2019s not her.', teddy: 'He writes his times like that, sure. But he never spells it that way. Not Teddy.', martin: 'Sayle is only hiding that he signs things without reading them. Forty people saw him.' } },
+      { slot: 's1', label: 'A text or mail he signed himself, with the same mistakes', look: 'All three phones have something from him.', style: 1, wrong: 'I need something he wrote as himself, with \u201cuntill\u201d or a time with a dot in it.' },
+      { slot: 's2', label: 'One more', look: 'A different one.', style: 1, wrong: 'I need a second one he wrote as himself, with the same slips in it.' } ],
+      right: 'Pryce. He ran the search party. He sat with her mother. Oh, that\u2019s cold.' },
+    { id: 'place', title: 'Where is Wren?', parts: [
+      { pick: 'place', label: 'Place', options: [['blower', 'Blower room, Verity Hall'], ['shop', 'Scene shop, Verity Hall'], ['trail', 'Miller Creek trail'], ['shelter', 'The creek shelter'], ['colonnade', 'Founders Colonnade'], ['alder', '41 Alder Court']], ok: 'alder', wrong: { '*': 'I sent a car. Nobody\u2019s there. Think of a house, with a lamp on the wall.' }, cost: 1 },
+      { slot: 'r1', label: 'A photo from inside that house', look: 'Curtis moved a piano there once.', ok: ['p.cb_piano_room', 'p.cb_piano_door'], wrong: 'That isn\u2019t the house. Curtis took pictures of it in October 2014.' },
+      { slot: 'r2', label: 'Proof she\u2019s there now', look: 'The same lamp, or a bill.', ok: ['p.wr_sconce', 'p.wr_floor', 'd.hall.power'], wrong: 'That doesn\u2019t put her there. Look at the lamp in the photo she took.' } ],
+      right: 'Same lamp, same window. That\u2019s his mother\u2019s house. I have units moving now.' },
+    { id: 'keeper', extra: 1, title: 'And who kept the phones charged?', parts: [
+      { pick: 'keeper', label: 'Name', options: ['martin', 'pryce', 'ruth', 'teddy'], ok: 'ruth', wrong: { '*': 'I don\u2019t think so. Whoever it was wanted these found. Read the drafts on the red phone.' } } ],
+      right: 'Every Sunday for eighteen years. I\u2019ll go and see her in the morning. Gently.' },
+  ],
+};

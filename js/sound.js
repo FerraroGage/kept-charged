@@ -5,8 +5,8 @@ export function wake() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     out = ac.createGain(); out.connect(ac.destination);
-    room = ac.createConvolver(); const n = ac.sampleRate * 2.6, b = ac.createBuffer(2, n, ac.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+    room = ac.createConvolver(); const n = Math.floor(ac.sampleRate * 1.9), b = ac.createBuffer(2, n, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } }
     room.buffer = b; const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
   }
   if (ac.state !== 'running') ac.resume();

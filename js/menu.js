@@ -5,7 +5,7 @@ import * as snd from './sound.js';
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
 export function menu({ start, options, leave, hold }) {
   let gone = false;
-  const inside = (PACK ? PACK.phones.slice(0, 3).map((p) => p.model) : S.stage === 'first' ? ['pico'] : ['kestrel', 'orrin', 'vela']).map((k) => PHONES[k]);
+  const inside = (PACK ? PACK.phones.slice(0, 3).map((p) => p.model) : S.stage === 'first' ? ['work'] : ['kestrel', 'orrin', 'vela']).map((k) => PHONES[k]);
   const front = (img, cls, ...label) => h('div.front.' + cls, null, h('img', { src: `img/bodies/${img}.webp`, alt: '', draggable: 'false' }), h('div.card', null, ...label), cls === 'dmain' && h('img.cables', { src: 'img/bodies/cables.webp', alt: '', draggable: 'false' }));
   const hang = (cls, text, act) => h('button.hang.' + cls, { onclick: (e) => { snd.wake(); snd.bagged(); act(e.currentTarget); } }, h('span', null, text));
   const drawer = (cls, img, name, label, act, guts) => {
@@ -31,9 +31,9 @@ export function menu({ start, options, leave, hold }) {
   );
   root.querySelector('.drawer.dtop').after(hang('h1' + (S.started ? '.two' : ''), 'options', options), S.started ? hang('h2', 'start over', restart) : ''); if (!S.started) root.querySelector('.drawer.dmain').after(hang('pull', 'pull', () => { const d = root.querySelector('.drawer.dmain'); d.style.setProperty('--p', 1); snd.thump(); begin(); })); root.querySelector('.drawer.dlow').after(others.length > 1 ? hang('next', 'the next one', flick) : others.length ? '' : hang('next.tease', 'more phones, more cases, soon', (t) => { t.classList.toggle('flip'); }));
   // a flashlight that wanders, and follows your thumb
-  const glo = h('div.gloom'); root.append(glo); let x = 0.5, y = 0.36, tx = x, ty = y, last = 0;
+  const glo = h('div.gloom'); root.append(glo); let W = 390, H = 800; const size = () => { W = root.offsetWidth || W; H = root.offsetHeight || H; }; requestAnimationFrame(size); addEventListener('resize', size); let x = 0.5, y = 0.36, tx = x, ty = y, last = 0;
   root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height - 0.06; last = performance.now(); });
-  const beam = (t) => { if (!root.isConnected && t > 3000) return; if (t - last > 1800) { tx = 0.5 + Math.sin(t / 2300) * 0.09; ty = 0.39 + Math.sin(t / 3100) * 0.05; } x += (tx - x) * 0.07; y += (ty - y) * 0.07; glo.style.setProperty('--x', `${x * 100}%`); glo.style.setProperty('--y', `${y * 100}%`); requestAnimationFrame(beam); }; requestAnimationFrame(beam);
+  const beam = (t) => { if (!root.isConnected && t > 3000) return removeEventListener('resize', size); if (t - last > 1800) { tx = 0.5 + Math.sin(t / 2300) * 0.09; ty = 0.39 + Math.sin(t / 3100) * 0.05; } x += (tx - x) * 0.07; y += (ty - y) * 0.07; glo.style.transform = `translate3d(${(x - 0.5) * W}px,${(y - 0.5) * H}px,0)`; requestAnimationFrame(beam); }; requestAnimationFrame(beam);
   const rattle = () => { if (document.hidden) return; root.classList.remove('bz'); root.getBoundingClientRect(); root.classList.add('bz'); snd.buzzFar(); snd.hap([120, 90, 120]); };
   const iv = setInterval(rattle, OPT.calm ? 7000 : 4200); setTimeout(rattle, 900);
   return root;

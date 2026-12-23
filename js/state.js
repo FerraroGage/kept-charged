@@ -1,5 +1,5 @@
 // Saved progress, the item registry, and small helpers everything uses.
-import { MT, JO, CB, WH, PEOPLE as PEOPLE0 } from './case.js';
+import * as V from '../cases/verity/index.js';
 import { loadPhones, loadCase, listCases } from './packs.js';
 
 /* Every phone model, from phones/, and the case folder being played, if it is not the built-in one. */
@@ -7,20 +7,32 @@ export const PHONES = await loadPhones();
 export const CASES = await listCases();
 const wanted = (location.hash.match(/^#case-([a-z0-9-]+)$/) || [])[1];
 export const PACK = wanted ? await loadCase(wanted, PHONES) : null;
-export const PEOPLE = PACK?.people || PEOPLE0;
-/* which phones are on the bench: an id, the model it is, and what is on it */
-export const BENCH = PACK && !PACK.broken ? Object.fromEntries(PACK.phones.map((p) => [p.id, p])) : { mt: { ...MT, model: 'pico', wall: 'mt_wall' }, jo: { ...JO, model: 'kestrel', wall: 'jo_stage' }, cb: { ...CB, model: 'orrin', wall: 'home_shop' }, wh: { ...WH, model: 'vela', wall: 'home_hall' } };
+const real = PACK && !PACK.broken;
+export const PEOPLE = { ...V.PEOPLE, ...(PACK?.people || {}) };
+/* every phone: an id, the model it is, and what is on it. 'me' is always yours */
+export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [] }, ...Object.fromEntries(PACK.phones.map((p) => [p.id, p])) } : V.PHONES_IN;
+/* the folders on the bench. A case from cases/ is one folder */
+export const FILES = real ? [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job || '', story: PACK.story || '', goal: PACK.goal || '', phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), sections: PACK.report }] : V.FILES;
+for (const f of FILES) { f.phones ||= f.phone ? [f.phone] : []; f.papers ||= []; f.sections ||= [{ id: f.id, parts: f.parts, right: f.right }]; f.sections.forEach((q, i) => { q.id ||= `${f.id}.${i}`; }); }
+export const PAPERS = Object.fromEntries((real ? PACK.papers || [] : V.PAPERS).map((p) => [p.id, p]));
+export const HELP = real ? { ...Object.fromEntries(['open', 'back', 'fill', 'send'].map((k) => [k, V.HELP[k]])), ...PACK.help } : V.HELP;
 export const photo = (n) => (PACK ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
+export const thumb = (n) => (PACK ? photo(n) : `img/photos/s/${n}.webp`);
 export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin === 'kestrel');
 
-const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-2';
-const fresh = () => ({ started: 0, stage: PACK ? 'pack' : 'first', t: 0, beat: 0, open: {}, bag: PACK ? [...(PACK.given || [])] : ['mt.gina.3'], solved: {}, form: PACK ? {} : { t0: 'mt.gina.3' }, flags: {}, live: [], airplane: 0, wrong: 0, log: [], alarms: { a1: 1, a2: 1 }, ended: '' });
+const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-3';
+const fresh = () => ({ started: 0, stage: PACK ? 'pack' : 'first', file: 0, t: 0, beat: 0, open: {}, bag: [...(PACK?.given || [])], solved: {}, form: {}, okd: {}, read: {}, flags: {}, live: [], tt: [], ot: [], lvl: {}, airplane: 0, wrong: 0, alarms: { a1: 1, a2: 1 }, ended: '' });
 const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.getItem(k) || '{}')); } catch { return d; } };
 export let S = load(KEY, fresh());
-export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0 });
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2 });
+/* saving is put off a moment, so a burst of small changes is one write */
+let due = 0, off = false; const flush = () => { clearTimeout(due); due = 0; if (!off) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+export const save = () => { due ||= setTimeout(flush, 400); };
+addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+/* photos are decoded away from the main work, before they are needed */
+const warm = new Set(); export const preload = (list) => { const go = () => { const u = list.find((x) => x && !warm.has(x)); if (!u) return; warm.add(u); const i = new Image(); i.src = u; (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => (self.requestIdleCallback || setTimeout)(go)); }; (self.requestIdleCallback || setTimeout)(go); };
 export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt', JSON.stringify(OPT)); } catch {} };
-export const wipe = () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); };
+export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
 
 /* tiny event bus */
 const subs = {};
@@ -30,7 +42,7 @@ export const emit = (e, x) => { (subs[e] || []).forEach((f) => f(x)); };
 /* dom */
 export function h(tag, attrs, ...kids) {
   const [t, ...cls] = tag.split('.');
-  const el = document.createElement(t || 'div');
+  const el = document.createElement(t || 'div'); if (t === 'img') el.decoding = 'async';
   if (cls.length) el.className = cls.join(' ');
   for (const k in attrs || {}) {
     const v = attrs[k];
@@ -77,16 +89,18 @@ const slabItems = (dev, D, owner) => {
   (D.memos || []).forEach(([id, t, name]) => add({ id, dev, kind: 'sound', when: t, text: name }));
   (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
 };
-const OWNER = { mt: 'marcus', jo: 'jo', cb: 'curtis', wh: 'wren' };
-for (const k in BENCH) (k === FLIP ? flipItems : slabItems)(k, BENCH[k], BENCH[k].owner_id || OWNER[k]);
+for (const k in BENCH) (k === FLIP ? flipItems : slabItems)(k, BENCH[k], BENCH[k].owner_id);
 /* photos that only turn up inside a message still need a home */
 Object.values(ITEMS).forEach((i) => { if (i.id2 && !ITEMS[i.id2]) add({ ...i, id: i.id2, id2: null }); });
-if (!PACK) WH.wifi.forEach(([n, d], i) => add({ id: `wh.wifi.${i}`, dev: 'wh', kind: 'note', when: '2026-11-09T07:02', text: `Wi-Fi: ${n}. ${d}` }));
+if (!real) V.PHONES_IN.wh.wifi.forEach(([n, d], i) => add({ id: `wh.wifi.${i}`, dev: 'wh', kind: 'note', when: '2026-11-09T07:02', text: `Wi-Fi: ${n}. ${d}` }));
+for (const p of Object.values(PAPERS)) add({ id: `d.${p.id}`, dev: 'paper', kind: 'paper', when: '', text: p.name, paper: p.id });
 /* messages that arrive tonight are saved whole and registered on load */
 export const addLive = (m) => add({ id: m.id, dev: 'wh', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : 'pryce', live: 1, tic: /untill|\d\.\d/.test(m.text || '') });
 S.live.forEach(addLive);
 
-export const DEV = PACK && !PACK.broken ? Object.fromEntries(PACK.phones.map((p) => [p.id, p.called])) : { mt: 'blue phone', jo: 'red flip phone', cb: 'taped phone', wh: 'orange phone' };
+export const DEV = Object.fromEntries(Object.entries(BENCH).map(([k, d]) => [k, d.called || k]));
+/* what still has to be found, so the easiest setting can point at it */
+export const want = { ids: new Set() };
 export const isBagged = (id) => S.bag.includes(ITEMS[id]?.id2 || id);
 export function bag(id) {
   const it = ITEMS[id]; if (!it) return false;

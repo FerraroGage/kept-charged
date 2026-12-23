@@ -55,16 +55,25 @@ export default function (kit) {
 2. Open the game with `#case-<id>` on the end of the address to try it.
 3. Add `<id>` to `cases/index.json`. It then has a drawer in the cabinet.
 
+A case needs a clear goal. It does not have to be a murder. Find a missing person, find out who took the money, work out who is sending the threats.
+
 Start from `cases/example`. The parts:
 
 | Key | What it is |
 |---|---|
 | `title`, `label`, `note` | What is written on the drawer |
+| `goal` | Needed. One line that says what the player has to find out |
+| `job` | The red line on the folder, such as `THEFT. Who did it?` |
+| `story` | What happened, in two or three sentences |
+| `date` | Written on the folder tab |
 | `people` | Everyone, as `"key": "Full Name"` |
 | `phones` | One to three phones. One of them can be a flip phone |
+| `papers` | Reports, receipts and photos in the folder |
 | `given` | Evidence that is already bagged |
 | `intro`, `outro` | Lines from Okafor |
-| `report` | The form. Solving every line ends the case |
+| `report` | The form. Solving every block ends the case |
+| `help` | Hints for each box, smallest first |
+| `who` | The answer to "who are these people?" |
 | `events` | Things that happen while playing |
 | `ending` | One page per line |
 
@@ -91,7 +100,33 @@ Start from `cases/example`. The parts:
 
 `me` is the owner of the phone. Leave out `code` for a phone that is not locked.
 
+`me` can not be used as a phone id. It is the player's own phone.
+
 A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alarms` instead. The example has one.
+
+### Papers
+
+```json
+{
+  "id": "slip", "look": "receipt", "name": "Bakery receipt",
+  "title": "RISE & SHINE", "sub": "Bakery",
+  "lines": [["CHOC CAKE 9IN", "24.00"], { "hand": "for tuesday!! ana" }]
+}
+```
+
+| Key | What it does |
+|---|---|
+| `look` | `form` `print` `ledger` `lined` `receipt` `fax` `bill` `photo` |
+| `name` | What it is called in the evidence bag |
+| `org`, `title`, `sub`, `no` | The heading, and a number in the corner |
+| `photo`, `cap` | A photo clipped into the page, and its caption |
+| `stamp` | A word stamped across it, such as `CLOSED` |
+| `blood` | `thumb` or `smear`. Use it once |
+| `img` | For the `photo` look only: the picture. It needs no `lines` |
+
+A line can be text, `["Label", "value"]`, `{ "hand": "..." }` for handwriting, `{ "who": "Name", "t": "..." }` for a statement, or `{ "table": [["Date", "Amount"], ["Nov 2", "$40"]] }`. The first row of a table is its heading.
+
+Inside text, `**this**` is bold, `__this__` is underlined and `[[this]]` is blacked out. Black out the worst part instead of writing it.
 
 ### Evidence ids
 
@@ -101,24 +136,36 @@ A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alar
 | A flip phone message | `<phone>.in.0`, `<phone>.out.0`, `<phone>.dr.0` |
 | A photo | `p.<file name>` |
 | A note or a mail | Its own id |
+| A paper | `d.<paper id>` |
 
 ### The report
 
-Each entry is one block with a send button. `parts` can be `text`, a `slot` for evidence or a `pick` from a list.
+Each entry is one block with a send button. Each part is a box: a `slot` for evidence or a `pick` from a list.
 
 ```json
 {
+  "id": "cake",
   "parts": [
-    { "text": "The cake was eaten by" },
-    { "pick": "who", "options": ["ana", "leo"], "ok": "leo", "wrong": { "ana": "Ana reported it." } },
-    { "text": "who admits it here:" },
-    { "slot": "said", "ok": ["yellow.ana.3"], "wrong": "That isn't admitting anything." }
+    { "slot": "said", "label": "Where he admits it", "look": "On the yellow phone.",
+      "ok": ["yellow.ana.3"], "wrong": "That isn't admitting anything." },
+    { "pick": "who", "label": "Who ate the cake?", "options": ["ana", "leo"], "ok": "leo",
+      "wrong": { "ana": "Ana reported it." } }
   ],
   "right": "Already cut. Sure it was."
 }
 ```
 
+`label` says what goes in the box. `look` says roughly where it is. Players who asked for no help do not see `look`.
+
 Ask for a name and for proof in the same block. Otherwise people guess.
+
+### Help
+
+```json
+"help": { "said": ["he said it to ana", "the yellow phone, Messages, Ana. the last one"] }
+```
+
+The key is the box. Write up to three hints, and make the last one close to the answer.
 
 ### Events
 

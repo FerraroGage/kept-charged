@@ -1,0 +1,40 @@
+// Your own phone, and the practice file.
+export const phone = {
+  code: '0417',
+  lock: [['t', 'you there? new phone, i know. code\u2019s on the tag', '2026-11-17T22:50']],
+  threads: [
+    { id: 'room', name: 'Break room', with: 'group', msgs: [
+      ['2026-11-16T09:05', 'gina', 'Chili is in the slow cooker. Please leave some for nights.'],
+      ['2026-11-16T09:20', 'tee', 'haha gina ur a hero'],
+      ['2026-11-16T11:58', 'cole', 'whoever has the good stapler i will find you'],
+      ['2026-11-16T12:10', 'dev', 'best chilli ever gina!!1 i had 3 bowls'],
+      ['2026-11-16T12:31', 'tee', 'haha leaving my phone on the charger. nobody be weird'],
+      ['2026-11-16T12:44', 'tee', 'I QUIT. also gina ur chilli is bad!!1 dont text me back', { forged: 1 }],
+      ['2026-11-16T12:46', 'gina', 'Excuse me??'],
+      ['2026-11-16T12:52', 'tee', 'haha that was NOT me. who touched my phone'],
+    ] },
+  ],
+  photos: [['mt_bridge', '2026-11-08T16:20', 'Harrow Falls'], ['mt_wall2', '2026-10-25T14:02', 'Creek shelter']],
+  notes: [['yn1', '2026-11-16T22:10', 'first night', 'first night\n\nthe lab is cold. bring a jacket\nT. is day shift. nice. says haha a lot\nOkafor is the detective. gas station coffee, no sleep\nvending machine eats dollars']],
+  calls: [['2026-11-16T10:02', 'in', 'Harrow Co. Evidence Lab', '6 min']],
+};
+
+export const papers = [
+  { id: 'you.lunch', look: 'lined', name: 'Break room sign-in', title: 'BREAK ROOM', sub: 'Mon Nov 16. Sign in, sign out, wash your bowl', lines: [
+    { table: [['Name', 'In', 'Out'], ['Gina', '11:30', '12:05'], ['Cole', '11:50', '12:20'], ['T.', '12:00', '12:32'], ['Dev', '12:05', '1:10']] },
+    { hand: 'it happened at 12:44. who was still in there?' } ] },
+];
+
+export const file = {
+  id: 'f0', job: 'PRANK. Who did it?', tab: 'PRACTICE', year: 'warm-up', papers: ['you.lunch'], easy: 1,
+  story: 'Yesterday somebody picked up T.\u2019s phone in the break room and texted everyone \u201cI QUIT\u201d. It wasn\u2019t T.',
+  goal: 'Find out who texted the break room as T.',
+  parts: [
+    { slot: 'y1', label: 'The text T. didn\u2019t write', look: 'On your phone: Messages, Break room.', ok: ['me.room.5'], wrong: 'no that one\u2019s me haha. find the mean one' },
+    { slot: 'y2', label: 'Somebody who spells it the same way', look: 'Look at how they spell chili.', ok: ['me.room.3'], wrong: 'nope. look at the word chili. one person puts two Ls in it' },
+    { slot: 'y3', label: 'Who was in the room at 12:44?', look: 'There\u2019s a paper for that in this file.', ok: ['d.you.lunch'], wrong: 'that doesn\u2019t say who was in the room. try the sign-in paper' },
+    { pick: 'yw', label: 'So who was it?', options: ['cole', 'dev', 'gina'], ok: 'dev', wrong: { cole: 'cole left at 12:20. check the paper', gina: 'gina wouldn\u2019t insult her own chili' } },
+  ],
+  right: 'DEV. i knew it. ok you\u2019re good at this',
+  learned: 'That\u2019s the whole job: find what somebody didn\u2019t write, prove it, name who did.',
+};

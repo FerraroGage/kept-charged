@@ -3,48 +3,220 @@
   "label": "EXAMPLE CASE",
   "note": "somebody ate it",
   "date": "Dec 1, 2026",
-  "people": { "ana": "Ana Reyes", "leo": "Leo Park", "gus": "Gus Park" },
-  "given": ["flip.in.1"],
+  "job": "THEFT. Who did it?",
+  "people": {
+    "ana": "Ana Reyes",
+    "leo": "Leo Park",
+    "gus": "Gus Park"
+  },
   "intro": [
     "Small one. There was a cake in the break room.",
     "Two phones, one of them is Gus's from about a hundred years ago."
   ],
   "phones": [
     {
-      "id": "flip", "model": "kestrel", "called": "red flip phone", "tag": ["Gus Park"], "owner_id": "gus",
-      "contacts": [["Leo", "0102"], ["Ana", "0103"]],
-      "inbox": [
-        ["2026-11-30T16:20", "ana", "gus did you see who had the cake"],
-        ["2026-11-30T09:10", "leo", "Morning Gus!! Is it still there!!"]
+      "id": "flip",
+      "model": "kestrel",
+      "called": "red flip phone",
+      "tag": [
+        "Gus Park"
       ],
-      "sent": [["2026-11-30T16:31", "ana", "NO. ASK LEO. HE HAD FROSTING ON HIS PHONE. GUS"]],
-      "alarms": [["a1", "7:00 AM", "up"]]
+      "owner_id": "gus",
+      "contacts": [
+        [
+          "Leo",
+          "0102"
+        ],
+        [
+          "Ana",
+          "0103"
+        ]
+      ],
+      "inbox": [
+        [
+          "2026-11-30T16:20",
+          "ana",
+          "gus did you see who had the cake"
+        ],
+        [
+          "2026-11-30T09:10",
+          "leo",
+          "Morning Gus!! Is it still there!!"
+        ]
+      ],
+      "sent": [
+        [
+          "2026-11-30T16:31",
+          "ana",
+          "NO. ASK LEO. HE HAD FROSTING ON HIS PHONE. GUS"
+        ]
+      ],
+      "alarms": [
+        [
+          "a1",
+          "7:00 AM",
+          "up"
+        ]
+      ]
     },
     {
-      "id": "yellow", "model": "dune", "called": "yellow phone", "tag": ["Leo Park", "(509) 555-0102"], "owner_id": "leo", "code": "0102",
-      "lock": [["ana", "is your code still the end of your number", "2026-11-30T17:02"]],
-      "threads": [
-        { "id": "ana", "name": "Ana", "msgs": [
-          ["2026-11-30T12:40", "ana", "did you touch the cake"],
-          ["2026-11-30T12:52", "me", "What cake!!"],
-          ["2026-11-30T12:53", "ana", "leo"],
-          ["2026-11-30T12:58", "me", "It was already cut when I found it!! That isn't touching!!"]
-        ] }
+      "id": "yellow",
+      "model": "dune",
+      "called": "yellow phone",
+      "tag": [
+        "Leo Park",
+        "(509) 555-0102"
       ],
-      "photos": [["seats.webp", "2026-11-30T12:38", "Verity Hall"]]
+      "owner_id": "leo",
+      "code": "0102",
+      "lock": [
+        [
+          "ana",
+          "is your code still the end of your number",
+          "2026-11-30T17:02"
+        ]
+      ],
+      "threads": [
+        {
+          "id": "ana",
+          "name": "Ana",
+          "msgs": [
+            [
+              "2026-11-30T12:40",
+              "ana",
+              "did you touch the cake"
+            ],
+            [
+              "2026-11-30T12:52",
+              "me",
+              "What cake!!"
+            ],
+            [
+              "2026-11-30T12:53",
+              "ana",
+              "leo"
+            ],
+            [
+              "2026-11-30T12:58",
+              "me",
+              "It was already cut when I found it!! That isn't touching!!"
+            ]
+          ]
+        }
+      ],
+      "photos": [
+        [
+          "seats.webp",
+          "2026-11-30T12:38",
+          "Verity Hall"
+        ]
+      ]
     }
   ],
   "report": [
     {
+      "id": "cake",
       "parts": [
-        { "text": "This is somebody who saw it:" }, { "slot": "saw", "ok": ["flip.out.0"], "wrong": "They weren't there. Who saw his phone?" },
-        { "text": "The cake was eaten by" }, { "pick": "who", "options": ["ana", "gus", "leo"], "ok": "leo", "hint": "who?", "wrong": { "ana": "Ana is the one who reported it.", "*": "Gus is allergic. He tells everyone." } },
-        { "text": "who admits it here:" }, { "slot": "said", "ok": ["yellow.ana.3"], "wrong": "That isn't admitting anything." }
+        {
+          "slot": "saw",
+          "label": "Somebody who saw it",
+          "look": "Gus sent a text about it.",
+          "ok": [
+            "flip.out.0"
+          ],
+          "wrong": "They weren't there. Who saw his phone?"
+        },
+        {
+          "slot": "said",
+          "label": "Where he admits it",
+          "look": "On the yellow phone.",
+          "ok": [
+            "yellow.ana.3"
+          ],
+          "wrong": "That isn't admitting anything."
+        },
+        {
+          "slot": "warn",
+          "label": "Proof he was warned",
+          "look": "There's a receipt.",
+          "ok": [
+            "d.slip"
+          ],
+          "wrong": "That's not a warning."
+        },
+        {
+          "pick": "who",
+          "label": "Who ate the cake?",
+          "options": [
+            "ana",
+            "gus",
+            "leo"
+          ],
+          "ok": "leo",
+          "wrong": {
+            "ana": "Ana is the one who reported it.",
+            "*": "Gus is allergic. He tells everyone."
+          }
+        }
       ],
       "right": "Already cut. Sure it was."
     }
   ],
-  "events": [{ "after": "open:yellow", "wait": 25, "say": ["He uses a lot of exclamation marks for an innocent man."] }],
-  "outro": ["I'll tell him he owes the break room a cake."],
-  "ending": ["Leo Park brought in a cake on Thursday. It was already cut."]
+  "events": [
+    {
+      "after": "open:yellow",
+      "wait": 25,
+      "say": [
+        "He uses a lot of exclamation marks for an innocent man."
+      ]
+    }
+  ],
+  "outro": [
+    "I'll tell him he owes the break room a cake."
+  ],
+  "ending": [
+    "Leo Park brought in a cake on Thursday. It was already cut."
+  ],
+  "story": "There was a cake in the break room at Verity Hall. Now there is a plate.",
+  "goal": "Find out who ate it.",
+  "papers": [
+    {
+      "id": "slip",
+      "look": "receipt",
+      "name": "Bakery receipt",
+      "title": "RISE & SHINE",
+      "sub": "Bakery",
+      "lines": [
+        [
+          "SUN 11/29/26",
+          "4:40 PM"
+        ],
+        [
+          "CHOC CAKE 9IN",
+          "24.00"
+        ],
+        [
+          "MESSAGE",
+          "\"DO NOT EAT\""
+        ],
+        [
+          "TOTAL",
+          "24.00"
+        ],
+        {
+          "hand": "for tuesday!! ana"
+        }
+      ]
+    }
+  ],
+  "help": {
+    "saw": [
+      "gus types in capitals. he saw something",
+      "the red phone, Messages, Sent"
+    ],
+    "who": [
+      "it's leo. come on"
+    ]
+  },
+  "who": "ana bought the cake. leo and gus are brothers"
 }

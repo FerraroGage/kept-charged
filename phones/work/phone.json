@@ -1,0 +1,62 @@
+{
+  "name": "Work phone",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#2d5f57",
+  "look": {
+    "accent": "#2c7a6d",
+    "soft": "#7fd0bf"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "maps",
+      "Maps",
+      "map-trifold",
+      "b5"
+    ]
+  ],
+  "dock": [
+    [
+      "calls",
+      "Phone",
+      "phone",
+      "b5"
+    ],
+    [
+      "messages",
+      "Messages",
+      "chat-circle-dots",
+      "b9"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "browser",
+      "Browser",
+      "compass",
+      "b1"
+    ]
+  ]
+}

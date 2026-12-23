@@ -36,15 +36,16 @@ export function evidence(c, phones) {
     (p.threads || []).forEach((t) => t.msgs.forEach((m, i) => ids.add(m[3]?.img ? 'p.' + m[3].img : `${p.id}.${t.id}.${i}`)));
     [...(p.photos || []), ...(p.deleted || [])].forEach((x) => ids.add('p.' + x[0])); for (const a of ['notes', 'memos', 'mail']) (p[a] || []).forEach((x) => ids.add(x[0]));
   }
+  (c.papers || []).forEach((p) => ids.add('d.' + p.id));
   return ids;
 }
 
 export function problems(c, phones) {
   const out = [], say = (t) => out.push(t), P = c.people || {}, time = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
-  if (!c.title) say('The case needs a "title".'); if (!c.phones?.length) say('The case needs at least one phone in "phones".'); if (!c.report?.length) say('The case needs a "report", or it can never be solved.');
+  if (!c.title) say('The case needs a "title".'); if (!c.goal) say('The case needs a "goal": one line that says what the player has to do, such as "Find out who took the money".'); if (!c.phones?.length) say('The case needs at least one phone in "phones".'); if (!c.report?.length) say('The case needs a "report", or it can never be solved.');
   const seen = new Set();
   for (const p of c.phones || []) {
-    const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);
+    const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (p.id === 'me') say('"me" is the player\'s own phone. Call it something else.'); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);
     if (!phones[p.model]) say(`${n}: there is no phone model called "${p.model}". Known: ${Object.keys(phones).join(', ')}.`);
     if (!p.called) say(`${n} needs "called", such as "green phone".`); if (!P[p.owner_id]) say(`${n}: "owner_id" must be a key in "people".`);
     if (p.code && !/^\d{4,8}$/.test(p.code)) say(`${n}: "code" must be 4 to 8 digits.`);
@@ -53,6 +54,8 @@ export function problems(c, phones) {
   if ((c.phones || []).filter((p) => phones[p.model]?.skin === 'kestrel').length > 1) say('A case can hold one flip phone at most.');
   const ids = evidence(c, phones);
   (c.given || []).forEach((g) => { if (!ids.has(g)) say(`"given" names "${g}", which is not on any phone.`); });
-  (c.report || []).forEach((s, i) => { if (!s.right) say(`Report line ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`Report line ${i + 1} accepts "${g}", which is not on any phone.`); }); if (q.slot && !q.ok?.length) say(`Report line ${i + 1}: box "${q.slot}" needs "ok".`); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`Report line ${i + 1}: the answer "${q.ok}" is not one of its options.`); }); });
+  const looks = ['form', 'print', 'ledger', 'lined', 'receipt', 'fax', 'bill', 'photo'];
+  (c.papers || []).forEach((p) => { if (!/^[a-z0-9.]+$/.test(p.id || '')) say(`Paper "${p.name || p.id}": "id" must be lower-case letters, numbers and dots.`); if (!looks.includes(p.look)) say(`Paper "${p.id}": "look" must be one of ${looks.join(', ')}.`); if (!p.name) say(`Paper "${p.id}" needs a "name".`); if (p.look !== 'photo' && !p.lines) say(`Paper "${p.id}" needs "lines".`); });
+  (c.report || []).forEach((s, i) => { if (!s.right) say(`Report block ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { const n = `Report block ${i + 1}, box "${q.slot || q.pick}"`; if (!q.label) say(`${n} needs a "label".`); if (q.slot && !q.ok?.length) say(`${n} needs "ok".`); if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`${n} accepts "${g}", which is not on any phone or paper.`); }); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`${n}: the answer "${q.ok}" is not one of its options.`); }); });
   return out;
 }

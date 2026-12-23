@@ -1,7 +1,7 @@
 /* What every touch phone shares. The looks are in phones/<name>/phone.css */
 .held{background:url(../img/bodies/mat.webp) center/560px}
 .phone,.screen,.views,.view,.wall{position:absolute}.phone,.views,.view,.wall{inset:0}.phone{touch-action:manipulation}
-.screen{overflow:hidden;background:#000}.view{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;display:flex;flex-direction:column}
+.screen{overflow:hidden;background:#000}.view{isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;display:flex;flex-direction:column}
 .view.slide{transform:translateX(100%)}.view.zoom{transform:scale(.86);opacity:0}.view.in{transform:none;opacity:1}.view.under.slide{transform:translateX(-22%)}
 .body{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sb{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.sb .r{display:flex;gap:5px;align-items:center}.sb svg{width:15px;display:block}
