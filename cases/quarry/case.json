@@ -883,6 +883,11 @@
     {
      "hand": "best cook I ever had. he hummed. Lou"
     }
+   ],
+   "mug": [
+    50,
+    30,
+    20
    ]
   },
   {
@@ -937,7 +942,8 @@
     {
      "hand": "taken by Dep. N. Colvin. his BROTHER took the report?? I.O."
     }
-   ]
+   ],
+   "fold": 1
   },
   {
    "id": "qr.gate",
@@ -1068,6 +1074,11 @@
     {
      "hand": "what’s so embarrassing you’d go to prison for it?"
     }
+   ],
+   "mug": [
+    42,
+    46,
+    120
    ]
   },
   {

@@ -1,0 +1,39 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/npm/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Sheets of paper that are not quite flat, seen from straight above under one lamp. Each picture is an average of many
+// renders with the lamp moved a little, which is what makes the shadow soft where the paper lifts and sharp where it touches.
+import * as T from 'three';
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.BasicShadowMap; R.toneMapping = T.NoToneMapping; document.body.append(R.domElement);
+const rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(77), smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+function grain(c, amt, fibre) { const n = 1024, k = document.createElement('canvas'); k.width = k.height = n; const g = k.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, n, n); const d = g.getImageData(0, 0, n, n); for (let i = 0; i < n * n; i++) { const v = (rnd() - .5) * amt; for (let j = 0; j < 3; j++) d.data[i * 4 + j] += v; } g.putImageData(d, 0, 0); for (let i = 0; i < fibre; i++) { g.strokeStyle = rnd() > .5 ? 'rgba(255,255,255,.10)' : 'rgba(70,50,20,.07)'; g.lineWidth = .8; const x = rnd() * n, y = rnd() * n, a = rnd() * 6.3; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 9 * Math.cos(a), y + 9 * Math.sin(a), x + 17 * Math.cos(a + .6), y + 17 * Math.sin(a + .6)); g.stroke(); } const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+/* w,h in mm. bend(u,v) gives how steeply the sheet is rising at that point, along its length. The sheet keeps its length */
+function sheet(w, h, bend, o = {}) {
+  const nx = 90, ny = 160, g = new T.PlaneGeometry(w, h, nx, ny), p = g.attributes.position; const L = h / ny;
+  for (let i = 0; i <= nx; i++) { const u = i / nx; let y = h / 2, z = (o.z || .15) + (o.wave ? o.wave(u, 0) : 0); for (let j = 0; j <= ny; j++) { const v = j / ny, k = j * (nx + 1) + i; p.setXYZ(k, (u - .5) * w, y, z + (o.wave ? o.wave(u, v) : 0)); const a = bend(u, v); y -= Math.cos(a) * L; z += Math.sin(a) * L; } }
+  g.computeVertexNormals(); const m = new T.MeshStandardMaterial({ map: o.map, roughness: .93, side: T.DoubleSide, shadowSide: T.DoubleSide }); const s = new T.Mesh(g, m); s.castShadow = s.receiveShadow = true; return s;
+}
+function shoot(W, H, px, mesh, o = {}) {
+  const s = new T.Scene(), cam = new T.PerspectiveCamera(2 * Math.atan(H / 2 / 620) * 180 / Math.PI, W / H, 10, 2000); cam.position.z = 620; s.add(mesh);
+  const fl = new T.Mesh(new T.PlaneGeometry(900, 900), new T.ShadowMaterial({ opacity: o.dark || .8 })); fl.receiveShadow = true; s.add(fl); s.add(new T.HemisphereLight(0xfff8ee, 0xb0a698, o.amb || 1.75));
+  const l = new T.DirectionalLight(0xfff5e6, o.key || 2.35); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); const q = Math.max(W, H) * .62; Object.assign(l.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 10, far: 1400 }); l.shadow.bias = -.0006; l.shadow.normalBias = .35; s.add(l);
+  R.setPixelRatio(1); R.setSize(W * px, H * px); R.setClearColor(0, 0); const n = W * px * H * px * 4, A = new Float32Array(n), B = new Uint8Array(n), gl = R.getContext(), N = 40;
+  for (let i = 0; i < N; i++) { const a = i * 2.39996, r = Math.sqrt((i + .5) / N) * (o.soft || 150); l.position.set(-260 + Math.cos(a) * r, 330 + Math.sin(a) * r, 640); R.render(s, cam); gl.readPixels(0, 0, W * px, H * px, gl.RGBA, gl.UNSIGNED_BYTE, B); for (let j = 0; j < n; j++) A[j] += B[j]; }
+  const c = document.createElement('canvas'); c.width = W * px; c.height = H * px; const g = c.getContext('2d'), d = g.createImageData(c.width, c.height), row = c.width * 4;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const i = (c.height - 1 - y) * row + x * 4, k = y * row + x * 4, al = A[i + 3] / N; for (let j = 0; j < 3; j++) d.data[k + j] = al > 1 ? A[i + j] / N * 255 / al : 0; d.data[k + 3] = al; }
+  g.putImageData(d, 0, 0); return c.toDataURL('image/png');
+}
+/* a sticky note: gummed along the top, so the bottom curls up, one corner more than the other */
+window.note = () => shoot(96, 96, 10, sheet(76, 76, (u, v) => { const c = .55 - .1 * u; return (.95 + .42 * u) * smooth(c, 1.08, v) ** 1.15 + (v < .1 ? 0 : .012); }, { map: grain('#f6dc68', 9, 260) }), { soft: 190, dark: .9 });
+/* a sheet of office paper that has been in a folder: nearly flat, corners not quite */
+window.sheet = () => shoot(230, 230, 5, sheet(204, 204, (u, v) => .95 * smooth(.76, 1.06, v) * smooth(.5, 1.08, u) + .42 * smooth(.8, 1.1, v) * smooth(.55, -.15, u) - .10 * smooth(.16, -.1, v) * smooth(.5, 1.1, u), { z: .5, wave: (u, v) => .5 * Math.sin(u * 5 + v * 2.2) * Math.sin(v * 4.4 + .6) + .5 + 1.6 * smooth(.16, -.05, v) * smooth(.55, 1.1, u), map: grain('#efece3', 5, 700) }), { soft: 160, dark: .85 });
+/* the form the detective wants back: thin green card */
+window.card = () => shoot(230, 230, 5, sheet(204, 204, (u, v) => .5 * smooth(.82, 1.06, v) * smooth(.55, 1.08, u) + .08 * smooth(.85, 1.1, v), { z: .7, wave: (u, v) => .25 * Math.sin(u * 4 + 1) * Math.sin(v * 5), map: grain('#dbe6d6', 6, 900) }), { soft: 140, dark: .8 });
+/* till paper: it remembers the roll, so both ends lift. The bottom is where it was torn off against the teeth */
+window.receipt = () => { const t = grain('#f3f1ea', 4, 60), k = t.image, g = k.getContext('2d'); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, 1024); for (let i = 0; i <= 26; i++) g.lineTo(i * 1024 / 26, 1024 - (i % 2 ? 11 : 0)); g.lineTo(1024, 1024); for (let i = 26; i >= 0; i--) g.lineTo(i * 1024 / 26, 1012 + (i % 2 ? 0 : 12)); g.beginPath(); for (let i = 0; i < 26; i++) { g.moveTo(i * 1024 / 26, 1026); g.lineTo((i + .5) * 1024 / 26, 1013); g.lineTo((i + 1) * 1024 / 26, 1026); } g.fill(); t.needsUpdate = true;
+  const m = sheet(116, 204, (u, v) => 1.05 * smooth(.8, 1.06, v) * (.8 + .25 * u), { z: .3, map: t, wave: (u, v) => 9 * smooth(.17, -.02, v) ** 2 * (1.05 - .3 * u) + .4 * Math.sin(v * 9) + .4 }); m.material.alphaTest = .5; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: t, alphaTest: .5 }); return shoot(142, 230, 5, m, { soft: 170, dark: .88 }); };
+/* a manila tag on a loop of string */
+window.tag = () => { const w = 100, h = 46, sh = new T.Shape(); sh.moveTo(-w / 2 + 11, -h / 2); sh.lineTo(w / 2, -h / 2); sh.lineTo(w / 2, h / 2); sh.lineTo(-w / 2 + 11, h / 2); sh.lineTo(-w / 2, h * .2); sh.lineTo(-w / 2, -h * .2); sh.closePath(); const ho = new T.Path(); ho.absarc(-w / 2 + 9, 0, 2.6, 0, 7, true); sh.holes.push(ho);
+  const t = grain('#dfcfa6', 10, 900); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(.01, .01); const G = new T.Group(), g = new T.ExtrudeGeometry(sh, { depth: .5, bevelEnabled: true, bevelSize: .15, bevelThickness: .15, bevelSegments: 2 }), m = new T.Mesh(g, new T.MeshStandardMaterial({ map: t, roughness: .95 })); m.position.z = .5; const e = new T.Mesh(new T.RingGeometry(2.6, 5.6, 48), new T.MeshStandardMaterial({ color: 0xa5522e, roughness: .9 })); e.position.set(-w / 2 + 9, 0, 1.25); G.add(m, e); m.rotation.y = -.03;
+  const c = new T.CatmullRomCurve3([[-41, 1, 1.2], [-41, 0, 2.6], [-46, -3, 2.4], [-55, -4, .8], [-64, 2, .7], [-72, 9, .7], [-82, 11, .7]].map((q) => new T.Vector3(...q))), c2 = new T.CatmullRomCurve3([[-41, -1, -.2], [-46, 3, .6], [-54, 7, .9], [-63, 5, 1.7], [-71, 1, .8], [-82, 3, .7]].map((q) => new T.Vector3(...q))); for (const q of [c, c2]) G.add(new T.Mesh(new T.TubeGeometry(q, 160, .62, 8), new T.MeshStandardMaterial({ color: 0xd8cdb2, roughness: 1 }))); G.traverse((o) => { o.castShadow = o.receiveShadow = true; }); return shoot(170, 72, 6, G, { soft: 130, dark: .85 }); };
+document.title = 'ready';
+</script></body>

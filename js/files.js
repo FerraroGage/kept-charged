@@ -45,7 +45,7 @@ export function card(it, onclick, extra, bare) {
 
 /* ---- the bench: one folder per person ---- */
 export function shelf(go) {
-  preload(['img/bodies/folder.webp', 'img/bodies/manila.webp', 'img/bodies/paper.webp', 'img/bodies/prong.webp', 'img/bodies/smear.webp', 'img/bodies/thumb.webp', ...current().papers.flatMap((k) => [PAPERS[k].face, PAPERS[k].photo, PAPERS[k].img]).filter(Boolean).map(thumb), current().photo && thumb(current().photo)]);
+  preload(['img/bodies/sheet.webp', 'img/bodies/card.webp', 'img/bodies/note.webp', 'img/bodies/tag.webp', 'img/bodies/bag.webp', 'img/bodies/folder.webp', 'img/bodies/manila.webp', 'img/bodies/paper.webp', 'img/bodies/prong.webp', 'img/bodies/smear.webp', 'img/bodies/thumb.webp', ...current().papers.flatMap((k) => [PAPERS[k].face, PAPERS[k].photo, PAPERS[k].img]).filter(Boolean).map(thumb), current().photo && thumb(current().photo)]);
   const todoM = current().papers.filter((k) => !minis[k]), idle = self.requestIdleCallback || ((f) => setTimeout(f, 60)); const one = () => { const k = todoM.shift(); if (k) { mini(k); idle(one); } }; idle(one);
   return h('div.shelf', { style: `--n:${FILES.length}` }, FILES.filter((f, i) => i <= S.file || (i === S.file + 1 && S.file > 0)).map((f, i) => {
     const lock = locked(f), ok = done(f), cur = i === S.file && !ok;
@@ -74,7 +74,7 @@ function draw() {
   root.replaceChildren(
     h('header.fh', null, h('span.tab', null, h('b', null, f.tab), h('i', null, f.year)), h('button.strip.x', { onclick: () => G('table') }, 'bench')),
     h('div.fbody', null,
-      h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && S.flags['st_' + f.id] && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB'))),
+      h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && (S.flags['st_' + f.id] || FILES.indexOf(f) < S.file) && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB'))),
       h('h3', null, 'In this folder'), h('div.things', null, phones, papers),
       sections(f),
       mine.length ? evidence(mine) : ''));

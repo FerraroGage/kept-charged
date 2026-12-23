@@ -72,7 +72,7 @@ export const papers = [
     'Hall searched Nov 9 by Dep. [[Marrable]]. Organ blower room was locked. Organist A. Pryce stated the key was at home and that the room is "only a fan". __Room not entered.__',
     'Nov 18, 6:41 PM: mother receives text from subject\u2019s phone saying she is safe. Sheriff Oakes closes the case as a voluntary absence.',
     { hand: 'nobody checked the text. nobody even asked. I.O.' } ] },
-  { id: 'jo.bus', look: 'print', name: 'Bus timetable', title: 'NORTHLINE COACHES', sub: 'Harrow Falls depot. Winter 2008', clip: 1, lines: [
+  { id: 'jo.bus', look: 'print', fold: 1, name: 'Bus timetable', title: 'NORTHLINE COACHES', sub: 'Harrow Falls depot. Winter 2008', clip: 1, lines: [
     { table: [['Leaves', 'For'], ['6:15 AM', 'Spokane'], ['9:50 AM', 'Wenatchee'], ['2:20 PM', 'Spokane'], ['5:05 PM', 'Yakima. Last bus']] },
     'No service after 5:05 PM. Closed Sundays.',
     { hand: 'pulled this today. there was never a 7:40 anything. T.' } ] },
@@ -80,7 +80,7 @@ export const papers = [
     { table: [['Friday', 'Cash received'], ['Oct 10', '$2,640'], ['Oct 17', '$1,875'], ['Oct 24', '$1,990'], ['Oct 31', '$2,020'], ['Nov 7', '$2,310']] },
     'Checks not included. Bag sealed by the box office. Carried to the slot by a volunteer from the hall.',
     { hand: 'this is only the bank\u2019s side of it. I.O.' } ] },
-  { id: 'jo.signin', look: 'lined', name: 'Search sign-in', title: 'MILLER CREEK SEARCH', sub: 'Mon Nov 10, 2008. Meet at the trailhead 8:00', lines: [
+  { id: 'jo.signin', look: 'lined', mug: [46, 34, 40], name: 'Search sign-in', title: 'MILLER CREEK SEARCH', sub: 'Mon Nov 10, 2008. Meet at the trailhead 8:00', lines: [
     { hand: 'Alan Pryce, search lead' }, { hand: 'Ruth Amberley' }, { hand: 'F. Voss' }, { hand: 'Martin Sayle (till 10)' }, { hand: 'Lorraine Pruitt' }, { hand: 'C. Bell' },
     'Area chosen by search lead. Nine days. Nothing found.' ] },
 ];

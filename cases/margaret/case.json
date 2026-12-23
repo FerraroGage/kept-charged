@@ -785,7 +785,8 @@
     {
      "hand": "this was in her kitchen drawer. she’d cut out the coupon. T."
     }
-   ]
+   ],
+   "fold": 1
   },
   {
    "id": "mg.power",
@@ -814,7 +815,8 @@
     {
      "hand": "212 houses knew about this. and a man in Rotterdam. I.O."
     }
-   ]
+   ],
+   "fold": 1
   },
   {
    "id": "mg.bank",
@@ -926,6 +928,11 @@
     {
      "hand": "four times. four people. cross them off. T."
     }
+   ],
+   "mug": [
+    44,
+    40,
+    80
    ]
   },
   {

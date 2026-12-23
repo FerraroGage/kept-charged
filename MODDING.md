@@ -156,6 +156,8 @@ A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alar
 | `face` | A small portrait in the corner. A `who` line can have a `face` too |
 | `stamp` | A word stamped across it, such as `CLOSED` |
 | `blood` | `thumb` or `smear`. Use it once |
+| `fold` | `1` for a letter that was folded in three |
+| `mug` | A coffee ring: `[left %, top %, turn]` |
 | `img` | For the `photo` look only: the picture. It needs no `lines` |
 
 A line can be text, `["Label", "value"]`, `{ "hand": "..." }` for handwriting, `{ "who": "Name", "t": "..." }` for a statement, or `{ "table": [["Date", "Amount"], ["Nov 2", "$40"]] }`. The first row of a table is its heading. `{ "cal": "2014-08", "ring": [23], "x": [[9, "dentist"]] }` is a month with a day ringed and a note.

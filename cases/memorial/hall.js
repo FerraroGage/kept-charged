@@ -5,12 +5,12 @@ export const papers = [
     { face: 'id_ruth', who: 'Ruth Amberley, 68', t: 'House manager. Runs the lost and found. Goes home at 9:30 every night. Turned in all three phones.' },
     { face: 'id_frank', who: 'Frank Voss, 59', t: 'Caretaker. Gives ghost tours. Lives across the road. Says he was asleep, and that the hall is hungry.' },
     { face: 'id_martin', who: 'Martin Sayle, 63', t: 'Runs the hall. Signs the money papers. Says he never read them. At the gala party till 2:00 each year. Forty people saw him.' } ] },
-  { id: 'hall.power', look: 'bill', name: 'Power bill', title: 'FALLS POWER & LIGHT', sub: 'Statement, Nov 14, 2026', lines: [
+  { id: 'hall.power', look: 'bill', fold: 1, name: 'Power bill', title: 'FALLS POWER & LIGHT', sub: 'Statement, Nov 14, 2026', lines: [
     ['Account', 'Estate of Margaret PRYCE'], ['Service at', '41 Alder Court'], ['Status', 'House empty since 2014'],
     { bars: [['Sep', 9], ['Oct', 10], ['Nov 1-8', 9], ['Nov 9-14', 78]] },
     'Use this week is nine times higher than normal. If you did not expect this, check for a heater left on.',
     { hand: 'nobody lives there. so who\u2019s warm? T.' } ] },
-  { id: 'hall.style', look: 'lined', name: 'How the texts are written', title: 'THREE TEXTS, ONE WRITER?', sub: 'From the lab. Read the odd bits out loud', lines: [
+  { id: 'hall.style', look: 'lined', mug: [52, 44, 210], name: 'How the texts are written', title: 'THREE TEXTS, ONE WRITER?', sub: 'From the lab. Read the odd bits out loud', lines: [
     { table: [['2008', '2014', '2026'], ['untill', 'untill', 'untill'], ['7.40', '8.15', '9.20'], ['my self', '\u2014', 'can not']] },
     'Two habits in all three. "Until" with two Ls. Times written with a **dot**, not two dots.',
     { hand: 'plenty of people do one. find the one who does both' } ] },

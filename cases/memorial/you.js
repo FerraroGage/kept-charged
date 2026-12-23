@@ -15,13 +15,13 @@ export const phone = {
     ] },
   ],
   game: [['dev_t', 31], ['T.', 24], ['gina', 18], ['okafor', 2]],
-  photos: [['mt_bridge', '2026-11-08T16:20', 'Harrow Falls'], ['mt_wall2', '2026-10-25T14:02', 'Creek shelter']],
+  photos: [['mt_bridge', '2026-11-08T16:20', 'Route 9 lookout'], ['mt_wall2', '2026-10-25T14:02', 'Creek shelter']],
   notes: [['yn1', '2026-11-16T22:10', 'first night', 'first night\n\nthe lab is cold. bring a jacket\nT. is day shift. nice. says haha a lot\nOkafor is the detective. gas station coffee, no sleep\nvending machine eats dollars']],
   calls: [['2026-11-16T10:02', 'in', 'Harrow Co. Evidence Lab', '6 min']],
 };
 
 export const papers = [
-  { id: 'you.lunch', look: 'lined', name: 'Break room sign-in', title: 'BREAK ROOM', sub: 'Mon Nov 16. Sign in, sign out, wash your bowl', lines: [
+  { id: 'you.lunch', look: 'lined', mug: [38, 30, 0], name: 'Break room sign-in', title: 'BREAK ROOM', sub: 'Mon Nov 16. Sign in, sign out, wash your bowl', lines: [
     { table: [['Name', 'In', 'Out'], ['Gina', '11:30', '12:05'], ['Cole', '11:50', '12:20'], ['T.', '12:00', '12:32'], ['Dev', '12:05', '1:10']] },
     { hand: 'it happened at 12:44. who was still in there?' } ] },
 ];

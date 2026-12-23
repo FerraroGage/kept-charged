@@ -88,5 +88,4 @@ if want("mt_fridge"):
     for cx, cy, col in ((424, 566, (40, 40, 190)), (180, 210, (150, 90, 30)), (610, 180, (60, 140, 60))): cv2.circle(f, (cx + 4, cy + 6), 19, (90, 90, 90), -1); cv2.circle(f, (cx, cy), 18, col, -1); cv2.circle(f, (cx - 6, cy - 6), 5, tuple(min(255, c + 90) for c in col), -1)
     save("mt_fridge", camera(cv2.GaussianBlur(f, (0, 0), .7).clip(0, 255).astype(np.uint8), (W, H), big=False, noise=3, chroma=2), 86)
 shot("mt_wall", "shelter", 48, 1, 0, 58, size=(780, 1560), ev=-.8, cam=dict(noise=2, chroma=1))
-shot("mt_bridge", "overpass", -84, -3, 0, 76, ev=-.3, cam=dict(noise=2, chroma=1))
 shot("mt_wall2", "shelter", 95, 2, 0, 74, ev=-.3, cam=dict(noise=2, chroma=1))

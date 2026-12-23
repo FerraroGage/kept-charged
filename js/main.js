@@ -140,8 +140,8 @@ function ending() {
 }
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
-    if (i < P.length) box.replaceChildren(...(Array.isArray(P[i]) ? [h('img', { src: photo(P[i][0]), alt: '' }), h('p', null, P[i][1])] : [h('p', null, P[i])]), h('button', { onclick: () => { i++; snd.click(0.7); show(); } }, 'Go on'));
-    else if (note && i === P.length) box.replaceChildren(h('p', null, note), h('button', { onclick: (e) => { e.target.remove(); i++; snd.play('last', 4); cap('[one low organ note]'); setTimeout(show, 4600); } }, 'Listen'));
+    if (i < P.length) box.replaceChildren(h('div.pp.endp', null, ...(Array.isArray(P[i]) ? [h('img', { src: photo(P[i][0]), alt: '' }), h('p', null, P[i][1])] : [h('p', null, P[i])])), h('button', { onclick: () => { i++; snd.click(0.7); show(); } }, 'Go on'));
+    else if (note && i === P.length) box.replaceChildren(h('div.pp.endp', null, h('p', null, note)), h('button', { onclick: (e) => { e.target.remove(); i++; snd.play('last', 4); cap('[one low organ note]'); setTimeout(show, 4600); } }, 'Listen'));
     else box.replaceChildren(...last());
   };
   show(); stage.append(box);

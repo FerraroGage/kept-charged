@@ -26,7 +26,7 @@ export function paper(id, small, bare) {
   const p = PAPERS[id], src = small ? thumb : photo;
   if (p.look === 'photo') return h('article.pp.photo', null, h('img', { src: src(p.img), alt: p.name, draggable: 'false' }), p.cap && h('p.hand', null, p.cap));
   return h('article.pp.' + p.look, null,
-    p.clip && h('span.clip'), h('header', null, p.org && h('small', null, p.org), h('h2', null, p.title), p.sub && h('p', null, p.sub), p.no && h('em', null, p.no)),
+    p.fold && h('i.crease'), p.mug && h('i.cup', { style: `left:${p.mug[0]}%;top:${p.mug[1]}%;rotate:${p.mug[2] || 0}deg` }), p.clip && h('span.clip'), h('header', null, p.org && h('small', null, p.org), h('h2', null, p.title), p.sub && h('p', null, p.sub), p.no && h('em', null, p.no)),
     p.face && h('span.mug', null, h('img', { src: src(p.face), alt: 'Photo of the missing person', draggable: 'false' })),
     p.photo && h('figure', null, h('img', { src: src(p.photo), alt: 'Scene photo', draggable: 'false' }), p.cap && h('figcaption', null, p.cap)),
     p.lines.map((l) => line(l, p.look)), p.below && !bare && h('p.below', null, p.below), p.stamp && h('span.rub.' + p.stamp.toLowerCase(), null, p.stamp), p.blood && h('span.bl.' + p.blood));

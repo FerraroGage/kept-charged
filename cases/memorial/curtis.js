@@ -98,14 +98,14 @@ export const phone = {
 };
 
 export const papers = [
-  { id: 'cb.report', look: 'form', name: 'Missing person report', no: 'HF-14-0932', face: 'id_curtis', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'CLOSED', lines: [
+  { id: 'cb.report', look: 'form', name: 'Missing person report', mug: [40, 62, 160], no: 'HF-14-0932', face: 'id_curtis', title: 'MISSING PERSON', org: 'Harrow County Sheriff', stamp: 'CLOSED', lines: [
     ['Name', 'BELL, Curtis James'], ['Born', 'May 27, 1983 (31)'], ['Job', 'Lights and stage crew, Harrow Memorial Hall'], ['Reported by', 'Deborah Bell (sister)'], ['Last seen', 'Sun Nov 9, 2014, about 8:20 PM, at the hall'],
     'Sister states he texted her a photo that night and stopped answering. At 6:55 AM he texted that he had left for work in Alaska.',
     'Locker **2214** at the hall opened by the manager. Work boots and lunch still inside. Truck still in the hall lot. Dog left inside his apartment with no food out. Sister states he "would not do that to the dog. ever."',
     'A call to this office from his phone at 9:55 PM lasted **three seconds**. Dispatcher heard [[an organ and then a man say his name]]. Not followed up.',
     'Airlines have no passenger by his name between Nov 9 and Nov 14.',
     { hand: 'three seconds. he almost had us. I.O.' } ] },
-  { id: 'cb.cal', look: 'cal', name: 'Calendar from his locker', title: 'AUGUST 2014', sub: 'Falls Hardware. 114 Main St. We cut keys', lines: [ { cal: '2014-08', ring: [23], x: [[1, 'load in'], [9, 'dentist'], [17, 'hike'], [30, 'bridge']] } ] },
+  { id: 'cb.cal', look: 'cal', fold: 1, name: 'Calendar from his locker', title: 'AUGUST 2014', sub: 'Falls Hardware. 114 Main St. We cut keys', lines: [ { cal: '2014-08', ring: [23], x: [[1, 'load in'], [9, 'dentist'], [17, 'hike'], [30, 'bridge']] } ] },
   { id: 'cb.receipt', look: 'receipt', name: 'Hardware receipt', torn: 'cbr', title: 'FALLS HARDWARE', sub: '114 Main St', blood: 'thumb', lines: [
     ['MON 11/10/14', '8:04 AM'], ['HASP LOCK HD', '18.99'], ['BLEACH 1 GAL  x3', '11.97'], ['STEEL SCREW #10  x1', '0.49'], ['SHOP RAGS 50CT', '12.99'], ['PLASTIC SHEET 10X25', '21.99'], ['TOTAL', '66.43'], ['CASH', '80.00'],
     { hand: 'petty cash' } ], below: 'Found torn up at the bottom of the hall\u2019s 2014 petty cash box. Brown mark on the corner tested positive for blood. Too old to type.' },

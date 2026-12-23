@@ -14,6 +14,7 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Colonnade | Pillars |
 | Parking garage | Parking Garage |
 | Bridge | Pedestrian Overpass |
+| Your phone's wallpaper | Syferfontein |
 | Sunset | The Sky Is On Fire |
 | Field by day | Flower Road |
 | Field at night | Moonless Golf |
@@ -26,6 +27,8 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 The desk, and the pictures of Jo and Kelsey, Claire and Kate, Curtis and Deb, Marcus and Andre, Margaret and Helen, and the captain, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real.
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
+
+The notes, pages, receipts and tags are 3D models, bent and lit in `tools/sheets.html`. Tape, evidence bags and coffee rings are drawn by `tools/stationery.py`.
 
 The security camera figures are drawn by `tools/cctv.py`. The broken and scratched glass is drawn by `tools/glass.py`.
 
