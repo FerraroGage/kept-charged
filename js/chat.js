@@ -1,7 +1,7 @@
 // A conversation that happens while you play, on a phone in a case from cases/. The words are in the case file.
 import { S, save, h, emit, now, PACK, BENCH, addChat } from './state.js';
 import * as snd from './sound.js';
-import { quiet, lower } from './mine.js';
+import { quiet, whenStill, lower } from './mine.js';
 import { flick } from './flick.js';
 
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000 * (window.__fast || 1)));
@@ -21,7 +21,7 @@ export function tick() {
 }
 function put(p, m, me) {
   const c = C(p.id), o = { id: m.id || `${p.id}.live.${c.m.length}`, t: now().iso, text: typeof m === 'string' ? m : m.text || '', img: m.img, tic: m.tic, me: me ? 1 : 0, seen: 0 }; addChat(p.id, o); c.m.push(o); save(); emit('live'); if (me) return;
-  if (!A.phone(p.id)?.reading?.()) { if (!quiet.on) snd.buzz(2); snd.hap([240, 160, 240]); const t = h('button.toast', null, h('b', null, `On the ${p.called}: ${p.live0.name}`), h('span', null, o.text || 'Sent a photo')); document.getElementById('lines').append(t); flick(t, { tap: () => { t.remove(); lower(); if (A.where() !== p.id) A.go(p.id); A.phone(p.id).openLive('live'); } }); setTimeout(() => t.remove(), 10000 * (window.__fast || 1)); }
+  if (!A.phone(p.id)?.reading?.()) whenStill(() => { if (o.seen || A.phone(p.id)?.reading?.()) return; if (!quiet.on) snd.buzz(2); snd.hap([240, 160, 240]); const t = h('button.toast', null, h('b', null, `On the ${p.called}: ${p.live0.name}`), h('span', null, o.text || 'Sent a photo')); document.getElementById('lines').append(t); flick(t, { tap: () => { t.remove(); lower(); if (A.where() !== p.id) A.go(p.id); A.phone(p.id).openLive('live'); } }); setTimeout(() => t.remove(), 10000 * (window.__fast || 1)); });
 }
 async function pump(p) {
   const c = C(p.id), L = p.live0; busy[p.id] = 1;

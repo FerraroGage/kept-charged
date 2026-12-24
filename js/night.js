@@ -4,7 +4,7 @@ import { LIVE } from '../cases/memorial/index.js';
 import * as snd from './sound.js';
 import { flick } from './flick.js';
 import * as flip from './flip.js';
-import { ok, T_, quiet, lower, clearBanners } from './mine.js';
+import { nowOk as ok, nowT as T_, quiet, lower, clearBanners, whenStill } from './mine.js';
 
 export const wait = (s) => new Promise((r) => setTimeout(r, s * 1000 * (window.__fast || 1)));
 let A = null, ringing = null, busy = false; export const isBusy = () => busy; export const ringNow = () => ringing;
@@ -13,7 +13,7 @@ export const setup = (api) => { A = api; };
 
 /* ---- the unknown number ---- */
 if (BENCH.wh && !PACK) BENCH.wh.live = [{ id: 'live', live: 1, unknown: 1, name: LIVE.number, msgs: () => S.live, quick: () => (S.flags.ask && !S.airplane ? LIVE[S.flags.ask] : []), pick: (i) => answer(i), typing: () => S.flags.typing }];
-function deliver(m) { const o = { id: `live.${S.live.length}`, t: now().iso, text: m.text || '', img: m.img, me: m.me ? 1 : 0, seen: 0 }; addLive(o); S.live.push(o); save(); emit('live'); if (!o.me && !A.vela?.reading()) { snd.buzz(2); snd.hap([240, 160, 240]); toast(o); } mark(); }
+function deliver(m) { const o = { id: `live.${S.live.length}`, t: now().iso, text: m.text || '', img: m.img, me: m.me ? 1 : 0, seen: 0 }; addLive(o); S.live.push(o); save(); emit('live'); if (!o.me && !A.vela?.reading()) whenStill(() => { if (o.seen || A.vela?.reading()) return; snd.buzz(2); snd.hap([240, 160, 240]); toast(o); }); mark(); }
 function toast(o) {
   const t = h('button.toast', null, h('b', null, `On Claire\u2019s phone: ${LIVE.number}`), h('span', null, o.text || 'Sent a photo'));
   document.getElementById('lines').append(t); flick(t, { tap: () => { t.remove(); lower(); if (A.where() !== 'wh') A.go('wh'); A.vela.openLive('live'); } }); setTimeout(() => t.remove(), 9000 * (window.__fast || 1));

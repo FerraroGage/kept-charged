@@ -47,21 +47,34 @@ BENCH.me.live = [
 ];
 export const phone = make('me');
 
+/* nothing shows up under your thumb. A text waits until you have stopped tapping for a few seconds, and if you start again it gets
+   out of the way and stays unread on your phone. Only an emergency (now1) comes sooner, and even that lets the tap finish */
+let touched = 0; const hands = (e) => { touched = performance.now(); if (e.type !== 'wheel' && banner && !banner.now1 && !e.target.closest?.('.tban') && touched - banner.t0 > 500 * fast()) shoo(); };
+for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, hands, { capture: true, passive: true });
+/* arriving somewhere counts as doing something */
+export const stir = () => { touched = performance.now(); };
+const still = (n, t0) => { const k = performance.now(), idle = (k - touched) / fast(), late = (k - t0) / fast(); return n ? idle > 900 || late > 3500 : idle > 4200 || (late > 25000 && idle > 1600); };
+export const whenStill = (fn, n = 1) => { const t0 = performance.now(), go = () => (still(n, t0) ? fn() : setTimeout(go, 200 * fast())); go(); };
 const q = []; let banner = null, bt = 0;
 function post(to, m) { const list = to === T ? S.tt : S.ot; list.push({ id: `me.${to}.${list.length}`, t: now().iso, seen: 0, ...m }); if (list.length > 60) list.splice(0, 20); save(); emit('live'); badge(); return list.at(-1); }
 /* a text comes in: it lands in the thread, and shows at the top if you are not reading that thread */
-export function text(from, t) {
+export function text(from, t, now1 = 0) {
   const m = post(from, { text: t }); last = performance.now(); if (up && phone.reading() === from) { snd.ping(); return; }
-  q.push([from, t, m]); if (!banner) next();
+  q.push([from, t, m, now1, performance.now()]); if (!banner) next();
 }
 export const T_ = (t) => text(T, t);
 export const ok = (t) => text(O, t);
+export const nowT = (t) => text(T, t, 1), nowOk = (t) => text(O, t, 1);
 function next() {
-  clearTimeout(bt); banner?.remove(); banner = null; const n = q.shift(); if (!n) return; const [from, t, m] = n; m.seen = 1; save(); badge(); if (!quiet.on) snd.ping(); snd.hap([60, 50, 60]);
-  const mine1 = banner = h('button.tban.' + from, { 'aria-live': 'polite' }, h('span.ta', null, from === T ? 'T' : 'O'), h('span.tx', null, h('b', null, from === T ? 'T. (day shift)' : 'Det. Okafor'), h('span', null, t))); document.getElementById('lines').append(banner);
+  clearTimeout(bt); banner?.remove(); banner = null; const u = q.findIndex((x) => x[3]); if (u > 0) q.unshift(q.splice(u, 1)[0]); const n = q[0]; if (!n) return;
+  if (!still(n[3], n[4])) { bt = setTimeout(next, 250 * fast()); return; }
+  q.shift(); const [from, t, m, now1] = n; if (m.seen) return next(); m.seen = 1; save(); badge(); if (!quiet.on) snd.ping(); snd.hap([60, 50, 60]);
+  const mine1 = banner = h('button.tban.' + from, { 'aria-live': 'polite' }, h('span.ta', null, from === T ? 'T' : 'O'), h('span.tx', null, h('b', null, from === T ? 'T. (day shift)' : 'Det. Okafor'), h('span', null, t))); document.getElementById('lines').append(banner); banner.t0 = performance.now(); banner.now1 = now1; banner.m = m;
   flick(banner, { tap: () => openThread(from), gone: () => { if (banner === mine1) next(); } });
   const off = () => { if (mine1.held) bt = setTimeout(off, 400); else next(); }; bt = setTimeout(off, (3200 + t.length * 62) * fast());
 }
+/* you have gone back to what you were doing, so it goes too. Read in the time it was up, or it still counts as new */
+function shoo() { const b = banner; clearTimeout(bt); banner = null; if (performance.now() - b.t0 < (1200 + b.textContent.length * 34) * fast()) { b.m.seen = 0; save(); badge(); } b.style.pointerEvents = 'none'; b.animate([{ translate: '0 0', opacity: 1 }, { translate: '0 -70%', opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}).then(() => b.remove()); if (q.length) bt = setTimeout(next, 250 * fast()); }
 /* tapping a text opens the conversation it came from */
 function openThread(from) { if (stage.querySelector('.end, .cabinet')) return next(); if (!up) return raise(from); clearBanners(); if (phone.unlocked()) phone.openLive(from); }
 export const clearBanners = () => { q.length = 0; next(); };
