@@ -22,10 +22,12 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Venice | San Giuseppe Bridge, Venice Sunset, Venetian Crossroads |
 | The beach | Blouberg Sunrise 2 |
 | Quarry Road, the fields and the race | Spruit Sunrise, Syferfontein, Noon Grass |
-| Every video | The same photos, filmed by `tools/clips.py` |
+| Most of the videos | The same photos, filmed by `tools/clips.py` |
 | Lighting on the 3D phones | Studio Small 02 |
 
 The desk, and the pictures of Jo and Kelsey, Claire and Kate, Claire and Kate with a friend, Curtis and Deb, Marcus and Andre, Margaret and Helen, the captain, Margaret's roses, and the scene photos of the blower room, the stairs and Quarry Road, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real. `tools/desk.py` cleared the desk.
+
+The morning run in "Hard Fall" and the bike ride in "Quarry Road" were made with Google Flow. `tools/handheld.py` gave them the shaking, blur and noise of a real phone.
 
 Lorlie and Brooklie in "Hard Fall" were named by FerraroGage.
 

@@ -138,7 +138,7 @@ A passcode is something a friend would guess. The clue is put in front of the pl
 
 Glance, VidTube and the games are there because phones have them. Nobody has the same game: Jo has Worm, Curtis has Blackout because he did lights, Claire has a daily word, Margaret has Patience, Marcus stacks burgers, Ray plays cards and Troy has Paddle. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
 
-What people post is written down once and shows up on everybody's phone, with the same comments. The videos are made from the 360 degree photos in the game with a shaky camera, bad light and too much compression, because that is what a video from a small account looks like. Nobody's face is in them.
+What people post is written down once and shows up on everybody's phone, with the same comments. The videos all look filmed by hand. Somebody bumps the phone and corrects it, the focus slips, a finger gets near the lens, and the picture dips when they go to stop recording. A smooth video looks fake. Nobody's face is in them.
 
 ## Batteries
 

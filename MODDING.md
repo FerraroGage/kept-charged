@@ -161,7 +161,7 @@ A post with `"vid": "ride"` plays `ride.mp4`, with `ride.webp` as the still. Bot
 "videos": [{ "id": "v1", "vid": "ep1", "title": "hello", "len": 16, "views": "9 views", "t": "2026-10-18", "subs": "6 followers", "lines": [[0.5, "what is said, as captions"]], "says": [["ana.r", "nice", "2026-10-18", 2]] }]
 ```
 
-`tools/clips.py` makes shaky, badly lit clips by moving a camera around inside a 360 degree photo.
+`tools/clips.py` makes shaky, badly lit clips by moving a camera around inside a 360 degree photo. `tools/handheld.py` takes a video that is too smooth and films it the way a person would: shaking, bumps, blur, lost focus, noise and a dip at the end when they reach for the button.
 
 Things to dig in:
 
