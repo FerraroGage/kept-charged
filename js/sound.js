@@ -145,5 +145,9 @@ export function dial(url) {
 /* the rubber stamp */
 export const stamp = safe(() => { const t = ac.currentTime; if (fol) hit(15, t, 1.1, { wet: .35 }); for (const [f, v, d] of [[150, 1, .16], [70, .9, .3]]) { const g = G(0); env(g, t, [[.002, v], [d, 0]]); osc(f, 'sine', g, t, t + d + .05).frequency.exponentialRampToValueAtTime(f * .45, t + d); } const n = G(0), r = G(0, room); env(n, t, [[.002, .8], [.06, .1], [.14, 0]]); env(r, t, [[.002, .7], [.12, 0]]); noise(n, t, t + .16, 900); noise(r, t, t + .16, 500); });
 export const inkup = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[.03, .1], [.12, .03], [.2, 0]]); noise(g, t, t + .22, 1400, 'bandpass', 1.2); });
+/* two short falling notes when a battery is low, and the little song a phone sings when it gives up */
+export const lowbatt = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 740], [.16, 587]]) { const g = G(0); env(g, t + d, [[.005, .09], [.13, 0]]); osc(f, 'triangle', g, t + d, t + d + .15); } });
+export const died = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 880], [.15, 698], [.3, 523], [.48, 349]]) { const g = G(0); env(g, t + d, [[.006, .1], [.24, 0]]); osc(f, 'triangle', g, t + d, t + d + .26); } });
+export const woke = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 523], [.12, 784]]) { const g = G(0); env(g, t + d, [[.006, .08], [.26, 0]]); osc(f, 'triangle', g, t + d, t + d + .28); } });
 export const kudos = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 784], [.09, 988], [.18, 1175], [.27, 1568]]) { const g = G(0); env(g, t + d, [[.006, .09], [.3, 0]]); osc(f, 'triangle', g, t + d, t + d + .32); } });
 export function hap(p) { if (OPT.buzz && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate(p); } catch {} }

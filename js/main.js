@@ -1,5 +1,5 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { string, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
+import { string, thumb, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
 import { graph, low, bars } from './pulse.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
@@ -13,6 +13,7 @@ import * as mine from './mine.js';
 import { LETTERS, SAYS, letter, best, sheet, card as reportCard } from './grade.js';
 import { shut } from './look.js';
 import { icon } from './icons.js';
+import * as power from './power.js';
 import * as night from './night.js';
 import * as chat from './chat.js';
 import * as board from './board.js';
@@ -20,7 +21,7 @@ import * as board from './board.js';
 /* the stage itself never scrolls, whatever is inside it */
 for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
 const stage = document.getElementById('stage'), here = document.getElementById('here'), $ = (q) => stage.querySelector(q);
-const kit = { S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low, bars };
+const kit = { power: (k) => power.level(k), S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low, bars };
 // One of these per phone in the folders. A phone with its own module builds itself.
 const PH = Object.fromEntries(Object.entries(BENCH).filter(([k]) => k !== 'me').map(([k, d]) => [k, k === FLIP ? flip : PHONES[d.model]?.make ? PHONES[d.model].make({ ...kit, id: k, data: d }) : make(k)]));
 const { wait } = night, { ok, T_ } = mine;
@@ -32,26 +33,27 @@ function cap(t) { if (!OPT.captions) return; const l = h('button.line.cap', { on
 /* ------------------------------------------------------------- places --- */
 function table() {
   const m = PHONES[BENCH.me.model], first = !S.flags.f_me;
-  return h('div.table', null,
+  return h('div.table', null, h('div.dust', { 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 23) % 90 + 5}%;--d:${11 + i * 1.7}s;--s:${1 + (i % 3) * .6}px;animation-delay:-${i * 3.1}s` }))),
     h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
     shelf(go),
     h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? 'your work phone' : 'stuck?'), h('span', null, S.open.me || PACK ? 'text T.' : 'code 0417')),
       /* tied right round the phone */ h('span.tied', { html: string('0 0 100 204', 'M-10 151 C-6 142 -3 141 1 141 C35 145 66 143 98 137 C100 136 100 138 100 140', 'M-10 151 C-7 158 -4 157 1 156') })));
 }
-const held = {};
+const held = {}, still = () => OPT.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 export function go(w) {
   if (where === w) return; snd.click(0.8); const was = where; if (PH[was]) { PH[was].leave?.(); if (was === FLIP) snd.flip(); } where = w;
-  Object.values(held).forEach((e) => e.classList.add('off')); const old = [...here.children].filter((c) => !c.classList.contains('held')); const last = old.filter((c) => c.matches('.table,.filev')).at(-1);
+  /* a phone is put down, not switched off like a light */
+  Object.entries(held).forEach(([k, e]) => { if (k === was && PH[was] && !PH[w] && !still()) { e.classList.add('down'); setTimeout(() => { e.classList.remove('down'); if (where !== k) e.classList.add('off'); }, 230); } else e.classList.add('off'); }); const old = [...here.children].filter((c) => !c.classList.contains('held')); const last = old.filter((c) => c.matches('.table,.filev')).at(-1);
   const [kind, id] = w.includes(':') ? [w[0], w.slice(2)] : [w, w];
   const mini = kind === 'd' && last?.querySelector(`[data-go="${w}"] .mini`), mr = mini && moves.where(mini, stage); const keep = last && ((was === 'table' && kind === 'f') || (was.startsWith('f:') && w === 'table')) ? last : null; old.forEach((c) => { if (c !== keep) c.remove(); });
   stage.dataset.at = kind === 'f' ? 'file' : kind === 'd' ? 'paper' : PH[w] ? (w === FLIP ? 'jo' : { orrin: 'cb', pico: 'mt', vela: 'wh' }[PHONES[BENCH[w].model].skin] || 'mt') : 'table';
   if (w === 'table') { const t = table(); here.append(t); if (keep) { snd.put(); moves.shut(here, keep, t, was.slice(2)); } }
-  else if (kind === 'f') { const F0 = FILES.find((x) => x.id === id), first = !S.flags['s_' + id]; S.flags['s_' + id] = 1; if (isOpen(F0) && !done(F0)) take(F0); save(); if (first && !S.redo) introduce(F0); if (was === 'table') forget(id); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
-  else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; const v = openPaper(id, go, fileOf); here.append(v); if (mr) { snd.page(); moves.lift(stage, mr, v); } }
+  else if (kind === 'f') { const F0 = FILES.find((x) => x.id === id), first = !S.flags['s_' + id]; S.flags['s_' + id] = 1; if (isOpen(F0) && !done(F0)) take(F0); save(); if (first && !S.redo) introduce(F0); if (was === 'table') forget(id); const f = openFile(id, go); here.append(f); if (was === 'table' && !still()) { f.classList.add('fresh'); setTimeout(() => f.classList.remove('fresh'), 1500); } if (keep) { snd.page(); moves.open(here, keep, f, id); } }
+  else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; const v = openPaper(id, go, fileOf); here.append(v); if (was.startsWith('d:') && !still()) { const P = FILES.find((x) => x.id === fileOf)?.papers || [], d = P.indexOf(id) > P.indexOf(was.slice(2)) ? 1 : -1; v.querySelector('.pscroll').animate([{ translate: `${d * 70}% 0`, rotate: `${d * 5}deg`, opacity: .3 }, { translate: '0 0', rotate: '0deg', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.25,1)' }); snd.page(); } if (mr) { snd.page(); moves.lift(stage, mr, v); } }
   else {
     const f = FILES.find((x) => x.phones.includes(w)); S.read[w] = 1; save(); pointers();
-    if (!held[w]) { held[w] = h('div.held', null, h('div.inhand', null, PH[w].build()), h('button.edge.strip', { onclick: () => go('f:' + f.id), 'aria-label': 'Put it back in the folder' }, 'file'), h('button.stub', { onclick: options, 'aria-label': 'Options' }, 'opts')); here.append(held[w]); }
-    held[w].classList.remove('off'); PH[w].fresh?.(); if (w === FLIP) { snd.flip(); flip.ring(night.ringNow()); night.picked(); }
+    if (!held[w]) { held[w] = h('div.held', null, h('div.inhand', null, PH[w].build(), power.dead(w) && power.screen(w)), h('button.edge.strip', { onclick: () => go('f:' + f.id), 'aria-label': 'Put it back in the folder' }, 'file'), h('button.stub', { onclick: options, 'aria-label': 'Options' }, 'opts')); here.append(held[w]); }
+    held[w].classList.remove('off', 'down'); PH[w].fresh?.(); if (w === FLIP) { snd.flip(); flip.ring(night.ringNow()); night.picked(); }
     if (!PACK && !S.flags['f_' + w]) { S.flags['f_' + w] = 1; save(); if (w === 'jo') ok('That phone is eighteen years old and it turned right on. Somebody\u2019s been taking care of it.'); if (w === 'wh') ok('Hers is still online. I left it that way. Anyone who wants to reach her still can.'); }
   }
   mine.stubFor(w); night.mark(); aimAt(null);
@@ -83,9 +85,15 @@ stage.addEventListener('pointerdown', (e) => {
 function drop(e) { if (!hold) return; const q = hold.el; clearTimeout(hold.t); q.classList.remove('hold'); hold = null; if (e?.type === 'pointerup' && !e.target.closest('button') && !q.matches('button') && !q.matches('.pp')) { aimAt(q); snd.click(1.4); snd.hap(6); } }
 stage.addEventListener('pointermove', (e) => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) drop(); }, true);
 ['pointerup', 'pointercancel', 'scroll'].forEach((t) => stage.addEventListener(t, drop, true)); stage.addEventListener('contextmenu', (e) => e.preventDefault());
+/* what you bag flies into the bag */
+function fly(id) {
+  if (still() || bagB.hidden) return; const el = sel?.dataset.id === id ? sel : surface()?.querySelector(`[data-id="${CSS.escape(id)}"]`), it = ITEMS[id]; const a = (el || surface())?.getBoundingClientRect(), b = bagB.getBoundingClientRect(), c = stage.getBoundingClientRect(); if (!a?.width) return;
+  const w = Math.min(150, a.width), x = a.left + a.width / 2 - c.left - w / 2, y = Math.max(40, Math.min(c.height - 200, a.top + a.height / 2 - c.top - 34)), f = h('div.fly' + (it?.img ? '.im' : ''), { style: `left:${x}px;top:${y}px;width:${w}px` }, it?.img && it.kind === 'photo' ? h('img', { src: thumb(it.img), alt: '' }) : h('span', null, (it?.text || '').slice(0, 60))); stage.append(f);
+  const dx = b.left + b.width / 2 - c.left - (x + w / 2), dy = b.top + b.height / 2 - c.top - (y + 34); f.animate([{ transform: 'scale(.9) rotate(-2deg)', opacity: 0 }, { transform: 'translate(0,-16px) scale(1) rotate(-4deg)', opacity: 1, offset: .22 }, { transform: `translate(${dx * .55}px,${dy * .35 - 26}px) scale(.7) rotate(3deg)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px,${dy}px) scale(.12) rotate(9deg)`, opacity: .5 }], { duration: 520, easing: 'cubic-bezier(.45,.05,.6,1)' }).finished.catch(() => {}).then(() => { f.remove(); bagB.animate([{ scale: 1 }, { scale: 1.12, rotate: '-3deg' }, { scale: 1 }], { duration: 200 }); });
+}
 /* bagging something says whether it was worth it, unless you asked for no help */
 function doBag(id) {
-  pointers(); const real = ITEMS[id]?.id2 || id, t = helpLevel() > 1 && wanted(real), inb = bag(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
+  pointers(); const real = ITEMS[id]?.id2 || id, t = helpLevel() > 1 && wanted(real), inb = bag(id); if (inb) fly(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
   const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? (t === current() ? 'Bagged. That\u2019s one we need' : `Bagged. That\u2019s for the ${short(t)} folder`) : 'Bagged') : 'Taken out'); note1(b, t ? 2100 : 1200); emit('redraw'); mine.poke(); paintBag();
 }
 on('dobag', doBag);
@@ -218,6 +226,13 @@ on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1
 on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
 on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
+/* what a phone does about its battery. T. mentions it once */
+const flat = (k) => { const e = held[k]; if (!e || e.querySelector('.flat')) return; e.querySelector('.inhand').append(power.screen(k)); e.classList.add('out'); };
+on('died', (k) => { flat(k); PH[k].leave?.(); if (S.flags.died) return; S.flags.died = 1; save(); setTimeout(() => T_('Oh no, it died on you. I plugged it in, just give it a few seconds. They charge way faster if you put them back in the folder'), 1200 * (window.__fast || 1)); });
+on('wake', (k) => { const e = held[k]; if (!e) return; const f = e.querySelector('.flat'); e.classList.remove('out'); if (!f) return; if (where === k) { snd.woke(); snd.hap(20); } f.classList.add('on'); setTimeout(() => f.remove(), 700); });
+on('lowbatt', ([, n]) => { if (n !== 20 || S.flags.lowb) return; S.flags.lowb = 1; save(); setTimeout(() => T_('That battery\u2019s getting low. Put it back in the folder for a minute and it\u2019ll charge up. You can read the papers while you wait'), 1500 * (window.__fast || 1)); });
+const inUse = () => { const k = PH[where] && !$('.end') ? where : ''; if (!k) return power.tick(''); const c = S.chats?.[k]; power.tick(k, { busy: night.isBusy() || !!night.ringNow() || !!(c?.on && !c.end) || (k === 'wh' && S.live.length > 0 && !S.ended), idle: mine.isUp() }); };
+setInterval(() => { if ($('.cabinet') || document.hidden) return power.tick(''); inUse(); }, 1000);
 setInterval(() => { if ($('.cabinet')) return; if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 /* the corkboard, and going from it to a folder or a phone. One in another case means loading that case first */
 const jumped = () => { try { const t = sessionStorage.getItem('kc-go'); sessionStorage.removeItem('kc-go'); return t; } catch { return null; } };

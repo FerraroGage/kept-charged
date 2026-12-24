@@ -42,9 +42,9 @@ export const phone = {
       ['2026-10-30T18:22', 'frank', 'use what'],
     ] },
     { id: 'deb', name: 'Deb Bell', with: 'deb', msgs: [
-      ['2026-11-04T12:01', 'claire', 'hi ms bell its claire from the memorial hall podcast. no pressure at all but id love to hear about curtis'],
-      ['2026-11-04T20:44', 'deb', 'He called me Debs. You can use that. Whoever sent me that last text didn\u2019t know him'],
-      ['2026-11-04T20:46', 'claire', 'i will. thank you'],
+      ['2026-10-28T12:01', 'claire', 'hi ms bell its claire from the memorial hall podcast. no pressure at all but id love to hear about curtis'],
+      ['2026-10-28T20:44', 'deb', 'He called me Debs. You can use that. Whoever sent me that last text didn\u2019t know him'],
+      ['2026-10-28T20:46', 'claire', 'i will. thank you'],
     ] },
   ],
   mail: [
@@ -101,6 +101,7 @@ export const phone = {
     { id: 'gm3', who: 'claire', at: 'claire.halloway', img: 'wr_night', t: '2026-10-17T23:50', text: 'couldnt sleep so i went for a drive', likes: 9, says: [['wh.gm.2', 'kate', 'kate.okada', 'u took MY car', '2026-10-18T08:02']] },
     { id: 'gm4', who: 'pryce', at: 'alan.pryce.organ', img: 'cb_piano_room', t: '2026-04-05T10:30', text: 'Mother\u2019s front room on a Sunday. I keep it just as she left it. I can not sell it.', likes: 6, says: [['wh.gm.3', 'ruth', 'ruth.amberley', 'You should let it go, Alan.', '2026-04-05T12:00']] },
     { id: 'gm5', who: 'frank', at: 'frank.voss', img: 'wr_shop', t: '2026-10-31T21:10', text: 'tour was sold out. 11 people. 1 fainted. 5 stars \u2b50\u2b50\u2b50\u2b50\u2b50', likes: 33, says: [] },
+    { id: 'gm7', who: 'frank', at: 'frank.voss', vid: 'ghost', t: '2026-10-30T23:12', text: 'balcony 10.40 last nite. nobody up there. u tell me', likes: 71, says: [['wh.gm.5', 'kate', 'kate.okada', 'absolutely not', '2026-10-30T23:20'], ['wh.gm.6', 'claire', 'dead.air.pod', 'frank i need this file', '2026-10-30T23:31'], ['wh.gm.7', 'martin', 'harrow.memorial.hall', 'LOVE this Frank!! Remember to tag us!!', '2026-10-31T09:02']] },
     { id: 'gm6', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-05-02T20:15', text: 'she made me hike for this', likes: 64, says: [['wh.gm.4', 'claire', 'claire.halloway', 'it was a hill \u{1f644}', '2026-05-02T20:20']] },
   ],
   /* Glance: the photo app. [who, handle, picture, date, words, likes, comments] */
@@ -111,11 +112,11 @@ export const phone = {
     { id: 'gl2', who: 'martin', at: 'harrow.memorial.hall', img: 'wr_hall', t: '2026-11-06T12:00', text: 'FOUNDERS GALA!! Two nights only!! Dress up!! \u{1f3a9}\u2728', likes: 58, says: [['wh.gl.4', 'frank', 'frank.voss', 'ghosts get in free \u{1f47b}', '2026-11-06T12:30'], ['wh.gl.5', 'ruth', 'ruth.amberley', 'Please use the coat check this year. R. Amberley', '2026-11-06T13:15']] },
     { id: 'gl3', who: 'claire', at: 'dead.air.pod', img: 'wr_shop', t: '2026-10-31T13:20', text: 'happy halloween from the least haunted room in the building. it smells like paint \u{1f383}', likes: 19, says: [] },
   ],
-  /* VidTube: her podcast. Each plays as a still picture with the words underneath */
+  /* VidTube: her podcast. She films it on her phone and types the words over it */
   videos: [
-    { id: 'vt3', title: 'Dead Air ep 3: The Boy Who Moved to Alaska', img: 'wr_shop', len: 34, views: '11 views', t: '2026-11-01', lines: [[0, 'okay. curtis bell. 2014. he does the lights at memorial hall.'], [6, 'he hears something rattling behind the organ, so he goes in to fix it.'], [12, 'nine hours later his sister gets a text. he\u2019s taken a job on a boat. in alaska.'], [19, 'he left his truck. he left his DOG.'], [24, 'his sister told me one thing i can\u2019t stop thinking about.'], [29, 'the text called her Deborah. nobody calls her that.']] },
-    { id: 'vt2', title: 'Dead Air ep 2: The Girl in 14C', img: 'wr_seats', len: 28, views: '26 views', t: '2026-10-25', lines: [[0, 'jo pruitt. twenty two. box office. november 2008.'], [5, 'she locks up after the gala, and she\u2019s gone.'], [10, 'they search a creek for nine days. guess who picked the creek.'], [15, 'then her mom gets a text. i am safe. and everyone just... goes home.'], [22, 'nobody checked. nobody even asked.']] },
-    { id: 'vt1', title: 'Dead Air ep 1: hello is this on', img: 'wr_hall', len: 16, views: '9 views', t: '2026-10-18', lines: [[0, 'hi. i\u2019m claire. this is dead air.'], [4, 'it\u2019s about one building where people keep leaving without saying goodbye.'], [11, 'kate, stop laughing. kate.']] },
+    { id: 'vt3', vid: 'ep3', title: 'Dead Air ep 3: The Boy Who Moved to Alaska', len: 34, views: '11 views', t: '2026-11-01', subs: '6 followers', lines: [[0.6, 'okay. curtis bell. 2014. he does the lights at memorial hall'], [6, 'he hears something rattling behind the organ so he goes in to fix it'], [12.2, 'nine hours later his sister gets a text. he took a job on a boat. in alaska'], [19, 'he left his truck. he left his DOG'], [24, 'his sister told me one thing i cant stop thinking about'], [29, 'the text called her Deborah. nobody calls her that']], says: [['deb.bell', 'thank you for saying his name', '2026-11-01', 4], ['kate.okada', 'THE DOG \u{1f62d}', '2026-11-01', 2], ['frank.voss', 'good kid. he had my drill', '2026-11-02', 1]] },
+    { id: 'vt2', vid: 'ep2', title: 'Dead Air ep 2: The Girl in 14C', len: 28, views: '26 views', t: '2026-10-25', subs: '6 followers', lines: [[0.4, 'jo pruitt. twenty two. box office. november 2008'], [5, 'she locks up after the gala and shes gone'], [10, 'they search a creek for nine days. guess who picked the creek'], [15, 'then her mom gets a text. i am safe. and everyone just... goes home'], [22, 'nobody checked. nobody even asked']], says: [['deb.bell', 'my brother worked in that building. are you going to talk about him', '2026-10-26', 3], ['dead.air.pod', 'yes. id really like to talk to you first if thats ok', '2026-10-26', 1, 1], ['kate.okada', 'why did u film the last part in the dark i hate you', '2026-10-25', 2]] },
+    { id: 'vt1', vid: 'ep1', title: 'Dead Air ep 1: hello is this on', len: 16, views: '9 views', t: '2026-10-18', subs: '6 followers', lines: [[0.5, 'hi. im claire. this is dead air'], [6.6, 'its about one building where people keep leaving without saying goodbye'], [12, 'kate stop laughing. kate']], says: [['kate.okada', 'i am the laughing. it is me', '2026-10-18', 2], ['frank.voss', 'u got my good side. the ceiling', '2026-10-19']] },
   ],
   play: 'hunch', game: [['r.amberley', 212], ['kate_o', 58], ['claireh', 41]],
   pages: {

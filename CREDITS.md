@@ -22,6 +22,7 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Venice | San Giuseppe Bridge, Venice Sunset, Venetian Crossroads |
 | The beach | Blouberg Sunrise 2 |
 | Quarry Road, the fields and the race | Spruit Sunrise, Syferfontein, Noon Grass |
+| Every video | The same photos, filmed by `tools/clips.py` |
 | Lighting on the 3D phones | Studio Small 02 |
 
 The desk, and the pictures of Jo and Kelsey, Claire and Kate, Claire and Kate with a friend, Curtis and Deb, Marcus and Andre, Margaret and Helen, the captain, Margaret's roses, and the scene photos of the blower room, the stairs and Quarry Road, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real. `tools/desk.py` cleared the desk.
@@ -57,6 +58,10 @@ The voices are not real people. They, and the footsteps, knocks, door, stamp and
 The wallpapers that come with the phones are drawn by `tools/defaults.py`.
 
 Licence texts are in `licenses/`.
+
+## Words
+
+The words Hunch accepts are the five letter ones from [an-array-of-english-words](https://github.com/words/an-array-of-english-words) (MIT).
 
 ## Tools
 

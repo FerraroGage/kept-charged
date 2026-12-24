@@ -8,58 +8,17 @@
     "soft": "#f5ab95"
   },
   "apps": [
-    [
-      "photos",
-      "Photos",
-      "images-square",
-      "b1"
-    ],
-    [
-      "notes",
-      "Notes",
-      "note",
-      "b2"
-    ],
-    [
-      "calendar",
-      "Calendar",
-      "calendar-dots",
-      "b4"
-    ],
-    [
-      "social",
-      "Glance",
-      "aperture",
-      "b10"
-    ],
-    [
-      "weather",
-      "Weather",
-      "cloud-sun",
-      "b6"
-    ],
-    [
-      "camera",
-      "Camera",
-      "camera",
-      "b7"
-    ],
-    [
-      "settings",
-      "Settings",
-      "gear-six",
-      "b8"
-    ],
-    [
-      "game",
-      "Moth",
-      "butterfly",
-      "b12"
-    ]
+    ["photos", "Photos", "images-square", "b1"],
+    ["notes", "Notes", "note", "b2"],
+    ["calendar", "Calendar", "calendar-dots", "b4"],
+    ["social", "Glance", "aperture", "b10"],
+    ["blink", "Blink", "eye", "b14"],
+    ["weather", "Weather", "cloud-sun", "b6"],
+    ["camera", "Camera", "camera", "b7"],
+    ["settings", "Settings", "gear-six", "b8"],
+    ["game", "Moth", "butterfly", "b12"]
   ],
   "os": "dune",
   "emoji": "g",
-  "walls": [
-    "w_dune"
-  ]
+  "walls": ["w_dune"]
 }

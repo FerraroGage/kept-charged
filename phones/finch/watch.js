@@ -1,7 +1,7 @@
 // A round smartwatch. It has a screen the size of a coin, a crown that goes back, and it remembers what its owner's heart was doing.
 import { icon } from '../../js/icons.js';
 
-export default function ({ id, data: D, h, snd, on, emit, isBagged, S, save, want, when, now, graph, low }) {
+export default function ({ power, id, data: D, h, snd, on, emit, isBagged, S, save, want, when, now, graph, low }) {
   let root = null, views = null, stack = [], fall = 0, ft = null;
   const APPS = [['Pulse', 'heartbeat', '#ff5a62'], ['Runs', 'person-simple-run', '#b7e24a'], ['Sleep', 'moon-stars', '#8aa2ff'], ['Alerts', 'bell-ringing', '#ffb63d'], ['Messages', 'chat-circle-text', '#58d08a'], ['Watch', 'watch', '#c9ced6']];
   const I = (n, c) => h('i.wi', { html: icon('f:' + n), style: c ? `--c:${c}` : null }), tag = (el, k) => { el.dataset.id = k; if (isBagged(k)) el.classList.add('bagd'); return el; };
@@ -11,7 +11,7 @@ export default function ({ id, data: D, h, snd, on, emit, isBagged, S, save, wan
   const dayOf = (t) => { const w = when(t); return `${w.wd.slice(0, 3)}, ${w.mon} ${w.d}`; };
 
   function face() {
-    const v = h('section.wface'), draw = () => { const n = now(), a = (n.time.split(':')[0] % 12 + n.time.split(':')[1] / 60) * 30, m = n.time.split(':')[1] * 6; v.replaceChildren(...[h('div.wt', { html: `<svg viewBox="-100 -100 200 200">${Array.from({ length: 60 }, (_, i) => `<path d="M0 -${i % 5 ? 92 : 87}V-96" transform="rotate(${i * 6})" stroke="${i % 5 ? '#4b5057' : '#d9dde3'}" stroke-width="${i % 5 ? 1 : 2.2}"/>`).join('')}<path d="M0 10V-46" transform="rotate(${a})" stroke="#f2f4f6" stroke-width="6" stroke-linecap="round"/><path d="M0 14V-74" transform="rotate(${m})" stroke="#f2f4f6" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="${D.look?.accent || '#ff5a62'}"/></svg>` }), h('span.wd', null, `${n.wd.slice(0, 3)} ${n.d}`), h('span.wh', null, I('heartbeat', '#6b7078'), 'off wrist')].filter(Boolean)); };
+    const v = h('section.wface'), draw = () => { const n = now(), a = (n.time.split(':')[0] % 12 + n.time.split(':')[1] / 60) * 30, m = n.time.split(':')[1] * 6; v.replaceChildren(...[h('span.wbat' + (power(id) <= 20 ? '.lo' : ''), null, `${power(id)}%`), h('div.wt', { html: `<svg viewBox="-100 -100 200 200">${Array.from({ length: 60 }, (_, i) => `<path d="M0 -${i % 5 ? 92 : 87}V-96" transform="rotate(${i * 6})" stroke="${i % 5 ? '#4b5057' : '#d9dde3'}" stroke-width="${i % 5 ? 1 : 2.2}"/>`).join('')}<path d="M0 10V-46" transform="rotate(${a})" stroke="#f2f4f6" stroke-width="6" stroke-linecap="round"/><path d="M0 14V-74" transform="rotate(${m})" stroke="#f2f4f6" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="${D.look?.accent || '#ff5a62'}"/></svg>` }), h('span.wd', null, `${n.wd.slice(0, 3)} ${n.d}`), h('span.wh', null, I('heartbeat', '#6b7078'), 'off wrist')].filter(Boolean)); };
     v.addEventListener('click', () => push(list())); v.again = draw; draw(); return v;
   }
   const list = () => h('section.wlist', null, h('div.wsc', null, APPS.filter(([n]) => rows(n).length).map(([n, i, c]) => h('button.wrow.wapp', { 'data-app': n, onclick: () => { emit('app', [id, n, APPS.map((a) => a[0])]); push(inside(n)); } }, I(i, c), h('b', null, n === 'Watch' ? 'About' : n)))));

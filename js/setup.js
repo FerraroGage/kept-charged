@@ -1,6 +1,7 @@
 // Things you do to a phone, not with it: moving the apps, changing the wallpaper, and everything in Settings.
 import { S, save, h, on, emit, when, now, photo as src, thumb, nameOf } from './state.js';
 import { icon } from './icons.js';
+import { level, has } from './power.js';
 import * as snd from './sound.js';
 
 /* ---- the wallpaper ---- */
@@ -37,7 +38,7 @@ export function arrange(v, dev, { L, refresh }) {
 /* ---- Settings ---- */
 const GB = (n) => `${n} GB`;
 export function settings({ D, M, dev, app, push, tagd, old, neu, airSw, setWall, dim }) {
-  const V = { batt: 71, health: 91, size: old ? 16 : 128, used: old ? 9.4 : 61, soft: old ? '7.1.2' : neu ? '19.4' : '9.0', ring: old ? 'Marimba' : 'Clearwater', lock: '2 minutes', ...D.device }, w = (iso) => when(iso), tog = (k, d = 1) => S.tog?.[dev + '.' + k] ?? d, name = dev === 'me' ? 'Evidence Lab, nights' : nameOf(D.owner_id);
+  const V = { batt: 71, health: 91, size: old ? 16 : 128, used: old ? 9.4 : 61, soft: old ? '7.1.2' : neu ? '19.4' : '9.0', ring: old ? 'Marimba' : 'Clearwater', lock: '2 minutes', ...D.device, ...(has(dev) ? { batt: level(dev) } : {}) }, w = (iso) => when(iso), tog = (k, d = 1) => S.tog?.[dev + '.' + k] ?? d, name = dev === 'me' ? 'Evidence Lab, nights' : nameOf(D.owner_id);
   const I = (n) => h('i.ic', { html: icon((old ? 'l:' : 'f:') + n) }), row = (ic, t, val, go, sub) => h(go ? 'button.row.set' : 'div.row.set', go ? { onclick: () => { snd.click(1); push(go()); } } : null, ic && I(ic), h('span.rt', null, h('b', null, t), sub && h('small', null, sub)), val && h('time', null, val), go && h('i.chev', { html: icon('caret-right') }));
   const sw = (ic, t, k, d, sub) => { const b = h('button.sw', { role: 'switch', 'aria-checked': tog(k, d) ? 'true' : 'false', 'aria-label': t, onclick: () => { (S.tog ||= {})[dev + '.' + k] = tog(k, d) ? 0 : 1; save(); snd.click(1); b.setAttribute('aria-checked', tog(k, d) ? 'true' : 'false'); } }, h('i')); return h('div.row.set', null, ic && I(ic), h('span.rt', null, h('b', null, t), sub && h('small', null, sub)), b); };
   const G = (...x) => h('div.rows', null, ...x.filter(Boolean)), H = (t) => h('h3', null, t), page = (t, ...x) => app('sett', t, ...x.filter(Boolean)), note = (t) => h('p.hint', null, t), held = 'This phone is evidence. Changes are logged by the lab.';

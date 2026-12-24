@@ -8,7 +8,7 @@ export { LIVE } from './tonight.js';
 export { HELP, RECAP } from './help.js';
 export { FAIR } from './fair.js';
 export { LOOK } from './lookup.js';
-export { TALK, LEAVE, SHOW, SHRUG, WAIT, NONE } from './talk.js';
+export { TALK, LEAVE, SHOW, SHRUG, NONE } from './talk.js';
 
 export const PEOPLE = {
   tee: 'T. (day shift)', okafor: 'Det. Okafor', dev: 'Dev Tull', cole: 'Cole Baird', gina: 'Gina Salerno',
@@ -22,6 +22,10 @@ export const PHONES_IN = {
   cb: { ...curtis.phone, model: 'orrin', wall: 'us_curtis', owner_id: 'curtis', called: 'taped phone' },
   wh: { ...claire.phone, model: 'vela', wall: 'us_three', owner_id: 'claire', called: 'orange phone' },
 };
+/* Blink, between two people. It looks the same from both phones */
+export const BLINKS = [
+  { a: 'claire', b: 'kate', streak: 96, log: [['2026-10-24T11:12', 'claire', 'my office today', { img: 'wr_pillars', saved: 1 }], ['2026-10-24T11:15', 'kate', 'u dont have a job'], ['2026-11-05T16:22', 'claire', 'this creek is a LIE', { img: 'wr_shelter' }], ['2026-11-08T17:20', 'kate', 'theres soup on the stove'], ['2026-11-08T17:21', 'claire', 'marry me'], ['2026-11-09T01:10', 'kate', 'open this pls', { img: 'us_claire', fresh: 1, y: 74 }]] },
+];
 /* who goes on the board when the case is over */
 export const WANTED = { name: 'Alan Pryce', photo: 'id_pryce' };
 export const FILES = [you.file, jo.file, curtis.file, claire.file, hall.file];

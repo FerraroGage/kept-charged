@@ -25,7 +25,7 @@ export function menu({ start, options, enter, hold, board }) {
   let busy = false, iv = 0, first = 0;
   const rack = h('div.rack'), glo = h('div.gloom'), root = h('div.cabinet', { role: 'group', 'aria-label': 'Filing cabinet' }, rack, glo);
   /* a paper tag. Its string goes round the handle, and the string and the tag swing as one piece */
-  const hang = (cls, x, text, act) => h('button.hang.' + cls, { style: `left:${x}%`, onpointerdown: (e) => { e.stopPropagation(); snd.wake(); }, onclick: (e) => { snd.wake(); snd.bagged(); act(e.currentTarget); } }, h('i.wrap'), h('span.swg', null, h('i.cord'), h('b', null, text)));
+  const hang = (cls, x, text, act) => h('button.hang.' + cls, { style: `left:${x}%`, onpointerdown: (e) => { e.stopPropagation(); snd.wake(); }, onclick: (e) => { snd.wake(); snd.bagged(); act(e.currentTarget); } }, h('i.lash'), h('span.swg', null, h('i.cord'), h('b', null, text)));
   const front = (img, cls, label, ...tags) => h('div.front.' + cls, null, h('img', { src: `img/bodies/${img}.webp`, alt: '', draggable: 'false' }), h('div.card', null, label), cls === 'dmain' && h('img.cables', { src: 'img/bodies/cables.webp', alt: '', draggable: 'false' }), ...tags);
   const status = (c) => { const p = progress(c.id); return p.ended ? `closed${p.grade ? ', ' + p.grade : ''}` : p.started ? `${p.done} of ${p.of} done` : c.note; };
   const small = (c, none) => (c ? [h('small', null, c.short || c.label), h('i.nextcard', null, c.title)] : none);

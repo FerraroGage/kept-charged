@@ -31,6 +31,7 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `apps`, `dock` | Optional. Lists of `[app, label, icon, colour class]`. Left out, it uses the ones from its skin |
 | `css` | Optional file in the same folder for changes to the screens |
 | `crack` | Optional picture of broken glass for an `orrin` phone. A phone in a case can have its own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one |
+| `battery` | Optional. Seconds of use from full to flat. Left out, it goes by the `skin`, between about five and eleven minutes |
 | `module` | Optional script, for a device that is not a phone |
 
 Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game` `attic` `log:<name>`. An app with nothing in it says it has no connection.
@@ -150,7 +151,17 @@ Extras, all optional. The phone model needs the matching app (`social`, `video`,
 "game": [["leo", 40], ["ana", 12]]
 ```
 
-A comment in `says` can be used as evidence. Its id is the first thing in the list.
+A comment in `says` can be used as evidence. Its id is the first thing in the list. A fifth thing, the time it was written, keeps it off phones that were put away before then.
+
+Write a post once, on the phone of somebody in it. Every other phone in the case whose `people` includes that account shows the same post with the same likes and comments, up to the last time that phone was used. `tools/check.mjs` complains if two phones tell it differently. `"signed": "ana"` says whose account a phone is signed in to, if it is not the owner's.
+
+A post with `"vid": "ride"` plays `ride.mp4`, with `ride.webp` as the still. Both go in the case folder. For the video app:
+
+```json
+"videos": [{ "id": "v1", "vid": "ep1", "title": "hello", "len": 16, "views": "9 views", "t": "2026-10-18", "subs": "6 followers", "lines": [[0.5, "what is said, as captions"]], "says": [["ana.r", "nice", "2026-10-18", 2]] }]
+```
+
+`tools/clips.py` makes shaky, badly lit clips by moving a camera around inside a 360 degree photo.
 
 Things to dig in:
 
@@ -165,6 +176,14 @@ Things to dig in:
 ```
 
 A tap on a name in Glance opens that person. The hint for `attic` only shows after one wrong password.
+
+Blink, the app where messages vanish, is shared too. It goes at the top of `case.json`, next to `phones`, and each pair is written once:
+
+```json
+"blinks": [{ "a": "leo", "b": "ana", "streak": 41, "log": [["2026-11-30T08:10", "leo", "look at this", { "img": "door.webp", "saved": 1 }], ["2026-11-30T08:12", "ana", "why is it open"]] }]
+```
+
+`"blink": 0` on a phone leaves it out.
 
 A phone can also have a `live` conversation. `cases/margaret` has one.
 

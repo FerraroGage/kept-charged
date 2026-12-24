@@ -94,7 +94,9 @@ The papers look like real ones and are written flat, the way police write. A rep
 T. from the day shift is the tutorial and the help line, on a phone that belongs to the player.
 
 - The first folder is a prank in the break room. It uses every control once.
-- "What now?" gives a hint for the box the player is on. There are three. The second needs a minute or more of being stuck, and the last one, which is the answer, needs four to nine.
+- There are never more than two buttons. One is the most useful thing to say right now, about the screen the player just had open. The other is whatever the story makes sense of. Everything else is behind "Ask for something else".
+- The first button is the question somebody would really ask, such as "How do I unlock the red phone?". It gives a hint for the box the player is on, then turns into "I still don't get it", then "Just tell me the answer". The second needs a minute or more of being stuck, and the last one, which is the answer, needs four to nine.
+- T. answers about the thing in the player's hand. A phone that has nothing to do with the question gets a straight "wrong phone".
 - Everything else to say comes and goes with the story. The lines are in `cases/memorial/talk.js`, each with a rule for when it makes sense. Once said, it is gone.
 - Any evidence can be sent to T., who has something to say about most of it.
 - T. asks who you think did it, and remembers.
@@ -135,6 +137,17 @@ A passcode is something a friend would guess. The clue is put in front of the pl
 ## Killing time
 
 Glance, VidTube and the games are there because phones have them. Nobody has the same game: Jo has Worm, Curtis has Blackout because he did lights, Claire has a daily word, Margaret has Patience, Marcus stacks burgers, Ray plays cards and Troy has Paddle. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
+
+What people post is written down once and shows up on everybody's phone, with the same comments. The videos are made from the 360 degree photos in the game with a shaky camera, bad light and too much compression, because that is what a video from a small account looks like. Nobody's face is in them.
+
+## Batteries
+
+Every phone runs down while it is in the player's hand and fills up on the desk. Flat to full takes 75 seconds, which is about as long as reading one paper or asking T. something.
+
+- It is there to move people around the case. Nobody should stare at one phone for ten minutes while the papers sit unread.
+- Games and videos use it faster. A dim screen and low power mode really help.
+- A flat phone comes back at 9%, about eight seconds later. Everything on it is where it was.
+- It never dies during a call, a live conversation or anything timed. The player's own phone and the wall panel do not run down.
 
 ## Watches
 
@@ -194,14 +207,36 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
 - `js/look.js` has pinch to zoom and the magnifying glass. `js/setup.js` has Settings, wallpapers and moving apps around.
 - `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
+- `js/power.js` runs the batteries. `js/social.js` puts one post on every phone that should have it.
 - `js/apps.js` has the video app and Moth. Worm and Paddle are in `js/flip.js`, the rest of the games in `js/games.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
 - `js/menu.js` is the cabinet. The lower drawer shows whatever is in `cases/index.json`.
 
+## Making it hard to put down
+
+The aim is that somebody plays one more folder because they want to know, not because they are being pestered.
+
+What the research says:
+
+- People go back to things they left unfinished. A [2025 review of the studies](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html) found that part holds up. The better known idea, that people *remember* unfinished things better, did not.
+- Games pull people in by letting them choose, get good at something and feel connected to someone ([Ryan, Rigby and Przybylski, 2006](https://www.rochester.edu/warner/lida/wp-content/uploads/2022/11/02bfe513dd59366750000000.pdf)).
+- Wordle did well with [one short puzzle a day](https://news.northeastern.edu/2022/01/21/what-makes-wordle-so-g-r-e-a-t/), the same for everybody, with a result you can show people without spoiling it.
+
+What is in the game now: several folders open at once, a battery that sends you to the next clue, grades you can come back and raise, a board that fills itself in, scores left on people's phones, and T., who notices.
+
+Planned, best first:
+
+1. **Tonight's phone.** The locked top drawer opens once a night. One lock screen, three or four notifications and finger marks on the glass. Work out the passcode in five tries. Everybody gets the same phone, it takes two minutes, and there is a small result to share that gives nothing away.
+2. **End every folder on a question.** The stamp comes down, the drawer shuts, and then something small happens: a phone that should be off lights up, or a name from this folder is on the front of the next one.
+3. **"Where was I?"** Coming back after a day or more, T. says in one line what you had just found and what was still open.
+4. **A thread between the cases.** One unknown number turns up in the background of every case. Nobody mentions it. After the fifth case there is enough to open a sixth.
+5. **Second looks.** A closed folder keeps one thing nobody asked about. Finding it adds something to the board.
+
+What it will not do: punish anybody for missing a night, send reminders, sell anything, use random rewards, or make people wait. Tonight's phone counts the nights worked. It does not have a streak to lose.
+
 ## Next
 
 - Real recorded sounds
 - Photos taken for the case. Shot list: a stage door at night, a keyring, a coat on a hook, a parking garage, an empty bedroom
-- A fourth case
 - New devices, such as a pager, a camcorder or a tablet

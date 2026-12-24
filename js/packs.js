@@ -4,7 +4,7 @@ const json = async (u) => { const t = await text(u); try { return JSON.parse(t);
 export const SKINS = ['kestrel', 'orrin', 'pico', 'vela'];
 export const TOOLS = ['pulse', 'match', 'spot', 'num', 'order', 'rings', 'scrub', 'torn', 'tune', 'state'];
 export const PLAY = ['moth', 'blackout', 'hunch', 'patience', 'orders', 'jacks', 'worm', 'paddle', 'none'];
-export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'game', 'attic', 'kudos', 'log'];
+export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'blink', 'game', 'attic', 'kudos', 'log'];
 
 /* everything is asked for at once. One after another took a second or more on a phone */
 export async function loadPhones() {

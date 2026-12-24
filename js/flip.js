@@ -1,5 +1,6 @@
 // The flip phone. The screen is a real 240 x 320 canvas and it only listens to buttons.
 import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP, PHONES } from './state.js';
+import { level } from './power.js';
 import * as snd from './sound.js';
 import { glass, canRead, readPhoto } from './look.js';
 import { played } from './games.js';
@@ -28,7 +29,7 @@ function status(light) {
   const c = light ? '#fff' : '#fff'; box(0, 0, W, 20, light ? 'rgba(0,0,0,.45)' : LK.dark);
   g.strokeStyle = c; g.lineWidth = 1.4; for (let i = 0; i < 4; i++) g.strokeRect(6 + i * 5, 13 - i * 2.5, 2.4, 2 + i * 2.5); g.beginPath(); g.moveTo(5, 4); g.lineTo(26, 17); g.stroke();
   T(now().time + (now().ap === 'AM' ? 'a' : 'p'), W / 2, 11, F(13), c, 'center'); if (JO.alarms.some((a) => S.alarms[a[0]])) { g.beginPath(); g.arc(188, 10, 4.4, 0, 7); g.moveTo(188, 7); g.lineTo(188, 10); g.lineTo(190, 11.5); g.stroke(); }
-  g.strokeRect(206, 5.5, 24, 10); box(231, 8, 2.5, 5, c); box(208, 7.5, 20, 6, c);
+  g.strokeRect(206, 5.5, 24, 10); box(231, 8, 2.5, 5, c); { const n = level(FLIP), k = n > 75 ? 4 : n > 50 ? 3 : n > 25 ? 2 : n > 8 ? 1 : 0; for (let i = 0; i < k; i++) box(208 + i * 5, 7.5, 4, 6, n <= 20 ? '#ff6a5a' : c); }
 }
 function softs(l, r) { box(0, 296, W, 24, LK.dark); if (l === 'Bag') { box(0, 296, 46, 24, '#e3b53a'); T(l, 8, 309, F(15), '#241b04'); } else T(l || '', 8, 309, F(14), '#fff'); T(r || '', W - 8, 309, F(14), '#fff', 'right'); }
 function title(t) { box(0, 20, W, 24, C.bar); T(t, 8, 32.5, F(15), '#fff'); }

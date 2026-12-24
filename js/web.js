@@ -1,5 +1,5 @@
 // The parts of a phone you have to dig in: saved web pages, profiles, accounts behind a password, and voicemail.
-import { S, OPT, save, h, emit, when, START, photo, thumb, nameOf, isBagged } from './state.js';
+import { clip, S, OPT, save, h, emit, when, START, photo, thumb, nameOf, isBagged } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
 
@@ -45,19 +45,45 @@ export function browser({ D, dev, app, push, bar, tagd }) {
 /* ---- Glance: posts, and the people behind them ---- */
 const FACE = { claire: 'id_claire', curtis: 'id_curtis', pryce: 'id_pryce', ruth: 'id_ruth', frank: 'id_frank', martin: 'id_martin', jo: 'id_jo' };
 export const face = (k, at, big) => h('span.gav' + (big ? '.big' : ''), null, FACE[k] ? h('img', { src: thumb(FACE[k]), alt: '' }) : (at || nameOf(k) || '?')[0].toUpperCase());
+/* a clip somebody filmed. It plays without sound until you tap it, the way they all do */
+function reel(p) {
+  const v = h('video', { src: clip(p.vid) + '.mp4', poster: clip(p.vid) + '.webp', playsinline: true, loop: true, preload: 'none', 'aria-label': 'Posted video' }), s = h('i.vsnd', { html: icon('f:speaker-high') }), b = h('button.gv', { 'aria-label': 'Play' }, v, s, h('i.vgo', { html: icon('f:play') })); v.muted = true; v.volume = Math.min(1, OPT.sound);
+  b.onclick = () => { snd.click(1.2); if (v.paused) { v.muted = !(OPT.sound > 0); v.play().catch(() => {}); } else v.pause(); }; v.addEventListener('play', () => b.classList.add('on')); v.addEventListener('pause', () => b.classList.remove('on'));
+  const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting && !v.paused) v.pause(); }); io.observe(b); return b;
+}
 export function glance({ D, dev, app, push, tagd }) {
-  const P = D.people || {}, all = [...D.feed, ...(D.more || [])]; const at = (t, cls = '') => h('button.gat' + cls, { onclick: (e) => { e.stopPropagation(); if (P[t]) { snd.click(1.3); push(profile(t)); } } }, t);
+  const P = D.known || D.people || {}, all = D.wallAll || [...D.feed, ...(D.more || [])]; const at = (t, cls = '') => h('button.gat' + cls, { onclick: (e) => { e.stopPropagation(); if (P[t]) { snd.click(1.3); push(profile(t)); } } }, t);
   const rich = (t) => t.split(/(@[a-z0-9._]+)/).map((w) => (w[0] === '@' ? at(w.slice(1)) : w));
   function post(p) {
-    const w = when(p.t); let on = !!S.hearts?.[p.id]; const n = h('b', null, `${p.likes + (on ? 1 : 0)} likes`);
-    const heart = h('button.gh' + (on ? '.on' : ''), { 'aria-label': 'Like', onclick: () => { on = !on; (S.hearts ||= {})[p.id] = on ? 1 : 0; save(); heart.classList.toggle('on', on); n.textContent = `${p.likes + (on ? 1 : 0)} likes`; snd.click(1.6); snd.hap(8); if (on) emit('heart'); }, html: icon('f:heart') });
-    const words = tagd(h('p.gt', null, p.img && at(p.at, '.b'), p.img && ' ', rich(p.text)), `${dev}.post.${p.id}`);
-    return h('article.gp' + (p.img ? '' : '.wordy'), null, h('header', null, face(p.who, p.at), at(p.at, '.b'), h('time', null, `${w.mon} ${w.d}${w.y === +START.slice(0, 4) || dev === 'cb' ? '' : ', ' + w.y}`)), p.img && h('img.gi', { src: photo(p.img), alt: 'Posted photo', loading: 'lazy', draggable: 'false' }), p.img ? null : words, h('div.gr', null, heart, n), p.img ? words : null,
-      (p.says || []).map(([id, k, a, t]) => tagd(h('p.gc', null, at(a, '.b'), ' ', t), id)));
+    const w = when(p.t), pic = p.img || p.vid, src = p.on || dev; let on = !!S.hearts?.[p.id]; const n = h('b', null, `${p.likes + (on ? 1 : 0)} likes`);
+    const love = (v) => { if (v === on) return; on = v; (S.hearts ||= {})[p.id] = on ? 1 : 0; save(); heart.classList.toggle('on', on); n.textContent = `${p.likes + (on ? 1 : 0)} likes`; snd.click(1.6); snd.hap(8); if (on) emit('heart'); };
+    const heart = h('button.gh' + (on ? '.on' : ''), { 'aria-label': 'Like', onclick: () => love(!on), html: icon('f:heart') });
+    /* two quick taps on a picture, and a heart comes up out of it */
+    let last = 0; const im = p.vid ? reel(p) : p.img && h('div.gip', { onclick: (e) => { const t = e.timeStamp; if (t - last < 320) { love(true); const b = h('i.gpop', { html: icon('f:heart') }); im.append(b); setTimeout(() => b.remove(), 800); } last = t; } }, h('img.gi', { src: photo(p.img), alt: 'Posted photo', loading: 'lazy', draggable: 'false' }));
+    const words = tagd(h('p.gt', null, pic && at(p.at, '.b'), pic && ' ', rich(p.text)), `${src}.post.${p.id}`);
+    return h('article.gp' + (pic ? '' : '.wordy'), null, h('header', null, face(p.who, p.at), at(p.at, '.b'), h('time', null, `${w.mon} ${w.d}${w.y === +START.slice(0, 4) || dev === 'cb' ? '' : ', ' + w.y}`)), im, pic ? null : words, h('div.gr', null, heart, n, (p.says || []).length > 0 && h('span.gcn', null, `${p.says.length} ${p.says.length === 1 ? 'comment' : 'comments'}`)), pic ? words : null,
+      (p.says || []).map(([id, k, a, t]) => tagd(h('p.gc', null, at(a, '.b'), ' ', rich(t)), id)));
   }
   function profile(t) {
     const p = P[t], mine = all.filter((x) => x.at === t).sort((a, b) => (a.t < b.t ? 1 : -1)); emit('seen', `${dev}.at.${t}`);
     return app('glance', t, h('div.ghd', null, face(p.who, t, 1), h('div', null, h('b', null, p.name), h('small', null, `${p.posts ?? mine.length} ${(p.posts ?? mine.length) === 1 ? 'post' : 'posts'}   ${p.fans} followers`), h('p', null, rich(p.bio)))), mine.length ? mine.map(post) : h('p.gnote', null, 'Posts from this account were not saved on the phone.'));
   }
-  return app('glance', 'Glance', h('p.gnote', null, 'Saved posts. No connection.'), D.feed.map(post));
+  return app('glance', 'Glance', h('p.gnote', null, D.at ? `Signed in as ${D.at}. No connection, so these are the posts it had saved.` : 'Saved posts. No connection.'), (D.wall1 || D.feed).map(post));
+}
+
+/* ---- Blink: pictures that are gone once you have seen them, and a number that says how many days in a row you have bothered ---- */
+export function blink({ D, dev, app, push, bar, tagd }) {
+  const nm = (k) => nameOf(k).split(' ')[0].toLowerCase(), day = (t) => { const w = when(t); return `${w.mon} ${w.d}`; }, seen = (b, i) => S.blk?.[`${dev}.${b.who}.${i}`], me = D.owner_id, isNew = (b) => b.log.some((m, i) => m[3]?.img && m[1] !== me && !m[3].saved && m[3].fresh && !seen(b, i));
+  const state = (b) => { if (b.blocked) return b.blocked === me ? ['x', 'Blocked'] : ['w', 'Waiting\u2026']; const m = b.log.at(-1); if (!m) return ['o', b.note || 'Say hi']; const pic = !!m[3]?.img, mine = m[1] === me; if (isNew(b)) return ['n', 'New Blink']; return [mine ? 'a' : 'o', `${mine ? (m[3]?.un ? 'Delivered' : 'Opened') : pic ? 'Opened' : 'Read'}  ${day(m[0])}`]; };
+  /* full screen, once, with a ring that runs out */
+  function view(b, i, m) {
+    const v = h('section.viewer.blview', null, h('img', { src: photo(m[3].img), alt: 'Blink', draggable: 'false' }), m[2] && h('p.blcap', { style: `top:${m[3].y || 62}%` }, m[2]), h('span.blring', { html: '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/></svg>' })), end = () => { if (!v.isConnected || v.over) return; v.over = 1; (S.blk ||= {})[`${dev}.${b.who}.${i}`] = 1; save(); v.close(); };
+    v.addEventListener('click', end); v.addEventListener('shown', () => setTimeout(end, OPT.calm ? 12000 : 6000)); return v;
+  }
+  function chat(b) {
+    const list = h('div.bllist'), v = h('section.app.blkc', null, bar(nameOf(b.who), b.streak ? `${b.streak} days in a row` : ''), h('div.body', null, list));
+    v.refresh = () => { let d0 = ''; list.replaceChildren(...b.log.flatMap((m, i) => { const [t, who, words, x = {}] = m, d = day(t), out = []; if (d !== d0) { out.push(h('p.ds', null, d)); d0 = d; }
+      const mine = who === me, gone = x.img && !x.saved && !(x.fresh && !mine && !seen(b, i)); out.push(h('div.blmsg' + (mine ? '.me' : ''), null, h('small', null, mine ? 'me' : nm(who)), x.img ? (gone ? h('span.blopen', null, h('i.blsq' + (mine ? '.a' : '.o')), mine ? (x.un ? 'Delivered' : 'Opened') : 'Opened') : x.saved ? h('button.blsave', { onclick: () => push(view(b, i, m), 'zoom') }, h('img', { src: thumb(x.img), alt: '' }), h('span', null, 'Saved in chat')) : h('button.blopen.n', { onclick: () => push(view(b, i, m), 'zoom') }, h('i.blsq.n'), 'Tap to view. It only opens once')) : h('p', null, words))); return out; })); if (b.blocked) list.append(h('p.gnote', null, b.blocked === me ? `You blocked ${nm(b.who)}.` : 'Your friend request is waiting.')); }; v.refresh(); return v;
+  }
+  const v = app('blkl', 'Blink', h('div.rows')); v.refresh = () => v.querySelector('.rows').replaceChildren(...D.blinks.map((b) => { const [k, t] = state(b); return h('button.row.blrow' + (k === 'n' ? '.new' : ''), { onclick: () => push(chat(b)) }, h('span.av', null, nameOf(b.who)[0]), h('span.rt', null, h('b', null, nameOf(b.who)), h('small', null, h('i.blsq.' + k), t)), b.streak ? h('time.blfire', null, String(b.streak), h('i', { html: '<svg viewBox="0 0 20 24"><path d="M10 1c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3-1-6 1-10z" fill="currentColor"/></svg>' })) : null); })); v.refresh(); return v;
 }

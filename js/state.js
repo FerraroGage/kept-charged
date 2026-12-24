@@ -1,5 +1,6 @@
 // Saved progress, the item registry, and small helpers everything uses.
 import * as V from '../cases/memorial/index.js';
+import { share } from './social.js';
 import { loadPhones, loadCase, listCases } from './packs.js';
 
 /* Every phone model, from phones/, and the case folder being played, if it is not the built-in one. */
@@ -25,6 +26,8 @@ export const HELP = real ? { ...Object.fromEntries(['open', 'back', 'fill', 'sen
 const own = (n) => PACK && /\.\w+$/.test(n);
 export const photo = (n) => (own(n) ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
 export const thumb = (n) => (own(n) ? (PACK.small ? `cases/${PACK.id}/s/${n}` : photo(n)) : `img/photos/s/${n}.webp`);
+share(BENCH, (real ? PACK.blinks : V.BLINKS) || []);
+export const clip = (n) => (own(n + '.mp4') && !/^(ep|ghost)/.test(n) ? `cases/${PACK.id}/${n}` : `img/video/${n}`);
 export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin === 'kestrel');
 
 const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-3';

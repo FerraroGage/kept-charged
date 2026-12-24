@@ -15,6 +15,8 @@ export const LIST = {
   d2: ['Asked for Directions', 'Finished the case with lots of help, and never changed your mind.', 'Finish the first case on \u201clots\u201d without changing it.'],
   d1: ['Meets Expectations', 'Finished the case with some help, and never changed your mind.', 'Finish the first case on \u201csome\u201d without changing it.'],
   d0: ['Unsupervised', 'Finished the case with no help at all. HR has questions.', 'Finish the first case on \u201cnone\u201d without changing it.'],
+  flat: ['Kept Charged?', 'Let a phone die in your hands. It happens to everybody once.', ''],
+  juice: ['Good Battery Hygiene', 'Closed a folder and never let a phone go under 20%.', 'Close a folder without letting a phone go under 20%.'],
   genz: ['Too Gen Z for This', 'Tapped the screen of a 2008 flip phone and waited.', ''],
   clean1: ['Measure Twice', 'Closed a folder without one wrong answer.', 'Close a real folder with no wrong answers.'],
   aplus: ['Laminated', 'Got an A+ on a report. Somebody put it up by the microwave.', 'Get an A+ on a folder. It only counts the first time through.'],
@@ -66,6 +68,8 @@ export function kudosApp({ app }) {
 const C = (k, n = 1) => { S.tally ||= {}; S.tally[k] = (S.tally[k] || 0) + n; save(); return S.tally[k]; };
 export const tally = C;
 on('poke', () => award('genz'));
+on('died', () => award('flat'));
+on('lowbatt', () => { S.sagged = 1; }); on('solvedfile', (f) => { if (!f.easy && f.phones.length && !S.sagged) award('juice'); S.sagged = 0; });
 on('badcode', () => { if (C('bad') >= 5) award('locked'); });
 on('heart', () => award('tamper'));
 on('score', ([dev, n]) => { if (dev === 'me' && n > 31) award('moth'); if (dev === 'jo' && n >= 90) award('worm'); });

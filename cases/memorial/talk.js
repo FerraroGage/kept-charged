@@ -83,6 +83,4 @@ export const SHOW = {
 export const SHRUG = {
   photo: ['What am I looking at?', 'I zoomed in and I don\u2019t see anything, sorry', 'Is this the hall? It might be nothing'], text: ['Hm. I don\u2019t know if that means anything', 'Could be something. I\u2019d keep reading', 'Is that important or are you just showing me?'], paper: ['I scanned that one in this morning. Nothing jumped out at me', 'Okafor went through that already I think. Worth a second look though'], sound: ['I\u2019ll have to listen when I find my headphones', 'I mostly hear hiss. What\u2019s in it?'], other: ['Ok, noted', 'Could be something'],
 };
-/* asking for help too soon, or after you said you did not want any */
-export const WAIT = ['Try the last thing I told you first', 'Give it a few more minutes, I think you\u2019re close', 'Not yet. Keep looking and ask me again in a bit', 'Did you go through everything in the folder? Papers too?'];
 export const NONE = ['You said no help, remember?', 'Haha nope. You asked for this', 'I know the answer and I\u2019m not telling you', 'You can change it in options if you want hints', 'Sorry, you told me not to'];

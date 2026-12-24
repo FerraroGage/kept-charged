@@ -437,6 +437,61 @@
        "2026-10-03T08:22"
       ]
      ]
+    },
+    {
+     "id": "mg4",
+     "who": "helen",
+     "at": "helen.marsh",
+     "t": "2026-11-04T09:15",
+     "text": "Power’s back on the east side. Threw out everything in the fridge. Don’t eat the potato salad if I gave you some",
+     "likes": 19,
+     "says": [
+      [
+       "md.gn.mg4.0",
+       "margaret",
+       "margaret.dunn",
+       "Too late",
+       "2026-11-04T09:40"
+      ],
+      [
+       "md.gn.mg4.1",
+       "kyle",
+       "kyle.m99",
+       "aunt margaret NO",
+       "2026-11-04T10:02"
+      ]
+     ]
+    },
+    {
+     "id": "mg5",
+     "who": "margaret",
+     "at": "margaret.dunn",
+     "t": "2027-01-02T10:20",
+     "text": "New year. I’m going to try being brave",
+     "likes": 27,
+     "says": [
+      [
+       "md.gn.mg5.0",
+       "helen",
+       "helen.marsh",
+       "Who are you and what have you done with my sister",
+       "2027-01-02T10:31"
+      ],
+      [
+       "md.gn.mg5.1",
+       "daniel",
+       "capt.daniel.reed",
+       "You are already brave ❤",
+       "2027-01-02T10:44"
+      ],
+      [
+       "md.gn.mg5.2",
+       "helen",
+       "helen.marsh",
+       "Who is this man",
+       "2027-01-02T10:46"
+      ]
+     ]
     }
    ],
    "game": [
@@ -478,6 +533,27 @@
      "name": "Capt. Daniel Reed",
      "bio": "Widower. The sea is my home. Joined September 2026",
      "fans": 4
+    },
+    "evelyn.t": {
+     "who": "evelyn",
+     "name": "Evelyn T.",
+     "bio": "Tacoma. Two grandsons, one bad hip",
+     "fans": 38,
+     "posts": 12
+    },
+    "rosalind.p": {
+     "who": "rosalind",
+     "name": "Rosalind P.",
+     "bio": "If he says he’s a captain, he isn’t",
+     "fans": 51,
+     "posts": 6
+    },
+    "kyle.m99": {
+     "who": "kyle",
+     "name": "Kyle",
+     "bio": "nights",
+     "fans": 117,
+     "posts": 4
     }
    },
    "more": [
@@ -485,11 +561,17 @@
      "id": "mg2",
      "who": "daniel",
      "at": "capt.daniel.reed",
-     "img": "lagoon.webp",
      "t": "2026-09-12T19:30",
      "text": "Sunset from my bridge 🌅",
      "likes": 3,
      "says": [
+      [
+       "md.gn.a",
+       "rosalind",
+       "rosalind.p",
+       "Didn’t you post this same video on your other page?",
+       "2026-09-13T08:10"
+      ],
       [
        "md.gl.3",
        "evelyn",
@@ -504,7 +586,8 @@
        "he won’t answer me either",
        "2026-09-20T21:40"
       ]
-     ]
+     ],
+     "vid": "bridge"
     },
     {
      "id": "mg3",
@@ -782,7 +865,25 @@
    ],
    "calls": [],
    "game": [],
-   "feed": [],
+   "feed": [
+    {
+     "id": "pw1",
+     "who": "daniel",
+     "at": "capt.daniel.reed",
+     "t": "2026-09-10T19:00",
+     "text": "A widower learns to cook for one. Kindly send me your recipes 🌹",
+     "likes": 5,
+     "says": [
+      [
+       "pw.gn.pw1.0",
+       "evelyn",
+       "evelyn.t",
+       "I sent you a soup recipe in May. On your old page",
+       "2026-09-15T07:30"
+      ]
+     ]
+    }
+   ],
    "live": {
     "name": "M. new phone",
     "from": "margaret",
@@ -930,7 +1031,36 @@
     "lock": "1 minute"
    },
    "play": "none",
-   "clean": 1
+   "clean": 1,
+   "signed": "daniel",
+   "people": {
+    "capt.daniel.reed": {
+     "who": "daniel",
+     "name": "Capt. Daniel Reed",
+     "bio": "Widower. The sea is my home. Joined September 2026",
+     "fans": 4
+    },
+    "margaret.dunn": {
+     "who": "margaret",
+     "name": "Margaret Dunn",
+     "bio": "Roses, books, one cat. Retired",
+     "fans": 44
+    },
+    "evelyn.t": {
+     "who": "evelyn",
+     "name": "Evelyn T.",
+     "bio": "Tacoma. Two grandsons, one bad hip",
+     "fans": 38,
+     "posts": 12
+    },
+    "rosalind.p": {
+     "who": "rosalind",
+     "name": "Rosalind P.",
+     "bio": "If he says he’s a captain, he isn’t",
+     "fans": 51,
+     "posts": 6
+    }
+   }
   }
  ],
  "papers": [

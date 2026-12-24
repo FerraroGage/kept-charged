@@ -442,6 +442,20 @@
        "lorlie.runs",
        "congrats",
        "2027-09-02T21:14"
+      ],
+      [
+       "lp.gn.a",
+       "colt",
+       "coltvance",
+       "proud of u. u owe me",
+       "2027-09-02T18:02"
+      ],
+      [
+       "lp.gn.b",
+       "tay",
+       "tay.reyes",
+       "OMG STATE GIRL",
+       "2027-09-02T18:10"
       ]
      ]
     }
@@ -464,8 +478,85 @@
      "name": "Tay",
      "bio": "one shoe",
      "fans": 240
+    },
+    "coltvance": {
+     "who": "colt",
+     "name": "Colt Vance",
+     "bio": "runs for tech. brooklies brother",
+     "fans": 530
+    },
+    "mason_pike": {
+     "who": "mason",
+     "name": "Mason",
+     "bio": "trucks",
+     "fans": 88
     }
-   }
+   },
+   "more": [
+    {
+     "id": "g3",
+     "who": "lorlie",
+     "at": "lorlie.runs",
+     "vid": "run",
+     "t": "2027-10-03T07:52",
+     "text": "long run. sound on if u like breathing",
+     "likes": 74,
+     "says": [
+      [
+       "lp.gn.g3.0",
+       "brook",
+       "brooklie.v",
+       "how do u hold a phone AND run",
+       "2027-10-03T08:20"
+      ],
+      [
+       "lp.gn.g3.1",
+       "tay",
+       "tay.reyes",
+       "my knees hurt watching this",
+       "2027-10-03T09:02"
+      ],
+      [
+       "lp.gn.g3.2",
+       "lorlie",
+       "lorlie.runs",
+       "tay u run too",
+       "2027-10-03T09:05"
+      ],
+      [
+       "lp.gn.g3.3",
+       "tay",
+       "tay.reyes",
+       "do i tho",
+       "2027-10-03T09:05"
+      ]
+     ]
+    },
+    {
+     "id": "g4",
+     "who": "tay",
+     "at": "tay.reyes",
+     "t": "2027-10-08T16:05",
+     "text": "THE LEFT SPIKE HAS BEEN FOUND. it was on the bus. thank u for ur support during this time",
+     "likes": 112,
+     "says": [
+      [
+       "lp.gn.g4.0",
+       "lorlie",
+       "lorlie.runs",
+       "i literally told u",
+       "2027-10-08T16:09"
+      ],
+      [
+       "lp.gn.g4.1",
+       "brook",
+       "brooklie.v",
+       "framed",
+       "2027-10-08T16:11"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "lw",
@@ -1101,6 +1192,12 @@
      "name": "Brooklie",
      "bio": "17:41. signed",
      "fans": 911
+    },
+    "lorlie.runs": {
+     "who": "lorlie",
+     "name": "Lorlie",
+     "bio": "xc. #2208. early",
+     "fans": 402
     }
    }
   },
@@ -1403,6 +1500,20 @@
        "tay.reyes",
        "love u brook",
        "2027-10-09T18:26"
+      ],
+      [
+       "bp.gn.a",
+       "mason",
+       "mason_pike",
+       "she wasnt talking to u last week brook",
+       "2027-10-09T19:40"
+      ],
+      [
+       "bp.gn.b",
+       "brook",
+       "brooklie.v",
+       "not today mason. seriously",
+       "2027-10-09T19:44"
       ]
      ]
     },
@@ -1428,6 +1539,20 @@
        "coltvance",
        "easy",
        "2027-08-21T11:41"
+      ],
+      [
+       "bp.gn.c",
+       "tay",
+       "tay.reyes",
+       "u ran 18:40 in practice on tuesday what did u EAT",
+       "2027-08-21T12:03"
+      ],
+      [
+       "bp.gn.d",
+       "brook",
+       "brooklie.v",
+       "pasta",
+       "2027-08-21T12:10"
       ]
      ]
     }
@@ -1456,6 +1581,12 @@
      "name": "Colt Vance",
      "bio": "runs for tech. brooklies brother",
      "fans": 530
+    },
+    "mason_pike": {
+     "who": "mason",
+     "name": "Mason",
+     "bio": "trucks",
+     "fans": 88
     }
    }
   },
@@ -3200,5 +3331,88 @@
     "Two different running shoes, side by side, both going up the trail"
    ]
   }
- }
+ },
+ "blinks": [
+  {
+   "a": "lorlie",
+   "b": "tay",
+   "streak": 212,
+   "log": [
+    [
+     "2027-10-05T06:10",
+     "lorlie",
+     "mud day",
+     {
+      "img": "trail_day2.webp",
+      "saved": 1
+     }
+    ],
+    [
+     "2027-10-05T07:31",
+     "tay",
+     "ur sick"
+    ],
+    [
+     "2027-10-06T21:02",
+     "tay",
+     "save me a spot by the fence sat",
+     {
+      "img": "field_meet.webp"
+     }
+    ],
+    [
+     "2027-10-08T21:50",
+     "lorlie",
+     "night tay"
+    ],
+    [
+     "2027-10-08T21:52",
+     "tay",
+     "night. dont get up at 5 like a psycho"
+    ],
+    [
+     "2027-10-08T21:52",
+     "lorlie",
+     "no promises"
+    ]
+   ]
+  },
+  {
+   "a": "lorlie",
+   "b": "brook",
+   "streak": 0,
+   "note": "Streak ended Oct 3",
+   "log": []
+  },
+  {
+   "a": "brook",
+   "b": "tay",
+   "streak": 88,
+   "log": [
+    [
+     "2027-10-07T18:30",
+     "brook",
+     "leg day was a mistake",
+     {
+      "img": "field_meet2.webp"
+     }
+    ],
+    [
+     "2027-10-07T18:41",
+     "tay",
+     "ur always dying"
+    ],
+    [
+     "2027-10-10T09:12",
+     "tay",
+     "r u ok"
+    ],
+    [
+     "2027-10-10T09:40",
+     "brook",
+     "no"
+    ]
+   ]
+  }
+ ]
 }

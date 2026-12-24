@@ -6,6 +6,7 @@ import { glass, readPaper, big, bigPhoto, read } from './look.js';
 import * as G_ from './grade.js';
 import { plain as noEmo } from './emoji.js';
 import * as tools from './tools.js';
+import { pill } from './power.js';
 import * as snd from './sound.js';
 
 /* several folders can be open at once. The one you opened last is the one you are working on */
@@ -102,9 +103,14 @@ let asked = 0; const later = () => { if (!asked && root?.isConnected) asked = re
 /* a torn paper is a job until it is whole. It can only be mended when its question comes up */
 const inBits = (k) => { const d = PAPERS[k].torn; if (!d || S.form[d]) return null; const x = FILES.flatMap((f) => f.sections).flatMap((q) => q.parts).find((x) => x.do === d); return x; };
 const isNew = (k) => !S.read[k];
+/* something you have just put in a box is dropped onto it */
+const settle = (el, k) => { if (just === k) { just = ''; el.classList.add('just'); snd.put(); } return el; };
+/* the charger goes in under the bag and off the edge of the folder */
+const cord = (k) => pill(k) && h('span.cordp', { html: '<svg viewBox="0 0 128 60" preserveAspectRatio="none"><path class="a" d="M66 -14 C66 26 52 34 30 36 C6 38 -4 44 -30 46"/><path class="b" d="M66 -14 C66 26 52 34 30 36 C6 38 -4 44 -30 46"/></svg>' });
+let just = '';
 function draw() {
   if (!root) return; const f = F, y = root.querySelector('.fbody')?.scrollTop || 0; pointers();
-  const phones = f.phones.map((k) => { const m = PHONES[BENCH[k].model]; return h('button.thing.ph1' + (hotPhone(k) ? '.hot' : ''), { 'data-go': k, onclick: () => G(k) }, h('span.bagp', null, m.body ? h('img', { src: m.dir + m.body, alt: '', draggable: 'false' }) : h('span.plain', { style: `--case:${m.case}` })), h('b', null, isNew(k) ? h('em') : null, BENCH[k].called), (BENCH[k].bagnote || f.phoneNote) && h('small', null, BENCH[k].bagnote || f.phoneNote)); });
+  const phones = f.phones.map((k) => { const m = PHONES[BENCH[k].model]; return h('button.thing.ph1' + (hotPhone(k) ? '.hot' : ''), { 'data-go': k, onclick: () => G(k) }, cord(k), h('span.bagp', null, m.body ? h('img', { src: m.dir + m.body, alt: '', draggable: 'false' }) : h('span.plain', { style: `--case:${m.case}` })), h('b', null, isNew(k) ? h('em') : null, BENCH[k].called), pill(k), (BENCH[k].bagnote || f.phoneNote) && h('small', null, BENCH[k].bagnote || f.phoneNote)); });
   const papers = f.papers.map((k, i) => h('button.thing' + (want.ids.has('d.' + k) && !isBagged('d.' + k) ? '.hot' : ''), { 'data-go': 'd:' + k, onclick: () => (inBits(k) ? tools.open(root, inBits(k), () => draw()) : G('d:' + k)) }, h('span.mini' + (inBits(k) ? '.bits' : ''), { style: `rotate:${[-2.2, 1.6, -1, 2.4][i % 4]}deg` }, h('span.mi', null, inBits(k) ? tools.scraps(k) : mini(k)), isBagged('d.' + k) && h('i.got')), h('b', null, isNew('d.' + k) ? h('em') : null, PAPERS[k].name + (inBits(k) ? ', in pieces' : ''))));
   const mine = S.bag.map((i) => ITEMS[i]).filter(Boolean);
   const all = done(f);
@@ -163,7 +169,7 @@ function section(q, no) {
     }
     if (x.pick) return h('label.box.sel' + (fine ? '.fine' : ''), null, h('span.bl1', null, x.label), h('span.sw1', null, h('select', { 'data-k': x.pick, disabled: !!fine, 'aria-label': x.label, onchange: (e) => { S.form[x.pick] = e.target.value; save(); snd.click(1.4); draw(); } }, h('option', { value: '' }, 'choose'), x.options.map((o) => (Array.isArray(o) ? o : [o, nameOf(o)])).map(([v, t]) => h('option', { value: v, selected: S.form[x.pick] === v }, t))), h('i', { html: icon('caret-right') })));
     const it = ITEMS[S.form[x.slot]];
-    return h('div.box' + (fine ? '.fine' : ''), { 'data-k': x.slot }, h('span.bl1', null, x.label, !must(x, q) && !it && h('small', null, 'optional')), it ? card(it, fine ? null : () => choose(x)) : h('button.slot', { onclick: () => choose(x) }, hard ? 'empty' : x.look || 'empty'));
+    return h('div.box' + (fine ? '.fine' : ''), { 'data-k': x.slot }, h('span.bl1', null, x.label, !must(x, q) && !it && h('small', null, 'optional')), it ? settle(card(it, fine ? null : () => choose(x)), x.slot) : h('button.slot', { onclick: () => choose(x) }, hard ? 'empty' : x.look || 'empty'));
   };
   const ready = q.parts.every((x) => filled(x) || !must(x, q)), gaps = q.parts.filter((x) => !filled(x)), easy = G_.fileOf(q.id).easy;
   const send = () => (gaps.length ? thin(q, gaps) : emit('submit', q.id));
@@ -178,7 +184,7 @@ function choose(x, put, taken = []) {
   /* only offer what could possibly go here, unless the player asked for no help */
   const fr = FAIR.slots?.[x.slot] || {}, kinds = new Set([...okIds(x), ...(fr.also || []), ...Object.keys(fr.near || {}), ...(fr.text ? ['live.0'] : [])].map((i) => ITEMS[i]?.kind)); const all = S.bag.map((i) => ITEMS[i]).filter((i) => i && !taken.includes(real(i.id))).reverse(), tried = S.tried?.[x.slot] || [], sc = (i) => ({ now: put ? 1 : 0, more: put ? 0 : 2, new: 1, put: 2, later: 3, no: 4, used: 5 }[use(real(i.id))?.[0]] ?? 1) + (tried.includes(real(i.id)) ? 9 : 0), list = (helpLevel() && !put ? all.filter((i) => kinds.has(i.kind)) : all).sort((a, b) => sc(a) - sc(b));
   const sh = h('div.chooser', { role: 'dialog', 'aria-label': x.label }, h('header', null, h('b', null, x.label), h('button.x', { onclick: () => sh.remove(), 'aria-label': 'Close', html: icon('x') })), h('div.cl', null, helpLevel() || put ? h('p.none', null, x.look) : null,
-    list.length ? list.map((it) => { const c = card(it, () => { if (put) { sh.remove(); snd.click(1.4); return put(it); } S.form[x.slot] = it.id; for (const k in S.extra) if (!S.solved[k]) S.extra[k] = S.extra[k].filter((o) => o !== real(it.id)); save(); sh.remove(); snd.click(1.4); draw(); }); if (helpLevel() && tried.includes(real(it.id))) { c.classList.add('tried'); (c.querySelector('.uz') || c.querySelector('.et').appendChild(h('span.uz'))).textContent = 'Already tried here'; } return c; }) : h('p.none', null, h('b', null, put ? 'There\u2019s nothing else in the bag.' : 'You haven\u2019t bagged anything that fits yet.'), h('br'), 'Open something, tap it, then tap \u201cbag it\u201d.')));
+    list.length ? list.map((it) => { const c = card(it, () => { if (put) { sh.remove(); snd.click(1.4); return put(it); } S.form[x.slot] = it.id; just = x.slot; for (const k in S.extra) if (!S.solved[k]) S.extra[k] = S.extra[k].filter((o) => o !== real(it.id)); save(); sh.remove(); snd.click(1.4); draw(); }); if (helpLevel() && tried.includes(real(it.id))) { c.classList.add('tried'); (c.querySelector('.uz') || c.querySelector('.et').appendChild(h('span.uz'))).textContent = 'Already tried here'; } return c; }) : h('p.none', null, h('b', null, put ? 'There\u2019s nothing else in the bag.' : 'You haven\u2019t bagged anything that fits yet.'), h('br'), 'Open something, tap it, then tap \u201cbag it\u201d.')));
   root.append(sh);
 }
 on('bag', () => { for (const k in S.form) if (ITEMS[S.form[k]] && !S.bag.includes(S.form[k]) && !S.okd[k]) delete S.form[k]; for (const k in S.extra || {}) if (!S.solved[k]) S.extra[k] = S.extra[k].filter((o) => S.bag.includes(o)); later(); });

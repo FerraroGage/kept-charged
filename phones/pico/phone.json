@@ -8,6 +8,8 @@
     ["photos", "Photos", "images-square", "c2"],
     ["notes", "Notes", "note", "c4"],
     ["sounds", "Recorder", "microphone", "c7"],
+    ["social", "Glance", "aperture", "c8"],
+    ["blink", "Blink", "eye", "c9"],
     ["calendar", "Calendar", "calendar-dots", "c6"],
     ["weather", "Weather", "cloud-sun", "c5"],
     ["maps", "Maps", "map-trifold", "c3"],
