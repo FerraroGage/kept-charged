@@ -1,6 +1,7 @@
 // Marks. Evidence is optional, but a report with more proof in it gets a better grade, and wrong guesses pull it down.
 //   an answer worked out by hand or picked   4, less 2 for every wrong one sent
 //   a box of evidence                        3, half for something that only nearly fits, less 1 for every wrong thing sent
+//   the right thing in the bag, but never sent       half of that box, unless the bag is full of junk
 //   anything extra that backs it up         +1, two a question at most. Extra that has nothing to do with it is -1
 //   anything T. had to spell out is worth less
 import { S, FILES, FAIR, ITEMS, h } from './state.js';
@@ -25,14 +26,19 @@ export const twin = (id) => { const i = (FAIR.same || []).findIndex((g) => g.som
 export const must = (x, q, f) => !!f.easy || !x.slot || !!x.must || (q.parts.every((y) => y.slot) && q.parts[0] === x);
 export const backs = (q, id) => (FAIR.more?.[q.id] || []).some((o) => real(o) === real(id)) || q.parts.some((x) => x.slot && weigh(x, id) === 'ok');
 
+/* somebody who bags every single thing has not found anything. More than ten that fit no question at all, and more of those than good ones */
+export function stuffed() { const Q = FILES.flatMap((f) => f.sections), good = S.bag.filter((id) => Q.some((q) => backs(q, id) || q.parts.some((x) => x.slot && weigh(x, id) !== 'no'))).length, junk = S.bag.length - good; return junk > 10 && junk > good; }
+
 /* the question has been accepted: work out what it was worth, and what to say about it */
 export function mark(q) {
   const g = sec(q.id), used = [], notes = []; let p = 0, max = 0; const T = q.parts.filter((x) => !x.slot), many = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
   if (T.length) { const h1 = T.filter(told); max += 4; p += Math.max(0, (h1.length ? 2 : 4) - 2 * g.miss); if (h1.length) notes.push([0, 'T. gave you the answer']); }
   const none = [], half = []; let off = 0, spelled = 0;
-  for (const x of q.parts) if (x.slot) { max += 3; const v = S.form[x.slot], o = g.off[x.slot] || 0; off += o; if (!v) { none.push(x.label); continue; } used.push(twin(v)); const n = g.half?.[x.slot] ? 1.5 : 3; if (n < 3) half.push(x.label); if (told(x)) spelled++; p += Math.max(0, (told(x) ? 1 : n) - o); }
+  for (const x of q.parts) if (x.slot) { max += 3; const v = S.form[x.slot], o = g.off[x.slot] || 0; off += o; if (!v) { none.push(x); continue; } used.push(twin(v)); const n = g.half?.[x.slot] ? 1.5 : 3; if (n < 3) half.push(x.label); if (told(x)) spelled++; p += Math.max(0, (told(x) ? 1 : n) - o); }
+  /* what was found but left in the bag, counted after everything that was sent */
+  const kept = [], junk = none.length && stuffed(); for (const x of [...none]) { const id = junk ? null : S.bag.find((b) => weigh(x, b) === 'ok' && !used.includes(twin(b))); if (!id) continue; used.push(twin(id)); none.splice(none.indexOf(x), 1); kept.push(x.label); p += Math.max(0, (told(x) ? .5 : 1.5) - (g.off[x.slot] || 0)); }
   let up = 0, dn = 0; for (const id of S.extra?.[q.id] || []) { const t = twin(id); if (used.includes(t)) continue; used.push(t); if (!backs(q, id)) dn++; else if (!(sheet(fileOf(q.id)).old || []).includes(real(id))) up++; } up = Math.min(2, up); p += up - dn;
-  if (g.miss + off) notes.push([0, `sent something wrong ${many(g.miss + off)}`]); if (none.length) notes.push([0, `no proof for \u201c${none.join('\u201d or \u201c')}\u201d`]); if (half.length) notes.push([0, 'weak proof']); if (spelled) notes.push([0, 'T. told you which one to use']);
+  if (g.miss + off) notes.push([0, `sent something wrong ${many(g.miss + off)}`]); if (none.length) notes.push([0, `no proof for \u201c${none.map((x) => x.label).join('\u201d or \u201c')}\u201d`]); if (kept.length) notes.push([0, `the proof for \u201c${kept.join('\u201d and \u201c')}\u201d was in your bag, but you never sent it. Half credit`]); if (junk && none.length) notes.push([0, 'too much junk in the bag to count any of it']); if (half.length) notes.push([0, 'weak proof']); if (spelled) notes.push([0, 'T. told you which one to use']);
   if (up) notes.push([1, up > 1 ? 'good extra evidence' : 'one good extra']); if (dn) notes.push([0, dn > 1 ? 'some of the extras have nothing to do with it' : 'one extra has nothing to do with it']);
   Object.assign(g, { p, max: q.extra ? 0 : max, notes, done: 1 }); if (q.extra) g.p = Math.min(2, Math.max(0, p / 2)); return g;
 }

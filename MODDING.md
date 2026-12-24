@@ -282,7 +282,7 @@ Jobs and picks have to be answered. Boxes for evidence are optional when there i
 - `bare` is said instead of `right` when boxes were left empty. `right` often talks about the evidence, so write this one too.
 - `same` groups things that prove the same point, so two of them can not fill two boxes.
 
-The grade comes from `js/grade.js`. A job or pick is worth 4 and loses 2 for every wrong answer. A box is worth 3 and loses 1 for every wrong thing. Extra evidence adds 1, up to 2 a block, and takes 1 off if it has nothing to do with the question.
+The grade comes from `js/grade.js`. A job or pick is worth 4 and loses 2 for every wrong answer. A box is worth 3 and loses 1 for every wrong thing. If it was left empty but the right thing is in the bag, it is worth half. Extra evidence adds 1, up to 2 a block, and takes 1 off if it has nothing to do with the question.
 
 ### Things T. can look up
 

@@ -17,6 +17,7 @@ import * as power from './power.js';
 import * as night from './night.js';
 import * as chat from './chat.js';
 import * as board from './board.js';
+import * as lab from './lab.js';
 
 /* the stage itself never scrolls, whatever is inside it */
 for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
@@ -125,7 +126,7 @@ function options() {
 const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices, footsteps and doors', 'elevenlabs.io'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
 function credits(m) {
   const note = m.querySelector('.sticky'), was = [...note.childNodes]; snd.page(); m.setAttribute('aria-label', 'Credits');
-  note.replaceChildren(h('h2', null, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
+  note.replaceChildren(h('h2', { onclick: () => lab.tap(stage) }, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
     h('div.two', null, h('a.pen', { href: 'https://github.com/FerraroGage/kept-charged/blob/main/CREDITS.md', target: '_blank', rel: 'noopener' }, 'the full list'), h('button.pen.ok', { onclick: () => { snd.page(); m.setAttribute('aria-label', 'Options'); note.replaceChildren(...was); note.scrollTop = 0; } }, 'back')));
   note.scrollTop = 0;
 }
@@ -277,7 +278,8 @@ let built = 0, told = 0; async function newer() {
   } catch {}
 }
 newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
-window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending };
+window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
+lab.wake(stage);
 /* the loading screen goes when what is behind it can really be seen, and not before */
 if (!PACK?.broken) (async () => {
   const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);

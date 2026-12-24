@@ -1,12 +1,12 @@
 // The corkboard behind the desk: every case you have, how far along it is, the grades, and the stars you have earned.
 // Everything pinned to it can be tapped, and takes you to the real thing.
 import * as V from '../cases/memorial/index.js';
-import { S, h, on, CASES, PACK, PHONES } from './state.js';
+import { LAB, S, h, on, CASES, PACK, PHONES } from './state.js';
 import { LIST, has, count, day } from './kudos.js';
 import { LETTERS } from './grade.js';
 import * as snd from './sound.js';
 
-const here = PACK?.id || '', KEY = (id) => (id ? `kept-charged-case-${id}` : 'kept-charged-3');
+const here = PACK?.id || '', KEY = (id) => (id ? `kept-charged-case-${id}` : 'kept-charged-3') + LAB;
 /* every case: the folders in it, the phones in them, and the save it belongs to */
 const norm = (L) => L.map((f, i) => ({ ...f, phones: f.phones || (f.phone ? [f.phone] : []), after: f.after || (i ? [L[i - 1].id] : []), secs: (f.sections || f.report || [{ id: f.id }]).map((q, j) => ({ id: q.id || `${f.id}.${j}`, extra: q.extra })) }));
 const book = () => [{ id: '', title: 'Memorial Hall', files: norm(V.FILES), phones: V.PHONES_IN, wanted: V.WANTED }, ...CASES.map(({ id, title, c }) => ({ id, title, files: norm(c.folders || [{ id: 'case', tab: c.title, year: c.date, phones: c.phones.map((p) => p.id), sections: c.report, photo: c.photo }]), phones: Object.fromEntries(c.phones.map((p) => [p.id, p])), wanted: c.wanted, small: c.small }))];

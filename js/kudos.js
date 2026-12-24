@@ -1,6 +1,6 @@
 // Kudos: the county's employee recognition app, on your own phone. These are the achievements.
 // They are kept apart from the save, so starting a new shift does not lose them.
-import { S, OPT, h, on, emit, save, FILES, PACK, PAPERS, ITEMS } from './state.js';
+import { LAB, S, OPT, h, on, emit, save, FILES, PACK, PAPERS, ITEMS } from './state.js';
 import { icon } from './icons.js';
 import { flick } from './flick.js';
 import * as snd from './sound.js';
@@ -47,7 +47,7 @@ export const LIST = {
   okay: ['I\u2019m OK', 'Answered a question that was not meant for you.', ''],
   quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
 };
-const KEY = 'kept-charged-kudos'; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const KEY = 'kept-charged-kudos' + LAB; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
 export const has = (id) => !!got[id]; export const day = (id) => (got[id] ? new Date(got[id] + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ''); export const count = () => Object.keys(got).filter((k) => LIST[k]).length;
 const q = []; let showing = 0;
 export function award(id) {

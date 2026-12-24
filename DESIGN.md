@@ -124,6 +124,7 @@ Evidence is optional. A right answer with nothing behind it is accepted, and it 
 
 - Several things can prove the same point. If it would convince a reasonable person, it counts.
 - If something is close, say why it is not enough, and do not charge for it. If somebody sends it again anyway, take it for half.
+- The right thing in the bag that was never sent is worth half of its box. They did find it. It stops counting if the bag is mostly junk, so bagging everything in sight does not work.
 - A wrong answer costs more than an empty box, so guessing is never the best move.
 - Doing a folder over empties the bag and can raise the grade one letter, to an A at most. An A+ is only for the first try. Extra evidence that was already sent does not count twice.
 - Changing the difficulty does not wipe out wrong answers.
