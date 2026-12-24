@@ -69,12 +69,13 @@ Start from `cases/example`. The parts:
 |---|---|
 | `title`, `label`, `note` | What is written on the drawer |
 | `goal` | Needed. One line that says what the player has to find out |
+| `wanted` | Optional. `{ "name": "Ana Park", "photo": "id_ana.webp" }`: who goes on the corkboard when the case is over |
 | `job` | The red line on the folder, such as `THEFT. Who did it?` |
 | `story` | What happened, in two or three sentences |
 | `date` | Written on the folder tab |
 | `people` | Everyone, as `"key": "Full Name"` |
 | `phones` | The phones. One of them can be a flip phone |
-| `folders` | Optional. A list of folders. Each opens when the one before it is solved, unless it has `after`: a list of the folder ids it waits for. `[]` opens it from the start, so several can be open together. Each has its own `id`, `tab`, `job`, `story`, `goal`, `phones`, `papers`, `report`, `learned`, and `say` for what Okafor texts when it lands |
+| `folders` | Optional. A list of folders. Each opens when the one before it is solved, unless it has `after`: a list of the folder ids it waits for. `[]` opens it from the start, so several can be open together. Each has its own `id`, `tab`, `job`, `story`, `goal`, `phones`, `papers`, `report`, `learned`, `say` for what Okafor texts when it lands, `photo` for its picture, and `leave`, a line or a list of them that T. says when it is put down for another one |
 | `now` | The date and time in the lab, such as `2027-05-12T21:20` |
 | `small` | `true` if there are small copies of the photos in a folder called `s` |
 | `papers` | Reports, receipts and photos in the folder |

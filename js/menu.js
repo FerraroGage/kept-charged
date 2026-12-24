@@ -3,7 +3,7 @@ import { S, OPT, h, wipe, PACK, CASES, PHONES, BENCH } from './state.js';
 import * as snd from './sound.js';
 
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
-export function menu({ start, options, leave, hold }) {
+export function menu({ start, options, leave, hold, board }) {
   let gone = false;
   const inside = (PACK ? PACK.phones.slice(0, 3).map((p) => p.model) : S.stage === 'first' ? ['work'] : ['kestrel', 'orrin', 'vela']).map((k) => PHONES[k]);
   const front = (img, cls, ...label) => h('div.front.' + cls, null, h('img', { src: `img/bodies/${img}.webp`, alt: '', draggable: 'false' }), h('div.card', null, ...label), cls === 'dmain' && h('img.cables', { src: 'img/bodies/cables.webp', alt: '', draggable: 'false' }));
@@ -29,7 +29,7 @@ export function menu({ start, options, leave, hold }) {
     drawer('dlow', 'drawer2', others.length ? `Another case: ${others[0].title}` : 'Next case. Not in yet', low, others.length ? async () => { gone = true; await sleep(0.7); leave(others[pickd].id); } : null),
     h('div.half', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })),
   );
-  root.querySelector('.drawer.dtop').after(hang('h1' + (S.started ? '.two' : ''), 'options', options), S.started ? hang('h2', 'start over', restart) : ''); if (!S.started) root.querySelector('.drawer.dmain').after(hang('pull', 'pull', () => { const d = root.querySelector('.drawer.dmain'); d.style.setProperty('--p', 1); snd.drawer(); begin(); })); root.querySelector('.drawer.dlow').after(others.length > 1 ? hang('next', 'the next one', flick) : others.length ? '' : hang('next.tease', 'more phones, more cases, soon', (t) => { t.classList.toggle('flip'); }));
+  root.querySelector('.drawer.dtop').after(hang('h1' + (S.started ? '.two' : '.lft'), 'options', options), S.started ? hang('h2', 'start over', restart) : ''); root.querySelector('.drawer.dtop').after(hang('brd' + (S.started ? '.mid' : ''), 'the board', board)); if (!S.started) root.querySelector('.drawer.dmain').after(hang('pull', 'pull', () => { const d = root.querySelector('.drawer.dmain'); d.style.setProperty('--p', 1); snd.drawer(); begin(); })); root.querySelector('.drawer.dlow').after(others.length > 1 ? hang('next', 'the next one', flick) : others.length ? '' : hang('next.tease', 'more phones, more cases, soon', (t) => { t.classList.toggle('flip'); }));
   // a flashlight that wanders, and follows your thumb
   const glo = h('div.gloom'); root.append(glo); let W = 390, H = 800; const size = () => { W = root.offsetWidth || W; H = root.offsetHeight || H; }; requestAnimationFrame(size); addEventListener('resize', size); let x = 0.5, y = 0.36, tx = x, ty = y, last = 0;
   root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height - 0.06; last = performance.now(); });

@@ -29,6 +29,8 @@ You have a phone of your own. T. from the day shift is on it. The first folder i
 
 After the prank, several folders are open at once. Work on whichever you like and come back to the others when you want. Now and then one folder needs something from another, and it says so. You can switch cases from options too. Everything is kept.
 
+The board shows how far you are in every case: what is closed, your grades, who did it, and a gold star for every achievement. It fills itself in. Tap anything on it to go to that case, folder or phone.
+
 The row under every phone and paper has the same buttons in the same places. Tap a message, photo or note and press "bag it", or hold a finger on it. Your own phone has a notes page for anything you want to write down.
 
 T. asks how much help you want. You can change it in options at any time. The folder you are on starts over when you do:

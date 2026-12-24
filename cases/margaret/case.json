@@ -6,6 +6,10 @@
  "now": "2027-02-18T19:40",
  "small": true,
  "goal": "Find Margaret Dunn tonight, and find out who Daniel really is.",
+ "wanted": {
+  "name": "Paul Whitcomb",
+  "photo": "id_paul.webp"
+ },
  "people": {
   "margaret": "Margaret Dunn",
   "helen": "Helen Marsh",

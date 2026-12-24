@@ -42,7 +42,7 @@ export const LIST = {
   quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
 };
 const KEY = 'kept-charged-kudos'; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
-export const has = (id) => !!got[id]; export const count = () => Object.keys(got).filter((k) => LIST[k]).length;
+export const has = (id) => !!got[id]; export const day = (id) => (got[id] ? new Date(got[id] + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ''); export const count = () => Object.keys(got).filter((k) => LIST[k]).length;
 const q = []; let showing = 0;
 export function award(id) {
   if (!LIST[id] || got[id]) return; got[id] = new Date().toISOString().slice(0, 10); try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} q.push(id); emit('kudos', id); if (!showing) next();

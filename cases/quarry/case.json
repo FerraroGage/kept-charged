@@ -6,6 +6,10 @@
  "now": "2027-05-12T21:20",
  "small": true,
  "goal": "Find out who was driving the truck that killed Marcus Hale.",
+ "wanted": {
+  "name": "Neil Colvin",
+  "photo": "id_neil.webp"
+ },
  "people": {
   "marcus": "Marcus Hale",
   "andre": "Andre Hale",

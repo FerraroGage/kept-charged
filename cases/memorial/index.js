@@ -8,7 +8,7 @@ export { LIVE } from './tonight.js';
 export { HELP, RECAP } from './help.js';
 export { FAIR } from './fair.js';
 export { LOOK } from './lookup.js';
-export { TALK, SHOW, SHRUG, WAIT, NONE } from './talk.js';
+export { TALK, LEAVE, SHOW, SHRUG, WAIT, NONE } from './talk.js';
 
 export const PEOPLE = {
   tee: 'T. (day shift)', okafor: 'Det. Okafor', dev: 'Dev Tull', cole: 'Cole Baird', gina: 'Gina Salerno',
@@ -22,6 +22,8 @@ export const PHONES_IN = {
   cb: { ...curtis.phone, model: 'orrin', wall: 'us_curtis', owner_id: 'curtis', called: 'taped phone' },
   wh: { ...claire.phone, model: 'vela', wall: 'us_three', owner_id: 'claire', called: 'orange phone' },
 };
+/* who goes on the board when the case is over */
+export const WANTED = { name: 'Alan Pryce', photo: 'id_pryce' };
 export const FILES = [you.file, jo.file, curtis.file, claire.file, hall.file];
 export const PAPERS = [you, jo, curtis, claire, hall].flatMap((m) => m.papers);
 

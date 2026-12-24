@@ -22,7 +22,7 @@ export async function loadPhones() {
 
 export async function listCases() {
   const out = []; let ids = []; try { ids = await json('cases/index.json'); } catch { return out; }
-  for (const id of ids) try { const c = await json(`cases/${id}/case.json`); out.push({ id, title: c.title, label: c.label || '' }); } catch (e) { console.warn(`Case "${id}" was skipped. ${e.message}`); }
+  for (const id of ids) try { const c = await json(`cases/${id}/case.json`); out.push({ id, title: c.title, label: c.label || '', c }); } catch (e) { console.warn(`Case "${id}" was skipped. ${e.message}`); }
   return out;
 }
 
@@ -47,7 +47,7 @@ export function evidence(c, phones) {
 
 export function problems(c, phones) {
   const out = [], say = (t) => out.push(t), P = c.people || {}, time = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
-  if (!c.title) say('The case needs a "title".'); if (!c.goal) say('The case needs a "goal": one line that says what the player has to do, such as "Find out who took the money".'); if (!c.phones?.length) say('The case needs at least one phone in "phones".'); const folders = c.folders || [c]; const all = folders.flatMap((f) => (f.report || [])); folders.forEach((f, i) => { if (!f.report?.length) say(`${c.folders ? `Folder ${i + 1}` : 'The case'} needs a "report", or it can never be solved.`); if (c.folders) { if (!f.goal) say(`Folder ${i + 1} needs a "goal".`); (f.phones || []).forEach((k) => { if (!(c.phones || []).some((p) => p.id === k)) say(`Folder ${i + 1} lists a phone called "${k}", which is not in "phones".`); }); (f.papers || []).forEach((k) => { if (!(c.papers || []).some((p) => p.id === k)) say(`Folder ${i + 1} lists a paper called "${k}", which is not in "papers".`); }); } }); if (c.now && !time.test(c.now)) say('"now" should look like 2026-11-16T19:40.');
+  if (!c.title) say('The case needs a "title".'); if (c.wanted && !(c.wanted.name && c.wanted.photo)) say('"wanted" needs a "name" and a "photo".'); if (!c.goal) say('The case needs a "goal": one line that says what the player has to do, such as "Find out who took the money".'); if (!c.phones?.length) say('The case needs at least one phone in "phones".'); const folders = c.folders || [c]; const all = folders.flatMap((f) => (f.report || [])); folders.forEach((f, i) => { if (!f.report?.length) say(`${c.folders ? `Folder ${i + 1}` : 'The case'} needs a "report", or it can never be solved.`); if (c.folders) { if (!f.goal) say(`Folder ${i + 1} needs a "goal".`); (f.phones || []).forEach((k) => { if (!(c.phones || []).some((p) => p.id === k)) say(`Folder ${i + 1} lists a phone called "${k}", which is not in "phones".`); }); (f.papers || []).forEach((k) => { if (!(c.papers || []).some((p) => p.id === k)) say(`Folder ${i + 1} lists a paper called "${k}", which is not in "papers".`); }); } }); if (c.now && !time.test(c.now)) say('"now" should look like 2026-11-16T19:40.');
   const seen = new Set();
   for (const p of c.phones || []) {
     const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (p.id === 'me') say('"me" is the player\'s own phone. Call it something else.'); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);

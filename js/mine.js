@@ -1,6 +1,6 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
 import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
-import { RECAP, TALK, SHOW, SHRUG, WAIT, NONE, LOOK } from '../cases/memorial/index.js';
+import { RECAP, TALK, LEAVE, SHOW, SHRUG, WAIT, NONE, LOOK } from '../cases/memorial/index.js';
 import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
@@ -129,6 +129,16 @@ function favors() {
   sheet1('Ask T. to\u2026', rows);
 }
 on('moved', () => { if (S.flags.moved || PACK || !S.flags.met) return; S.flags.moved = 1; save(); setTimeout(() => T_('Did you just rearrange somebody\u2019s apps? I mean, I do it too, but put them back after'), 1500 * fast()); });
+/* you put one folder down and picked up another. T. says something, but not every time */
+const called = (f) => (/,/.test(f.tab) ? (f.tab.split(', ')[1] || '').split(' ')[0] : `the ${short(f)} folder`), OUT = [(n) => `Taking a break from ${n}? That\u2019s fine, it\u2019ll keep`, (n) => `Ok, ${n} can wait. Sometimes it helps to look at something else`, (n) => `Setting ${n} aside? I do that too when I get stuck`];
+const BACK = [(n, q) => `Back to ${n}? You were on \u201c${q}\u201d`, (n, q) => `Ok, ${n} again. \u201c${q}\u201d is where you left off`, (n, q) => `Good, I was wondering when you\u2019d get back to ${n}. You still have \u201c${q}\u201d to do`]; let swapped = -1e9;
+export function switched(a, b) {
+  if (!a || !b || a === b || a.easy || b.easy || S.redo || S.ended || done(a) || done(b) || !S.open.me && !PACK) return; const now1 = performance.now(), seen = !!S.said?.['in.' + b.id]; say('in.' + a.id); say('in.' + b.id); if (now1 - swapped < 45e3 * fast()) return; swapped = now1;
+  const nm = PACK ? null : { f1: 'Jo' }[a.id], t = seen && todo(), q = t && t.f === b && t.q.title; if (q) return setTimeout(() => T_(pick1(BACK, 'back')(!PACK && b.id === 'f1' ? 'Jo' : called(b), q)), 900 * fast());
+  setTimeout(() => T_(!PACK && LEAVE[a.id] ? pick1(LEAVE[a.id], 'lv' + a.id) : a.leave ? pick1([].concat(a.leave), 'lv' + a.id) : pick1(OUT, 'out')(nm || called(a))), 900 * fast());
+}
+/* the same, coming over from another case */
+export function crossed(from) { if (S.ended || !S.started) return; const t = todo(); setTimeout(() => T_(`Switching over from ${from}? Ok, everything over there is saved.${t?.q.title && !t.f.easy ? ` On this one you were in the ${short(t.f)} folder, on \u201c${t.q.title}\u201d` : ''}`), 1200 * fast()); }
 /* where you left off, if it has been a while */
 export function welcome() {
   const t = todo(), gap = Date.now() - (S.seen || Date.now()); S.seen = Date.now(); save(); if (gap < 25 * 6e4 || !t || current().easy || S.live.some((m) => !m.seen)) return;

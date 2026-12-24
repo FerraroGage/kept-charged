@@ -32,7 +32,7 @@ The notes, pages, receipts and tags are 3D models, bent and lit in `tools/sheets
 
 The security camera figures are drawn by `tools/cctv.py`. The broken and scratched glass is drawn by `tools/glass.py`.
 
-The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The badge, the coat, the papers on tables and the evidence markers were built in Blender by `tools/props.py`. `tools/scenes.py` added the drips. They are not from real scenes.
+The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The corkboard, its pins and its stars were made by `tools/cork.py`. The badge, the coat, the papers on tables and the evidence markers were built in Blender by `tools/props.py`. `tools/scenes.py` added the drips. They are not from real scenes.
 
 Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
 

@@ -2,6 +2,12 @@
 //   on(S, c)  c.file is the number of the folder being worked on, c.done is how many are finished, c.has(id) is it bagged, c.sol(id) is it solved, c.open(id) is it unlocked, c.said(id)
 //   a  what T. says back, one text each.   more  what you can answer after that
 // How T. texts: normal capitals and apostrophes, short, friendly, no speeches. No full stop on the last sentence. He says haha, not lol.
+/* what T. says when you put one folder down and pick up another */
+export const LEAVE = {
+  f1: ['Taking a break from Jo? Good call, those little buttons make my thumbs hurt', 'Done with the flip phone for a while? I get it, it took me two nights to get through that thing', 'Jo\u2019s waited eighteen years, she can wait another hour'],
+  f2: ['Putting Curtis down for a bit? Ok. Watch your fingers on that glass', 'Yeah, take a break from Curtis. His sister\u2019s texts got to me too', 'Ok, Curtis goes back in the bag for now'],
+  f3: ['Leaving Claire for now? That\u2019s fine, just don\u2019t leave her too long', 'Ok. I\u2019ll keep an ear out in case Claire\u2019s phone does anything', 'Sure, but Claire\u2019s the one that\u2019s still going, so check back'],
+};
 export const TALK = [
   /* the story, folder by folder */
   { id: 'hi', on: (S, c) => c.file === 0, q: 'Why are you texting me at 11 pm?', a: ['First night, figured I\u2019d check on you', 'Also I set that phone up myself so I wanted to see if it worked haha'] },

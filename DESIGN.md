@@ -154,6 +154,7 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 
 - `phones/` holds the phones. `js/smart.js` runs every touch phone and `js/flip.js` runs the flip phone.
 - `cases/memorial/` is the main case, one file per person. It has a timed ending in `js/night.js`, so it is code and not a `case.json`.
+- `js/board.js` draws the corkboard out of the saves. It keeps nothing of its own.
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
 - `js/look.js` has pinch to zoom and the magnifying glass. `js/setup.js` has Settings, wallpapers and moving apps around.
 - `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
