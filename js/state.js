@@ -14,6 +14,8 @@ export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [] }, 
 /* the folders on the bench. A case from cases/ is one folder, or a list of them */
 export const FILES = real ? (PACK.folders || [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job, story: PACK.story, goal: PACK.goal, phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), report: PACK.report }]).map((f) => ({ job: '', story: '', goal: '', year: '', ...f, sections: f.report })) : V.FILES;
 for (const f of FILES) { f.phones ||= f.phone ? [f.phone] : []; f.papers ||= []; f.sections ||= [{ id: f.id, parts: f.parts, right: f.right }]; f.sections.forEach((q, i) => { q.id ||= `${f.id}.${i}`; }); }
+/* a folder opens when the ones in its "after" are finished. Left out, that is the one before it */
+FILES.forEach((f, i) => { f.after ||= i ? [FILES[i - 1].id] : []; });
 export const PAPERS = Object.fromEntries((real ? PACK.papers || [] : V.PAPERS).map((p) => [p.id, p]));
 /* what is written in a photo, for the magnifying glass */
 export const READ = real ? PACK.read || {} : V.READ;
@@ -32,8 +34,8 @@ const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.g
 /* some people were renamed in December 2026. Games already started keep going */
 if (!PACK) try { const o = localStorage.getItem(KEY); if (o && /wren|pip|teddy|verity/i.test(o)) localStorage.setItem(KEY, [['Verity Hall', 'Memorial Hall'], ['Philippa', 'Katherine'], ['Pip', 'Kate'], ['pip', 'kate'], ['Wren', 'Claire'], ['wren', 'claire'], ['Teddy', 'Frank'], ['teddy', 'frank']].reduce((t, [a, b]) => t.replaceAll(a, b), o)); } catch {}
 export let S = load(KEY, fresh());
-/* folders finished before their questions were rewritten stay finished */
-for (let i = 0; i < Math.min(S.file, FILES.length); i++) FILES[i].sections.forEach((q) => { if (!q.extra) S.solved[q.id] = 1; });
+/* games started when folders came one at a time: the finished ones stay finished, and the ones already on the bench stay there */
+if (!S.v) { for (let i = 0; i < Math.min(S.file, FILES.length); i++) FILES[i].sections.forEach((q) => { if (!q.extra) S.solved[q.id] = 1; }); if (S.started) { S.landed = Object.fromEntries(FILES.slice(0, S.file + 1).map((f) => [f.id, 1])); S.cur = FILES[Math.min(S.file, FILES.length - 1)].id; } delete S.cp; S.v = 2; }
 export const OPT = load('kept-charged-opt', { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2, music: 0.5 });
 /* saving is put off a moment, so a burst of small changes is one write */
 let due = 0, off = false; const flush = () => { clearTimeout(due); due = 0; if (!off) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -42,9 +44,6 @@ addEventListener('pagehide', flush); document.addEventListener('visibilitychange
 /* photos are decoded away from the main work, before they are needed */
 const warm = new Set(); export const preload = (list) => { const go = () => { const u = list.find((x) => x && !warm.has(x)); if (!u) return; warm.add(u); const i = new Image(); i.src = u; (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => (self.requestIdleCallback || setTimeout)(go)); }; (self.requestIdleCallback || setTimeout)(go); };
 export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt', JSON.stringify(OPT)); } catch {} };
-/* a checkpoint is the whole game as it was when this folder was opened. Changing the difficulty goes back to it */
-export const checkpoint = () => { const { cp, ...r } = S; S.cp = JSON.stringify(r); save(); };
-export const restore = () => { const hi = S.hi, c = { ...JSON.parse(S.cp || '{}'), mixed: 1, tally: S.tally, gr: S.gr, lvl: S.lvl, best: S.best }; off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
 export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
 
 /* going back to one folder: the whole game is put aside, and comes back with nothing changed but the grade */

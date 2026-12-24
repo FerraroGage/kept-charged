@@ -147,7 +147,9 @@ export function doBag() { const id = cur()?.item; if (id) { emit('dobag', id); d
 export const ring = (id) => { ringing = id; if (id) tick(); draw(); };
 export const phoneBack = () => { if (stack.length < 2) return false; back(); return true; };
 export { phoneBack as back };
-export const leave = () => { playing = null; snd.stopRec(); home(); };
+/* put down, it stays on the screen it was on. A game does not wait */
+export const leave = () => { playing = null; snd.stopRec(); const c = stack.at(-1); c?.leave?.(); if (c?.leave && !c.item) stack.pop(); };
+export const item = () => (ringing ? null : cur()?.item);
 on('bag', () => draw()); on('minute', () => draw());
 
 const gb = glass(() => { const p = cur()?.pic; if (p) readPhoto(p); }); gb.hidden = true;

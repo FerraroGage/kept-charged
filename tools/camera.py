@@ -89,3 +89,15 @@ def camera(im, size, noise=4, chroma=3, smooth=0, contrast=1.0, sat=1.0, lift=0,
     if smooth: u = cv2.bilateralFilter(u, 5, smooth, 3)
     if sharpen: b = cv2.GaussianBlur(u, (0, 0), 1.2); u = cv2.addWeighted(u, 1 + sharpen, b, -sharpen, 0)
     return cv2.imdecode(cv2.imencode(".jpg", u, [1, q])[1], 1)
+
+
+PROPS = os.environ.get("PROPS", "/tmp/props") + "/"
+def stand(im, name, soft=.7, noise=2.5, floor=.4, dark=1., reach=70):
+    """put what props.py built for this photo into it, as bright as the ground around it says it should be"""
+    p = cv2.imread(PROPS + name + ".png", -1).astype(np.float32) / 65535; g = cv2.imread(PROPS + name + "_ground.png").astype(np.float32) / 255; h, w = im.shape[:2]; p = cv2.resize(p, (w, h), interpolation=cv2.INTER_AREA); sh = p[..., :3].max(2) < .02; p[..., 3] = np.where(sh, np.clip(p[..., 3] * dark, 0, .92), p[..., 3]); g = cv2.resize(g, (w, h)); a = p[..., 3:]; B = (im.astype(np.float32) / 255) ** 2.2
+    solid = (a[..., 0] > .9) & (p[..., :3].max(2) > .02); far = cv2.distanceTransform((~solid).astype(np.uint8), cv2.DIST_L2, 5); fade = np.where(solid, 1, np.exp(-(far / reach) ** 1.3)); a = a * fade[..., None]; p[..., 3] *= fade; soft_sh = cv2.GaussianBlur(p[..., 3], (0, 0), 3.); p[..., 3] = np.where(solid | (p[..., :3].max(2) > .02), p[..., 3], soft_sh); a = p[..., 3:]; k = np.ones_like(B); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(solid.astype(np.uint8), np.ones((9, 9))))
+    for i in range(1, n):
+        x, y, ww, hh, area = st[i]
+        if area < 200: continue
+        s = np.s_[y + hh // 2:min(h, y + hh + hh // 2), max(0, x - ww):x + 2 * ww]; m = ~solid[s] & (a[s][..., 0] < .15); q = np.median(B[s][m], 0) / np.maximum(np.median((g[s] ** 2.2)[m], 0), 1e-3); q = q * .85 + q.mean() * .15; k[max(0, y - 6):y + hh + 6, max(0, x - 6):x + ww + 6] = q * (.4 / floor)
+    c = cv2.GaussianBlur(p[..., :3] ** 2.2 * a, (0, 0), soft); a = cv2.GaussianBlur(a, (0, 0), soft)[..., None]; o = ((B * (1 - a) + c * k).clip(0, 1) ** (1 / 2.2)) * 255; r = np.random.default_rng(3).normal(0, noise, (h, w, 1)); return (o + r * a).clip(0, 255).astype(np.uint8)

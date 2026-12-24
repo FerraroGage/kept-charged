@@ -39,6 +39,7 @@ export const HELP = {
   r2: ['Now you need something that shows she\u2019s there', 'The lamp in Claire\u2019s deleted photo would work, or the power bill', 'Bag the power bill. Nobody lives there and the heat\u2019s on'],
   keeper: ['This one\u2019s optional. Who kept plugging in Jo\u2019s phone?', 'Read the drafts on the red phone. Who\u2019s at the hall on Sundays and leaves at 9:30?', 'Ruth Amberley'],
 
+  hold: ['You need something from another folder for this one. It says which at the bottom of the page', 'It\u2019s the last question in Jo\u2019s folder'],
   open: ['Open the {tab} folder', 'It\u2019s on your bench, just tap it'],
   back: ['Go back to the {tab} folder, that\u2019s the one we\u2019re on'],
   fill: ['You\u2019ve got everything. Go back to the folder and put it all in the boxes', 'Tap an empty box, then tap what goes in it'],

@@ -53,7 +53,7 @@ export default function (kit) {
 }
 ```
 
-`kit` has `data` (what the case put on it), `h` to make elements, `snd` for sounds, `on` and `emit`, `bag(id)` and `isBagged(id)`. Give an element `data-id="<evidence id>"` and holding a thumb on it bags it.
+`kit` has `data` (what the case put on it), `h` to make elements, `snd` for sounds, `on` and `emit`, `bag(id)` and `isBagged(id)`. Give an element `data-id="<evidence id>"` and it can be tapped and bagged, or held.
 
 ## Add a case
 
@@ -74,7 +74,7 @@ Start from `cases/example`. The parts:
 | `date` | Written on the folder tab |
 | `people` | Everyone, as `"key": "Full Name"` |
 | `phones` | The phones. One of them can be a flip phone |
-| `folders` | Optional. A list of folders, solved one after another. Each has its own `id`, `tab`, `job`, `story`, `goal`, `phones`, `papers`, `report`, `learned`, and `say` for what Okafor texts when it lands |
+| `folders` | Optional. A list of folders. Each opens when the one before it is solved, unless it has `after`: a list of the folder ids it waits for. `[]` opens it from the start, so several can be open together. Each has its own `id`, `tab`, `job`, `story`, `goal`, `phones`, `papers`, `report`, `learned`, and `say` for what Okafor texts when it lands |
 | `now` | The date and time in the lab, such as `2027-05-12T21:20` |
 | `small` | `true` if there are small copies of the photos in a folder called `s` |
 | `papers` | Reports, receipts and photos in the folder |

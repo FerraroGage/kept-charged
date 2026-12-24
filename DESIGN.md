@@ -79,12 +79,13 @@ The towers point at three dead-end streets. Curtis moved a piano out of 41 Alder
 
 ## Folders
 
-The player always knows the job. Each person has one folder, and only one is open at a time.
+The player always knows the job. Each person has one folder. After the first one, several are open at once, so there is always somewhere else to go when a phone gets tiring.
 
 - The front page has a line in red (MISSING PERSON. Where did he really go?), what happened, and what is needed.
 - Then the phone, then the papers. A clue on a paper often points at a place on the phone, and the other way round.
 - The form at the back is a few boxes. Each says what kind of thing goes in it.
-- The next folder stays shut until this one is solved.
+- A folder that needs the others stays shut, and says what it is waiting for. A single question can wait on another folder too.
+- The folder being worked on is green on the bench, and tabs inside each folder jump to the others.
 
 The papers look like real ones and are written flat, the way police write. A report can say "positive for blood". It never describes a body. Where it would, there is a black bar. A blacked-out photo with one marker in it is worse than anything we could draw.
 
@@ -105,7 +106,7 @@ T. from the day shift is the tutorial and the help line, on a phone that belongs
 | Some | One nudge, after five minutes stuck | No | Where it is from, if it was used, if it was tried | Says which box and why |
 | None | Never, and won't if asked | No | Where it is from, if it was used | Only says how many are wrong |
 
-Changing the level goes back to the start of the folder, so nobody can peek and switch back. `checkpoint()` in `js/state.js` saves that point.
+Changing the level starts the folder being worked on over, so nobody can peek and switch back. The other folders keep their progress.
 
 The hints are in `cases/memorial/help.js`. What T. can look up is in `cases/memorial/lookup.js`. The timing is in `js/mine.js`.
 

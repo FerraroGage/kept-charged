@@ -8,17 +8,27 @@ import { plain as noEmo } from './emoji.js';
 import * as tools from './tools.js';
 import * as snd from './sound.js';
 
-export const current = () => FILES[Math.min(S.file, FILES.length - 1)];
+/* several folders can be open at once. The one you opened last is the one you are working on */
+export const done = (f) => f.sections.every((q) => q.extra || S.solved[q.id]);
+const free = (f) => f.after.every((id) => { const a = FILES.find((x) => x.id === id); return !a || done(a); });
+export const isOpen = (f) => done(f) || ((!f.after.length || !!S.landed?.[f.id]) && free(f));
+/* finished waiting, but not on the bench yet */
+export const ready = () => FILES.filter((f) => !done(f) && !S.landed?.[f.id] && free(f));
+export const working = () => FILES.filter((f) => isOpen(f) && !done(f));
+export const current = () => { const f = FILES.find((x) => x.id === (S.redo?.f || S.cur)), L = working(); return f && L.includes(f) ? f : L[0] || f || FILES.at(-1); };
+export const short = (f) => { const t = f.tab.split(',')[0]; return t[0] + t.slice(1).toLowerCase(); };
 export const helpLevel = () => (current().easy ? 2 : OPT.help);
 /* the best answers for a box. Others may count too, see grade.js */
 export const okIds = G_.okIds;
-const locked = (f) => FILES.indexOf(f) > S.file;
-export const done = (f) => f.sections.every((q) => q.extra || S.solved[q.id]);
 /* a part is a slot for evidence, a name to pick, or a job to do by hand */
 export const key = (x) => x.slot || x.pick || x.do;
 export const filled = (x) => (x.do ? (x.tool === 'state' ? !!S.open[x.open] : S.form[x.do] != null) : !!S.form[key(x)]);
 export const right = (x) => (x.do ? tools.good(x) : x.pick ? S.form[x.pick] === x.ok : !!S.form[x.slot] && G_.weigh(x, S.form[x.slot]) === 'ok');
 const must = (x, q) => G_.must(x, q, G_.fileOf(q.id));
+/* a question can lean on something from another folder */
+export const waits = (q) => (q.hold && !S.solved[q.hold] && !S.redo ? { f: G_.fileOf(q.hold), q: G_.fileOf(q.hold).sections.find((x) => x.id === q.hold) } : null);
+/* is it any use to a question that is open right now, and in which folder */
+export const wanted = (id) => [current(), ...working()].find((f) => { const q = f.sections.find((x) => !S.solved[x.id] && !x.extra); return q && q.parts.some((x) => x.slot && !S.okd[x.slot] && G_.weigh(x, id) === 'ok'); });
 /* the question being worked on in the current folder */
 export function todo() { const f = current(); const q = f.sections.find((x) => !S.solved[x.id] && !x.extra) || f.sections.find((x) => !S.solved[x.id]); return q ? { f, q, parts: q.parts } : null; }
 export const found = (x) => S.bag.some((id) => G_.weigh(x, id) === 'ok');
@@ -33,8 +43,8 @@ export function use(id) {
   const H = helpLevel(), all = parts(), put = all.find(({ x }) => real(S.form[x.slot]) === id);
   if (put && (S.solved[put.q.id] || S.okd[put.x.slot])) return ['used', `Used: ${put.x.label}`];
   if (put) return ['put', `In a box: ${put.x.label}`]; const ex = Object.entries(S.extra || {}).find(([, L]) => L.includes(id)); if (ex) return S.solved[ex[0]] ? ['used', 'Used: extra evidence'] : ['put', 'In the extra evidence'];
-  if (H < 1) return null; const fits = (p) => !S.okd[p.x.slot] && !S.solved[p.q.id] && G_.weigh(p.x, id) === 'ok', n = current(), backs = (f) => f.sections.some((q) => !S.solved[q.id] && G_.backs(q, id));
-  if (H > 1) return all.some((p) => p.f === n && fits(p)) ? ['now', 'Useful in this folder'] : all.some((p) => FILES.indexOf(p.f) > S.file && fits(p)) ? ['later', 'Keep it. You\u2019ll need it later'] : backs(n) ? ['more', 'Good as extra evidence in this folder'] : FILES.some((f, i) => i > S.file && backs(f)) ? ['later', 'Could help later'] : ['no', 'Not needed here'];
+  if (H < 1) return null; const fits = (p) => !S.okd[p.x.slot] && !S.solved[p.q.id] && G_.weigh(p.x, id) === 'ok', n = current(), backs = (f) => f.sections.some((q) => !S.solved[q.id] && G_.backs(q, id)), other = (t) => all.find((p) => p.f !== n && isOpen(p.f) && !done(p.f) && t(p))?.f;
+  if (H > 1) return all.some((p) => p.f === n && fits(p)) ? ['now', 'Useful in this folder'] : other(fits) ? ['later', `Goes in the ${short(other(fits))} folder`] : all.some((p) => p.f !== n && !done(p.f) && fits(p)) ? ['later', 'Keep it. You\u2019ll need it later'] : backs(n) ? ['more', 'Good as extra evidence in this folder'] : FILES.some((f) => f !== n && !done(f) && backs(f)) ? ['later', 'Could help in another folder'] : ['no', 'Not needed here'];
   return Object.values(S.tried || {}).some((l) => l.includes(id)) ? ['no', 'Tried it. Didn\u2019t work'] : ['new', 'Not used yet'];
 }
 export const source = (it) => { if (it.kind === 'paper') { const f = FILES.find((x) => x.papers.includes(it.paper)); return `Paper, ${f?.tab || 'folder'}`; } const d = BENCH[it.dev]?.called || 'phone'; return `${d[0].toUpperCase() + d.slice(1)}${it.app ? ', ' + it.app : ''}`; };
@@ -42,7 +52,7 @@ export const source = (it) => { if (it.kind === 'paper') { const f = FILES.find(
 /* the same, for T.: [how good, the question it belongs to] */
 export function worth(id) {
   const f = current(), open = f.sections.filter((q) => !S.solved[q.id]); for (const q of open) for (const x of q.parts) if (x.slot && !S.okd[x.slot]) { const w = G_.weigh(x, id); if (w !== 'no') return [w, x.label]; }
-  const m = open.find((q) => G_.backs(q, id)); if (m) return ['more', m.title || f.tab]; return FILES.some((g, i) => i > S.file && g.sections.some((q) => G_.backs(q, id))) ? ['later'] : ['no'];
+  const m = open.find((q) => G_.backs(q, id)); if (m) return ['more', m.title || f.tab]; return FILES.some((g) => g !== f && !done(g) && g.sections.some((q) => !S.solved[q.id] && G_.backs(q, id))) ? ['later'] : ['no'];
 }
 const APPID = { Messages: 'messages', Photos: 'photos', 'Recently Deleted': 'photos', Screenshots: 'photos', Notes: 'notes', Recordings: 'sounds', Mail: 'mail', Phone: 'calls', Voicemail: 'calls', Glance: 'social', Browser: 'browser', Inbox: 'Messages', Sent: 'Messages', Drafts: 'Messages', Pictures: 'Pictures', 'Voice notes': 'Voice notes', Calendar: 'Calendar' };
 /* everything in this folder that has not been opened yet, in plain words */
@@ -71,10 +81,12 @@ export function card(it, onclick, extra, bare) {
 export function shelf(go) {
   preload(['img/bodies/sheet.webp', 'img/bodies/card.webp', 'img/bodies/note.webp', 'img/bodies/tag.webp', 'img/bodies/bag.webp', 'img/bodies/folder.webp', 'img/bodies/manila.webp', 'img/bodies/paper.webp', 'img/bodies/prong.webp', 'img/bodies/smear.webp', 'img/bodies/thumb.webp', ...current().papers.flatMap((k) => [PAPERS[k].face, PAPERS[k].photo, PAPERS[k].img]).filter(Boolean).map(thumb), current().photo && thumb(current().photo)]);
   const todoM = current().papers.filter((k) => !minis[k]), idle = self.requestIdleCallback || ((f) => setTimeout(f, 60)); const one = () => { const k = todoM.shift(); if (k) { mini(k); idle(one); } }; idle(one);
-  return h('div.shelf', { style: `--n:${FILES.length}` }, FILES.filter((f, i) => i <= S.file || (i === S.file + 1 && S.file > 0 && !S.redo)).map((f, i) => {
-    const lock = locked(f), ok = done(f), cur = i === S.file && !ok;
+  const nxt = !S.redo && done(FILES[0]) && FILES.find((f) => !isOpen(f)), now1 = current();
+  const L = FILES.filter((f) => (S.redo ? done(f) || f.id === S.redo.f : isOpen(f) || f === nxt) && !(f.easy && f !== now1 && working().length));
+  return h('div.shelf', { style: `--n:${L.length}` }, L.map((f, i) => {
+    const lock = !isOpen(f), ok = done(f), cur = !lock && !ok, main = f.sections.filter((q) => !q.extra), n = main.filter((q) => S.solved[q.id]).length, left = f.after.filter((id) => !done(FILES.find((x) => x.id === id))).length;
     return h('button.fold' + (lock ? '.later' : ok ? '.ok' : cur ? '.cur' : ''), { style: `--i:${i}`, disabled: lock, 'data-f': f.id, onclick: () => go('f:' + f.id), 'aria-label': `${f.tab}, ${lock ? 'not here yet' : ok ? 'solved' : 'open'}` },
-      h('span.fback'), h('span.tab', null, h('b', null, f.tab), h('i', null, f.year)), h('span.peek', null, h('i'), h('i')), cur && h('span.now', null, 'open'), h('span.fface', null, h('span.lab', null, f.job && !lock && h('span.job', null, f.job), h('span.gl', null, lock ? 'after this one' : f.goal)), ok && h('span.rub.solved', null, 'SOLVED'), ok && G_.best(f) && h('span.gr1', null, G_.best(f))));
+      h('span.fback'), h('span.tab', null, h('b', null, f.tab), h('i', null, f.year)), h('span.peek', null, h('i'), h('i')), cur && h('span.now' + (f === now1 && S.flags['s_' + f.id] ? '.on' : ''), null, n ? `${n} of ${main.length} done` : S.flags['s_' + f.id] ? 'open' : 'new'), h('span.fface', null, h('span.lab', null, f.job && !lock && h('span.job', null, f.job), h('span.gl', null, lock ? (left > 1 ? `after the other ${['', 'one', 'two', 'three', 'four'][left] || left}` : L.length > 2 && f.after.length > 1 ? 'one more to go' : 'after this one') : f.goal)), ok && h('span.rub.solved', null, 'SOLVED'), ok && G_.best(f) && h('span.gr1', null, G_.best(f))));
   }));
 }
 
@@ -98,7 +110,8 @@ function draw() {
   root.replaceChildren(
     h('header.fh', null, h('span.tab', null, h('b', null, f.tab), h('i', null, f.year)), h('button.strip.x', { onclick: () => G('table') }, 'bench')),
     h('div.fbody', null,
-      h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && (S.flags['st_' + f.id] || FILES.indexOf(f) < S.file) && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB')), all && (S.flags['st_' + f.id] || FILES.indexOf(f) < S.file) && G_.report(f)),
+      h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && !document.querySelector('.busy') && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB')), all && !document.querySelector('.busy') && G_.report(f)),
+      others(f),
       again(f, all),
       h('h3', null, 'In this folder'), h('div.things', null, phones, papers),
       sections(f),
@@ -106,11 +119,13 @@ function draw() {
   root.querySelector('.fbody').scrollTop = y;
 }
 /* everything saved so far: what still matters first, then what has been used, by the place it came from */
-let shutBag = false;
+let shutBag = false, sift = '';
 function evidence(mine) {
   const rank = { put: 0, now: 1, more: 1.5, new: 2, later: 3, no: 4, used: 5 }, L = mine.map((it) => [it, use(real(it.id))?.[0]]).sort((a, b) => (rank[a[1]] ?? 2) - (rank[b[1]] ?? 2)), live = L.filter((x) => x[1] !== 'used'), used = L.filter((x) => x[1] === 'used');
+  const src = (it) => (it.dev === 'paper' ? 'papers' : BENCH[it.dev]?.called || 'other'), from = [...new Set(mine.map(src))]; if (from.length < 2 || !from.includes(sift)) sift = '';
+  const see = (L) => L.filter(([it]) => !sift || src(it) === sift);
   const row = ([it]) => card(it, () => closer(it), use(real(it.id))?.[0] === 'used' ? null : h('button.un', { onclick: (e) => { e.stopPropagation(); bag(it.id); }, 'aria-label': 'Take out of the bag', html: icon('x') }));
-  const d = h('details.bin', { open: !shutBag, ontoggle: () => { shutBag = !d.open; } }, h('summary', null, `Evidence bag (${mine.length})`), live.map(row), used.length ? h('p.usedh', null, 'Already used') : null, used.map(row)); return d;
+  const d = h('details.bin', { open: !shutBag, ontoggle: () => { shutBag = !d.open; } }, h('summary', null, `Evidence bag (${mine.length})`), from.length > 1 && h('div.sift', null, ['', ...from].map((k) => h('button', { 'aria-pressed': sift === k ? 'true' : 'false', onclick: () => { sift = k; snd.click(1.3); draw(); } }, k || 'all'))), see(live).map(row), see(used).length ? h('p.usedh', null, 'Already used') : null, see(used).map(row)); return d;
 }
 const hotPhone = (k) => [...want.ids].some((i) => !isBagged(i) && (ITEMS[i]?.dev === k));
 
@@ -119,10 +134,12 @@ function sections(f) {
   const main = f.sections.filter((q) => !q.extra), n = main.findIndex((q) => !S.solved[q.id]), show = main.filter((q, i) => n < 0 || i <= n), left = main.length - show.length;
   return [...show.map((q) => section(q, main.length > 1 ? `${main.indexOf(q) + 1} of ${main.length}` : '')), left > 0 && h('p.more', null, left === 1 ? 'One more question after this' : `${left} more questions after this`), ...f.sections.filter((q) => q.extra).map((q) => section(q, 'extra'))];
 }
+/* the other folders you have going, one tap away */
+function others(f) { const L = S.redo ? [] : working().filter((x) => x !== f); return L.length ? h('div.others', null, h('span', null, 'also open'), L.map((x) => h('button', { onclick: () => G('f:' + x.id) }, h('b', null, short(x)), h('i', null, x.year)))) : ''; }
 /* doing a finished report over, or giving up on that */
 function again(f, all) {
   if (S.redo) return f.id === S.redo.f ? h('p.redo', null, `You\u2019re doing this report again. Your old grade${S.redo.was ? `, ${S.redo.was},` : ''} is safe.`, h('button', { onclick: () => emit('unredo') }, 'stop and go back')) : '';
-  if (!all || f.easy || (FILES.indexOf(f) >= S.file && !S.ended)) return ''; let sure = 0;
+  if (!all || f.easy || (f === FILES.at(-1) && !S.ended)) return ''; let sure = 0;
   const b = G_.best(f), i = G_.LETTERS.indexOf(b), t = h('p', null, i >= 3 ? 'You can go through this folder again. An A is as good as it gets the second time.' : b ? `You can do this report again. A better one moves your grade up one letter, so ${G_.LETTERS[i + 1]} at most this time.` : 'You can do this report again, and this time it gets a grade.');
   return h('div.redo', null, t, h('button', { onclick: (e) => { if (sure++) return emit('redo', f.id); e.target.textContent = 'yes, start this folder over'; t.textContent = 'The bag gets emptied and you find everything again. The rest of the case stays how it is.'; } }, 'do it again'));
 }
@@ -136,6 +153,7 @@ function extras(q) {
 function section(q, no) {
   const ok = S.solved[q.id], hard = helpLevel() === 0;
   if (ok) return h('section.need.ok', { 'data-q': q.id }, h('h3', null, q.title || 'What we need', no && h('i', null, no)), h('p.stamp', null, 'Accepted'), h('p.rt', null, q.right));
+  const w8 = waits(q); if (w8) return h('section.need.held8', { 'data-q': q.id }, h('h3', null, q.title, no && h('i', null, no)), h('p.ask', null, `You need something from the ${short(w8.f)} folder for this one. Finish \u201c${w8.q.title}\u201d first.`), h('button.send', { onclick: () => G('f:' + w8.f.id) }, `Open the ${short(w8.f)} folder`));
   const row = (x) => {
     const k = key(x), fine = S.okd[k];
     if (x.do) {
@@ -168,11 +186,10 @@ on('redraw', () => { pointers(); later(); });
 /* ---- one paper, full size ---- */
 export function view(id, go, fid) {
   const f = FILES.find((x) => x.id === fid) || FILES.find((x) => x.papers.includes(id)), i = f.papers.indexOf(id), k = 'd.' + id; S.read[k] = 1; save(); emit('read');
-  const b = h('button.bagbtn', { onclick: () => { emit('dobag', k); paint(); } }); const paint = () => { b.textContent = isBagged(k) ? 'take it out' : 'bag it'; b.classList.toggle('in', isBagged(k)); }; paint(); on('bag', paint);
   const p = paper(id); p.dataset.id = k; if (isBagged(k)) p.classList.add('bagd');
   const nav = (d, n) => { const t = f.papers.filter((q) => !inBits(q))[f.papers.filter((q) => !inBits(q)).indexOf(id) + d]; return h('button.nx' + (d > 0 ? '.r' : ''), { disabled: !t, onclick: () => go('d:' + t), 'aria-label': n, html: icon(d > 0 ? 'caret-right' : 'caret-left') }); };
   p.querySelectorAll('img').forEach((im) => { im.classList.add('zoomy'); im.addEventListener('click', (e) => { e.stopPropagation(); big(im.src, { img: PAPERS[id].img, alt: PAPERS[id].name }); }); });
-  return h('div.paperv', null, h('div.pscroll', null, p), glass(() => readPaper(id)), h('div.pbar', null, nav(-1, 'Paper before'), b, nav(1, 'Next paper')), h('button.strip.edge2', { onclick: () => go('f:' + f.id) }, 'file'));
+  return h('div.paperv', null, h('div.pscroll', null, p), glass(() => readPaper(id)), h('div.pbar', null, nav(-1, 'Paper before'), nav(1, 'Next paper')), h('button.strip.edge2', { onclick: () => go('f:' + f.id) }, 'file'));
 }
 
 /* ---- what Okafor makes of it: [accepted, her words] ---- */

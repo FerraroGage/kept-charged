@@ -28,7 +28,7 @@ with sync_playwright() as p:
         W(700)
     def box(k, text): clear(); tap(f'[data-k={k}] .slot, [data-k={k}] .ev'); g.locator('.chooser .ev', has_text=text).first.tap(); W(150)
     def send(q): clear(); tap(f'[data-q={q}] .send')
-    def paper(name): clear(); tap(f'.thing:has-text("{name}")'); g.locator('.bagbtn').tap(); W(120); tap('.paperv .edge2')
+    def paper(name): clear(); tap(f'.thing:has-text("{name}")'); g.locator('.bagit').tap(); W(120); tap('.paperv .edge2')
     shot('00-full'); g.locator('.full .pen').first.tap(); W(200); shot('00-menu'); tap('.hang.pull span'); W(2600); J('window.__fast=.12'); shot('01-bench')
     # your phone: unlock it, say how much help you want, bag two texts
     tap('.o-me'); shot('02-lock'); code('0417', '.mine'); W(900); clear(); tap('.mine [data-app=Messages]'); tap('[data-th=t]'); shot('03-T'); tap('.quick button', 2 - HELP); W(1500); assert J('__game.OPT.help') == HELP
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     tap('.mine .edge2'); clear(); tap('.fold.cur'); shot('05-practice'); paper('Break room sign-in'); has('d.you.lunch')
     box('y1', 'I QUIT'); box('y2', 'best chilli'); box('y3', 'sign-in'); g.locator('select[data-k=yw]').select_option('cole'); W(200); send('f0'); assert not J('__game.S.solved.f0'); g.locator('select[data-k=yw]').select_option('dev'); W(200)
     if HELP == 0: pass
-    shot('06-filled'); send('f0'); assert J('__game.S.solved.f0'); g.wait_for_function("document.querySelectorAll('.fold').length===3", timeout=20000); W(1500); clear(); shot('07-bench')
+    shot('06-filled'); send('f0'); assert J('__game.S.solved.f0'); g.wait_for_function("document.querySelectorAll('.fold').length===4", timeout=20000); W(1500); clear(); shot('07-bench')
     # 2008
     drag = lambda x, y, dx, dy: (c1.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]}), [(c1.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x + dx * k / 8, 'y': y + dy * k / 8}]}), W(14)) for k in range(1, 9)], c1.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}), W(110))
     c1 = c.new_cdp_session(g); tool = lambda k: (clear(), tap(f'[data-k={k}] .toolb'), W(250)); use = lambda: (clear(), g.locator('.work footer .send').tap(), W(200)); solved = lambda q: J(f"!!__game.S.solved['{q}']"); back = lambda: tap('.held:not(.off) .edge'); bench = lambda: (clear(), tap('.fh .x'), W(250))
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     def folder(n): bench(); tap(f'[data-f={n}] .job'); W(300)
     def nxt(n): g.wait_for_function(f"__game.S.file==={n}&&document.querySelector('.fold.cur')", timeout=30000); W(600)
     def calc(txt): [g.locator('.ck button', has_text=ch).first.tap() for ch in txt]
-    tap('.fold.cur'); shot('08-jo'); tap('.ph1'); clear(); g.locator('.lcd').tap(force=True); W(300); assert J("'genz' in JSON.parse(localStorage.getItem('kept-charged-kudos'))"); key('ok', 'ok', 'down', 'ok', 'down', 'down', 'down', 'down', 'down', 'ok'); shot('09-martin'); key('softL'); has('jo.out.5'); key('end'); back()
+    tap('[data-f=f1] .job'); shot('08-jo'); tap('.ph1'); clear(); g.locator('.lcd').tap(force=True); W(300); assert J("'genz' in JSON.parse(localStorage.getItem('kept-charged-kudos'))"); key('ok', 'ok', 'down', 'ok', 'down', 'down', 'down', 'down', 'down', 'ok'); shot('09-martin'); key('softL'); has('jo.out.5'); key('end'); back()
     tool('jom'); calc('2875'); g.locator('.ck .o', has_text='\u2212').tap(); calc('1875'); g.locator('.ck .o', has_text='=').tap(); shot('10-calc'); g.locator('.ck .c').tap(); calc('2000'); use(); box('jo1', 'friday drop'); send('f1a'); assert not solved('f1a'); tool('jom'); g.locator('.ck .c').tap(); calc('3000'); use()
     if HELP: assert J('__game.S.okd.jo1')
     send('f1a'); assert solved('f1a'); W(300)
@@ -60,7 +60,7 @@ with sync_playwright() as p:
     if HELP == 0: pass
     send('f1c'); assert solved('f1c'); shot('13-stamp'); nxt(2)
     # 2014
-    clear(); tap('.fold.cur'); shot('14-curtis'); tap('.ph1'); code('0823', '.orrin'); assert J('__game.S.open.cb'); shot('15-cb-home'); tap('.orrin [data-app=Photos]'); tap('.orrin .ph', 0); vbag('.orrin'); has('p.cb_badge'); back(); folder('f1'); paper('Missing person report'); folder('f2'); box('cb3', 'Photo'); box('cbx', 'Missing person report'); send('f2a'); assert solved('f2a')
+    clear(); tap('[data-f=f2] .job'); shot('14-curtis'); tap('.ph1'); code('0823', '.orrin'); assert J('__game.S.open.cb'); shot('15-cb-home'); tap('.orrin [data-app=Photos]'); tap('.orrin .ph', 0); vbag('.orrin'); has('p.cb_badge'); back(); folder('f1'); paper('Missing person report'); folder('f2'); box('cb3', 'Photo'); box('cbx', 'Missing person report'); send('f2a'); assert solved('f2a')
     tap('.ph1'); tap('.hk'); tap('.hk'); tap('.orrin [data-app=Phone]'); tap('.orrin .vmr'); [g.locator(f'.vp .pad button:text-is("{x}")').tap() for x in '2214']; W(500); assert J("__game.S.open['cb.vm']"); shot('16-voicemail'); bag('.orrin .rec .rb'); has('cb_vm'); back(); box('cbv', 'Memorial Hall'); tool('cbt'); J("__knobs[0].set(.78);__knobs[1].set(.24)"); g.wait_for_selector('.clr', timeout=6000); shot('17-knobs'); use(); send('f2b'); assert solved('f2b')
     tool('cbr'); W(300)
     for i in range(J('__bits.bits.length')): r = J(f"(()=>{{const o=__bits.bits[{i}],k=new DOMMatrix(getComputedStyle(o.b).transform).a,t=document.querySelector('.tornt').getBoundingClientRect();return [t.left+o.x+262*k*o.cx/100,t.top+o.y+o.b.offsetHeight*k*o.cy/100,__bits.ox-o.x,__bits.oy-o.y]}})()"); drag(r[0], r[1], r[2] + 4, r[3] - 4)
@@ -68,14 +68,14 @@ with sync_playwright() as p:
     # the old alarm
     J('__game.S.since=99'); g.wait_for_selector('.ringb', timeout=8000); shot('19-ringing'); g.locator('.ringb').tap(force=True); W(400); key('end'); assert not J("document.body.classList.contains('ringing')"); back(); bench()
     # 2026
-    clear(); tap('.fold.cur'); shot('20-claire'); tap('.ph1'); code('1116', '.held .vela'); tap('.held .vela [data-app=Attic]'); typ = lambda t: ([g.locator(f'.kbd button:text-is("{x}")').tap() for x in t], g.locator('.kbd .go').tap(), W(400)); typ('kate2024'); shot('21-hint'); typ('gerald2021'); assert J("__game.S.open['wh.attic']"); shot('22-attic'); tap('.held .vela .ph', 0); vbag('.held .vela'); has('p.wr_sconce')
+    clear(); tap('[data-f=f3] .job'); shot('20-claire'); tap('.ph1'); code('1116', '.held .vela'); tap('.held .vela [data-app=Attic]'); typ = lambda t: ([g.locator(f'.kbd button:text-is("{x}")').tap() for x in t], g.locator('.kbd .go').tap(), W(400)); typ('kate2024'); shot('21-hint'); typ('gerald2021'); assert J("__game.S.open['wh.attic']"); shot('22-attic'); tap('.held .vela .ph', 0); vbag('.held .vela'); has('p.wr_sconce')
     J('__game.S.since=99'); g.wait_for_selector('.toast:has-text("Claire")', timeout=9000); shot('23-toast'); g.locator('.toast').last.tap(force=True); W(900); clear(); g.wait_for_selector('.held .quick button', timeout=9000); shot('24-live'); tap('.held .quick button', 1); W(1200)
     # talk to T. in the middle of it, and show something
     clear(); tap('.tstub'); W(300); shot('25-ask'); n = J('__game.S.tt.length'); tap('.mine .quick button', 0); W(900); shot('26-answer'); assert J('__game.S.tt.length') >= n + 2; tap('.mine .quick button:has-text("show T.")'); shot('27-show'); g.locator('.showt .ev').first.tap(); W(1400); shot('28-shown'); tap('.mine .edge2'); back()
     box('wh3', 'No location'); send('f3a'); assert solved('f3a'); tool('whr'); J("[2.8,1.85,2.7].forEach((v,i)=>{const e=document.querySelectorAll('.rs input')[i];e.value=v;e.dispatchEvent(new Event('input'))})"); b1 = g.locator('.mapb svg').bounding_box(); g.touchscreen.tap(b1['x'] + b1['width'] * 418 / 600, b1['y'] + b1['height'] * 196 / 700); W(200); shot('29-map'); use(); send('f3b'); assert solved('f3b')
     tool('whc'); [g.locator('.jogs button').nth(2).tap() for _ in range(12)]; W(200); shot('30-camera'); use(); box('whh', 'IMG_0114'); send('f3c'); assert solved('f3c'); nxt(4)
     # all three
-    clear(); shot('31-bench4'); tap('.fold.cur'); paper('Power bill'); folder('f1'); tap('.ph1'); clear(); key('end', 'ok', 'ok', 'ok', *['down'] * 11, 'ok', 'softL'); has('jo.in.11'); key('end'); back(); folder('f2'); tap('.ph1'); clear(); tap('.hk'); tap('.hk'); clear(); tap('.orrin [data-app=Messages]'); tap('.orrin [data-th=crew]'); bag('.bub:has-text("delicate instrument")'); has('cb.crew.5'); tap('.hk'); tap('.orrin [data-app=Photos]'); tap('.orrin .ph', 5); vbag('.orrin'); has('p.cb_piano_room'); back()
+    clear(); shot('31-bench4'); tap('[data-f=f4] .job'); paper('Power bill'); folder('f1'); tap('.ph1'); clear(); key('end', 'ok', 'ok', 'ok', *['down'] * 11, 'ok', 'softL'); has('jo.in.11'); key('end'); back(); folder('f2'); tap('.ph1'); clear(); tap('.hk'); tap('.hk'); clear(); tap('.orrin [data-app=Messages]'); tap('.orrin [data-th=crew]'); bag('.bub:has-text("delicate instrument")'); has('cb.crew.5'); tap('.hk'); tap('.orrin [data-app=Photos]'); tap('.orrin .ph', 5); vbag('.orrin'); has('p.cb_piano_room'); back()
     folder('f3'); tap('.ph1'); clear(); tap('.held:not(.off) .gest'); tap('.held:not(.off) [data-app=Photos]'); tap('.held:not(.off) .del:has-text("Screenshots")'); shot('32-shots'); tap('.held:not(.off) .pg.tall .ph', 0); vbag('.held:not(.off) .vela'); has('p.ws_comment'); back()
     folder('f4'); pick('who', 'pryce'); box('s1', 'Rehearsal runs'); box('s2', 'delicate'); box('s3', 'Glance'); shot('33-who'); send('who'); assert solved('who')
     J('__game.S.since=999'); W(2600); J('__game.S.since=999'); W(3500); clear(); assert J("__game.S.live.some(m=>m.img==='live_garage')"), 'no garage photo'

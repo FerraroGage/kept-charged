@@ -34,9 +34,9 @@ const hushed = () => new Promise((r) => { if (!ringing) r('ok'); else on('hushed
 
 /* ---- the evening ---- */
 const AT = [18, 47, 92, 118, 149];   // 11:10, 11:39, 12:24, 12:50, 1:21
-const all = () => S.solved.who && S.solved.place, late = () => S.file > 3;
+const all = () => S.solved.who && S.solved.place, late = () => S.solved.f1c && S.solved.f2c && S.solved.f3c;
 const BEATS = [
-  [() => S.open.cb && S.since > 40, async () => { if (!S.alarms.a1) return; ring('a1'); await wait(5); if (ringing) ok('What\u2019s that noise? Is that one of the phones?'); const t = setTimeout(hush, 60000); await hushed(); clearTimeout(t); await wait(1.5); ok('That\u2019s her alarm to call home. Nobody ever turned it off.'); }],
+  [() => (S.open.cb || S.open.wh || S.solved.f1c) && S.since > 40, async () => { if (!S.alarms.a1) return; ring('a1'); await wait(5); if (ringing) ok('What\u2019s that noise? Is that one of the phones?'); const t = setTimeout(hush, 60000); await hushed(); clearTimeout(t); await wait(1.5); ok('That\u2019s her alarm to call home. Nobody ever turned it off.'); }],
   [() => S.open.wh && S.since > 50, async () => { they(LIVE.first, 'ask1'); await wait(9); ok('I\u2019m seeing a new message on Claire\u2019s phone. Do you have it?'); await wait(9); ok('You can answer him or not, it\u2019s up to you. If you want to cut him off, swipe down on her home screen and turn on airplane mode.'); }],
   [() => late() && S.since > (all() ? 20 : 35), async () => { they(LIVE.garage); await wait(8); if (!S.airplane) { ok('That\u2019s our garage. He\u2019s in the building.'); ok('Stay in the lab and lock the door. I\u2019m sending a deputy. If you can keep working, keep working.'); } else ok('Front desk says an older man in a hat just asked what floor the lab is on. Did you talk to somebody?'); }],
   [() => S.since > (all() ? 20 : (S.solved.who || S.solved.place) ? 40 : 300), async () => { they(LIVE.last); await wait(8); if (!S.airplane) ok('I\u2019m stuck on Route 9, there\u2019s a truck across both lanes. If you get me a name and an address I can send everybody else.'); else ok('Somebody just opened the stairwell door on your floor. I really need that name and address.'); }],

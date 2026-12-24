@@ -1,12 +1,12 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { S, OPT, save, saveOpt, wipe, checkpoint, restore, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo } from './state.js';
+import { CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo } from './state.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
 import { menu } from './menu.js';
 import { holdScreen, askFull, canFull, toggleFull } from './hold.js';
 import * as moves from './moves.js';
-import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, todo, okIds } from './files.js';
+import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, isOpen, working, ready, wanted, short } from './files.js';
 import { award } from './kudos.js';
 import * as mine from './mine.js';
 import { LETTERS, SAYS, letter, best, sheet, card as reportCard } from './grade.js';
@@ -37,45 +37,51 @@ function table() {
 }
 const held = {};
 export function go(w) {
-  if (where === w) return; snd.click(0.8); const was = where; if (PH[was]) { PH[was].leave?.(); if (was === FLIP) snd.flip(); } where = w; hideBag();
+  if (where === w) return; snd.click(0.8); const was = where; if (PH[was]) { PH[was].leave?.(); if (was === FLIP) snd.flip(); } where = w;
   Object.values(held).forEach((e) => e.classList.add('off')); const old = [...here.children].filter((c) => !c.classList.contains('held')); const last = old.filter((c) => c.matches('.table,.filev')).at(-1);
   const [kind, id] = w.includes(':') ? [w[0], w.slice(2)] : [w, w];
   const mini = kind === 'd' && last?.querySelector(`[data-go="${w}"] .mini`), mr = mini && moves.where(mini, stage); const keep = last && ((was === 'table' && kind === 'f') || (was.startsWith('f:') && w === 'table')) ? last : null; old.forEach((c) => { if (c !== keep) c.remove(); });
   stage.dataset.at = kind === 'f' ? 'file' : kind === 'd' ? 'paper' : PH[w] ? (w === FLIP ? 'jo' : { orrin: 'cb', pico: 'mt', vela: 'wh' }[PHONES[BENCH[w].model].skin] || 'mt') : 'table';
   if (w === 'table') { const t = table(); here.append(t); if (keep) { snd.put(); moves.shut(here, keep, t, was.slice(2)); } }
-  else if (kind === 'f') { S.flags['s_' + id] = 1; save(); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
+  else if (kind === 'f') { const F0 = FILES.find((x) => x.id === id), first = !S.flags['s_' + id]; S.flags['s_' + id] = 1; if (isOpen(F0) && !done(F0)) S.cur = id; save(); if (first && !S.redo) introduce(F0); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
   else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; const v = openPaper(id, go, fileOf); here.append(v); if (mr) { snd.page(); moves.lift(stage, mr, v); } }
   else {
     const f = FILES.find((x) => x.phones.includes(w)); S.read[w] = 1; save(); pointers();
-    if (!held[w]) { held[w] = h('div.held', null, PH[w].build(), h('button.edge.strip', { onclick: () => go('f:' + f.id), 'aria-label': 'Put it back in the folder' }, 'file'), h('button.stub', { onclick: options, 'aria-label': 'Options' }, 'opts')); here.append(held[w]); }
+    if (!held[w]) { held[w] = h('div.held', null, h('div.inhand', null, PH[w].build()), h('button.edge.strip', { onclick: () => go('f:' + f.id), 'aria-label': 'Put it back in the folder' }, 'file'), h('button.stub', { onclick: options, 'aria-label': 'Options' }, 'opts')); here.append(held[w]); }
     held[w].classList.remove('off'); PH[w].fresh?.(); if (w === FLIP) { snd.flip(); flip.ring(night.ringNow()); night.picked(); }
-    if (!PACK && !S.flags['f_' + w]) { S.flags['f_' + w] = 1; save(); if (w === 'wh') ok('Hers is still online. I left it that way. Anyone who wants to reach her still can.'); }
+    if (!PACK && !S.flags['f_' + w]) { S.flags['f_' + w] = 1; save(); if (w === 'jo') ok('That phone is eighteen years old and it turned right on. Somebody\u2019s been taking care of it.'); if (w === 'wh') ok('Hers is still online. I left it that way. Anyone who wants to reach her still can.'); }
   }
-  mine.stubFor(w); night.mark();
+  mine.stubFor(w); night.mark(); aimAt(null);
 }
 let fileOf = 'f0';
 
 /* -------------------------------------------- tap or hold to bag it --- */
-let hold = null, pop = null;
-function hideBag() { pop?.remove(); pop = null; }
-function offer(el) {
-  hideBag(); const id = el.dataset.id, r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), inb = isBagged(id);
-  pop = h('button.bagit', { onclick: (e) => { e.stopPropagation(); doBag(id); hideBag(); } }, inb ? 'take it out' : 'bag it'); stage.append(pop); const w = pop.offsetWidth, x = Math.min(s.width - w - 8, Math.max(8, r.right - s.left - w)), below = r.bottom - s.top + 8; pop.style.left = x + 'px'; pop.style.top = (below + 52 > s.height ? Math.max(60, r.top - s.top - 52) : below) + 'px';
+/* the bag button is always in the same place, beside "file". It takes whatever you tapped last, or whatever is filling the screen */
+let hold = null, sel = null, aimed = '';
+const bagB = h('button.bagit.strip', { hidden: true, onclick: (e) => { e.stopPropagation(); const id = aim(); if (id) return doBag(id); snd.click(.6); hint('Tap the thing you want first'); } }, 'bag it'); stage.append(bagB);
+const surface = () => (mine.isUp() ? $('.mine') : where.startsWith('d:') ? $('.paperv') : PH[where] ? held[where] : null);
+function aim() {
+  const on1 = surface(); if (!on1) return null; if (sel?.isConnected && on1.contains(sel) && sel.getClientRects().length && !sel.closest('.view:not(:last-child)')) return sel.dataset.id;
+  if (!mine.isUp()) { if (where === FLIP) return flip.item(); if (where.startsWith('d:')) return 'd.' + where.slice(2); }
+  const v = on1.querySelector('.views')?.lastElementChild; if (!v || !(v.matches('.viewer') || v.querySelector('article'))) return null; const L = new Set([...(v.dataset.id ? [v] : []), ...v.querySelectorAll('[data-id]')].map((e) => e.dataset.id)); return L.size === 1 ? [...L][0] : null;
 }
+function paintBag() { const s1 = surface(), id = s1 && aim(), k = !s1 ? 'x' : !id ? '-' : (isBagged(id) ? 'out' : 'in'); if (k === aimed) return; aimed = k; bagB.hidden = k === 'x'; bagB.classList.toggle('ready', k === 'in'); bagB.classList.toggle('out', k === 'out'); bagB.textContent = k === 'out' ? 'take out' : 'bag it'; }
+function aimAt(el) { sel?.classList.remove('picked'); sel = el; el?.classList.add('picked'); paintBag(); }
+setInterval(() => { if (!document.hidden) paintBag(); }, 180);
+const hint = (t) => { const b = h('div.bagnote', null, t); document.getElementById('lines').append(b); setTimeout(() => b.remove(), 1500); };
 stage.addEventListener('pointerdown', (e) => {
-  if (!e.isPrimary) return drop(); if (pop && !pop.contains(e.target)) hideBag(); const el = e.target.closest('[data-id]'); if (!el || !ITEMS[el.dataset.id] || e.target.closest('.bagit')) return;
+  if (!e.isPrimary) return drop(); if (e.target.closest('.bagit')) return; const el = e.target.closest('[data-id]'); if (sel && el !== sel && !e.target.closest('.glassb')) aimAt(null); if (!el || !ITEMS[el.dataset.id]) return;
   const x = e.clientX, y = e.clientY; el.classList.add('hold');
-  const t = setTimeout(() => { hold = null; el.classList.remove('hold'); doBag(el.dataset.id); const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; el.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', eat, true), 500); }, 480); hold = { t, x, y, el };
+  const t = setTimeout(() => { hold = null; el.classList.remove('hold'); if (!el.matches('.pp')) aimAt(el); doBag(el.dataset.id); const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; el.addEventListener('click', eat, { capture: true, once: true }); const up = () => { ['pointerup', 'pointercancel'].forEach((k) => window.removeEventListener(k, up, true)); setTimeout(() => el.removeEventListener('click', eat, true), 400); }; ['pointerup', 'pointercancel'].forEach((k) => window.addEventListener(k, up, true)); }, 480); hold = { t, x, y, el };
 }, true);
-function drop(e) { if (!hold) return; const q = hold.el; clearTimeout(hold.t); q.classList.remove('hold'); hold = null; if (e?.type === 'pointerup' && !e.target.closest('button') && !q.matches('button') && !q.matches('.pp')) offer(q); }
+function drop(e) { if (!hold) return; const q = hold.el; clearTimeout(hold.t); q.classList.remove('hold'); hold = null; if (e?.type === 'pointerup' && !e.target.closest('button') && !q.matches('button') && !q.matches('.pp')) { aimAt(q); snd.click(1.4); snd.hap(6); } }
 stage.addEventListener('pointermove', (e) => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) drop(); }, true);
 ['pointerup', 'pointercancel', 'scroll'].forEach((t) => stage.addEventListener(t, drop, true)); stage.addEventListener('contextmenu', (e) => e.preventDefault());
 /* bagging something says whether it was worth it, unless you asked for no help */
 function doBag(id) {
-  pointers(); const real = ITEMS[id]?.id2 || id, t = usefulNow(real), inb = bag(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
-  const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? 'Bagged. That\u2019s one we need' : 'Bagged') : 'Taken out'); document.getElementById('lines').append(b); setTimeout(() => b.remove(), t ? 2100 : 1200); emit('redraw'); mine.poke();
+  pointers(); const real = ITEMS[id]?.id2 || id, t = helpLevel() > 1 && wanted(real), inb = bag(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
+  const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? (t === current() ? 'Bagged. That\u2019s one we need' : `Bagged. That\u2019s for the ${short(t)} folder`) : 'Bagged') : 'Taken out'); document.getElementById('lines').append(b); setTimeout(() => b.remove(), t ? 2100 : 1200); emit('redraw'); mine.poke(); paintBag();
 }
-const usefulNow = (id) => { const t = helpLevel() > 1 && todo(); return !!t && t.parts.some((x) => x.slot && !S.okd[x.slot] && okIds(x).some((o) => (ITEMS[o]?.id2 || o) === id)); };
 on('dobag', doBag);
 on('poke', () => { if (S.flags.poked) return; S.flags.poked = 1; save(); setTimeout(() => T_('Did you just try to tap the screen? It\u2019s from 2008, you have to use the buttons haha'), 900 * (window.__fast || 1)); });
 
@@ -91,10 +97,11 @@ function options() {
   const m = h('div.options', { role: 'dialog', 'aria-label': 'Options', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('div.oh', null, h('h2', null, 'options'), h('button.inf', { 'aria-label': 'Credits', onclick: () => credits(m) , html: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M31 7.500 C18 1 5 10 6 23 C7 36 21 41 31 35 C41 29 41 13 27 6" stroke-width="2.400"/><path d="M23 20 C22.500 25 22 28 22.500 31.500" stroke-width="3.200"/><path d="M23.200 13.200 L23.400 13.600" stroke-width="4.400"/></svg>' })),
     h('label.vol', null, h('span', null, 'sound'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.sound, oninput: (e) => { OPT.sound = +e.target.value; saveOpt(); snd.level(); }, onchange: () => snd.click() })),
     h('label.vol', null, h('span', null, 'music'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.music, 'aria-label': 'Music', oninput: (e) => { OPT.music = +e.target.value; saveOpt(); snd.musicLevel(); } })),
-    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren('this folder starts over, and this run won\u2019t count for a difficulty in Kudos. ', h('button.pen', { onclick: () => { set(); restore(); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
+    h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren(`the ${short(current())} folder starts over, and this run won\u2019t count for a difficulty in Kudos. `, h('button.pen', { onclick: () => { set(); warn.replaceChildren(); off(); S.mixed = 1; const f = current(); clearFile(f); save(); where = ''; go('table'); T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + `. You\u2019re starting the ${short(f)} folder over`); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
     canFull() && act('full screen', toggleFull),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
+    !!S.started && CASES.length > 1 && act('other cases', () => location.reload()),
     !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
   stage.append(m);
 }
@@ -113,45 +120,50 @@ function credits(m) {
 on('submit', (id) => {
   const [good, words] = judge(id), f = FILES.find((x) => x.sections.some((q) => q.id === id)), F = window.__fast || 1; if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
   emit('solved', id); if (id === 'who' && S.flags.called) award('called'); save();
-  if (f.sections.find((q) => q.id === id)?.extra || !done(f)) { snd.thud(); snd.hap(40); (f.easy ? T_ : ok)(words); emit('redraw'); setTimeout(() => { const b = $('.fbody'), q = $(`[data-q="${id}"]`); if (b && q) b.scrollTo({ top: q.offsetTop - 12, behavior: 'smooth' }); }, 80); if (PACK) checkpoint(); return; }
+  if (f.sections.find((q) => q.id === id)?.extra || !done(f)) { snd.thud(); snd.hap(40); (f.easy ? T_ : ok)(words); emit('redraw'); setTimeout(() => { const b = $('.fbody'), q = $(`[data-q="${id}"]`); if (b && q) b.scrollTo({ top: q.offsetTop - 12, behavior: 'smooth' }); }, 80); return; }
   const l = grade(f); emit('solvedfile', f); if (l) emit('graded', [f, l]); solvedFile(f, words, l);
 });
 /* the grade only ever goes up. After the first try it moves one letter at a time, and stops at an A */
 function grade(f) {
   const l = letter(f); if (!l) return ''; (S.best ||= {}); const a = LETTERS.indexOf(l), b = LETTERS.indexOf(S.best[f.id] || ''); if (a > b) S.best[f.id] = l; save(); return l;
 }
+/* a folder as it was before anybody touched it. Wrong answers already sent still count */
+function clearFile(f) { for (const q of f.sections) { delete S.solved[q.id]; if (S.extra) delete S.extra[q.id]; for (const x of q.parts) { const k = x.slot || x.pick || x.do; for (const o of [S.form, S.okd, S.tried]) if (o) delete o[k]; } } }
 /* doing one folder over. Everything else is put aside and comes back when it is finished, or given up on */
 on('redo', (id) => {
-  const i = FILES.findIndex((f) => f.id === id), f = FILES[i], { cp, ...now1 } = S, was = best(f), g = sheet(f), old = [...new Set([...(g.old || []), ...f.sections.flatMap((q) => S.extra?.[q.id] || [])])];
-  S.redo = { f: id, was, back: JSON.stringify(now1), cp }; S.file = i; S.ended = ''; S.miss = 0; S.bag = [...(PACK?.given || [])]; S.stuck = null;
-  for (const q of f.sections) { delete S.solved[q.id]; if (S.extra) delete S.extra[q.id]; for (const x of q.parts) { const k = x.slot || x.pick || x.do; for (const o of [S.form, S.okd, S.tried, S.lvl]) if (o) delete o[k]; } }
-  delete S.flags['st_' + id]; S.gr[id] = { secs: {}, old, cap: was ? Math.min(3, LETTERS.indexOf(was) + 1) : 3 }; if (was === 'A+') S.gr[id].cap = 3; save(); checkpoint(); go('table'); setTimeout(() => go('f:' + id), 260 * (window.__fast || 1)); T_(old.length ? 'Doing that one over? Ok. She already saw the extra evidence you sent last time, so try to find something new' : 'Doing that one over? Ok. Put in more proof this time and be sure before you send anything');
+  const f = FILES.find((x) => x.id === id), now1 = { ...S }, was = best(f), g = sheet(f), old = [...new Set([...(g.old || []), ...f.sections.flatMap((q) => S.extra?.[q.id] || [])])];
+  S.redo = { f: id, was, back: JSON.stringify(now1) }; S.ended = ''; S.miss = 0; S.bag = [...(PACK?.given || [])]; S.stuck = null;
+  clearFile(f); for (const q of f.sections) for (const x of q.parts) if (S.lvl) delete S.lvl[x.slot || x.pick || x.do];
+  delete S.flags['st_' + id]; S.gr[id] = { secs: {}, old, cap: was ? Math.min(3, LETTERS.indexOf(was) + 1) : 3 }; if (was === 'A+') S.gr[id].cap = 3; save(); go('table'); setTimeout(() => go('f:' + id), 260 * (window.__fast || 1)); T_(old.length ? 'Doing that one over? Ok. She already saw the extra evidence you sent last time, so try to find something new' : 'Doing that one over? Ok. Put in more proof this time and be sure before you send anything');
 });
 function unredo(keep) {
   const r = S.redo; if (!r) return; const { tt, ot, hi, tally } = S, o = JSON.parse(r.back), l = S.best?.[r.f], g = S.gr[r.f], up = LETTERS.indexOf(l || '') > LETTERS.indexOf(r.was || '');
-  if (keep) { (o.best ||= {})[r.f] = l; if (up) o.gr = { ...o.gr, [r.f]: g }; else ((o.gr ||= {})[r.f] ||= { secs: {} }).old = g.old; } swap({ ...o, tt, ot, hi, tally, cp: r.cp }); checkpointed(r.cp, r.f); mine.badge(); emit('redraw'); return up;
+  if (keep) { (o.best ||= {})[r.f] = l; if (up) o.gr = { ...o.gr, [r.f]: g }; else ((o.gr ||= {})[r.f] ||= { secs: {} }).old = g.old; } swap({ ...o, tt, ot, hi, tally }); mine.badge(); emit('redraw'); return up;
 }
-/* the grade also goes into the saved checkpoint, so changing the difficulty later does not lose it */
-function checkpointed(cp, id) { if (!cp) return; try { const c = JSON.parse(cp); c.best = S.best; c.gr = { ...c.gr, [id]: S.gr?.[id] }; S.cp = JSON.stringify(c); save(); } catch {} }
 on('unredo', () => { const id = S.redo?.f; unredo(0); where = ''; go('f:' + id); });
 /* the last question of a folder is right: the stamp comes down, the folder shuts, and you are back at the bench */
 async function solvedFile(f, words, l) {
   stage.classList.add('busy'); emit('redraw'); await wait(.25); const body = $('.fbody'); if (body) { body.scrollTo({ top: 0, behavior: 'smooth' }); await wait(.45); await moves.stamp(stage, $('.pp.brief'), snd, l); S.flags['st_' + f.id] = 1; save(); } stage.classList.remove('busy');
   if (S.redo) { const was = S.redo.was, up = unredo(1); where = ''; go('f:' + f.id); ok(!was ? `Got it. That one gets a${/^A/.test(best(f)) ? 'n' : ''} ${best(f)}.` : up ? `That\u2019s a better report. I\u2019ve changed your grade to ${best(f)}.` : was === 'A' || was === 'A+' ? 'Still good. I\u2019m leaving your grade where it was.' : `Thanks for going over it, but it isn\u2019t better than the last one. Your ${was} stands.`); return; }
-  const last = S.file === FILES.length - 1; (f.easy ? T_ : ok)(words); if (l) ok(SAYS[l]); if (!PACK && last) return; if (where !== 'table') go('table'); await wait(PACK && last ? 2.6 : 2.2); if (PACK && last) return closePack(); nextFile();
+  S.file = FILES.filter(done).length; const last = FILES.every(done); (f.easy ? T_ : ok)(words); if (l) ok(SAYS[l]); if (!PACK && last) return; if (where !== 'table') go('table'); await wait(PACK && last ? 2.6 : 2.2); if (PACK && last) return closePack(); nextFile();
 }
-/* a file is finished: the next folder lands on the bench */
+/* what Okafor says about a folder: when it lands on its own, or the first time it is opened if several came together */
+const INTRO = {
+  f2: ['Curtis Bell. Same hall, six years after Jo. As far as I can tell nobody ever connected the two.'],
+  f3: ['This one\u2019s Claire Halloway. She\u2019s been missing nine days, and I think there\u2019s a good chance she\u2019s alive. So work fast, but be careful.'],
+  f4: ['Now we put it together. Same hall, same weekend every time, same kind of text. I need to know who did this and where Claire is.'],
+};
+function introduce(f) { if (S.flags['i_' + f.id]) return; S.flags['i_' + f.id] = 1; save(); talk((PACK ? f.say : INTRO[f.id]) || []); }
+/* a file is finished: whatever it was holding up lands on the bench */
 async function nextFile() {
-  const from = S.file; if (!done(FILES[from])) return; S.file++; S.since = 0; save();
-  S.miss = 0; if (PACK) { where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9); talk(FILES[S.file].say || []); checkpoint(); return; }
-  if (from === 0) { T_('Ok, that\u2019s the warm-up done. Okafor has the real one for you'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
-  where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9);
-  ok([,
-    'This is Detective Okafor. Three phones were turned in from Harrow Memorial Hall yesterday. They belong to three people who went missing years apart, and all three families got a text saying they were fine. I don\u2019t think any of them sent those texts.',
-    'Next is Curtis Bell. Same hall, six years after Jo. As far as I can tell nobody ever connected the two.',
-    'This one\u2019s Claire Halloway. She\u2019s been missing nine days, and I think there\u2019s a good chance she\u2019s alive. So work fast, but be careful.',
-    'Now we put it together. Same hall, same weekend every time, same kind of text. I need to know who did this and where Claire is.'][S.file]);
-  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt, her folder\u2019s on your bench. One more thing: her phone is eighteen years old and it turned right on. Somebody\u2019s been taking care of it.'); checkpoint(); }
+  S.file = FILES.filter(done).length; S.since = 0; S.miss = 0; save(); const first = !PACK && S.stage === 'first';
+  if (first) { T_('Ok, that\u2019s the warm-up done. Okafor has the real one for you'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
+  const N = ready(); N.forEach((f) => { (S.landed ||= {})[f.id] = 1; }); const L = working(); if (N.length === 1) S.cur = N[0].id; save(); where = ''; go('table');
+  if (!N.length) { if (L.length) { await wait(.6); T_(`Nice. ${L.map(short).join(' and ')} ${L.length > 1 ? 'are' : 'is'} still on your bench`); } return; }
+  for (const f of N) { $(`[data-f="${f.id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); if (N.length > 1) await wait(.16); } await wait(.8);
+  if (first) { ok('This is Detective Okafor. Three phones were turned in from Harrow Memorial Hall yesterday. They belong to three people who went missing years apart, and all three families got a text saying they were fine. I don\u2019t think any of them sent those texts.'); await wait(3); ok('All three folders are on your bench. Jo Pruitt was the first, so she\u2019s a good place to start, but you can work them in any order and go back and forth.'); return; }
+  if (N.length > 1) return ok(`${N.map(short).join(' and ')} are on your bench too now. Work them in any order you want, and go back and forth if you get stuck.`);
+  introduce(N[0]);
 }
 function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me = 1; S.flags.askhelp = 0; S.solved.f0 = 1; save(); mine.lower(); nextFile(); }
 
@@ -182,7 +194,7 @@ function pages(P, last, note) {
 /* ------------------------------------------ cases from the cases/ folder --- */
 const talk = (l) => l.forEach((x) => (Array.isArray(x) && x[0] === 'T.' ? T_(x[1]) : ok(Array.isArray(x) ? x[1] : x)));
 function packTick() {
-  if (S.redo) return; S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); S.at['folder:' + current().id] ||= 1; chat.tick(); for (const k in S.at) S.at[k]++;
+  if (S.redo) return; S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); FILES.filter(isOpen).forEach((f) => { S.at['folder:' + f.id] ||= 1; }); chat.tick(); for (const k in S.at) S.at[k]++;
   (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
 }
 on('talk', (l) => talk(l));
@@ -197,11 +209,11 @@ on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1
 /* T. minds a lot about his score */
 on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
-on('helpset', async () => { pointers(); checkpoint(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
+on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
 setInterval(() => { if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 export function leave(id) { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }
 
-addEventListener('keydown', (e) => { if (e.target.matches('input,select') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
+addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { snd.stopRec(); snd.stopAlarm(); } else if (night.ringNow()) snd.alarm(); });
 document.body.classList.toggle('calm', !!OPT.calm); S.pumping = 0; S.flags.typing = 0; S.flags.ttype = 0;
 /* the real phone's back button: close what is on top, then one step back */
@@ -211,14 +223,12 @@ function goBack() {
   if (PH[where]?.back?.()) return; if (where.startsWith('f:')) return go('table'); go('f:' + (where.startsWith('d:') ? fileOf : FILES.find((x) => x.phones.includes(where)).id));
 }
 async function start() {
-  snd.wake(); snd.lights(true); snd.music(); if (S.started && !S.cp && !S.ended) checkpoint(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (S.redo) { if (done(current())) { unredo(1); where = ''; go('table'); } return; } if (done(current()) && S.file < FILES.length - 1) nextFile(); else if (PACK && done(current())) closePack(); else mine.welcome(); return; }
-  S.started = 1; save(); if (PACK) { checkpoint(); await wait(0.9); talk(PACK.intro || []); return; }
+  snd.wake(); snd.lights(true); snd.music(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (S.redo) { if (done(current())) { unredo(1); where = ''; go('table'); } return; } if (S.stage === 'first' ? done(FILES[0]) : ready().length) nextFile(); else if (PACK && FILES.every(done)) closePack(); else mine.welcome(); return; }
+  S.started = 1; ready().forEach((f) => { (S.landed ||= {})[f.id] = 1; }); S.flags['i_' + FILES[0].id] = 1; save(); if (PACK) { await wait(0.9); talk(PACK.intro || []); return; }
   await wait(0.9); while (!S.flags.f_me) { snd.buzz(2); snd.hap([240, 160, 240]); await wait(4); }
 }
 for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "Reenie Beanie"', '600 16px "Barlow Condensed"', '400 16px "Courier Prime"', '700 16px "Courier Prime"']) document.fonts?.load(f);
-if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table'); const back = sessionStorage.getItem('kc-back'); sessionStorage.removeItem('kc-back');
-  if (back && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.lights(true); snd.music(); holdScreen(goBack); }, { once: true }); start(); setTimeout(() => T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + '. You\u2019re starting this folder over'), 700); }
-  else stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); askFull(stage); }
+if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table');   stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); askFull(stage); }
 /* a newer build is out: say so once, and never in the middle of something. Everything is already saved */
 let built = 0, told = 0; async function newer() {
   if (told || document.hidden) return; try {

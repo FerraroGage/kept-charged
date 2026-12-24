@@ -25,7 +25,7 @@
   "He goes in front of a judge at nine tomorrow morning, so I need this tonight.",
   [
    "T.",
-   "The folder’s on your bench. Start with Marcus, he’s the one who was hit"
+   "Marcus and Troy are both on your bench. Marcus is the one who was hit, Troy’s the one in jail. Start with whichever you want"
   ]
  ],
  "phones": [
@@ -1469,7 +1469,7 @@
        "lab"
       ],
       [
-       "Left shoe",
+       "Right shoe",
        "Sat 9:40 AM",
        "lab"
       ],
@@ -1676,7 +1676,8 @@
      "right": "A grey full-size pickup, and the driver got out and knelt next to him before he left. Ok. Let’s find that truck."
     }
    ],
-   "learned": "Marcus was hit at 11:17 PM by a grey pickup. The driver got out, knelt next to him, called somebody named Ray, and drove away."
+   "learned": "Marcus was hit at 11:17 PM by a grey pickup. The driver got out, knelt next to him, called somebody named Ray, and drove away.",
+   "after": []
   },
   {
    "id": "f2",
@@ -1779,7 +1780,10 @@
      "right": "We found it. It’s in the machine shop under a tarp and the left headlight’s gone. But Ray was home, so I don’t think he was driving."
     }
    ],
-   "learned": "The truck came home at 12:12 AM with one headlight. Before dawn Ray hid it in the machine shop, and then he called 911 and said it was stolen."
+   "learned": "The truck came home at 12:12 AM with one headlight. Before dawn Ray hid it in the machine shop, and then he called 911 and said it was stolen.",
+   "after": [
+    "f1"
+   ]
   },
   {
    "id": "f3",
@@ -1866,7 +1870,8 @@
      "right": "His car was in the tow yard from Wednesday on, so nobody could’ve searched it on Miller Street on Saturday. That report’s a lie, and a deputy signed it."
     }
    ],
-   "learned": "Troy was nine miles away, sleeping in a park shelter. His car was in the tow yard. The deputy who said he found the key there was lying."
+   "learned": "Troy was nine miles away, sleeping in a park shelter. His car was in the tow yard. The deputy who said he found the key there was lying.",
+   "after": []
   },
   {
    "id": "f4",
@@ -1959,7 +1964,12 @@
      "right": "He described the helmet and where it was on Saturday morning. We didn’t find it until Sunday afternoon. He could only have known that if he put it there. I’m calling the state police."
     }
    ],
-   "learned": "Neil Colvin was drunk, and driving his brother’s truck. In the morning he put his uniform on, went back, and wrote the report himself."
+   "learned": "Neil Colvin was drunk, and driving his brother’s truck. In the morning he put his uniform on, went back, and wrote the report himself.",
+   "after": [
+    "f1",
+    "f2",
+    "f3"
+   ]
   }
  ],
  "events": [

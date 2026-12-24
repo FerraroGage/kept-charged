@@ -86,7 +86,7 @@ export const papers = [
 ];
 
 export const file = {
-  id: 'f1', job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'id_jo',
+  id: 'f1', after: ['f0'], job: 'MISSING PERSON. What happened to her?', tab: 'PRUITT, Joanna', year: '2008', phone: 'jo', phoneNote: 'Red flip phone. Buttons only.', photo: 'id_jo',
   story: 'Jo sold tickets at Harrow Memorial Hall. On November 8, 2008 she locked up, and nobody saw her again. Ten days later her mother got a text from Jo\u2019s phone: I am safe, my bus is at 7.40. There was never a 7:40 bus. Somebody else had the phone, and the search was called off.',
   goal: 'Find out what Jo knew, and what happened in her last twenty minutes.',
   papers: ['jo.report', 'jo.bank', 'jo.bus', 'jo.signin'],

@@ -60,23 +60,15 @@ if want("jo_dark"):
     im = im * (1 - a) + a * np.array([9, 9, 11])
     save("jo_dark", camera(im.clip(0, 255).astype(np.uint8), (320, 240), noise=9, chroma=8, contrast=1.0, sat=.7, vign=.5, q=60, big=False), 88)
 
-# ---- paper things, photographed on a surface
-def paper(n, src, size, quad, bg, ev=1, tilt=None, **cam):
+# ---- small things on a table or a floor. props.py builds them, this is only the phone that took the picture
+def thing(n, src, size, ev=1., **cam):
     if not want(n): return
-    B = cv2.resize(view(*bg[0], native=size[0], aspect=size[0] / size[1], **bg[1]), size); p = cv2.imread(src); h, w = p.shape[:2]
-    q = np.float32([[x * size[0], y * size[1]] for x, y in quad])
-    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q)
-    a = cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, size, flags=cv2.INTER_AREA); sh = cv2.GaussianBlur(np.roll(a, (8, 6), (0, 1)), (0, 0), 10)
-    f = B * (1 - .6 * sh[..., None] / 255.); f = f * (1 - a[..., None] / 255.) + cv2.warpPerspective(p, M, size, flags=cv2.INTER_AREA) * (a[..., None] / 255.)
-    yy, xx = np.mgrid[0:size[1], 0:size[0]]; light = 1.02 - .34 * (xx / size[0]) - .16 * (yy / size[1])
-    f = f * light[..., None] * np.array([.88, .97, 1.02]) * ev
-    save(n, camera(f.clip(0, 255).astype(np.uint8), size, big=False, **cam))
-desk = (("house", 0, -80, 20, 40), dict(ev=-1.6)); floor = (("shop", 60, -40, 10, 46), dict(ev=-1.2))
-paper("jo_slip", "/tmp/slip.png", (320, 240), [(.02, .08), (.97, .03), (1.0, .93), (.0, .99)], desk, noise=5, chroma=5, q=62, sharpen=.8, sat=.85)
-paper("wr_rota", "/tmp/rota.png", (900, 1000), [(.05, .06), (.95, .03), (.98, .95), (.02, .97)], desk, noise=2, chroma=1)
-paper("wr_keys", "/tmp/keys.png", (1100, 850), [(.05, .05), (.96, .09), (.94, .95), (.03, .93)], desk, noise=2, chroma=1)
-paper("wr_clip", "/tmp/clip.png", (950, 940), [(.06, .04), (.95, .06), (.93, .97), (.04, .94)], desk, noise=2, chroma=1)
-paper("cb_badge", "/tmp/badge.png", (1200, 900), [(.22, .30), (.76, .20), (.81, .66), (.27, .78)], floor, ev=.72, noise=9, chroma=6, smooth=14)
+    im = cv2.imread(PROPS + src + ".png"); save(n, camera((im.astype(np.float32) * ev).clip(0, 255).astype(np.uint8), size, big=False, **cam))
+thing("jo_slip", "slip", (320, 240), noise=5, chroma=5, q=62, sharpen=.8, sat=.85)
+thing("wr_rota", "rota", (900, 1000), noise=2, chroma=1)
+thing("wr_keys", "keys", (1100, 850), noise=2, chroma=1)
+thing("wr_clip", "clip", (950, 940), noise=2, chroma=1)
+thing("cb_badge", "badge", (1200, 900), ev=1.05, noise=7, chroma=5, smooth=12)
 
 if want("mt_fridge"):
     W, H = 900, 1200; f = np.full((H, W, 3), (214, 219, 221), np.float32); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)

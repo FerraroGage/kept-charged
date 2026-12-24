@@ -151,7 +151,7 @@ export const papers = [
 ];
 
 export const file = {
-  id: 'f3', job: 'MISSING PERSON. Is she alive?', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers.', photo: 'id_claire',
+  id: 'f3', after: ['f0'], job: 'MISSING PERSON. Is she alive?', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers.', photo: 'id_claire',
   story: 'Claire was making a podcast about Jo and Curtis. Nine days ago she heard the organ playing in an empty hall and went in to say hi. In the morning her roommate got a text: Claire had gone to stay with her parents. Her parents are dead.',
   goal: 'Find out if she was alive the next morning, and where that phone was.',
   papers: ['wh.report', 'wh.scene', 'wh.towers', 'wh.rota'],
@@ -163,7 +163,7 @@ export const file = {
     { id: 'f3b', title: 'Where was the phone?', parts: [
       { do: 'whr', tool: 'rings', map: MAP, label: 'Where the 7:14 text came from', look: 'Three towers heard it. The phone company sent the distances.', go: 'Open the map', at: [418, 196], r: 30, note: 'Set how far each tower was. Then drop a pin where they agree.', towers: [{ k: 'A', at: [250, 420] }, { k: 'B', at: [520, 350] }, { k: 'C', at: [160, 110] }], wrong: 'I had a car check that spot and there\u2019s nothing there. All three distances have to meet in one place.' } ],
       right: 'That\u2019s up behind St Anne\u2019s, three dead-end streets. It\u2019s all houses. So he didn\u2019t keep her at the hall.' },
-    { id: 'f3c', title: 'Who took her out of there?', parts: [
+    { id: 'f3c', hold: 'f1c', title: 'Who took her out of there?', parts: [
       { do: 'whc', tool: 'scrub', sheet: 'cctv', cols: 6, n: 24, ok: [12, 13], label: 'One clear frame from the shop camera', look: 'The recording is a mess. There may be one good frame.', go: 'Watch the recording', note: 'Scene shop camera, November 8, 10:12 PM.', wrong: 'I can\u2019t use that, it\u2019s all static. Is there a clearer one?' },
       { slot: 'whh', label: 'The same man, eighteen years earlier', look: 'You have seen him before.', ok: ['p.jo_dark'], wrong: 'I don\u2019t see him in that. Compare it with the frame you just printed.' } ],
       right: 'Same coat, same hat. That\u2019s the same man eighteen years apart, and he\u2019s holding her up. She was walking, so she was alive when they left.' },

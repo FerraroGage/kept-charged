@@ -19,7 +19,7 @@ with sync_playwright() as p:
     def tap(sel, i=-1): clear(); el = g.locator(sel); el = el.last if i < 0 else el.nth(i); el.scroll_into_view_if_needed(); el.tap(force=True); W(300)
     g.locator('.full .pen').first.tap(); W(200); shot('menu'); g.locator('.hang.pull span').tap(force=True); W(2600); J(f"window.__fast=.05;__game.OPT.help={HELP}"); W(300); shot('bench'); seen = set()
     for fi, f in enumerate(F):
-        g.wait_for_function(f"__game.S.file==={fi}&&!!document.querySelector('[data-f=\"{f['id']}\"].cur')", timeout=20000); tap(f'[data-f="{f["id"]}"] .job'); W(300); clear(); shot(f'{f["id"]}-open')
+        g.wait_for_function(f"__game.S.file==={fi}&&!!document.querySelector('[data-f=\"{f['id']}\"].cur')", timeout=20000); W(900); tap(f'[data-f="{f["id"]}"] .job'); W(300); clear(); shot(f'{f["id"]}-open')
         for k in f.get('papers', []): J(f"__game.S.form['{next((y.get('torn') for y in C['papers'] if y['id'] == k), None) or '_'}']||__game.go('d:{k}')"); W(180); shot('paper-' + k); J(f"__game.go('f:{f['id']}')"); W(60)
         for k in f.get('phones', []):
             d = PH[k]; m = MODELS[d['model']]; tap(f'[data-go="{k}"]'); W(250); clear(); shot(k + '-front')

@@ -22,7 +22,7 @@ export const papers = [
 ];
 
 export const file = {
-  id: 'f4', job: 'WHO DID IT? And where is she?', tab: 'MEMORIAL HALL', year: 'all three', papers: ['hall.style', 'hall.people', 'hall.power', 'hall.drawer'],
+  id: 'f4', after: ['f1', 'f2', 'f3'], job: 'WHO DID IT? And where is she?', tab: 'MEMORIAL HALL', year: 'all three', papers: ['hall.style', 'hall.people', 'hall.power', 'hall.drawer'],
   story: 'Same hall, same weekend, same hat. One man sent all three of those texts, and everybody in this folder knows him. Claire has been gone nine days, and somebody is keeping a house warm.',
   goal: 'Name him. Find her.',
   sections: [

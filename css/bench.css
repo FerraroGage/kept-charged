@@ -53,7 +53,6 @@ button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offs
 [data-id].hold:not(.bagd)::after,[data-id].peel:not(.bagd)::after{content:"";position:absolute;right:5px;top:5px;width:15px;height:15px;background:#e3b53a;clip-path:polygon(30% 0,70% 0,70% 24%,100% 24%,100% 100%,0 100%,0 24%,30% 24%);animation:grow .43s forwards;transform-origin:100% 0;z-index:3}[data-id].peel::after{animation:peel .42s forwards!important}@keyframes grow{from{scale:0}}@keyframes peel{0%{scale:.55}35%{scale:.8}100%{scale:0}}@keyframes squeeze{to{scale:.955;filter:brightness(1.15)}}
 .bagd{position:relative}.bagd::after{content:"";position:absolute;right:5px;top:5px;width:15px;height:15px;background:#e3b53a;clip-path:polygon(30% 0,70% 0,70% 24%,100% 24%,100% 100%,0 100%,0 24%,30% 24%)}
 
-[data-at=jo] #lines{top:auto;bottom:0;padding:0 8px calc(10px + var(--sb))}[data-at=jo] .edge{bottom:auto;top:calc(48.500% - 20px);right:-9px}[data-at=jo] .stub{bottom:auto;top:calc(48.500% - 21px);right:auto;left:3px;rotate:-5deg}[data-at=cb] .edge{bottom:calc(var(--sb) + 11px)}[data-at=cb] .stub{bottom:calc(var(--sb) + 12px)}
 /* the cabinet */
 .cabinet{position:absolute;inset:0;z-index:50;background:#070807;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden;transition:opacity .55s,transform 1.5s cubic-bezier(.5,0,.6,1);touch-action:none}
 .drawer{--p:0;position:relative;width:min(100cqw,64cqh);flex:none;touch-action:none;display:block}.drawer.dmain{aspect-ratio:100/92;z-index:2}.drawer.dtop,.drawer.dlow{aspect-ratio:2}

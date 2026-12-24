@@ -74,7 +74,7 @@ on('air', () => { if (S.airplane && S.live.length && S.beat < 3) award('air'); }
 on('read', () => { if (!PACK && FILES.every((f) => f.papers.every((p) => S.read['d.' + p]))) award('paperwork'); });
 on('solvedfile', (f) => {
   if (PACK) return; if (f.easy) award('practice'); else award({ f1: 'f1', f2: 'f2', f3: 'f3' }[f.id]); if (f.easy) return;
-  if (!S.miss) award('clean1'); if (!S.tally?.['now.' + f.id]) award('noask');
+  if (!Object.values(S.gr?.[f.id]?.secs || {}).some((g) => g.miss || Object.values(g.off || {}).some(Boolean))) award('clean1'); if (!S.tally?.['now.' + f.id]) award('noask');
 });
 on('graded', ([, l]) => { if (l === 'A+' && !S.redo) award('aplus'); const L = FILES.filter((f) => !f.easy); if (L.length > 1 && L.every((f) => /^A/.test(S.best?.[f.id] || ''))) award('straight'); });
 on('solved', (id) => { if (id === 'keeper') award('keeper'); });

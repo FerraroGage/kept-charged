@@ -5,7 +5,7 @@ import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
 import { flick } from './flick.js';
-import { todo, current, found, okIds, helpLevel, done, pointers, card, use, filled, key, worth, unseen, proof } from './files.js';
+import { todo, current, found, okIds, helpLevel, done, pointers, card, use, filled, key, worth, unseen, proof, isOpen, working, waits, short } from './files.js';
 import * as snd from './sound.js';
 
 const fast = () => window.__fast || 1, T = 't', O = 'ok';
@@ -13,7 +13,7 @@ let shown = null, up = false, place = () => '', stage = null, last = 0;
 export const quiet = { on: false };
 
 /* ---- threads that fill up while you play ---- */
-const C = { get file() { return PACK ? -1 : S.file; }, has: (id) => S.bag.includes(ITEMS[id]?.id2 || id), sol: (id) => !!S.solved[id] || FILES.some((f, i) => f.id === id && i < S.file), open: (id) => !!S.open[id], said: (id) => (S.said?.[id] || 0) };
+const C = { get file() { return PACK ? -1 : FILES.indexOf(current()); }, get done() { return S.file; }, has: (id) => S.bag.includes(ITEMS[id]?.id2 || id), sol: (id) => !!S.solved[id] || FILES.some((f) => f.id === id && done(f)), open: (id) => !!S.open[id], said: (id) => (S.said?.[id] || 0) };
 /* what you could say right now: help first, then things that have just come up, then small talk. Never more than four */
 function lines() {
   if (S.flags.askhelp) return quick0.map((t) => ({ t })); if (!S.started || S.ended) return [];
@@ -69,7 +69,7 @@ export function step() {
   if (!S.open.me && !PACK) return S.flags.f_me ? 'unlock' : 'pickup';
   if (S.flags.askhelp) return 'choose';
   const t = todo(); if (!t || t.q.extra && done(t.f)) return t?.q.extra && S.ended === '' && !done(t.f) ? 'keeper' : null;
-  if (place() === 'table' && !S.flags['s_' + t.f.id]) return 'open';
+  if (place() === 'table' && !S.flags['s_' + t.f.id]) return 'open'; if (waits(t.q)) return 'hold';
   for (const x of t.parts) {
     const k = key(x); if (S.okd[k] || filled(x) || x.slot && found(x)) continue;
     if (x.slot) { const on = okIds(x), here = on.map((i) => ITEMS[i]).filter(Boolean), gate = here.length && here.every((i) => i.gate && !S.open[i.gate]) && here[0].gate, dev = here.length && here.every((i) => i.dev !== 'paper') && here[0].dev; if (dev && BENCH[dev]?.code && !S.open[dev]) return 'lock.' + dev; if (gate) return 'lock.' + gate; }
@@ -86,14 +86,14 @@ const pick1 = (list, k) => { const n = (S.turn ||= {})[k] = ((S.turn?.[k] ?? -1)
 /* T. will give a nudge at any time, a pointer once you have been stuck a while, and the answer only after a long one */
 const GATE = { 2: [0, 75, 260], 1: [0, 170, 520] };
 function help() {
-  const k = step(); if (!k) return reply('Nothing, you\u2019re done. Nice work'); const f = current(), t = S.stuck?.k === k ? S.stuck.n : 0; tally('now.' + f.id); const free = f.easy || ['open', 'back', 'fill', 'send', 'keeper'].includes(k); if (k.startsWith('lock.')) say(k);
+  const k = step(); if (!k) return reply('Nothing, you\u2019re done. Nice work'); const f = current(), t = S.stuck?.k === k ? S.stuck.n : 0; tally('now.' + f.id); const free = f.easy || ['open', 'back', 'fill', 'send', 'keeper', 'hold'].includes(k); if (k.startsWith('lock.')) say(k);
   const own = HELP[k], n = Math.min(S.lvl[k] || 0, (own?.length || 1) - 1); if (!free && helpLevel() === 0) return reply(pick1(NONE, 'none')); if (!free && t < GATE[helpLevel()][n]) return reply(pick1(WAIT, 'wait'));
   S.lvl[k] = (S.lvl[k] || 0) + 1; save(); pointers(); emit('redraw'); reply(hint(k, n));
 }
 function ask(i, s) {
   if (S.flags.ttype) return; const L = lines();
   if (S.flags.askhelp) { S.flags.askhelp = 0; OPT.help = 2 - i; saveOpt(); post(T, { text: quick0[i], me: 1 }); reply(['Ok. I won\u2019t just give you the answers, but I\u2019ll check in if you go quiet', 'Ok. Text me if you get stuck, I\u2019ll be up', 'Ok, good luck. Okafor won\u2019t tell you which part\u2019s wrong either, just so you know'][i]); setTimeout(() => emit('helpset'), 1800 * fast()); return; }
-  if (s?.[0] === '+') return s.includes('Show') ? showIt() : favors(); const c = L.find((x) => x.t === s) || L[i]; if (!c) return; post(T, { text: c.t, me: 1 }); const f = Math.min(S.file, RECAP.length - 1), F = current();
+  if (s?.[0] === '+') return s.includes('Show') ? showIt() : favors(); const c = L.find((x) => x.t === s) || L[i]; if (!c) return; post(T, { text: c.t, me: 1 }); const F = current(), f = Math.min(FILES.indexOf(F), RECAP.length - 1);
   if (c.now) return help();
   if (c.recap) { const t = todo(); say('recap.' + F.id + (t?.q.id || '')); const left = t ? t.parts.filter((x) => !(S.okd[key(x)] || filled(x) || x.slot && found(x))).map((x) => x.label.replace(/^(The|A|An|Some\w+|One|Wh\w+|How|Proof|Get|Every\w+|Her|His|Name|Place|Two)\b/, (w) => w.toLowerCase()).replace(/\?$/, '')) : []; return reply([PACK ? F.recap || F.story || 'It\u2019s all on the front page of the folder' : RECAP[f], left.length ? `You still need: ${left.join(', ')}` : 'You\u2019ve got everything, just fill in the boxes and send it']); }
   if (c.who) { say('who.' + F.id); return reply(F.who || PACK.who || 'Read through the texts, it\u2019ll make sense'); }
@@ -114,7 +114,7 @@ function give(it) {
 }
 
 /* ---- things T. can do for you while you work ---- */
-const topics = () => (PACK ? (PACK.lookup || []).filter(([, f]) => (f || 0) <= S.file).map(([n, , ...a]) => [n, a]) : LOOK.filter(([, on]) => on(S, C)).map(([n, , a]) => [n, a]));
+const topics = () => (PACK ? (PACK.lookup || []).filter(([, f]) => isOpen(FILES[f || 0])).map(([n, , ...a]) => [n, a]) : LOOK.filter(([, on]) => on(S, C)).map(([n, , a]) => [n, a]));
 function sheet1(title, rows) { const sh = h('div.showt', null, h('header', null, h('b', null, title), h('button', { onclick: () => sh.remove(), 'aria-label': 'Close', html: icon('x') })), h('div.cl', null, rows.map(([t, d, f]) => h('button.fav', { onclick: () => { sh.remove(); f(); } }, h('b', null, t), d && h('small', null, d))))); shown.querySelector('.screen').append(sh); }
 const COUNT = ['none', 'one', 'two', 'three', 'four', 'five'];
 function favors() {
@@ -140,6 +140,8 @@ export function tick(busy) {
   audit(); if (S.t && Math.random() < .1) S.seen = Date.now(); if (!S.started || S.ended || busy || stage.querySelector('.cabinet')) return; const k = step(); if (!k) return; if (S.stuck?.k !== k) S.stuck = { k, n: 0 }; S.stuck.n++;
   if (['choose', 'pickup', 'unlock'].includes(k)) return; const easy = current().easy, n = S.stuck.n;
   if (easy) { if ((n === 2 && !S.flags['h_' + k] && !['open', 'fill'].includes(k)) || (n > 40 && n % 40 === 0 && !up)) { S.flags['h_' + k] = 1; const l = S.lvl[k] || 0; if (l < 3) { S.lvl[k] = l + 1; pointers(); T_(hint(k, l)); } } return; }
+  /* stuck for a good while with other folders to look at: say so, once a folder */
+  const alt = working().filter((x) => x !== current()); if (n === (helpLevel() ? 240 : 420) && !up && alt.length && !S.said?.['alt.' + current().id]) { say('alt.' + current().id); return T_(`If the ${short(current())} folder\u2019s driving you crazy, put it down for a bit. ${alt.map(short).join(' and ')} ${alt.length > 1 ? 'are' : 'is'} open too and it\u2019ll still be there when you get back`); }
   const at = helpLevel() === 2 ? 110 : helpLevel() === 1 ? 300 : 0; if (at && n === at && !up && !(S.lvl[k] > 0)) { S.lvl[k] = 1; T_(hint(k, 0)); }
 }
 on('openkudos', () => { if (stage.querySelector('.end')) return; if (!up) raise(); setTimeout(() => phone.openApp?.('kudos'), 350); });

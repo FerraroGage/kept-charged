@@ -23,9 +23,13 @@ Open it on your phone. For full screen, add it to your home screen:
 
 Use headphones. The first case takes an hour or two and saves as you go. Updates keep your progress. The others are shorter.
 
-It is scary in places. A few papers show or describe a little blood, and the rest is blacked out. Options has captions for sounds and a setting that removes flashing and gives you more time.
+It is scary in places. A few papers show or describe a little blood. Two show part of a body, never a face, and the rest is blacked out. Options has captions for sounds and a setting that removes flashing and gives you more time.
 
 You have a phone of your own. T. from the day shift is on it. The first folder is a small prank that shows you how things work. If you get stuck after that, pick up your phone and text T. You can also ask about whatever has just turned up, or send T. a piece of evidence.
+
+After the prank, several folders are open at once. Work on whichever you like and come back to the others when you want. Now and then one folder needs something from another, and it says so. You can switch cases from options too. Everything is kept.
+
+The row under every phone and paper has the same buttons in the same places. Tap a message, photo or note and press "bag it", or hold a finger on it. Your own phone has a notes page for anything you want to write down.
 
 T. asks how much help you want. You can change it in options at any time. The folder you are on starts over when you do:
 
