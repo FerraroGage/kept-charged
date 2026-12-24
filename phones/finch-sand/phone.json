@@ -1,0 +1,7 @@
+{
+  "name": "Finch in sand",
+  "year": 2026,
+  "skin": "finch",
+  "body": "body.webp",
+  "module": "../finch/watch.js"
+}

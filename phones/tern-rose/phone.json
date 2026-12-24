@@ -1,0 +1,71 @@
+{
+  "name": "Tern in rose",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#e3a9ae",
+  "look": {
+    "accent": "#c2566a",
+    "soft": "#f3a9b6"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "log:Watch",
+      "Watch",
+      "watch",
+      "b13"
+    ],
+    [
+      "calendar",
+      "Calendar",
+      "calendar-dots",
+      "b4"
+    ],
+    [
+      "social",
+      "Glance",
+      "aperture",
+      "b10"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "settings",
+      "Settings",
+      "gear-six",
+      "b8"
+    ],
+    [
+      "game",
+      "Moth",
+      "butterfly",
+      "b12"
+    ]
+  ],
+  "os": "tern",
+  "emoji": "g",
+  "walls": [
+    "w_tern"
+  ]
+}

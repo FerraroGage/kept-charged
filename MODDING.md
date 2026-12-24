@@ -33,11 +33,27 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `crack` | Optional picture of broken glass for an `orrin` phone. A phone in a case can have its own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one |
 | `module` | Optional script, for a device that is not a phone |
 
-Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game` `attic`. An app with nothing in it says it has no connection.
+Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game` `attic` `log:<name>`. An app with nothing in it says it has no connection.
 
 Do not copy a real brand's name, logo or icons. Invent one.
 
 Give two people the same phone and they will still look different if one never changed the wallpaper and the other did. A photo name with no ending, such as `w_dune`, is one of the built-in pictures. A text can have a reaction on it: `["2026-11-01T11:21", "kate", "im like four of them", { "re": "😂" }]`. After using a new emoji, run `tools/emoji.py` to make its pictures.
+
+### A watch
+
+`finch` and `finch-sand` are watches. Put one in a folder next to its owner's phone. It goes in `phones` like a phone does, and can have:
+
+| Key | What it is |
+|---|---|
+| `code` | Four numbers, or leave it out |
+| `log` | `["w.fall", "2027-10-09T06:52", "Alerts", "Hard fall", "Two lines\nof text"]`. The third part is the app: `Alerts`, `Sleep`, `Messages` or `Watch` |
+| `pulse` | `{ "id", "day", "from", "to", "name", "sub", "pts": [["23:00", 62], ["03:00", 55]], "mv": [["06:10", "06:40"]], "wob": 3 }`. `pts` are times and heartbeats a minute, and the line is drawn between them. `mv` is when they were moving |
+| `runs` | `{ "id", "t", "name", "route", "end", "stats", "splits", "note" }`. `route` is an SVG path in a 200 by 120 box |
+| `cracked`, `look` | `1` for broken glass, and `{ "accent": "#ff5a62" }` |
+
+A phone can have a `log` too. Give the phone an app called `log:Watch` and it lists every entry whose third part is `Watch`. It works for anything that keeps a list by itself, such as a door lock or lights.
+
+`bagnote` on any device is the small line beside it in the folder.
 
 ### A device that is not a phone
 
@@ -53,7 +69,7 @@ export default function (kit) {
 }
 ```
 
-`kit` has `data` (what the case put on it), `h` to make elements, `snd` for sounds, `on` and `emit`, `bag(id)` and `isBagged(id)`. Give an element `data-id="<evidence id>"` and it can be tapped and bagged, or held.
+`kit` has `data` (what the case put on it), `h` to make elements, `snd` for sounds, `on` and `emit`, `bag(id)` and `isBagged(id)`, `S` and `save()` for what is kept between visits, `when(iso)` and `now()` for dates, and `graph` and `low` for pulses. Take these from `kit`. A device script that imports the game's own files will not load. Give an element `data-id="<evidence id>"` and it can be tapped and bagged, or held.
 
 ## Add a case
 
@@ -260,6 +276,7 @@ This gives the photo a magnifying glass that shows the words as plain text. Pape
 |---|---|---|
 | `num` | Works out a number on a calculator | `ok`, and `unit` such as `$` |
 | `order` | Drags cards into order | `items` with `id`, `t` and a short `s`. `ok` is the ids in order |
+| `pulse` | Ticks the nights on a watch that belong to somebody else | `nights` and `ok`, both lists of pulse ids, `whose` and `note` |
 | `torn` | Puts a paper back together | `paper`, `rows`, `cols`, `seed` |
 | `rings` | Sets three distances and drops a pin | `map`, `towers`, `at`, `r` |
 | `scrub` | Finds one clear frame | `sheet`, `cols`, `n`, `ok` |
@@ -282,7 +299,7 @@ The key is the box, or `lock.<phone>`, `lock.<phone>.attic` and `lock.<phone>.vm
 { "after": "open:yellow", "wait": 25, "say": ["A line from Okafor."] }
 ```
 
-`after` is `start`, `open:<phone>`, `bag:<evidence id>`, `folder:<folder id>`, `chat:<phone>` or `solved:<report id>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`.
+`after` is `start`, `open:<phone>`, `bag:<evidence id>`, `folder:<folder id>`, `chat:<phone>` or `solved:<report id>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`. `"fall": "<watch>"` sets off the fall alarm on a watch. Give that watch `"answer"`, three lists of lines: for nobody answering, for "I'm OK" and for "Call for help".
 
 ## Photos
 

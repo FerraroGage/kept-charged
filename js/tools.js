@@ -2,26 +2,29 @@
 //   num    a calculator: work out one number            order  put cards in the order they happened
 //   rings  three phone towers and a map                 scrub  find the one clear frame of a recording
 //   torn   put a torn paper back together               tune   clean up a bad recording
-import { S, OPT, save, h, emit, photo, thumb, PAPERS } from './state.js';
+import { S, OPT, save, h, emit, photo, thumb, when, PAPERS, BENCH } from './state.js';
 import { icon } from './icons.js';
 import { paper } from './papers.js';
 import * as snd from './sound.js';
+import { graph, low } from './pulse.js';
 
 const fast = () => window.__fast || 1;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* what a finished one looks like in its box */
 export function summary(x) {
   const v = S.form[x.do]; if (x.tool === 'state') return S.open[x.open] ? x.done || 'Open' : null; if (v == null || v === '') return null;
-  if (x.tool === 'num') return (x.unit || '') + Number(v).toLocaleString('en-US'); if (x.tool === 'order') return v.map((id, i) => `${i + 1}. ${x.items.find((q) => q.id === id)?.s || ''}`).join('  '); if (x.tool === 'rings') return 'Pin on the map'; if (x.tool === 'scrub') return `Frame ${v + 1} of ${x.n}`; return x.done || 'Done';
+  if (x.tool === 'num') return (x.unit || '') + Number(v).toLocaleString('en-US'); if (x.tool === 'order') return v.map((id, i) => `${i + 1}. ${x.items.find((q) => q.id === id)?.s || ''}`).join('  '); if (x.tool === 'rings') return 'Pin on the map'; if (x.tool === 'pulse') return v.map((i) => nightOf(x, i)).join(' and ') || 'None of them'; if (x.tool === 'scrub') return `Frame ${v + 1} of ${x.n}`; return x.done || 'Done';
 }
-export const good = (x) => { const v = S.form[x.do]; if (x.tool === 'state') return !!S.open[x.open]; if (v == null) return false; if (x.tool === 'num') return +v === x.ok; if (x.tool === 'order') return v.join() === x.ok.join(); if (x.tool === 'rings') return Math.hypot(v[0] - x.at[0], v[1] - x.at[1]) <= (x.r || 26); if (x.tool === 'scrub') return x.ok.includes(v); return !!v; };
+export const good = (x) => { const v = S.form[x.do]; if (x.tool === 'state') return !!S.open[x.open]; if (v == null) return false; if (x.tool === 'num') return +v === x.ok; if (x.tool === 'order') return v.join() === x.ok.join(); if (x.tool === 'rings') return Math.hypot(v[0] - x.at[0], v[1] - x.at[1]) <= (x.r || 26); if (x.tool === 'pulse') return [...v].sort().join() === [...x.ok].sort().join(); if (x.tool === 'scrub') return x.ok.includes(v); return !!v; };
 /* how near a wrong answer was. Knowing you are close is worth more than a hint */
-export const near = (x) => { const v = S.form[x.do]; if (x.tool === 'order' && v) { const n = v.filter((id, i) => id === x.ok[i]).length; return n ? `${n} of the ${v.length} are in the right place.` : 'None of those are in the right place.'; } return ''; };
+export const near = (x) => { const v = S.form[x.do]; if (x.tool === 'order' && v) { const n = v.filter((id, i) => id === x.ok[i]).length; return n ? `${n} of the ${v.length} are in the right place.` : 'None of those are in the right place.'; } if (x.tool === 'pulse' && v) { const n = v.filter((i) => x.ok.includes(i)).length; return n && n < x.ok.length && n === v.length ? 'One of those is right, but there\u2019s another one.' : n ? 'One of those is right.' : ''; } return ''; };
+/* a night on somebody's watch, by its id */
+const night = (id) => Object.values(BENCH).flatMap((d) => d.pulse || []).find((p) => p.id === id), nightOf = (x, id) => { const w = when(night(id).day + 'T12:00'); return `${w.mon} ${w.d}`; };
 
 let up = null; export const close = () => { up?.off?.(); up?.remove(); up = null; };
 export function open(host, x, done) {
   close(); const set = (v) => { S.form[x.do] = v; save(); }, finish = (v, ms = 0) => { set(v); setTimeout(() => { close(); done(); }, ms * fast()); };
-  const T = { num, order, rings, scrub, torn, tune }[x.tool](x, { set, finish, val: S.form[x.do] });
+  const T = { num, order, rings, scrub, torn, tune, pulse }[x.tool](x, { set, finish, val: S.form[x.do] });
   up = h('div.work.w-' + x.tool, { role: 'dialog', 'aria-label': x.label }, h('header', null, h('b', null, x.label), h('button.strip', { onclick: () => { snd.click(); close(); done(); } }, 'file')), T.el, T.foot && h('footer', null, T.foot)); up.off = T.off; host.append(up); T.ready?.(); snd.page(); return up;
 }
 const use = (t, f, dis) => h('button.send', { onclick: f, disabled: dis }, t);
@@ -33,6 +36,13 @@ function num(x, { finish, val }) {
   const calc = (a, b) => ({ '+': a + b, '\u2212': a - b, '\u00d7': a * b, '\u00f7': b ? a / b : 0 }[op]);
   const key = (k) => { snd.click(1.3); snd.hap(6); if (/\d/.test(k)) { cur = fresh || cur === '0' ? k : (cur + k).slice(0, 9); fresh = false; } else if (k === 'C') { cur = '0'; acc = null; op = ''; fresh = true; tape.textContent = ''; } else if (k === '=') { if (op) { tape.textContent = `${show(acc)} ${op} ${show(cur)} =`; cur = String(calc(acc, +cur)); op = ''; acc = null; } fresh = true; } else { if (op && !fresh) cur = String(calc(acc, +cur)); acc = +cur; op = k; fresh = true; tape.textContent = `${show(acc)} ${op}`; } paint(); };
   const btn = use('', () => { snd.scratch(); finish(Math.round(+cur)); }); const el = h('div.wk', null, x.note && h('p.wn', null, x.note), h('div.calc', null, h('div.cw', null, tape, out), h('div.ck', null, ['7', '8', '9', '\u00f7', '4', '5', '6', '\u00d7', '1', '2', '3', '\u2212', 'C', '0', '=', '+'].map((k) => h('button' + (/\d/.test(k) ? '' : k === 'C' ? '.c' : '.o'), { onclick: () => key(k) }, k))))); paint(); return { el, foot: btn };
+}
+
+/* ---- pulses, one above the other. Tick the ones that do not belong ---- */
+function pulse(x, { finish, set, val }) {
+  let V = [...(val || [])]; const btn = use('', () => finish([...V])), paint = () => { btn.disabled = !V.length; btn.textContent = V.length ? `Not ${x.whose}: ${V.map((i) => nightOf(x, i)).join(', ')}` : 'Tick the ones that don\u2019t match'; };
+  const el = h('div.wk.wkp', null, h('p.wn', null, x.note), x.nights.map((id) => { const p = night(id), w = when(p.day + 'T12:00'), n = h('b'), t = h('span'), box = h('button.pk', { 'aria-pressed': V.includes(id) ? 'true' : 'false', 'aria-label': `${w.mon} ${w.d}`, onclick: () => { V = V.includes(id) ? V.filter((i) => i !== id) : [...V, id].sort(); box.setAttribute('aria-pressed', V.includes(id) ? 'true' : 'false'); snd.scratch(); snd.hap(8); set([...V]); paint(); } }, h('i'), h('span', null, `${w.wd.slice(0, 3)}, ${w.mon} ${w.d}`));
+    return h('div.pn', null, h('header', null, box, h('span.pv', null, n, t)), graph(p, { hh: 74, lo: 34, hi: 112, start: p.at, say: (v, c) => { n.textContent = v; t.textContent = ' at ' + c.replace(' ', '').toLowerCase(); } })); })); paint(); return { el, foot: btn };
 }
 
 /* ---- cards on a line of string ---- */

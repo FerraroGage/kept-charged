@@ -24,6 +24,16 @@ with sync_playwright() as p:
         for k in f.get('phones', []):
             d = PH[k]; m = MODELS[d['model']]; tap(f'[data-go="{k}"]'); W(250); clear(); shot(k + '-front')
             if m['skin'] == 'kestrel': J(f"__game.go('f:{f['id']}')"); W(100); continue
+            if m['skin'] == 'finch':
+                w = '.held:not(.off) .finch'; top = w + ' .view.in:last-child'
+                for x in d.get('code') or '': g.locator(f'{w} .wpad button:text-is("{x}")').tap(force=True); W(60)
+                W(400); assert J(f"__game.phoneOf('{k}').unlocked()"), 'code ' + k
+                shot(k + '-face'); g.locator(w + ' .wface').tap(); W(260); shot(k + '-list')
+                for a in J(f"[...document.querySelectorAll('{top} [data-app]')].map(e=>e.dataset.app)"):
+                    g.locator(f'{top} [data-app="{a}"]').tap(); W(260); shot(f'{k}-{a}')
+                    for i in range(g.locator(top + ' .wrow').count()): g.locator(top + ' .wrow').nth(i).tap(); W(260); seen.update(J(f"[...document.querySelectorAll('{top} [data-id]')].map(e=>e.dataset.id)")); shot(f'{k}-{a}-{i}'); g.locator(w + ' .crown').tap(force=True); W(260)
+                    g.locator(w + ' .crown').tap(force=True); W(260)
+                J(f"__game.go('f:{f['id']}')"); W(100); continue
             root = f'.held:not(.off) .{m["skin"]}'
             if d.get('code'):
                 g.locator(root + ' .unlock').tap(force=True); W(300)
@@ -51,8 +61,9 @@ with sync_playwright() as p:
             for x in q['parts']:
                 if 'do' in x:
                     clear(); J(f"document.querySelector('[data-k=\"{x['do']}\"] .toolb').click()"); W(350); shot('tool-' + x['do'])
+                    if x['tool'] == 'pulse': [g.locator('.wkp .pk').nth(x['nights'].index(i)).tap() for i in x['ok']]
                     if x['tool'] == 'num': [g.locator('.ck button', has_text=ch).first.tap() for ch in str(x['ok'])]
-                    if x['tool'] in ('num', 'scrub', 'rings'): g.locator('.work footer .send').tap()
+                    if x['tool'] in ('num', 'scrub', 'rings', 'pulse'): g.locator('.work footer .send').tap()
                     else: J(f"__game.S.form['{x['do']}']={json.dumps(x['ok'] if x['tool'] == 'order' else 1)}"); J("document.querySelector('.work .strip').click()")
                     W(250); continue
                 if 'pick' in x: g.locator(f'[data-k="{x["pick"]}"]').select_option(x['ok']); W(80); continue

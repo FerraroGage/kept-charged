@@ -136,6 +136,14 @@ A passcode is something a friend would guess. The clue is put in front of the pl
 
 Glance, VidTube and the games are there because phones have them. Nobody has the same game: Jo has Worm, Curtis has Blackout because he did lights, Claire has a daily word, Margaret has Patience, Marcus stacks burgers, Ray plays cards and Troy has Paddle. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
 
+## Watches
+
+A watch belongs to somebody's phone. It lies in the same folder and keeps the things a phone does not: steps, sleep, pulse, runs, falls. The phone has an app for it that shows less. In "Hard Fall" the phones have been tidied up and the watches have not, because nobody thinks of clearing a watch.
+
+A number on a watch should mean something before the player is asked about it. T. does not explain a pulse. There is a health check in the folder with everybody's on it.
+
+Lorlie is seventeen. Her body is never shown or described.
+
 ## Sound
 
 There is one quiet piano piece, then about a minute of nothing, then the piece again. It stops for recordings, calls and the power cut. There used to be a buzzing strip light. Nobody could stand it.

@@ -1,9 +1,9 @@
 // Finds the phones in phones/ and the cases in cases/, and says plainly what is wrong with a broken one.
 const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} is missing`); try { return await r.json(); } catch (e) { throw new Error(`${u} is not valid JSON: ${e.message}`); } };
 export const SKINS = ['kestrel', 'orrin', 'pico', 'vela'];
-export const TOOLS = ['num', 'order', 'rings', 'scrub', 'torn', 'tune', 'state'];
+export const TOOLS = ['pulse', 'num', 'order', 'rings', 'scrub', 'torn', 'tune', 'state'];
 export const PLAY = ['moth', 'blackout', 'hunch', 'patience', 'orders', 'jacks', 'worm', 'paddle', 'none'];
-export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'game', 'attic', 'kudos'];
+export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'game', 'attic', 'kudos', 'log'];
 
 export async function loadPhones() {
   const out = {};
@@ -38,7 +38,7 @@ export function evidence(c, phones) {
     (p.threads || []).forEach((t) => t.msgs.forEach((m, i) => ids.add(m[3]?.img ? 'p.' + m[3].img : `${p.id}.${t.id}.${i}`)));
     [...(p.photos || []), ...(p.deleted || [])].forEach((x) => ids.add('p.' + x[0])); for (const a of ['notes', 'memos', 'mail']) (p[a] || []).forEach((x) => ids.add(x[0]));
     (p.calls || []).forEach((x, i) => ids.add(`${p.id}.call.${i}`)); (p.wifi || []).forEach((x, i) => ids.add(`${p.id}.wifi.${i}`)); (p.live?.steps || []).forEach((s) => [...s.say, ...(s.pick || []).flatMap((k) => k.then || [])].forEach((m) => m.id && ids.add(m.id)));
-    [...(p.shots || []), ...(p.attic?.photos || [])].forEach((x) => ids.add('p.' + x[0])); [...(p.attic?.files || []), ...(p.voicemail?.msgs || [])].forEach((x) => ids.add(x[0])); Object.keys(p.pages || {}).forEach((k) => ids.add(`${p.id}.web.${k}`));
+    [...(p.shots || []), ...(p.attic?.photos || [])].forEach((x) => ids.add('p.' + x[0])); [...(p.attic?.files || []), ...(p.voicemail?.msgs || [])].forEach((x) => ids.add(x[0])); Object.keys(p.pages || {}).forEach((k) => ids.add(`${p.id}.web.${k}`)); (p.log || []).forEach((x) => ids.add(x[0])); [...(p.pulse || []), ...(p.runs || [])].forEach((x) => ids.add(x.id));
     [...(p.feed || []), ...(p.more || [])].forEach((f) => ids.add(`${p.id}.post.${f.id}`)); [...(p.feed || []), ...(p.more || [])].forEach((f) => (f.says || []).forEach((x) => ids.add(x[0])));
   }
   (c.papers || []).forEach((p) => ids.add('d.' + p.id));
@@ -62,7 +62,7 @@ export function problems(c, phones) {
   const looks = ['form', 'print', 'ledger', 'lined', 'receipt', 'fax', 'bill', 'photo', 'cal'];
   (c.papers || []).forEach((p) => { if (!/^[a-z0-9.]+$/.test(p.id || '')) say(`Paper "${p.name || p.id}": "id" must be lower-case letters, numbers and dots.`); if (!looks.includes(p.look)) say(`Paper "${p.id}": "look" must be one of ${looks.join(', ')}.`); if (!p.name) say(`Paper "${p.id}" needs a "name".`); if (p.look !== 'photo' && !p.lines) say(`Paper "${p.id}" needs "lines".`); });
   const boxes = all.flatMap((s) => (s.parts || []).map((q) => q.slot || q.pick || q.do)); boxes.forEach((k, i) => { if (boxes.indexOf(k) !== i) say(`Two boxes are both called "${k}". Each needs its own name.`); }); for (const k in c.help || {}) if (!boxes.includes(k) && !/^(lock\.|open|back|fill|send)/.test(k)) say(`"help" has hints for "${k}", which is not a box.`);
-  all.forEach((s, i) => { if (!s.right) say(`Report block ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { const n = `Report block ${i + 1}, box "${q.slot || q.pick || q.do}"`; if (q.do && !TOOLS.includes(q.tool)) say(`${n}: "tool" must be one of ${TOOLS.join(', ')}.`); if (q.tool === 'order' && q.ok?.length !== q.items?.length) say(`${n}: "ok" must list every card in "items".`); if (q.tool === 'torn' && !(c.papers || []).some((x) => x.id === q.paper && x.torn === q.do)) say(`${n}: the paper "${q.paper}" needs "torn": "${q.do}".`); if (!q.label) say(`${n} needs a "label".`); if (q.slot && !q.ok?.length) say(`${n} needs "ok".`); if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`${n} accepts "${g}", which is not on any phone or paper.`); }); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`${n}: the answer "${q.ok}" is not one of its options.`); }); });
+  all.forEach((s, i) => { if (!s.right) say(`Report block ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { const n = `Report block ${i + 1}, box "${q.slot || q.pick || q.do}"`; if (q.do && !TOOLS.includes(q.tool)) say(`${n}: "tool" must be one of ${TOOLS.join(', ')}.`); if (q.tool === 'pulse' && !(q.nights || []).every((k) => (c.phones || []).some((p) => (p.pulse || []).some((x) => x.id === k)))) say(`${n}: "nights" must be a list of pulse ids from a watch.`); if (q.tool === 'order' && q.ok?.length !== q.items?.length) say(`${n}: "ok" must list every card in "items".`); if (q.tool === 'torn' && !(c.papers || []).some((x) => x.id === q.paper && x.torn === q.do)) say(`${n}: the paper "${q.paper}" needs "torn": "${q.do}".`); if (!q.label) say(`${n} needs a "label".`); if (q.slot && !q.ok?.length) say(`${n} needs "ok".`); if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`${n} accepts "${g}", which is not on any phone or paper.`); }); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`${n}: the answer "${q.ok}" is not one of its options.`); }); });
   problemsFair(c.fair || {}, all, ids, say);
   return out;
 }

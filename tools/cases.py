@@ -36,3 +36,12 @@ if "margaret" in only:
     shot(s, "beach_day", "beach", 0, 0, 0, 82, ev=-.4); shot(s, "beach_towers", "beach", -112, -3, 0, 46, ev=-.9, wb=(.95, .98, 1.05), cam=dict(noise=5, chroma=4)); shot(s, "beach_dark", "beach", -100, 0, -4, 74, ev=-3.1, wb=(.75, .88, 1.2), cam=dict(noise=11, chroma=8, smooth=22, motion=(7, 12)))
     shot(s, "hall", "hall", 0, -4, 0, 84, ev=-.5); r = cv2.imread(G + "roses.png"); s("garden", fit(r, 756, round(756 * r.shape[0] / r.shape[1])), 80); shot(s, "choir_home", "hall", 0, -16, 0, 60, size=(780, 1380), ev=-1.2)
     staff(s, paul=(237, .78), kyle=(290, .76), joanne=(219, .76), victor=(223, .76))
+if "fall" in only:
+    s = out("fall"); dawn = dict(noise=4, chroma=3)
+    shot(s, "trail_day", "trail", 174, -4, 0, 74, size=P, ev=-.5, wb=(1.05, 1, .9), cam=dict(noise=3)); shot(s, "trail_day2", "trail", 8, -6, 2, 78, ev=-.6, wb=(1.05, 1, .9), cam=dict(noise=3)); shot(s, "trail_day3", "trail", 178, 2, -3, 80, ev=-1., cam=dict(noise=6, chroma=5))
+    shot(s, "trail_dawn", "field", 22, 6, 0, 62, size=P, ev=-1.1, cam=dawn); shot(s, "home_dawn", "field", 20, 4, 0, 50, size=(780, 1560), ev=-1.3, cam=dawn)
+    shot(s, "home_beach", "beach", 14, 8, 0, 50, size=(780, 1560), ev=-.2, cam=dict(noise=2, chroma=1))
+    shot(s, "field_meet", "meadow", 70, 4, 0, 78, ev=-.7); shot(s, "field_meet2", "meadow", 8, 6, -2, 70, ev=-.6); shot(s, "road_long", "road", -120, -4, 0, 70, size=P, ev=-1.7, wb=(1.12, .98, .82), cam=dict(noise=5, chroma=3))
+    shot(s, "overpass_set", "overpass", 74, -2, 0, 70, ev=-1.4, cam=dawn); shot(s, "home_overpass", "overpass", 60, 2, 0, 54, size=(780, 1560), ev=-1.5, cam=dawn)
+    s("sc_trail", camera(tone(cv2.imread(PROPS + "sc_trail.png"), .95, 1.35), (1200, 900), big=False, noise=6, chroma=4, vign=.28))
+    staff(s, lorlie=(503, .71), brooklie=(668, .71), mason=(532, .71), colt=(683, .71), coach=(571, .71), walt=(675, .71))

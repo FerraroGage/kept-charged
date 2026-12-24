@@ -8,7 +8,7 @@ for (const id of read('phones/index.json')) {
   console.log(`phone ${id}`); const f = `phones/${id}/phone.json`; if (!existsSync(f)) { no('phone.json is missing'); continue; } const m = phones[id] = read(f);
   if (!m.module && !SKINS.includes(m.skin)) no(`"skin" must be one of: ${SKINS.join(', ')}`);
   for (const k of ['body', 'css', 'module']) if (m[k] && !existsSync(`phones/${id}/${m[k]}`)) no(`${m[k]} is missing`);
-  for (const a of [...(m.apps || []), ...(m.dock || [])]) if (!APPS.includes(a[0])) no(`there is no app called "${a[0]}". Known: ${APPS.join(', ')}`);
+  for (const a of [...(m.apps || []), ...(m.dock || [])]) if (!APPS.includes(a[0].split(':')[0])) no(`there is no app called "${a[0]}". Known: ${APPS.join(', ')}`);
 }
 for (const f of readdirSync('img/photos')) if (f.endsWith('.webp') && f !== 'cctv.webp' && !existsSync(`img/photos/s/${f}`)) no(`img/photos/${f} has no small copy. Run tools/thumbs.sh`);
 const listed = read('cases/index.json');

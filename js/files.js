@@ -103,7 +103,7 @@ const inBits = (k) => { const d = PAPERS[k].torn; if (!d || S.form[d]) return nu
 const isNew = (k) => !S.read[k];
 function draw() {
   if (!root) return; const f = F, y = root.querySelector('.fbody')?.scrollTop || 0; pointers();
-  const phones = f.phones.map((k) => { const m = PHONES[BENCH[k].model]; return h('button.thing.ph1' + (hotPhone(k) ? '.hot' : ''), { 'data-go': k, onclick: () => G(k) }, h('span.bagp', null, m.body ? h('img', { src: m.dir + m.body, alt: '', draggable: 'false' }) : h('span.plain', { style: `--case:${m.case}` })), h('b', null, isNew(k) ? h('em') : null, BENCH[k].called), f.phoneNote && h('small', null, f.phoneNote)); });
+  const phones = f.phones.map((k) => { const m = PHONES[BENCH[k].model]; return h('button.thing.ph1' + (hotPhone(k) ? '.hot' : ''), { 'data-go': k, onclick: () => G(k) }, h('span.bagp', null, m.body ? h('img', { src: m.dir + m.body, alt: '', draggable: 'false' }) : h('span.plain', { style: `--case:${m.case}` })), h('b', null, isNew(k) ? h('em') : null, BENCH[k].called), (BENCH[k].bagnote || f.phoneNote) && h('small', null, BENCH[k].bagnote || f.phoneNote)); });
   const papers = f.papers.map((k, i) => h('button.thing' + (want.ids.has('d.' + k) && !isBagged('d.' + k) ? '.hot' : ''), { 'data-go': 'd:' + k, onclick: () => (inBits(k) ? tools.open(root, inBits(k), () => draw()) : G('d:' + k)) }, h('span.mini' + (inBits(k) ? '.bits' : ''), { style: `rotate:${[-2.2, 1.6, -1, 2.4][i % 4]}deg` }, h('span.mi', null, inBits(k) ? tools.scraps(k) : mini(k)), isBagged('d.' + k) && h('i.got')), h('b', null, isNew('d.' + k) ? h('em') : null, PAPERS[k].name + (inBits(k) ? ', in pieces' : ''))));
   const mine = S.bag.map((i) => ITEMS[i]).filter(Boolean);
   const all = done(f);

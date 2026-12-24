@@ -1,0 +1,3204 @@
+{
+ "title": "Hard Fall",
+ "label": "ARE YOU OK?",
+ "note": "somebody said yes",
+ "date": "2027",
+ "now": "2027-10-12T20:35",
+ "small": true,
+ "goal": "Find out who was with Lorlie when she fell, and who told her watch she was fine.",
+ "wanted": {
+  "name": "Brooklie Vance",
+  "photo": "id_brooklie.webp"
+ },
+ "people": {
+  "lorlie": "Lorlie Ames",
+  "brook": "Brooklie Vance",
+  "colt": "Colt Vance",
+  "mason": "Mason Pike",
+  "dawn": "Mom",
+  "coach": "Coach Brandt",
+  "gene": "Gene Sorrel",
+  "mpmom": "Mom",
+  "tay": "Taylor Reyes",
+  "walt": "Walt Jensen",
+  "dept": "State athletics"
+ },
+ "intro": [
+  "Evening. This one’s hard, so take your time with it. A girl named Lorlie Ames went running on Saturday morning and never came home.",
+  "The county has it down as an accident. She slipped, she fell. But she was wearing a watch, and the watch doesn’t agree.",
+  [
+   "T.",
+   "Her phone and her watch are both in the first folder. Mason Pike’s folder is open too. Everybody at that school thinks it was him"
+  ]
+ ],
+ "phones": [
+  {
+   "id": "lp",
+   "model": "vela-lilac",
+   "called": "lilac phone",
+   "bagnote": "From the creek. Locked: 4 numbers.",
+   "tag": [
+    "Lorlie Ames"
+   ],
+   "owner_id": "lorlie",
+   "code": "1806",
+   "wall": "home_dawn.webp",
+   "lock": [
+    [
+     "dawn",
+     "18:06!!! I’m telling everyone at work",
+     "2027-09-25T10:41"
+    ],
+    [
+     "missed",
+     "Mom, 9 missed calls",
+     "2027-10-09T13:20"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "mom",
+     "name": "Mom",
+     "msgs": [
+      [
+       "2027-09-25T10:41",
+       "dawn",
+       "18:06!!! I’m telling everyone at work"
+      ],
+      [
+       "2027-09-25T10:43",
+       "me",
+       "mom stop"
+      ],
+      [
+       "2027-09-25T10:43",
+       "me",
+       "ok u can tell grandma"
+      ],
+      [
+       "2027-10-08T21:38",
+       "dawn",
+       "What time are you up tomorrow?"
+      ],
+      [
+       "2027-10-08T21:40",
+       "me",
+       "early. short one before practice, back by 8"
+      ],
+      [
+       "2027-10-08T21:41",
+       "me",
+       "can u leave the porch light on"
+      ],
+      [
+       "2027-10-08T21:41",
+       "dawn",
+       "Always do"
+      ],
+      [
+       "2027-10-09T07:31",
+       "me",
+       "Going long today. Home by noon.",
+       {
+        "forged": 1
+       }
+      ],
+      [
+       "2027-10-09T08:52",
+       "dawn",
+       "Ok hon. Eat something"
+      ],
+      [
+       "2027-10-09T11:58",
+       "dawn",
+       "Lunch is ready"
+      ],
+      [
+       "2027-10-09T12:20",
+       "dawn",
+       "Lor?"
+      ]
+     ]
+    },
+    {
+     "id": "mason",
+     "name": "mase",
+     "msgs": [
+      [
+       "2027-10-02T19:06",
+       "mason",
+       "so ur just done"
+      ],
+      [
+       "2027-10-02T19:20",
+       "me",
+       "we broke up two weeks ago mase"
+      ],
+      [
+       "2027-10-02T19:21",
+       "mason",
+       "u told everyone i cheated"
+      ],
+      [
+       "2027-10-02T19:25",
+       "me",
+       "i didnt tell anyone anything"
+      ],
+      [
+       "2027-10-07T16:48",
+       "mason",
+       "ur gonna be sorry u did this"
+      ],
+      [
+       "2027-10-07T16:50",
+       "me",
+       "dont text me stuff like that"
+      ],
+      [
+       "2027-10-08T23:10",
+       "mason",
+       "sorry. that was a dumb thing to say"
+      ],
+      [
+       "2027-10-08T23:14",
+       "me",
+       "its ok. goodnight mase"
+      ]
+     ]
+    },
+    {
+     "id": "coach",
+     "name": "Coach Brandt",
+     "msgs": [
+      [
+       "2027-10-07T20:02",
+       "me",
+       "can i talk to you saturday after practice"
+      ],
+      [
+       "2027-10-07T20:09",
+       "coach",
+       "Sure. Everything alright?"
+      ],
+      [
+       "2027-10-07T20:10",
+       "me",
+       "kind of. its about the time trial"
+      ],
+      [
+       "2027-10-07T20:11",
+       "me",
+       "its not about me"
+      ],
+      [
+       "2027-10-07T20:15",
+       "coach",
+       "Ok. My office, 10:00."
+      ]
+     ]
+    },
+    {
+     "id": "team",
+     "name": "varsity girls",
+     "with": "group",
+     "msgs": [
+      [
+       "2027-10-08T15:32",
+       "tay",
+       "who took my left spike"
+      ],
+      [
+       "2027-10-08T15:33",
+       "tay",
+       "JUST the left"
+      ],
+      [
+       "2027-10-08T15:40",
+       "me",
+       "check the bus"
+      ],
+      [
+       "2027-10-08T15:58",
+       "tay",
+       "it was on the bus. i hate it here",
+       {
+        "re": "😂"
+       }
+      ],
+      [
+       "2027-10-08T16:20",
+       "brook",
+       "practice at 830 tmrw dont be late"
+      ],
+      [
+       "2027-10-09T08:36",
+       "tay",
+       "is lorlie coming"
+      ],
+      [
+       "2027-10-09T08:37",
+       "brook",
+       "she texted me last night she wasnt feeling good"
+      ],
+      [
+       "2027-10-09T08:41",
+       "tay",
+       "aw ok"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "trail_day.webp",
+     "2027-10-03T10:12",
+     "Miller Creek"
+    ],
+    [
+     "trail_dawn.webp",
+     "2027-09-18T07:16",
+     "Tamarack Trail"
+    ],
+    [
+     "field_meet.webp",
+     "2027-09-25T09:20",
+     "Harrow Invitational"
+    ],
+    [
+     "road_long.webp",
+     "2027-08-28T18:55",
+     "No location"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-10-08T20:30",
+     "out",
+     "Grandma",
+     "12 min"
+    ],
+    [
+     "2027-10-09T12:31",
+     "in",
+     "Mom",
+     "Missed"
+    ],
+    [
+     "2027-10-09T12:44",
+     "in",
+     "Mom",
+     "Missed"
+    ],
+    [
+     "2027-10-09T13:20",
+     "in",
+     "Mom",
+     "Missed"
+    ],
+    [
+     "2027-10-09T13:02",
+     "in",
+     "Coach Brandt",
+     "Missed"
+    ]
+   ],
+   "notes": [
+    [
+     "ln1",
+     "2027-10-01T18:20",
+     "new watch!!",
+     "new watch!!\n\npin is my bib so i cant forget it\ncharge it sundays"
+    ],
+    [
+     "ln2",
+     "2027-09-26T21:02",
+     "goals",
+     "goals\n\n18:06 (DONE)\n17:59 by state\nbe nicer in the mornings"
+    ],
+    [
+     "ln3",
+     "2027-10-05T22:47",
+     "college",
+     "college\n\nmoms list: 4\nmy list: 1\nthey only have one spot left for distance and it went in august"
+    ]
+   ],
+   "cal": [
+    [
+     "2027-10-16",
+     "STATE"
+    ]
+   ],
+   "log": [
+    [
+     "lp.w1",
+     "2027-10-09T05:38",
+     "Watch",
+     "Woke up",
+     "6 h 41 min of sleep"
+    ],
+    [
+     "lp.w2",
+     "2027-10-09T06:14",
+     "Watch",
+     "Run started",
+     "Tamarack trailhead"
+    ],
+    [
+     "lp.w3",
+     "2027-10-09T07:05",
+     "Watch",
+     "Run ended",
+     "Ended by hand on the watch"
+    ],
+    [
+     "lp.w4",
+     "2027-10-09T07:06",
+     "Watch",
+     "Lost the watch",
+     "It is no longer near this phone"
+    ],
+    [
+     "lp.w5",
+     "2027-10-08T22:00",
+     "Watch",
+     "Steps today: 14,212",
+     "Goal reached"
+    ],
+    [
+     "lp.w6",
+     "2027-10-08T06:20",
+     "Watch",
+     "Woke up",
+     "7 h 48 min of sleep"
+    ]
+   ],
+   "play": "hunch",
+   "device": {
+    "batt": 38,
+    "health": 97,
+    "used": 71,
+    "ring": "Pebble",
+    "mail": "lorlie.a@harrowfallshs.example",
+    "avg": "3h 02m",
+    "week": "Week of October 3 to October 9",
+    "screen": [
+     [
+      "Messages",
+      "6h 02m"
+     ],
+     [
+      "Glance",
+      "5h 40m"
+     ],
+     [
+      "Watch",
+      "1h 11m"
+     ]
+    ],
+    "bt": [
+     [
+      "Lorlie’s Finch",
+      "Not nearby"
+     ]
+    ]
+   },
+   "feed": [
+    {
+     "id": "g1",
+     "who": "lorlie",
+     "at": "lorlie.runs",
+     "img": "trail_dawn.webp",
+     "t": "2027-09-18T07:40",
+     "text": "worth it. ask me again at 2nd period",
+     "likes": 61,
+     "says": [
+      [
+       "lp.g.0",
+       "brook",
+       "brooklie.v",
+       "ur insane",
+       "2027-09-18T07:52"
+      ],
+      [
+       "lp.g.1",
+       "tay",
+       "tay.reyes",
+       "taking a nap in ur honor",
+       "2027-09-18T09:10"
+      ]
+     ]
+    },
+    {
+     "id": "g2",
+     "who": "brook",
+     "at": "brooklie.v",
+     "t": "2027-09-02T17:30",
+     "text": "COMMITTED. full ride. i cant even type rn",
+     "likes": 318,
+     "says": [
+      [
+       "lp.g.2",
+       "lorlie",
+       "lorlie.runs",
+       "congrats",
+       "2027-09-02T21:14"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "lorlie.runs": {
+     "who": "lorlie",
+     "name": "Lorlie",
+     "bio": "xc. #2208. early",
+     "fans": 402
+    },
+    "brooklie.v": {
+     "who": "brook",
+     "name": "Brooklie",
+     "bio": "17:41. signed",
+     "fans": 911
+    },
+    "tay.reyes": {
+     "who": "tay",
+     "name": "Tay",
+     "bio": "one shoe",
+     "fans": 240
+    }
+   }
+  },
+  {
+   "id": "lw",
+   "model": "finch",
+   "called": "Lorlie’s watch",
+   "bagnote": "Taken off her wrist. Cracked. Locked: 4 numbers.",
+   "tag": [
+    "Lorlie Ames"
+   ],
+   "owner_id": "lorlie",
+   "code": "2208",
+   "cracked": 1,
+   "look": {
+    "accent": "#ff5a62"
+   },
+   "log": [
+    [
+     "lw.s0",
+     "2027-10-09T05:38",
+     "Sleep",
+     "6 h 41 min",
+     "10:57 PM to 5:38 AM\nLowest pulse 47"
+    ],
+    [
+     "lw.s1",
+     "2027-10-08T06:20",
+     "Sleep",
+     "7 h 48 min",
+     "10:32 PM to 6:20 AM\nLowest pulse 48"
+    ],
+    [
+     "lw.fall",
+     "2027-10-09T06:52",
+     "Alerts",
+     "Hard fall",
+     "Hard fall detected at 6:52 AM.\nThe watch asked: Are you OK?"
+    ],
+    [
+     "lw.ok",
+     "2027-10-09T06:53",
+     "Alerts",
+     "“I’m OK” pressed",
+     "Pressed on the screen after 52 seconds.\nThe emergency call was cancelled."
+    ],
+    [
+     "lw.still",
+     "2027-10-09T06:58",
+     "Alerts",
+     "Time to move?",
+     "No steps since 6:52 AM."
+    ],
+    [
+     "lw.link",
+     "2027-10-09T07:06",
+     "Alerts",
+     "Phone left behind?",
+     "Your phone is no longer near your watch.\nLast seen moving away."
+    ],
+    [
+     "lw.low",
+     "2027-10-09T07:19",
+     "Alerts",
+     "Low heart rate",
+     "Your pulse has been under 60 for a while and you don’t seem to be asleep."
+    ],
+    [
+     "lw.last",
+     "2027-10-09T07:31",
+     "Alerts",
+     "No pulse",
+     "Is the watch on your wrist?\nLast reading 7:31 AM."
+    ],
+    [
+     "lw.near",
+     "2027-10-09T06:15",
+     "Alerts",
+     "A friend is nearby",
+     "Somebody you know has their phone within 30 feet.\nThey have their name turned off."
+    ],
+    [
+     "lw.a1",
+     "2027-10-09T05:38",
+     "Watch",
+     "Paired with",
+     "Lorlie’s phone\nWorn on the left wrist\nSteps today: 5,108"
+    ]
+   ],
+   "pulse": [
+    {
+     "id": "lw.p9",
+     "day": "2027-10-09",
+     "from": "05:30",
+     "to": "07:31",
+     "name": "Saturday, Oct 9",
+     "sub": "5:30 to 7:31 AM",
+     "at": "06:20",
+     "wob": 4,
+     "pts": [
+      [
+       "05:30",
+       48
+      ],
+      [
+       "05:38",
+       62
+      ],
+      [
+       "05:50",
+       88
+      ],
+      [
+       "06:12",
+       92
+      ],
+      [
+       "06:18",
+       138
+      ],
+      [
+       "06:30",
+       151
+      ],
+      [
+       "06:46",
+       154
+      ],
+      [
+       "06:48",
+       131
+      ],
+      [
+       "06:50",
+       136
+      ],
+      [
+       "06:51",
+       158
+      ],
+      [
+       "06:52",
+       171
+      ],
+      [
+       "06:53",
+       124
+      ],
+      [
+       "06:56",
+       108
+      ],
+      [
+       "07:00",
+       97
+      ],
+      [
+       "07:06",
+       84
+      ],
+      [
+       "07:12",
+       71
+      ],
+      [
+       "07:19",
+       58
+      ],
+      [
+       "07:26",
+       49
+      ],
+      [
+       "07:31",
+       41
+      ]
+     ],
+     "mv": [
+      [
+       "05:44",
+       "06:10"
+      ],
+      [
+       "06:14",
+       "06:47"
+      ],
+      [
+       "06:51",
+       "06:52"
+      ]
+     ]
+    },
+    {
+     "id": "lw.p8",
+     "day": "2027-10-08",
+     "from": "06:00",
+     "to": "17:00",
+     "name": "Friday, Oct 8",
+     "sub": "A school day",
+     "wob": 6,
+     "pts": [
+      [
+       "06:00",
+       49
+      ],
+      [
+       "06:25",
+       74
+      ],
+      [
+       "08:00",
+       80
+      ],
+      [
+       "10:00",
+       72
+      ],
+      [
+       "12:10",
+       92
+      ],
+      [
+       "14:50",
+       78
+      ],
+      [
+       "15:20",
+       148
+      ],
+      [
+       "16:05",
+       156
+      ],
+      [
+       "16:20",
+       104
+      ],
+      [
+       "17:00",
+       82
+      ]
+     ],
+     "mv": [
+      [
+       "06:25",
+       "07:10"
+      ],
+      [
+       "12:00",
+       "12:25"
+      ],
+      [
+       "15:15",
+       "16:10"
+      ]
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "lw.r9",
+     "t": "2027-10-09T06:14",
+     "name": "Tamarack Trail",
+     "route": "M22 104C34 96 30 82 46 78S70 84 78 70 74 50 92 46 118 52 126 38 142 30 150 24",
+     "end": [
+      150,
+      24
+     ],
+     "stats": [
+      [
+       "Distance",
+       "3.3 mi"
+      ],
+      [
+       "Moving",
+       "33 min"
+      ],
+      [
+       "Stopped",
+       "6:47 AM"
+      ],
+      [
+       "Climb",
+       "610 ft"
+      ]
+     ],
+     "splits": [
+      [
+       "1",
+       "10:12"
+      ],
+      [
+       "2",
+       "9:58"
+      ],
+      [
+       "3",
+       "9:41"
+      ]
+     ],
+     "note": "Ended by hand at 7:05 AM."
+    },
+    {
+     "id": "lw.r25",
+     "t": "2027-09-25T09:30",
+     "name": "Harrow Invitational",
+     "route": "M30 90C60 100 150 104 168 80S160 24 120 22 40 28 30 56 26 84 34 90",
+     "stats": [
+      [
+       "Distance",
+       "5.0 km"
+      ],
+      [
+       "Time",
+       "18:06"
+      ],
+      [
+       "Pulse",
+       "182"
+      ],
+      [
+       "Steps a minute",
+       "188"
+      ]
+     ],
+     "splits": [
+      [
+       "1",
+       "5:51"
+      ],
+      [
+       "2",
+       "5:56"
+      ],
+      [
+       "3",
+       "5:44"
+      ]
+     ]
+    }
+   ],
+   "answer": [
+    [
+     [
+      "T.",
+      "That was me, I backed into the evidence cart. Sorry"
+     ],
+     [
+      "T.",
+      "Did you hear it? It called 911 all by itself. Nobody pressed anything and it just called"
+     ],
+     "So all anybody had to do was leave it alone."
+    ],
+    [
+     [
+      "T.",
+      "Sorry, that was me. I backed into the evidence cart and hers went off"
+     ],
+     [
+      "T.",
+      "You pressed “I’m OK”? That’s all it takes, huh. One button and nobody comes"
+     ]
+    ],
+    [
+     [
+      "T.",
+      "Dispatch just called up here asking who fell haha. I backed into the evidence cart, sorry"
+     ],
+     [
+      "T.",
+      "It took them nine seconds to pick up. Nine"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mp",
+   "model": "orrin",
+   "called": "old black phone",
+   "tag": [
+    "Mason Pike"
+   ],
+   "owner_id": "mason",
+   "wall": "home_overpass.webp",
+   "clean": 1,
+   "wifi": [
+    [
+     "GENES-STAFF",
+     "Joined Oct 9, 4:21 AM. Left 8:09 AM",
+     "2027-10-09T04:21"
+    ],
+    [
+     "PikeHouse",
+     "Joined Oct 9, 8:31 AM",
+     "2027-10-09T08:31"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "gene",
+     "name": "Gene",
+     "msgs": [
+      [
+       "2027-09-29T18:12",
+       "gene",
+       "You sure you want Saturdays too? 4:30 is early for a kid."
+      ],
+      [
+       "2027-09-29T18:14",
+       "me",
+       "yes sir i need the hours"
+      ],
+      [
+       "2027-10-09T04:22",
+       "me",
+       "im out back"
+      ],
+      [
+       "2027-10-09T04:23",
+       "gene",
+       "Door’s open. Hairnet."
+      ],
+      [
+       "2027-10-09T06:49",
+       "gene",
+       "Two more trays of rolls up front"
+      ],
+      [
+       "2027-10-09T06:51",
+       "me",
+       "on it. theyre hot"
+      ],
+      [
+       "2027-10-09T08:07",
+       "gene",
+       "Good work. Take a dozen home."
+      ]
+     ]
+    },
+    {
+     "id": "lor",
+     "name": "lor",
+     "msgs": [
+      [
+       "2027-10-02T19:06",
+       "me",
+       "so ur just done"
+      ],
+      [
+       "2027-10-02T19:20",
+       "lorlie",
+       "we broke up two weeks ago mase"
+      ],
+      [
+       "2027-10-07T16:48",
+       "me",
+       "ur gonna be sorry u did this"
+      ],
+      [
+       "2027-10-07T16:50",
+       "lorlie",
+       "dont text me stuff like that"
+      ],
+      [
+       "2027-10-08T23:10",
+       "me",
+       "sorry. that was a dumb thing to say"
+      ],
+      [
+       "2027-10-08T23:14",
+       "lorlie",
+       "its ok. goodnight mase"
+      ],
+      [
+       "2027-10-09T13:41",
+       "me",
+       "lor ur mom called me"
+      ],
+      [
+       "2027-10-09T13:41",
+       "me",
+       "pls just say ur ok"
+      ]
+     ]
+    },
+    {
+     "id": "mpmom",
+     "name": "Mom",
+     "msgs": [
+      [
+       "2027-10-09T08:22",
+       "mpmom",
+       "Are you still in bed?? It’s 8:20"
+      ],
+      [
+       "2027-10-09T08:29",
+       "me",
+       "yea just woke up"
+      ],
+      [
+       "2027-10-09T08:30",
+       "mpmom",
+       "Your truck isn’t in the driveway"
+      ],
+      [
+       "2027-10-09T08:30",
+       "me",
+       "its at the shop still"
+      ],
+      [
+       "2027-10-10T19:15",
+       "mpmom",
+       "They want to talk to you again. Just tell them the truth"
+      ]
+     ]
+    },
+    {
+     "id": "tay",
+     "name": "tay",
+     "msgs": [
+      [
+       "2027-10-10T12:03",
+       "tay",
+       "everybodys saying it was u"
+      ],
+      [
+       "2027-10-10T12:05",
+       "me",
+       "i know what theyre saying"
+      ],
+      [
+       "2027-10-10T12:06",
+       "tay",
+       "was it"
+      ],
+      [
+       "2027-10-10T12:20",
+       "me",
+       "no"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "overpass_set.webp",
+     "2027-09-12T18:40",
+     "Route 9 footbridge"
+    ],
+    [
+     "trail_day2.webp",
+     "2027-08-30T11:15",
+     "Miller Creek"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-10-09T13:38",
+     "in",
+     "Lorlie’s mom",
+     "2 min"
+    ],
+    [
+     "2027-10-09T13:40",
+     "out",
+     "lor",
+     "Not answered"
+    ],
+    [
+     "2027-10-09T13:44",
+     "out",
+     "lor",
+     "Not answered"
+    ]
+   ],
+   "notes": [
+    [
+     "mn1",
+     "2027-09-14T20:11",
+     "what i owe",
+     "what i owe\n\nmoms bumper 1,150\npaid 240\nsat = 62\ndont tell her. just hand her the whole thing at once"
+    ]
+   ],
+   "memos": [],
+   "play": "blackout",
+   "device": {
+    "batt": 61,
+    "health": 74,
+    "used": 88,
+    "ring": "Marimba 2",
+    "mail": "mpike@harrowfallshs.example",
+    "avg": "2h 10m"
+   },
+   "feed": [
+    {
+     "id": "m1",
+     "who": "tay",
+     "at": "tay.reyes",
+     "t": "2027-10-10T21:00",
+     "text": "candles at the track monday 8pm. bring a shoe",
+     "likes": 204,
+     "says": [
+      [
+       "mp.g.0",
+       "mason",
+       "mason_pike",
+       "ill be there",
+       "2027-10-10T21:30"
+      ],
+      [
+       "mp.g.1",
+       "brook",
+       "brooklie.v",
+       "shes really gonna let him come???",
+       "2027-10-10T21:33"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "tay.reyes": {
+     "who": "tay",
+     "name": "Tay",
+     "bio": "one shoe",
+     "fans": 240
+    },
+    "mason_pike": {
+     "who": "mason",
+     "name": "Mason",
+     "bio": "trucks",
+     "fans": 88
+    },
+    "brooklie.v": {
+     "who": "brook",
+     "name": "Brooklie",
+     "bio": "17:41. signed",
+     "fans": 911
+    }
+   }
+  },
+  {
+   "id": "bp",
+   "model": "tern-rose",
+   "called": "rose phone",
+   "tag": [
+    "Brooklie Vance"
+   ],
+   "owner_id": "brook",
+   "code": "1741",
+   "wall": "home_beach.webp",
+   "lock": [
+    [
+     "colt",
+     "how is miss 17:41 doing",
+     "2027-10-11T16:20"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "colt",
+     "name": "colt",
+     "msgs": [
+      [
+       "2027-08-21T12:10",
+       "colt",
+       "u owe me SO many burgers"
+      ],
+      [
+       "2027-08-21T12:11",
+       "me",
+       "delete that"
+      ],
+      [
+       "2027-10-09T08:06",
+       "me",
+       "leave it on my desk"
+      ],
+      [
+       "2027-10-09T08:06",
+       "colt",
+       "did"
+      ],
+      [
+       "2027-10-09T08:07",
+       "colt",
+       "where were u"
+      ],
+      [
+       "2027-10-09T08:15",
+       "me",
+       "bathroom"
+      ],
+      [
+       "2027-10-10T17:52",
+       "colt",
+       "why do the cops want ur watch"
+      ],
+      [
+       "2027-10-10T17:53",
+       "me",
+       "so they can see i was asleep. dont be weird about it"
+      ],
+      [
+       "2027-10-11T16:20",
+       "colt",
+       "how is miss 17:41 doing"
+      ]
+     ]
+    },
+    {
+     "id": "team",
+     "name": "varsity girls",
+     "with": "group",
+     "msgs": [
+      [
+       "2027-10-08T16:20",
+       "me",
+       "practice at 830 tmrw dont be late"
+      ],
+      [
+       "2027-10-09T08:36",
+       "tay",
+       "is lorlie coming"
+      ],
+      [
+       "2027-10-09T08:37",
+       "me",
+       "she texted me last night she wasnt feeling good"
+      ],
+      [
+       "2027-10-09T14:55",
+       "tay",
+       "did u guys hear"
+      ],
+      [
+       "2027-10-09T15:01",
+       "me",
+       "omg what"
+      ]
+     ]
+    },
+    {
+     "id": "rec",
+     "name": "State athletics",
+     "msgs": [
+      [
+       "2027-08-30T10:02",
+       "dept",
+       "Congratulations Brooklie! We’d like to offer you our last distance scholarship, based on your verified 17:41."
+      ],
+      [
+       "2027-08-30T10:03",
+       "me",
+       "yes!!! YES"
+      ],
+      [
+       "2027-08-30T10:20",
+       "dept",
+       "The papers are in the mail. Verified times are final, so please don’t delete the run from your watch."
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "field_meet2.webp",
+     "2027-08-21T08:02",
+     "Harrow Fairgrounds"
+    ],
+    [
+     "trail_day3.webp",
+     "2027-09-30T17:20",
+     "Miller Creek"
+    ]
+   ],
+   "calls": [
+    [
+     "2027-10-09T14:58",
+     "in",
+     "Taylor",
+     "6 min"
+    ],
+    [
+     "2027-10-10T09:12",
+     "in",
+     "No caller ID",
+     "4 min"
+    ]
+   ],
+   "notes": [
+    [
+     "bn1",
+     "2027-10-10T09:40",
+     "what to say",
+     "what to say\n\nasleep til 805\nwatch proves it\nwe were best friends\ndont say anything about august"
+    ]
+   ],
+   "log": [
+    [
+     "bp.w6",
+     "2027-10-09T06:15",
+     "Watch",
+     "A friend is nearby",
+     "Lorlie’s phone, 9 feet away"
+    ],
+    [
+     "bp.w1",
+     "2027-10-09T08:05",
+     "Watch",
+     "Woke up",
+     "9 h 02 min of sleep. Your best this month!"
+    ],
+    [
+     "bp.w2",
+     "2027-10-08T06:31",
+     "Watch",
+     "Woke up",
+     "7 h 10 min of sleep"
+    ],
+    [
+     "bp.w3",
+     "2027-10-07T22:00",
+     "Watch",
+     "Steps today: 12,870",
+     "Goal reached"
+    ],
+    [
+     "bp.w4",
+     "2027-10-09T12:00",
+     "Watch",
+     "Steps so far: 212",
+     "A slow morning?"
+    ],
+    [
+     "bp.w5",
+     "2027-10-09T22:00",
+     "Watch",
+     "Steps today: 6,031",
+     "Under your goal"
+    ]
+   ],
+   "play": "orders",
+   "device": {
+    "batt": 82,
+    "health": 93,
+    "used": 64,
+    "ring": "Bloom",
+    "mail": "b.vance@harrowfallshs.example",
+    "avg": "6h 41m",
+    "week": "Week of October 3 to October 9",
+    "screen": [
+     [
+      "Glance",
+      "14h 20m"
+     ],
+     [
+      "Messages",
+      "9h 08m"
+     ],
+     [
+      "Browser",
+      "2h 15m",
+      "Mostly Saturday"
+     ]
+    ],
+    "bt": [
+     [
+      "Brooklie’s Finch",
+      "Not nearby"
+     ]
+    ]
+   },
+   "history": [
+    [
+     "2027-10-09T07:52",
+     "can you delete a run from a finch watch",
+     "findit.example",
+     "del"
+    ],
+    [
+     "2027-10-09T14:31",
+     "harrow falls news",
+     "harrowledger.example",
+     "news"
+    ],
+    [
+     "2027-10-09T15:10",
+     "do watches save texts",
+     "findit.example",
+     "save"
+    ]
+   ],
+   "pages": {
+    "del": {
+     "site": "findit.example/finch-delete",
+     "title": "Can you delete a run from a Finch?",
+     "body": [
+      [
+       "p",
+       "You can delete a run from the phone. A run that was sent in as a verified time stays on the watch."
+      ]
+     ]
+    },
+    "news": {
+     "site": "harrowledger.example",
+     "title": "Runner, 17, found dead below Tamarack Overlook",
+     "body": [
+      [
+       "p",
+       "A Harrow Falls High senior was found Saturday morning by a hiker. The sheriff’s office says it looks like a fall."
+      ]
+     ]
+    },
+    "save": {
+     "site": "findit.example/finch-texts",
+     "title": "Does a Finch keep my texts?",
+     "body": [
+      [
+       "p",
+       "Your watch keeps its own copy of the last few texts it showed you. Deleting them from the phone does not delete them from the watch."
+      ]
+     ]
+    }
+   },
+   "feed": [
+    {
+     "id": "b1",
+     "who": "brook",
+     "at": "brooklie.v",
+     "t": "2027-10-09T18:20",
+     "text": "i cant believe this. she was my best friend. hug ur people",
+     "likes": 540,
+     "says": [
+      [
+       "bp.g.0",
+       "tay",
+       "tay.reyes",
+       "love u brook",
+       "2027-10-09T18:26"
+      ]
+     ]
+    },
+    {
+     "id": "b2",
+     "who": "brook",
+     "at": "brooklie.v",
+     "img": "field_meet2.webp",
+     "t": "2027-08-21T11:22",
+     "text": "17:41. seventeen. forty. one.",
+     "likes": 402,
+     "says": [
+      [
+       "bp.g.1",
+       "lorlie",
+       "lorlie.runs",
+       "wow",
+       "2027-08-21T11:40"
+      ],
+      [
+       "bp.g.2",
+       "colt",
+       "coltvance",
+       "easy",
+       "2027-08-21T11:41"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "brooklie.v": {
+     "who": "brook",
+     "name": "Brooklie",
+     "bio": "17:41. signed",
+     "fans": 911
+    },
+    "tay.reyes": {
+     "who": "tay",
+     "name": "Tay",
+     "bio": "one shoe",
+     "fans": 240
+    },
+    "lorlie.runs": {
+     "who": "lorlie",
+     "name": "Lorlie",
+     "bio": "xc. #2208. early",
+     "fans": 402
+    },
+    "coltvance": {
+     "who": "colt",
+     "name": "Colt Vance",
+     "bio": "runs for tech. brooklies brother",
+     "fans": 530
+    }
+   }
+  },
+  {
+   "id": "bw",
+   "model": "finch-sand",
+   "called": "Brooklie’s watch",
+   "bagnote": "She brought it in herself. Not locked.",
+   "tag": [
+    "Brooklie Vance"
+   ],
+   "owner_id": "brook",
+   "look": {
+    "accent": "#f0a66b"
+   },
+   "log": [
+    [
+     "bw.s6",
+     "2027-10-09T08:05",
+     "Sleep",
+     "9 h 02 min",
+     "11:03 PM to 8:05 AM\nLowest pulse 41\nYour best sleep this month!"
+    ],
+    [
+     "bw.s5",
+     "2027-10-08T06:31",
+     "Sleep",
+     "7 h 10 min",
+     "11:21 PM to 6:31 AM\nLowest pulse 57"
+    ],
+    [
+     "bw.s4",
+     "2027-10-02T07:02",
+     "Sleep",
+     "7 h 31 min",
+     "11:31 PM to 7:02 AM\nLowest pulse 57"
+    ],
+    [
+     "bw.s2",
+     "2027-08-21T06:40",
+     "Sleep",
+     "7 h 58 min",
+     "10:42 PM to 6:40 AM\nLowest pulse 40"
+    ],
+    [
+     "bw.m2",
+     "2027-10-08T22:16",
+     "Messages",
+     "Lorlie",
+     "ok. 615 at the trailhead. bring a light"
+    ],
+    [
+     "bw.m1",
+     "2027-10-06T21:05",
+     "Messages",
+     "Lorlie",
+     "you have til saturday. tell coach or i will"
+    ],
+    [
+     "bw.m0",
+     "2027-10-06T21:06",
+     "Messages",
+     "Lorlie",
+     "im not trying to be mean. somebody else shouldve got that spot"
+    ],
+    [
+     "bw.a1",
+     "2027-10-09T12:02",
+     "Alerts",
+     "A slow morning?",
+     "212 steps so far today."
+    ],
+    [
+     "bw.a2",
+     "2027-10-09T08:06",
+     "Alerts",
+     "Not on your wrist",
+     "Put the watch back on to unlock it."
+    ],
+    [
+     "bw.w1",
+     "2027-10-09T08:05",
+     "Watch",
+     "Paired with",
+     "Brooklie’s phone\nWorn on the left wrist"
+    ]
+   ],
+   "pulse": [
+    {
+     "id": "bw.n1",
+     "day": "2027-08-19",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Aug 19",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       74
+      ],
+      [
+       "23:50",
+       66
+      ],
+      [
+       "01:00",
+       62
+      ],
+      [
+       "02:20",
+       60
+      ],
+      [
+       "04:00",
+       61
+      ],
+      [
+       "05:30",
+       62
+      ],
+      [
+       "07:10",
+       64
+      ],
+      [
+       "08:05",
+       70
+      ]
+     ],
+     "mv": []
+    },
+    {
+     "id": "bw.n2",
+     "day": "2027-08-20",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Aug 20",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       60
+      ],
+      [
+       "23:30",
+       50
+      ],
+      [
+       "00:50",
+       45
+      ],
+      [
+       "02:30",
+       44
+      ],
+      [
+       "04:00",
+       45
+      ],
+      [
+       "05:40",
+       46
+      ],
+      [
+       "06:40",
+       66
+      ],
+      [
+       "07:10",
+       72
+      ],
+      [
+       "08:05",
+       64
+      ]
+     ],
+     "mv": [
+      [
+       "06:42",
+       "07:15"
+      ]
+     ]
+    },
+    {
+     "id": "bw.n3",
+     "day": "2027-09-24",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Sep 24",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       88
+      ],
+      [
+       "23:10",
+       80
+      ],
+      [
+       "00:10",
+       67
+      ],
+      [
+       "01:30",
+       61
+      ],
+      [
+       "03:00",
+       63
+      ],
+      [
+       "04:40",
+       60
+      ],
+      [
+       "05:20",
+       62
+      ],
+      [
+       "05:35",
+       93
+      ],
+      [
+       "06:40",
+       98
+      ],
+      [
+       "08:05",
+       84
+      ]
+     ],
+     "mv": [
+      [
+       "05:35",
+       "06:30"
+      ]
+     ]
+    },
+    {
+     "id": "bw.n4",
+     "day": "2027-10-01",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Oct 1",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       80
+      ],
+      [
+       "23:55",
+       79
+      ],
+      [
+       "00:40",
+       70
+      ],
+      [
+       "01:50",
+       62
+      ],
+      [
+       "02:30",
+       72
+      ],
+      [
+       "02:45",
+       66
+      ],
+      [
+       "04:10",
+       60
+      ],
+      [
+       "06:00",
+       62
+      ],
+      [
+       "07:02",
+       80
+      ],
+      [
+       "08:05",
+       82
+      ]
+     ],
+     "mv": [
+      [
+       "02:26",
+       "02:34"
+      ],
+      [
+       "07:05",
+       "07:30"
+      ]
+     ]
+    },
+    {
+     "id": "bw.n5",
+     "day": "2027-10-07",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Oct 7",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       79
+      ],
+      [
+       "23:21",
+       71
+      ],
+      [
+       "00:30",
+       63
+      ],
+      [
+       "02:10",
+       61
+      ],
+      [
+       "03:40",
+       60
+      ],
+      [
+       "05:10",
+       63
+      ],
+      [
+       "06:31",
+       81
+      ],
+      [
+       "07:20",
+       86
+      ],
+      [
+       "08:05",
+       80
+      ]
+     ],
+     "mv": [
+      [
+       "06:35",
+       "07:10"
+      ]
+     ]
+    },
+    {
+     "id": "bw.n6",
+     "day": "2027-10-08",
+     "from": "22:40",
+     "to": "08:05",
+     "name": "Night of Oct 8",
+     "wob": 3,
+     "at": "23:00",
+     "pts": [
+      [
+       "22:40",
+       68
+      ],
+      [
+       "23:05",
+       58
+      ],
+      [
+       "00:20",
+       47
+      ],
+      [
+       "02:00",
+       45
+      ],
+      [
+       "03:30",
+       44
+      ],
+      [
+       "05:00",
+       46
+      ],
+      [
+       "06:30",
+       45
+      ],
+      [
+       "07:40",
+       49
+      ],
+      [
+       "08:05",
+       57
+      ]
+     ],
+     "mv": []
+    }
+   ],
+   "runs": [
+    {
+     "id": "bw.r21",
+     "t": "2027-08-21T10:00",
+     "name": "Verified time trial",
+     "route": "M30 90C60 100 150 104 168 80S160 24 120 22 40 28 30 56 26 84 34 90",
+     "stats": [
+      [
+       "Distance",
+       "5.0 km"
+      ],
+      [
+       "Time",
+       "17:41"
+      ],
+      [
+       "Pulse",
+       "151"
+      ],
+      [
+       "Steps a minute",
+       "166"
+      ]
+     ],
+     "splits": [
+      [
+       "1",
+       "5:41"
+      ],
+      [
+       "2",
+       "5:43"
+      ],
+      [
+       "3",
+       "5:36"
+      ]
+     ],
+     "note": "Sent in as a verified time. This run can’t be deleted."
+    },
+    {
+     "id": "bw.r25",
+     "t": "2027-09-25T09:30",
+     "name": "Harrow Invitational",
+     "route": "M30 90C60 100 150 104 168 80S160 24 120 22 40 28 30 56 26 84 34 90",
+     "stats": [
+      [
+       "Distance",
+       "5.0 km"
+      ],
+      [
+       "Time",
+       "19:40"
+      ],
+      [
+       "Pulse",
+       "186"
+      ],
+      [
+       "Steps a minute",
+       "184"
+      ]
+     ],
+     "splits": [
+      [
+       "1",
+       "6:14"
+      ],
+      [
+       "2",
+       "6:22"
+      ],
+      [
+       "3",
+       "6:25"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "fa.report",
+   "look": "form",
+   "name": "Sheriff’s report",
+   "no": "HF-27-1188",
+   "title": "DEATH REPORT",
+   "org": "Harrow County Sheriff",
+   "stamp": "ACCIDENT",
+   "lines": [
+    [
+     "Name",
+     "AMES, Lorlie"
+    ],
+    [
+     "Born",
+     "April 2, 2010 (17)"
+    ],
+    [
+     "Found",
+     "Sat Oct 9, 9:20 AM, below Tamarack Overlook"
+    ],
+    [
+     "Wearing",
+     "Running clothes, head lamp, watch on left wrist"
+    ],
+    "Found by a hiker at the bottom of the overlook. Injuries fit a fall of about 15 feet, onto rock. [[Injuries withheld at the request of the family.]]",
+    "Phone **not with her**. It was in the creek by the trailhead, a mile and a half away, and still works.",
+    "No sign of anybody else. Time of the fall not known. Closed as an accident, Sat Oct 9, 4:00 PM."
+   ]
+  },
+  {
+   "id": "fa.walt",
+   "look": "form",
+   "name": "The hiker’s statement",
+   "no": "HF-27-1188-B",
+   "title": "STATEMENT",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    {
+     "face": "id_walt.webp",
+     "who": "Walt Jensen, 66",
+     "t": "I walk up there every Saturday. I got to the overlook about twenty past nine and saw something bright down in the trees. It was her head lamp. It was still on."
+    },
+    "He climbed down and stayed with her until we got there.",
+    {
+     "hand": "He keeps asking if it would have helped if he’d gone earlier. I didn’t know what to tell him. I.O."
+    }
+   ]
+  },
+  {
+   "id": "fa.meet",
+   "look": "print",
+   "name": "Harrow Invitational results",
+   "mug": [
+    70,
+    58,
+    40
+   ],
+   "title": "HARROW INVITATIONAL",
+   "sub": "Girls varsity 5K. September 25, 2027",
+   "lines": [
+    {
+     "table": [
+      [
+       "Place",
+       "Bib",
+       "Name",
+       "Time"
+      ],
+      [
+       "1",
+       "2208",
+       "L. Ames",
+       "18:06"
+      ],
+      [
+       "4",
+       "2215",
+       "T. Reyes",
+       "19:02"
+      ],
+      [
+       "11",
+       "2210",
+       "B. Vance",
+       "19:40"
+      ],
+      [
+       "19",
+       "2219",
+       "K. Moss",
+       "20:21"
+      ]
+     ]
+    },
+    "Harrow Falls takes second as a team. State is October 16."
+   ]
+  },
+  {
+   "id": "fa.scene",
+   "look": "form",
+   "name": "Scene photo",
+   "no": "LAB 27-2051",
+   "title": "SCENE REPORT",
+   "org": "Harrow County Evidence Lab",
+   "photo": "sc_trail.webp",
+   "cap": "Marker 8. The trail, forty feet before the overlook.",
+   "lines": [
+    [
+     "Place",
+     "Tamarack Trail, last bend before the overlook"
+    ],
+    [
+     "Date",
+     "Mon Oct 11, 2027"
+    ],
+    "Two sets of running shoes going up, side by side. **Only one set comes back**, and those prints are far apart, like somebody running.",
+    "The edge of the overlook is torn up, as if [[two people were standing at it]]."
+   ]
+  },
+  {
+   "id": "fa.talk",
+   "look": "form",
+   "name": "Mason’s interview",
+   "no": "HF-27-1188-D",
+   "title": "INTERVIEW",
+   "org": "Harrow County Sheriff",
+   "face": "id_mason.webp",
+   "lines": [
+    [
+     "Name",
+     "PIKE, Mason Cole, 17"
+    ],
+    [
+     "Date",
+     "Sun Oct 10, 2027"
+    ],
+    {
+     "who": "Q",
+     "t": "Where were you Saturday at seven in the morning?"
+    },
+    {
+     "who": "A",
+     "t": "Asleep. At home. Ask my mom."
+    },
+    {
+     "who": "Q",
+     "t": "Your mom says your truck was gone."
+    },
+    {
+     "who": "A",
+     "t": "I don’t want to talk about the truck."
+    },
+    "He gave us his phone without being asked. He was crying."
+   ]
+  },
+  {
+   "id": "fa.card",
+   "look": "ledger",
+   "name": "Bakery time sheet",
+   "title": "GENE’S BAKERY",
+   "sub": "Hours, week of October 4",
+   "lines": [
+    {
+     "table": [
+      [
+       "Name",
+       "Sat in",
+       "Sat out"
+      ],
+      [
+       "Rosa",
+       "4:15 AM",
+       "12:00 PM"
+      ],
+      [
+       "Mason",
+       "4:25 AM",
+       "8:05 AM"
+      ],
+      [
+       "Gene",
+       "3:50 AM",
+       "1:10 PM"
+      ]
+     ]
+    },
+    {
+     "hand": "M. doesn’t want his mother to know he’s working. Good kid. Gene"
+    }
+   ]
+  },
+  {
+   "id": "fa.talk2",
+   "look": "form",
+   "name": "Brooklie’s interview",
+   "no": "HF-27-1188-F",
+   "title": "INTERVIEW",
+   "org": "Harrow County Sheriff",
+   "face": "id_brooklie.webp",
+   "lines": [
+    [
+     "Name",
+     "VANCE, Brooklie Ann, 18"
+    ],
+    [
+     "Date",
+     "Mon Oct 11, 2027"
+    ],
+    {
+     "who": "Q",
+     "t": "When did you last talk to Lorlie?"
+    },
+    {
+     "who": "A",
+     "t": "Friday at practice. We were best friends."
+    },
+    {
+     "who": "Q",
+     "t": "And Saturday morning?"
+    },
+    {
+     "who": "A",
+     "t": "Asleep till like 8:05. You can check my watch, it tracks everything. I brought it for you."
+    },
+    "She was very helpful. She brought the watch in a sandwich bag, already charged."
+   ]
+  },
+  {
+   "id": "fa.club",
+   "look": "form",
+   "name": "Preseason health check",
+   "mug": [
+    30,
+    72,
+    200
+   ],
+   "title": "PRESEASON HEALTH CHECK",
+   "org": "Harrow Falls High Athletics",
+   "sub": "August 9, 2027",
+   "lines": [
+    {
+     "table": [
+      [
+       "Runner",
+       "Resting pulse",
+       "Blood pressure"
+      ],
+      [
+       "Lorlie Ames",
+       "49",
+       "104/66"
+      ],
+      [
+       "Brooklie Vance",
+       "61",
+       "112/70"
+      ],
+      [
+       "Taylor Reyes",
+       "58",
+       "110/68"
+      ],
+      [
+       "Colt Vance (helper)",
+       "43",
+       "108/62"
+      ]
+     ]
+    },
+    "Taken lying down, after ten minutes. A resting pulse hardly changes from one month to the next.",
+    {
+     "hand": "Colt is home from college until October. Showing off again. Brandt"
+    }
+   ]
+  },
+  {
+   "id": "fa.offer",
+   "look": "print",
+   "name": "Scholarship letter",
+   "fold": 1,
+   "title": "STATE ATHLETICS",
+   "sub": "August 30, 2027",
+   "lines": [
+    "Dear Brooklie,",
+    "Based on your verified time of **17:41** on August 21, we are happy to offer you our last distance scholarship: four years, full tuition, worth **$92,000**.",
+    "This offer depends on that time. If it turns out not to be yours, the offer ends and goes to the next runner on our list.",
+    [
+     "Next on the list",
+     "L. Ames, 18:06"
+    ]
+   ]
+  },
+  {
+   "id": "fa.who",
+   "look": "form",
+   "name": "Who’s who",
+   "no": "HF-27-1188-H",
+   "title": "PEOPLE",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    {
+     "face": "id_brooklie.webp",
+     "who": "Brooklie Vance, 18",
+     "t": "Teammate and best friend. Says she was asleep until 8:05."
+    },
+    {
+     "face": "id_colt.webp",
+     "who": "Colt Vance, 20",
+     "t": "Her brother. Runs for his college. Home until the end of October. Was seen buying gas in town at 8:40 on Saturday."
+    },
+    {
+     "face": "id_mason.webp",
+     "who": "Mason Pike, 17",
+     "t": "Ex-boyfriend. Sent her a threat on Thursday, and said sorry for it on Friday."
+    },
+    {
+     "face": "id_coach.webp",
+     "who": "Dale Brandt, 51",
+     "t": "Coach. At the school from seven on Saturday, setting up. The janitor saw him."
+    }
+   ]
+  },
+  {
+   "id": "fa.glass",
+   "look": "form",
+   "name": "Print on the watch",
+   "no": "LAB 27-2055",
+   "title": "LAB REPORT",
+   "org": "Harrow County Evidence Lab",
+   "lines": [
+    [
+     "Item",
+     "Watch, glass, left wrist of L. AMES"
+    ],
+    [
+     "Found",
+     "One thumb print, right hand, over the lower half of the screen"
+    ],
+    "It is not hers. It sits on top of the dirt from the fall, so it was left **after** she fell.",
+    "We compared it with prints on everything handed in for this case. It matches the thumb that worked the **sand-colored watch** from day to day."
+   ]
+  },
+  {
+   "id": "fa.log",
+   "look": "lined",
+   "name": "Trailhead sign-in",
+   "title": "TAMARACK TRAIL",
+   "sub": "Please sign in. It’s for your safety.",
+   "lines": [
+    {
+     "table": [
+      [
+       "Sat Oct 9",
+       "In",
+       "Out"
+      ],
+      [
+       "Lorlie A.",
+       "6:12",
+       ""
+      ],
+      [
+       "B.",
+       "6:14",
+       "7:22"
+      ],
+      [
+       "Walt J.",
+       "8:35",
+       ""
+      ]
+     ]
+    },
+    {
+     "hand": "somebody tried to scribble out the second line"
+    }
+   ]
+  },
+  {
+   "id": "fa.list",
+   "look": "lined",
+   "name": "Torn page",
+   "torn": "wt",
+   "below": "Found in four pieces in the trash can at the trailhead. The handwriting is Lorlie’s.",
+   "title": "what to say to coach",
+   "lines": [
+    {
+     "hand": "1. i was at mile 2 with the water on aug 21"
+    },
+    {
+     "hand": "2. brook never came past"
+    },
+    {
+     "hand": "3. colt did. he had her watch on"
+    },
+    {
+     "hand": "4. i dont want her spot. i just want it to be fair"
+    },
+    {
+     "hand": "5. shes still my friend"
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "AMES, Lorlie",
+   "year": "2027",
+   "job": "DEATH. Was it an accident?",
+   "phones": [
+    "lp",
+    "lw"
+   ],
+   "phoneNote": "Locked: 4 numbers.",
+   "photo": "id_lorlie.webp",
+   "after": [],
+   "story": "Lorlie was 17 and the fastest girl on the Harrow Falls cross-country team. On Saturday, October 9 she went for a run before practice. A hiker found her below Tamarack Overlook at 9:20. The sheriff closed it as an accident that same afternoon.",
+   "goal": "Find out exactly when she fell, how long she was alive, and whether she was alone.",
+   "papers": [
+    "fa.report",
+    "fa.walt",
+    "fa.meet",
+    "fa.scene"
+   ],
+   "recap": "Lorlie went running on Saturday and fell from the overlook. Everybody says accident, but her watch asked if she was ok and somebody pressed yes",
+   "who": "Brooklie, Tay and Lorlie run together. Mason’s her ex. Dawn’s her mom",
+   "leave": [
+    "Putting Lorlie down for a bit? Yeah. That one’s a lot",
+    "Ok. Take a minute, I had to do the same thing"
+   ],
+   "report": [
+    {
+     "id": "when",
+     "title": "When did it happen?",
+     "ask": "The sheriff wrote that the time isn’t known. Her watch knows.",
+     "parts": [
+      {
+       "slot": "h1",
+       "label": "Proof of the exact time",
+       "look": "Her watch noticed when it happened.",
+       "ok": [
+        "lw.fall"
+       ],
+       "wrong": "That doesn’t give me the time she fell. The watch felt it happen. Look at what it wrote down."
+      },
+      {
+       "do": "hm",
+       "tool": "num",
+       "ok": 39,
+       "label": "How many minutes was she alive after that?",
+       "look": "From the fall until the last pulse.",
+       "go": "Work it out",
+       "note": "In minutes, from the fall to the last time the watch found a pulse.",
+       "wrong": "That isn’t what I get. Go from the minute she fell to the last pulse the watch wrote down."
+      }
+     ],
+     "right": "She fell at 6:52, and she was alive for 39 minutes. If somebody had called, there would’ve been time."
+    },
+    {
+     "id": "alone",
+     "title": "Was she alone?",
+     "parts": [
+      {
+       "pick": "hp",
+       "label": "Who pressed “I’m OK”?",
+       "look": "Look at what her pulse and her steps were doing.",
+       "options": [
+        [
+         "her",
+         "Lorlie did"
+        ],
+        [
+         "none",
+         "The watch did it by itself"
+        ],
+        [
+         "else",
+         "Somebody else did"
+        ]
+       ],
+       "ok": "else",
+       "wrong": {
+        "her": "She hadn’t moved since 6:52 and her pulse was dropping. I don’t think she could have.",
+        "none": "It says it was pressed on the screen. If nobody touches it, it calls 911 by itself."
+       }
+      },
+      {
+       "slot": "h2",
+       "label": "Proof the button was pressed",
+       "look": "The watch wrote that down too.",
+       "ok": [
+        "lw.ok"
+       ],
+       "wrong": "That doesn’t show anybody pressing it. Go back to the watch’s alerts."
+      },
+      {
+       "slot": "h3",
+       "label": "Proof her phone left without her",
+       "look": "The phone and the watch talk to each other, until they’re too far apart.",
+       "ok": [
+        "lw.link",
+        "lp.w4"
+       ],
+       "wrong": "That doesn’t show the phone leaving. When did the watch lose it?"
+      }
+     ],
+     "right": "Then it isn’t an accident report anymore. Somebody stood over her, read that question, pressed yes, and walked off with her phone."
+    }
+   ],
+   "learned": "Lorlie fell at 6:52 AM. Somebody pressed “I’m OK” on her watch 52 seconds later, took her phone, and left. She lived another 39 minutes."
+  },
+  {
+   "id": "f2",
+   "tab": "PIKE, Mason",
+   "year": "2027",
+   "job": "SUSPECT. Everybody says it was him",
+   "phones": [
+    "mp"
+   ],
+   "phoneNote": "He handed it over himself. Not locked.",
+   "photo": "id_mason.webp",
+   "after": [],
+   "story": "Mason and Lorlie broke up in September. On Thursday he sent her a text that sounded like a threat. He told us he was asleep on Saturday morning, and we know that’s a lie, because his truck was gone.",
+   "goal": "Find out where he really was, and whether he sent the text from her phone.",
+   "papers": [
+    "fa.talk",
+    "fa.card"
+   ],
+   "recap": "Mason threatened Lorlie on Thursday and then lied about where he was on Saturday. We need to know where he actually was",
+   "who": "Gene runs the bakery on Main. Tay’s on the team with Lorlie and Brooklie",
+   "leave": [
+    "Letting Mason sit for a while? Ok. He’s had a bad week either way"
+   ],
+   "say": [
+    "Mason Pike’s the ex-boyfriend. Everybody at that school has already decided it was him. I’d rather know."
+   ],
+   "report": [
+    {
+     "id": "where",
+     "title": "Where was Mason?",
+     "parts": [
+      {
+       "pick": "mw",
+       "label": "Why did he say he was asleep?",
+       "look": "Who was he hiding it from?",
+       "options": [
+        [
+         "job",
+         "His mom doesn’t know he has a job"
+        ],
+        [
+         "did",
+         "He was at the overlook"
+        ],
+        [
+         "lor",
+         "He was covering for Lorlie"
+        ]
+       ],
+       "ok": "job",
+       "wrong": {
+        "did": "Then somebody would’ve had to make those rolls for him. Look at his Saturday again.",
+        "lor": "I don’t see that anywhere. Who was he actually lying to?"
+       }
+      },
+      {
+       "slot": "m1",
+       "label": "Where he was at 6:52",
+       "look": "Somebody was texting him right then.",
+       "ok": [
+        "mp.gene.5",
+        "mp.gene.4"
+       ],
+       "wrong": "That doesn’t tell me where he was at 6:52. Who was he with that early?"
+      }
+     ],
+     "right": "He was carrying rolls at Gene’s Bakery from 4:25 to 8:05. He lied because he’s paying his mom back for a bumper. Poor kid. It wasn’t him."
+    },
+    {
+     "id": "text",
+     "title": "The 7:31 text",
+     "ask": "Her mom got a text at 7:31, so nobody looked for her until lunch.",
+     "hold": "when",
+     "parts": [
+      {
+       "do": "mo",
+       "tool": "order",
+       "label": "Saturday, October 9",
+       "look": "Six cards. First at the top.",
+       "go": "Put it in order",
+       "ok": [
+        "run",
+        "fall",
+        "press",
+        "gone",
+        "text",
+        "walt"
+       ],
+       "wrong": "Not quite.",
+       "items": [
+        {
+         "id": "text",
+         "s": "“Home by noon”",
+         "t": "Lorlie’s mom gets a text: Home by noon."
+        },
+        {
+         "id": "fall",
+         "s": "the fall",
+         "t": "The watch feels a hard fall"
+        },
+        {
+         "id": "walt",
+         "s": "Walt",
+         "t": "A hiker sees a head lamp in the trees"
+        },
+        {
+         "id": "gone",
+         "s": "the phone leaves",
+         "t": "Her phone moves away from her watch"
+        },
+        {
+         "id": "run",
+         "s": "the run stops",
+         "t": "She stops running and stands still"
+        },
+        {
+         "id": "press",
+         "s": "“I’m OK”",
+         "t": "Somebody presses “I’m OK”"
+        }
+       ]
+      },
+      {
+       "slot": "m2",
+       "label": "What Lorlie really told her mom",
+       "look": "She said something different the night before.",
+       "ok": [
+        "lp.mom.4"
+       ],
+       "wrong": "I mean what she told her mom about Saturday. What did she say the night before?"
+      }
+     ],
+     "right": "She told her mom it was a short one, back by 8. Then at 7:31 it’s “Going long today. Home by noon.” with capitals and periods, from a phone that had already left her. That bought somebody five hours."
+    }
+   ],
+   "learned": "Mason was at work. Whoever took Lorlie’s phone used it at 7:31 to tell her mom she’d be out until noon."
+  },
+  {
+   "id": "f3",
+   "tab": "VANCE, Brooklie",
+   "year": "2027",
+   "job": "WITNESS. Her watch says she was asleep",
+   "phones": [
+    "bp",
+    "bw"
+   ],
+   "phoneNote": "Locked: 4 numbers.",
+   "photo": "id_brooklie.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Brooklie was Lorlie’s best friend. She says she slept until 8:05 on Saturday, and she brought us her watch to prove it. It does show nine hours of sleep.",
+   "goal": "Find out if that’s really her pulse.",
+   "papers": [
+    "fa.talk2",
+    "fa.club",
+    "fa.offer"
+   ],
+   "recap": "Brooklie gave us her watch as an alibi. It says she slept nine hours. We need to know if she’s the one who was wearing it",
+   "who": "Colt’s her older brother, he runs in college. State athletics is who gave her the scholarship",
+   "leave": [
+    "Brooklie can wait. She’s not going anywhere, she’s got practice tomorrow",
+    "Ok. I still think it’s weird that she charged it for us"
+   ],
+   "say": [
+    "I sent you the best friend’s things. She was eager to give us that watch. Nobody’s ever eager to give us anything."
+   ],
+   "report": [
+    {
+     "id": "sleep",
+     "title": "Is that her pulse?",
+     "ask": "Everybody’s heart has its own speed when they’re asleep, and it hardly ever changes.",
+     "parts": [
+      {
+       "do": "vn",
+       "tool": "pulse",
+       "whose": "Brooklie",
+       "nights": [
+        "bw.n1",
+        "bw.n2",
+        "bw.n3",
+        "bw.n4",
+        "bw.n5",
+        "bw.n6"
+       ],
+       "ok": [
+        "bw.n2",
+        "bw.n6"
+       ],
+       "label": "Which nights was somebody else wearing it?",
+       "look": "Six nights off her watch. Compare how low they go.",
+       "go": "Compare the nights",
+       "note": "Slide your finger along each night to read it. Tick every night that isn’t Brooklie.",
+       "wrong": "That’s not it. Read the lowest part of each night, and check it against her health check."
+      },
+      {
+       "slot": "v1",
+       "label": "What her pulse should be",
+       "look": "The school measured everybody in August.",
+       "ok": [
+        "d.fa.club"
+       ],
+       "wrong": "That doesn’t tell me what her resting pulse is. Somebody measured it."
+      }
+     ],
+     "right": "Two of those nights aren’t her. The night of August 20, and the night of October 8. That second one is her alibi."
+    },
+    {
+     "id": "wore",
+     "title": "Then who was wearing it?",
+     "parts": [
+      {
+       "pick": "vw",
+       "label": "Whose pulse is it?",
+       "look": "Whoever it is has a very slow heart.",
+       "options": [
+        "colt",
+        "lorlie",
+        "mason",
+        "coach"
+       ],
+       "ok": "colt",
+       "wrong": {
+        "lorlie": "Hers is close, but it’s 49 and she was at home asleep on the 8th. Her own watch says so.",
+        "mason": "He isn’t a runner, and he was at the bakery by 4:25.",
+        "coach": "I don’t have a pulse for him. I do have one for somebody else in that house."
+       }
+      },
+      {
+       "slot": "v2",
+       "label": "What he did with it the morning after August 20",
+       "look": "There’s a run on that watch that doesn’t look like her other ones.",
+       "ok": [
+        "bw.r21"
+       ],
+       "wrong": "I’m asking about August 21. What did that watch do that morning?"
+      }
+     ],
+     "right": "Colt. He wore her watch and ran 17:41 for her, and she got $92,000 for it. Then on Friday night he wore it to bed, and she got an alibi. It’s the same trick twice."
+    }
+   ],
+   "learned": "Brooklie’s brother Colt wore her watch on August 21 to run her time trial, and again on Friday night so it would look like she was asleep."
+  },
+  {
+   "id": "f4",
+   "tab": "TAMARACK",
+   "year": "Oct 9",
+   "job": "HOMICIDE. Who left her there?",
+   "phones": [],
+   "photo": "sc_trail.webp",
+   "after": [
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "story": "Lorlie was at the overlook with somebody at 6:47. They stood and talked for five minutes. By 6:53 one of them was on the ground, and the other one was reading a question on a watch.",
+   "goal": "Prove why, prove who was there, and name them.",
+   "papers": [
+    "fa.who",
+    "fa.log",
+    "fa.glass",
+    "fa.list"
+   ],
+   "recap": "We know it’s not an accident and we know Brooklie’s alibi is fake. Now prove she was there",
+   "who": "There’s a sheet in the folder with everybody on it",
+   "say": [
+    "Last one. The judge won’t take a slow heartbeat. I need why, and I need something that puts a person on that trail."
+   ],
+   "report": [
+    {
+     "id": "why",
+     "title": "Why?",
+     "parts": [
+      {
+       "do": "wt",
+       "tool": "torn",
+       "paper": "fa.list",
+       "rows": 2,
+       "cols": 2,
+       "seed": 11,
+       "label": "The page from the trash can",
+       "look": "Somebody tore it up at the trailhead.",
+       "go": "Put it back together",
+       "wrong": "It’s still in pieces."
+      },
+      {
+       "slot": "w1",
+       "label": "Lorlie giving somebody a deadline",
+       "look": "It was deleted from both phones. A watch keeps its own copy.",
+       "ok": [
+        "bw.m1"
+       ],
+       "wrong": "That’s not the deadline. She gave somebody until Saturday. Where would that still be saved?"
+      }
+     ],
+     "right": "She was going to tell the coach at ten that morning. She even wrote down that they were still friends."
+    },
+    {
+     "id": "last",
+     "title": "Who left her there?",
+     "parts": [
+      {
+       "pick": "ww",
+       "label": "Name them",
+       "options": [
+        "brook",
+        "colt",
+        "mason",
+        "coach"
+       ],
+       "ok": "brook",
+       "must": true,
+       "wrong": {
+        "colt": "He was in her bed with her watch on, that’s the whole point. I don’t think he knew why.",
+        "mason": "He was at the bakery. We proved that.",
+        "coach": "The janitor saw him at the school at seven."
+       }
+      },
+      {
+       "slot": "w2",
+       "label": "Proof they met at the trail",
+       "look": "They made a plan the night before.",
+       "ok": [
+        "bw.m2"
+       ],
+       "wrong": "That doesn’t put her at the trail on Saturday. How did they agree to meet?"
+      },
+      {
+       "slot": "w3",
+       "label": "Proof of who pressed “I’m OK”",
+       "look": "You can’t press a screen without leaving something on it.",
+       "ok": [
+        "d.fa.glass"
+       ],
+       "wrong": "That doesn’t tell me whose thumb it was. The lab looked at the glass."
+      }
+     ],
+     "right": "Brooklie Vance. Whatever happened at the edge, she climbed down there, looked at that screen, and pressed yes. I’m going to go get her."
+    }
+   ],
+   "learned": "Lorlie was going to tell the coach about the time trial. Brooklie met her at the trailhead at 6:15. After the fall, Brooklie pressed “I’m OK”."
+  }
+ ],
+ "events": [
+  {
+   "after": "open:lw",
+   "wait": 50,
+   "say": [
+    [
+     "T.",
+     "I’ve got the same watch. I turned the fall alert off when I saw that. Then I turned it right back on"
+    ]
+   ]
+  },
+  {
+   "after": "open:mp",
+   "wait": 60,
+   "say": [
+    [
+     "T.",
+     "For what it’s worth he waited downstairs for two hours to give us that phone"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 75,
+   "say": [
+    [
+     "T.",
+     "My resting pulse is 71. I checked. Don’t say anything"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 45,
+   "sound": "thud"
+  },
+  {
+   "after": "folder:f4",
+   "wait": 46,
+   "fall": "lw"
+  }
+ ],
+ "outro": [
+  "We picked her up at practice. She was stretching.",
+  "Her mom wants to know if she can have the watch back when this is over. I told her yes."
+ ],
+ "ending": [
+  "Brooklie Vance, 18, was arrested on the start line of the Harrow Falls track at 7:10 in the morning. She asked if she could finish her warm-up.",
+  [
+   "trail_dawn.webp",
+   "She said they argued, and that Lorlie stepped back. She said it was an accident, and maybe that part was. When they asked her about the thirty-nine minutes she stopped talking."
+  ],
+  "Colt Vance told them everything before they sat down. He said he thought she was sneaking out to see a boy.",
+  "Mason Pike told his mom about the job. He still works Saturdays. On his way home he leaves a dozen rolls on the Ames’s porch. The light is always on.",
+  [
+   "field_meet.webp",
+   "Harrow Falls ran at State one girl short. Taylor Reyes carried number 2208 over the finish line in her hand."
+  ]
+ ],
+ "who": "Read through the texts, it’ll make sense",
+ "help": {
+  "lock.lp": [
+   "What is she proudest of? It’s all over her lock screen",
+   "Her mom’s telling everyone at work about it. It’s a time",
+   "1806, for 18:06"
+  ],
+  "lock.lw": [
+   "She wrote down how she remembers it. Check the notes on her phone",
+   "It’s her bib number. The race results have everybody’s",
+   "2208"
+  ],
+  "h1": [
+   "Her watch has an app called Alerts. Read the ones from Saturday morning",
+   "Alerts, the one called Hard fall",
+   "Bag the Hard fall alert. It says 6:52"
+  ],
+  "hm": [
+   "You need two times: when she fell, and the last pulse",
+   "6:52, and the last alert says 7:31",
+   "39"
+  ],
+  "hp": [
+   "The watch says nobody took a step after 6:52",
+   "If she couldn’t move and the watch doesn’t press its own buttons, who’s left?",
+   "Somebody else"
+  ],
+  "h2": [
+   "It’s right after the fall in her alerts",
+   "There’s an alert that says “I’m OK” pressed",
+   "Bag that one, it’s from 6:53"
+  ],
+  "h3": [
+   "The watch and the phone are paired. When did they lose each other?",
+   "There’s an alert around 7:06",
+   "Bag “Phone left behind?”"
+  ],
+  "mw": [
+   "He lied to two people that morning. Who was the other one?",
+   "Read his texts with his mom, and his note about what he owes",
+   "His mom doesn’t know he has a job"
+  ],
+  "m1": [
+   "Look at who he was texting at 6:50 in the morning",
+   "Messages, Gene",
+   "The one at 6:51, “on it. theyre hot”"
+  ],
+  "mo": [
+   "Lorlie’s watch has almost all of these times on it",
+   "Her run stopped at 6:47, the fall was 6:52, and the phone left at 7:06",
+   "Run stops, fall, “I’m OK”, phone leaves, the text, Walt"
+  ],
+  "m2": [
+   "Go back to Lorlie’s phone and read her texts with her mom",
+   "The ones from Friday night",
+   "“early. short one before practice, back by 8”"
+  ],
+  "lock.bp": [
+   "What’s she proudest of? Same as Lorlie, honestly",
+   "Her brother won’t let it go either, look at the lock screen",
+   "1741"
+  ],
+  "vn": [
+   "Everybody has a normal low number. Find hers in the health check first",
+   "Brooklie’s is 61. Two of those nights go way under that",
+   "August 20 and October 8"
+  ],
+  "v1": [
+   "Somebody at the school measured the whole team",
+   "There’s a paper called Preseason health check",
+   "Bag the Preseason health check"
+  ],
+  "vw": [
+   "Whose resting pulse is around 43?",
+   "Look at the bottom of the health check",
+   "Colt, her brother"
+  ],
+  "v2": [
+   "Open Runs on her watch. One of them doesn’t look like the other",
+   "Her pulse in a race is 186. In the time trial it’s 151",
+   "Bag the Verified time trial"
+  ],
+  "wt": [
+   "It’s only four pieces, start with the corners",
+   "Match the lines on the paper",
+   "Just drag them until they click"
+  ],
+  "w1": [
+   "She deleted the texts from her phone. Did you see what she looked up on Saturday?",
+   "Watches keep their own copy. Check Messages on Brooklie’s watch",
+   "“you have til saturday. tell coach or i will”"
+  ],
+  "ww": [
+   "Whose alibi just fell apart?",
+   "Who had $92,000 to lose?",
+   "Brooklie"
+  ],
+  "w2": [
+   "They agreed on a time and a place",
+   "It’s on Brooklie’s watch, from Friday night",
+   "“ok. 615 at the trailhead. bring a light”"
+  ],
+  "w3": [
+   "What do you leave behind on a screen when you touch it?",
+   "The lab checked the glass for prints",
+   "Bag the paper called Print on the watch"
+  ]
+ },
+ "fair": {
+  "same": [
+   [
+    "lw.link",
+    "lp.w4"
+   ],
+   [
+    "mp.gene.4",
+    "mp.gene.5",
+    "d.fa.card",
+    "mp.wifi.0"
+   ]
+  ],
+  "slots": {
+   "h1": {
+    "also": [
+     "lw.p9",
+     "lw.still"
+    ],
+    "near": {
+     "lw.r9": "That tells me when she stopped running. That’s five minutes before.",
+     "d.fa.report": "The report says the time isn’t known. The watch does better than that."
+    }
+   },
+   "h2": {
+    "near": {
+     "lw.fall": "That’s the question. I want the answer somebody gave it.",
+     "lw.p9": "That shows me she couldn’t have pressed it. Show me that it was pressed."
+    }
+   },
+   "h3": {
+    "near": {
+     "d.fa.report": "That’s where they found it. I want the moment it left.",
+     "lp.mom.7": "That was sent after it was already gone. When did it leave?",
+     "lw.near": "That’s from before the run."
+    }
+   },
+   "m1": {
+    "also": [
+     "d.fa.card",
+     "mp.wifi.0"
+    ],
+    "near": {
+     "mp.gene.2": "That’s 4:22. Is there anything closer to 6:52?",
+     "mp.gene.6": "That’s after eight. Is there anything closer to 6:52?",
+     "mn1": "That’s why he took the job. Where was he at 6:52?"
+    }
+   },
+   "m2": {
+    "near": {
+     "lp.mom.7": "That’s the fake one. What did she tell her mom before that?",
+     "lp.mom.5": "Same night. The one right before it says more."
+    }
+   },
+   "v1": {
+    "near": {
+     "bw.s5": "That’s one normal night. The school measured it properly.",
+     "bw.n5": "That’s one normal night. The school measured it properly."
+    }
+   },
+   "v2": {
+    "also": [
+     "d.fa.offer"
+    ],
+    "near": {
+     "bp.post.b2": "That’s her bragging about it. What does the watch say about that run?",
+     "bp.colt.0": "He wanted burgers for something, sure. What did the watch write down that morning?"
+    }
+   },
+   "w1": {
+    "near": {
+     "bw.m0": "Same conversation. The one a minute before it has the deadline.",
+     "lp.coach.2": "That’s her setting it up with the coach. Did she warn anybody first?",
+     "d.fa.list": "That’s what she was going to say. Who did she warn?"
+    }
+   },
+   "w2": {
+    "also": [
+     "bp.w6",
+     "d.fa.log"
+    ],
+    "near": {
+     "d.fa.scene": "That says two people went up. It doesn’t say who.",
+     "bw.m1": "That’s the deadline. When did they agree to meet?"
+    }
+   },
+   "w3": {
+    "near": {
+     "lw.ok": "That says it was pressed. I need to know whose thumb.",
+     "d.fa.who": "That’s everybody it could have been. The lab looked at the glass."
+    }
+   }
+  },
+  "picks": {},
+  "more": {
+   "when": [
+    "lw.last",
+    "lw.p9",
+    "lw.low",
+    "lw.still",
+    "d.fa.walt",
+    "lw.r9"
+   ],
+   "alone": [
+    "lw.still",
+    "lw.p9",
+    "d.fa.scene",
+    "lp.mom.7",
+    "lw.low",
+    "d.fa.report",
+    "lp.w3",
+    "lw.r9"
+   ],
+   "where": [
+    "d.fa.card",
+    "mp.wifi.0",
+    "mn1",
+    "mp.gene.3",
+    "mp.gene.6",
+    "mp.mpmom.1",
+    "d.fa.talk"
+   ],
+   "text": [
+    "lp.mom.7",
+    "lw.link",
+    "lp.w4",
+    "lp.team.6",
+    "lw.last"
+   ],
+   "sleep": [
+    "bp.w6",
+    "bw.n2",
+    "bw.n6",
+    "bw.s6",
+    "bw.s2",
+    "bw.s5",
+    "bw.n5",
+    "bp.w1",
+    "d.fa.talk2"
+   ],
+   "wore": [
+    "d.fa.club",
+    "d.fa.offer",
+    "bw.r25",
+    "bp.colt.0",
+    "bp.colt.1",
+    "bp.colt.2",
+    "bw.n6",
+    "d.fa.meet",
+    "bp.colt.7"
+   ],
+   "why": [
+    "bw.m0",
+    "d.fa.offer",
+    "lp.coach.2",
+    "lp.coach.3",
+    "ln3",
+    "bn1",
+    "bp.web.save",
+    "bp.web.del"
+   ],
+   "last": [
+    "d.fa.log",
+    "d.fa.scene",
+    "bw.n6",
+    "bp.colt.4",
+    "bp.team.2",
+    "bn1",
+    "lw.ok",
+    "lp.team.5",
+    "bp.web.save",
+    "lw.near"
+   ]
+  },
+  "bare": {
+   "alone": "Somebody else did, I agree. I’d like more than that to show a judge, but alright.",
+   "where": "He was at work. I’d have liked to see the proof, but alright.",
+   "text": "That’s the right order. So that text was sent by whoever had her phone.",
+   "sleep": "Two of those aren’t her, I see it. August 20 and October 8.",
+   "wore": "Colt. I think so too. It’s thin, but alright.",
+   "why": "So Lorlie knew, and she was going to tell the coach that morning.",
+   "last": "Brooklie. I believe you. The lawyers are going to want more, but I’m going to go get her."
+  }
+ },
+ "lookup": [
+  [
+   "Lorlie Ames",
+   0,
+   "Honor roll, no record. She got a library fine once and paid it the same day"
+  ],
+  [
+   "Tamarack Overlook",
+   0,
+   "It’s a mile and a half up from the trailhead. There’s been a sign about the edge since 1998"
+  ],
+  [
+   "Finch watches",
+   0,
+   "If you fall it asks if you’re ok and then counts to sixty. If nobody answers it calls 911",
+   "It can’t press its own button, I looked"
+  ],
+  [
+   "Mason Pike",
+   1,
+   "One ticket for a tail light. He backed his mom’s car into a mailbox in August"
+  ],
+  [
+   "Gene’s Bakery",
+   1,
+   "Opens at six, but the lights are on by four. Really good rolls"
+  ],
+  [
+   "Colt Vance",
+   2,
+   "Runs for Tech. His best 5K is 15:20, so 17:41 would be a jog for him"
+  ],
+  [
+   "Harrow Falls time trial",
+   2,
+   "August 21 at the fairgrounds. You run it alone and the watch sends the time in. They had students handing out water at mile two"
+  ],
+  [
+   "Dale Brandt",
+   3,
+   "Coached there for twenty years. He’s taking this really hard"
+  ]
+ ],
+ "read": {
+  "sc_trail.webp": {
+   "title": "Shoe prints",
+   "lines": [
+    "Marker 8",
+    "Two different running shoes, side by side, both going up the trail"
+   ]
+  }
+ }
+}

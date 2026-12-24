@@ -3,7 +3,7 @@ import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("PROPS", "/tmp/props") + "/"; CARDS = os.environ.get("CARDS", "/tmp") + "/"; os.makedirs(OUT, exist_ok=True); g = np.random.default_rng(2)
 font = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", s)
-for n in (5, 6, 7):
+for n in (5, 6, 7, 8):
     W, H = 552, 708; im = Image.new("RGB", (W, H), (236, 176, 18)); d = ImageDraw.Draw(im); d.text((W / 2, 330), str(n), font=font(430), fill=(20, 18, 16), anchor="mm")
     for i in range(9): d.rectangle([24 + i * 56, H - 58, 24 + i * 56 + 55, H - 34], fill=(20, 18, 16) if i % 2 == 0 else (238, 236, 226))
     a = np.asarray(im).astype(np.float32)

@@ -9,7 +9,7 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Memorial Hall | Music Hall 01 |
 | Workshop and blower room | Aircraft Workshop 01 |
 | 41 Alder Court | Lebombo |
-| Miller Creek trail | Whipple Creek Regional Park 04 |
+| Miller Creek and Tamarack trails | Whipple Creek Regional Park 04 |
 | Creek shelter | Graffiti Shelter |
 | Colonnade | Pillars |
 | Parking garage | Parking Garage |
@@ -21,10 +21,14 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 | Quarry | Quarry 01 |
 | Venice | San Giuseppe Bridge, Venice Sunset, Venetian Crossroads |
 | The beach | Blouberg Sunrise 2 |
-| Quarry Road and the fields | Spruit Sunrise, Syferfontein, Noon Grass |
+| Quarry Road, the fields and the race | Spruit Sunrise, Syferfontein, Noon Grass |
 | Lighting on the 3D phones | Studio Small 02 |
 
 The desk, and the pictures of Jo and Kelsey, Claire and Kate, Claire and Kate with a friend, Curtis and Deb, Marcus and Andre, Margaret and Helen, the captain, Margaret's roses, and the scene photos of the blower room, the stairs and Quarry Road, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real. `tools/desk.py` cleared the desk.
+
+Lorlie and Brooklie in "Hard Fall" were named by FerraroGage.
+
+The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`.
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
 

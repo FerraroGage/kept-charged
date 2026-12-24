@@ -47,9 +47,9 @@ export function make(dev) {
   /* home screen */
   const offline = (t) => () => { const v = app('offapp', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
   function homeScreen() {
-    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), game: () => { const id = GAMES[D.play] ? D.play : 'moth'; played(id); return GAMES[id][3]({ D, dev, app }); } };
+    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), ...Object.fromEntries([...(M.apps || []), ...(M.dock || [])].filter((x) => x[0].startsWith('log:')).map((x) => [x[0], () => diary(x[0].slice(4), x[1])])), game: () => { const id = GAMES[D.play] ? D.play : 'moth'; played(id); return GAMES[id][3]({ D, dev, app }); } };
     const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos', attic: 'attic' };
-    const A = [M.apps, M.dock || []].map((a) => a.filter((x) => (x[0] !== 'attic' || D.attic) && (x[0] !== 'game' || D.play !== 'none')).map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
+    const A = [M.apps, M.dock || []].map((a) => a.filter((x) => (x[0] !== 'attic' || D.attic) && (x[0] !== 'game' || D.play !== 'none')).map(([id, label, ic, c]) => [label, ic, (id.startsWith('log:') ? !(D.log || []).some((x) => x[2] === id.slice(4)) : has[id] && !D[has[id]]) ? offline(label) : F[id] || offline(label), c, id]));
     /* whoever owned the phone picked the game */
     const G1 = GAMES[D.play]; if (G1) { const at = A.flat().find((x) => x[4] === 'game'); const row = [G1[0], G1[1], F.game, G1[2] || at?.[3] || 'gb1', 'game']; if (at) at.splice(0, 5, ...row); else A[0].push(row); }
     const v = h('section.home'), L = { grid: A[0], dock: A[1] }; let ar = null;
@@ -64,6 +64,8 @@ export function make(dev) {
   }
   const calendar = () => app('calls', `${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).y}`, h('div.rows', null, D.cal.map(([t, x]) => { const w = when(t); return h('div.row', null, h('span.cd', null, h('small', null, w.wd.slice(0, 3)), h('b', null, String(w.d))), h('span.rt', null, h('b', null, x))); })));
   const maps = () => app('calls', 'Saved places', h('p.hint', null, 'Map tiles can\u2019t load on this network.'), h('div.rows', null, D.places.map(([a, b]) => h('div.row', null, I('f:map-trifold'), h('span.rt', null, h('b', null, a), h('small', null, b))))));
+  /* a list of things a device wrote down by itself: lights, doors, timers */
+  const diary = (n, label) => { let d0 = ''; return app('diary', label, h('div.rows', null, (D.log || []).filter((x) => x[2] === n).sort((a, b) => (a[1] < b[1] ? 1 : -1)).flatMap(([id, t, , title, body]) => { const w = when(t), d = `${w.wd}, ${w.mon} ${w.d}`, out = []; if (d !== d0) { out.push(h('h3', null, d)); d0 = d; } out.push(tagd(h('div.row.dy' + (hot([id]) ? '.hot' : ''), null, h('time', null, `${w.time} ${w.ap}`), h('span.rt', null, h('b', null, title), body && body.split('\n').map((l) => h('small', null, l)))), id)); return out; }))); };
   const browser = () => web({ D, dev, app, push, bar, tagd });
 
   /* messages */

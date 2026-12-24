@@ -1,0 +1,8 @@
+{
+  "name": "Finch",
+  "year": 2026,
+  "skin": "finch",
+  "body": "body.webp",
+  "css": "phone.css",
+  "module": "watch.js"
+}

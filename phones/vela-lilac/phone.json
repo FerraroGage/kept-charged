@@ -1,0 +1,71 @@
+{
+  "name": "Vela in lilac",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#b9a4dc",
+  "look": {
+    "accent": "#8a63d2",
+    "soft": "#c9b1f7"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "log:Watch",
+      "Watch",
+      "watch",
+      "b13"
+    ],
+    [
+      "calendar",
+      "Calendar",
+      "calendar-dots",
+      "b4"
+    ],
+    [
+      "social",
+      "Glance",
+      "aperture",
+      "b10"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "settings",
+      "Settings",
+      "gear-six",
+      "b8"
+    ],
+    [
+      "game",
+      "Moth",
+      "butterfly",
+      "b12"
+    ]
+  ],
+  "os": "vela",
+  "emoji": "a",
+  "walls": [
+    "w_vela"
+  ]
+}

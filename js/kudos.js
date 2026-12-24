@@ -39,6 +39,8 @@ export const LIST = {
   quiet: ['Indoor Voice', 'Turned the alarm off in time.', ''],
   heard: ['Heard From Down the Hall', 'Did not turn the alarm off in time.', ''],
   margaret: ['Dear Margaret', 'Closed the Dunn case.', 'Finish \u201cDear Margaret\u201d.'],
+  fall: ['Hard Fall', 'Closed the Ames case. Your resting pulse was 94.', 'Finish \u201cHard Fall\u201d.'],
+  okay: ['I\u2019m OK', 'Answered a question that was not meant for you.', ''],
   quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
 };
 const KEY = 'kept-charged-kudos'; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
