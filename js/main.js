@@ -1,6 +1,6 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
 import { CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
-import { graph, low } from './pulse.js';
+import { graph, low, bars } from './pulse.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
@@ -20,7 +20,7 @@ import * as board from './board.js';
 /* the stage itself never scrolls, whatever is inside it */
 for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
 const stage = document.getElementById('stage'), here = document.getElementById('here'), $ = (q) => stage.querySelector(q);
-const kit = { S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low };
+const kit = { S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low, bars };
 // One of these per phone in the folders. A phone with its own module builds itself.
 const PH = Object.fromEntries(Object.entries(BENCH).filter(([k]) => k !== 'me').map(([k, d]) => [k, k === FLIP ? flip : PHONES[d.model]?.make ? PHONES[d.model].make({ ...kit, id: k, data: d }) : make(k)]));
 const { wait } = night, { ok, T_ } = mine;
@@ -199,7 +199,7 @@ function pages(P, last, note) {
 const talk = (l) => l.forEach((x) => (Array.isArray(x) && x[0] === 'T.' ? T_(x[1]) : ok(Array.isArray(x) ? x[1] : x)));
 function packTick() {
   if (S.redo) return; S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); FILES.filter(isOpen).forEach((f) => { S.at['folder:' + f.id] ||= 1; }); chat.tick(); for (const k in S.at) S.at[k]++;
-  (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.fall) emit('watchfall', e.fall); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
+  (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || S.solved[e.before] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.fall) emit('watchfall', e.fall); if (e.ping) emit('ping', e.ping); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
 }
 on('talk', (l) => talk(l)); on('goto', (w) => { board.close(); mine.lower(); if (where !== w) go(w); });
 /* somebody has to answer the watch. What you press is what you press */

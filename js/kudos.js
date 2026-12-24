@@ -40,6 +40,8 @@ export const LIST = {
   heard: ['Heard From Down the Hall', 'Did not turn the alarm off in time.', ''],
   margaret: ['Dear Margaret', 'Closed the Dunn case.', 'Finish \u201cDear Margaret\u201d.'],
   fall: ['Hard Fall', 'Closed the Ames case. Your resting pulse was 94.', 'Finish \u201cHard Fall\u201d.'],
+  home: ['Somebody Home', 'Found Tess Marlow alive. You counted the feet twice.', 'Finish \u201cSomebody Home\u201d.'],
+  ticket: ['Four Dollars', 'Closed the Nyberg case. Nobody stole the ticket.', 'Finish \u201cFour Dollars\u201d.'],
   okay: ['I\u2019m OK', 'Answered a question that was not meant for you.', ''],
   quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
 };

@@ -28,7 +28,9 @@ The desk, and the pictures of Jo and Kelsey, Claire and Kate, Claire and Kate wi
 
 Lorlie and Brooklie in "Hard Fall" were named by FerraroGage.
 
-The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`.
+The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`. The wall panel is from `tools/panel.py` and the room behind the closet from `tools/room.py`.
+
+Hal's signatures and Milo's drawing are made by `tools/signs.py`. The signatures start from the font Mr De Haviland by Sudtipos (SIL Open Font License).
 
 The figure in IMG_0114 is a silhouette from a CC0 photograph included with the WordPress Twenty Twenty-Five theme.
 

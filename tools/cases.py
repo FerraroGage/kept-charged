@@ -45,3 +45,16 @@ if "fall" in only:
     shot(s, "overpass_set", "overpass", 74, -2, 0, 70, ev=-1.4, cam=dawn); shot(s, "home_overpass", "overpass", 60, 2, 0, 54, size=(780, 1560), ev=-1.5, cam=dawn)
     s("sc_trail", camera(tone(cv2.imread(PROPS + "sc_trail.png"), .95, 1.35), (1200, 900), big=False, noise=6, chroma=4, vign=.28))
     staff(s, lorlie=(503, .71), brooklie=(668, .71), mason=(532, .71), colt=(683, .71), coach=(571, .71), walt=(675, .71))
+if "home" in only:
+    s = out("home"); dim = dict(noise=9, chroma=7, smooth=18)
+    shot(s, "hall_night", "house", -42, -3, 3, 66, size=P, ev=-3.3, wb=(1.18, .98, .74), cam=dict(noise=11, chroma=8, smooth=20, motion=(5, 80))); shot(s, "moved_in", "house", 92, -2, 0, 78, ev=-.7, cam=dict(noise=3, chroma=2))
+    shot(s, "walk_day", "meadow", 168, 3, 0, 74, ev=-.7); shot(s, "walk_eve", "field", -10, 5, 0, 70, size=P, ev=-1.5, cam=dict(noise=5, chroma=4)); shot(s, "walk_eve2", "overpass", 150, 0, -2, 74, ev=-1.5, cam=dict(noise=7, chroma=5))
+    shot(s, "van_lot", "garage", -84, 2, 2, 66, ev=-1.5, wb=(1, 1.02, .84), cam=dim); shot(s, "ds_wall", "lagoon", 36, 6, 0, 54, size=(780, 1560), ev=-1., cam=dict(noise=4, chroma=3))
+    r = cv2.imread(PROPS + "room.png").astype(np.float32) / 255; r = np.clip(r * 1.55, 0, 1.4) ** 1.18; s("sc_room", camera((np.clip(r * [.93, 1., 1.04], 0, 1) * 255).astype(np.uint8), (1200, 900), big=False, noise=7, chroma=5, vign=.42))
+    staff(s, tess=(724, .71), derek=(746, .71), vick=(712, .71), wes=(779, .71))
+if "ticket" in only:
+    s = out("ticket")
+    flip(s, "hn_bench", "meadow", 120, -4, 3, 66, ev=-.8); flip(s, "hn_road", "road", 150, -4, -3, 70, ev=-.7); shot(s, "park_day", "meadow", -60, 3, 0, 74, ev=-.7); shot(s, "walk_home", "road", 60, 2, 2, 72, ev=-1.6, cam=dict(noise=6, chroma=5))
+    shot(s, "dn_wall", "sea", 28, 9, 0, 50, size=(780, 1560), ev=-1.2, cam=dict(noise=3, chroma=2)); shot(s, "dn_lake", "sea", 10, 3, 0, 76, ev=-1.2, cam=dict(noise=4, chroma=3))
+    shot(s, "jn_wall", "trail", 40, 0, 0, 58, size=(780, 1380), ev=-1.9, wb=(1.05, 1, .9), cam=dict(noise=4, chroma=3)); shot(s, "jn_garden", "meadow", -140, 6, 0, 60, ev=-.6, cam=dict(noise=4, chroma=3))
+    staff(s, hal=(729, .71), dennis=(735, .71), renee=(791, .71), vic=(739, .71))

@@ -1,0 +1,65 @@
+{
+  "name": "Tern in navy",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#2a3b5e",
+  "look": {
+    "accent": "#2d5cae",
+    "soft": "#9cbcf5"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "calendar",
+      "Calendar",
+      "calendar-dots",
+      "b4"
+    ],
+    [
+      "social",
+      "Glance",
+      "aperture",
+      "b10"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "settings",
+      "Settings",
+      "gear-six",
+      "b8"
+    ],
+    [
+      "game",
+      "Moth",
+      "butterfly",
+      "b12"
+    ]
+  ],
+  "os": "tern",
+  "emoji": "g",
+  "walls": [
+    "w_tern"
+  ]
+}

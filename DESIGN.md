@@ -144,6 +144,21 @@ A number on a watch should mean something before the player is asked about it. T
 
 Lorlie is seventeen. Her body is never shown or described.
 
+## Where the cases come from
+
+The crimes are made up. How they are solved is not.
+
+- "Somebody Home" comes from cases where a house gave evidence: a water meter that ran at the wrong hour, an alarm log, a tracker that kept walking after its owner said she was dead. Here every machine in the house is telling the truth, and people keep explaining it away.
+- "Four Dollars" starts from a real trick, where a clerk checks a ticket and lies about the prize. Players who know the trick will arrest the clerk. The signatures are a real test as well: nobody signs exactly the same way twice, so two that match perfectly are copies.
+- "Hard Fall" uses the way a forged text gives itself away: the wrong capitals, the wrong full stops.
+
+What other detective games taught us:
+
+- The best moment is when the player finds out they believed the wrong thing. Give them a good reason to believe it first.
+- An answer picked from four is a guess. An answer worked out, marked on a plan or found among six meters belongs to the player.
+- Whoever did not do it should still have a reason for looking guilty, and it should be a human one.
+- Not every case needs a body.
+
 ## Sound
 
 There is one quiet piano piece, then about a minute of nothing, then the piece again. It stops for recordings, calls and the power cut. There used to be a buzzing strip light. Nobody could stand it.

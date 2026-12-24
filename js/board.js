@@ -25,7 +25,7 @@ export function close() { if (!isUp()) return false; const r = root; root = null
 export function open(stage, jump, label = 'bench') {
   if (isUp()) return; snd.page(); const B = book().map((b) => ({ ...b, st: saved(b.id) })); let pin = 0;
   const P = (c) => h('i.pin', { style: `background-image:url(img/board/pin_${c || COLS[pin++ % 5]}.webp)` });
-  const slip = (t, d, act) => { root.querySelector('.bslip')?.remove(); const s = h('div.bslip', { role: 'status' }, h('b', null, t), d && h('p', null, d), act && h('button', { onclick: act[1] }, act[0])); root.append(s); clearTimeout(slip.t); slip.t = setTimeout(() => s.remove(), 6500); };
+  const slip = (t, d, act) => { if (!root) return; root.querySelector('.bslip')?.remove(); const s = h('div.bslip', { role: 'status' }, h('b', null, t), d && h('p', null, d), act && h('button', { onclick: act[1] }, act[0])); root.append(s); clearTimeout(slip.t); slip.t = setTimeout(() => s.remove(), 6500); };
   const no = (el, t, d) => { snd.click(.6); el.classList.remove('nope'); el.getBoundingClientRect(); el.classList.add('nope'); slip(t, d); };
   const togo = (b, to) => { snd.click(1.2); jump(b.id, to); };
 

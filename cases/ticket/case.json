@@ -1,0 +1,2280 @@
+{
+ "title": "Four Dollars",
+ "label": "HALLORAN’S CORNER",
+ "note": "he’s played the same numbers for 31 years",
+ "date": "2028",
+ "now": "2028-04-11T18:05",
+ "small": true,
+ "goal": "Find out what really happened to Hal Nyberg’s winning lottery ticket.",
+ "wanted": {
+  "name": "Dennis Nyberg",
+  "photo": "id_dennis.webp"
+ },
+ "people": {
+  "hal": "Hal Nyberg",
+  "june": "June Nyberg",
+  "dennis": "Dennis Nyberg",
+  "sheila": "Sheila Nyberg",
+  "renee": "Renee Castillo",
+  "luc": "Lucia Castillo",
+  "vic": "Vic Halloran",
+  "marina": "Lakeside Marina",
+  "dent": "Harrow Dental",
+  "milo": "Milo",
+  "school": "Harrow Elementary",
+  "bank": "Valley Savings"
+ },
+ "intro": [
+  "Nobody’s dead tonight, for once. An old man won $218,400 and somebody else cashed the ticket.",
+  "Hal Nyberg’s 81. His son says the clerk checked his ticket, told him he’d won four dollars, and kept it. It happens. We picked her up yesterday.",
+  "Hal can’t tell us himself. He broke his hip on Friday and he hasn’t woken up properly since the surgery.",
+  [
+   "T.",
+   "Hal’s flip phone is in the first folder. I really hope he gets his money back"
+  ]
+ ],
+ "phones": [
+  {
+   "id": "hn",
+   "model": "kestrel-gray",
+   "called": "flip phone",
+   "tag": [
+    "Harold Nyberg"
+   ],
+   "owner_id": "hal",
+   "wall": "w_kestrel",
+   "bagnote": "It was in his coat. He’d emptied the Sent folder.",
+   "contacts": [
+    [
+     "June",
+     "0120"
+    ],
+    [
+     "Dennis",
+     "0133"
+    ],
+    [
+     "Renee, store",
+     "0188"
+    ],
+    [
+     "Halloran’s",
+     "0190"
+    ]
+   ],
+   "inbox": [
+    [
+     "2028-04-08T09:14",
+     "dennis",
+     "Dad when you wake up dont talk to anybody but me"
+    ],
+    [
+     "2028-04-04T07:08",
+     "renee",
+     "thank you. thank you. I don’t know what else to say"
+    ],
+    [
+     "2028-04-03T21:02",
+     "renee",
+     "Hal I can’t keep this. I’m bringing it back tomorrow"
+    ],
+    [
+     "2028-03-29T18:20",
+     "dennis",
+     "That was you Dad. You forget things now"
+    ],
+    [
+     "2028-03-24T15:40",
+     "renee",
+     "he taped your check to the fridge!! he won’t let me cash it"
+    ]
+   ],
+   "sent": [],
+   "drafts": [
+    [
+     "2028-04-05T19:50",
+     "",
+     "DENNIS. I SAW THE BANK LADY TODAY. WE NEED TO TALK ABOUT THE"
+    ]
+   ],
+   "pics": [
+    [
+     "hn_bench.webp",
+     "2027-10-02T10:15",
+     "JUNES BENCH"
+    ],
+    [
+     "hn_road.webp",
+     "2027-07-04T19:40",
+     "WALK TO THE STORE"
+    ]
+   ],
+   "cal": [
+    [
+     "2028-04-11",
+     "JUNE 82. ROSES"
+    ],
+    [
+     "2028-04-01",
+     "TICKET"
+    ],
+    [
+     "2028-04-05",
+     "BANK, 2:00"
+    ]
+   ],
+   "alarms": [
+    [
+     "a1",
+     "8:00 PM",
+     "CALL JUNE"
+    ],
+    [
+     "a2",
+     "6:30 AM",
+     "PILLS"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-04-06T20:00",
+     "out",
+     "June",
+     "2 min"
+    ],
+    [
+     "2028-04-05T20:00",
+     "out",
+     "June",
+     "3 min"
+    ],
+    [
+     "2028-04-04T20:01",
+     "out",
+     "June",
+     "2 min"
+    ],
+    [
+     "2028-04-03T20:44",
+     "in",
+     "Renee, store",
+     "9 min"
+    ],
+    [
+     "2028-04-03T20:00",
+     "out",
+     "June",
+     "4 min"
+    ],
+    [
+     "2028-04-02T20:00",
+     "out",
+     "June",
+     "11 min"
+    ]
+   ],
+   "game": [
+    [
+     "JUNE",
+     212
+    ],
+    [
+     "HAL",
+     96
+    ],
+    [
+     "MILO",
+     71
+    ]
+   ],
+   "play": "worm"
+  },
+  {
+   "id": "rn",
+   "model": "dune-coral",
+   "called": "coral phone",
+   "tag": [
+    "Renee Castillo"
+   ],
+   "owner_id": "renee",
+   "code": "0315",
+   "wall": "milo_wall.webp",
+   "bagnote": "Taken when she was arrested. Locked: 4 numbers.",
+   "lock": [
+    [
+     "school",
+     "Reminder: pickup is at 3:15 at the side door, every day. Please don’t be late",
+     "2028-04-10T14:45"
+    ],
+    [
+     "luc",
+     "i got milo at 3:15. hes ok. he keeps asking",
+     "2028-04-10T15:31"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "luc",
+     "name": "Lucia",
+     "msgs": [
+      [
+       "2028-03-28T18:02",
+       "me",
+       "rent’s going up again. 1,450"
+      ],
+      [
+       "2028-03-28T18:05",
+       "luc",
+       "for ONE bedroom"
+      ],
+      [
+       "2028-03-28T18:06",
+       "me",
+       "milo sleeps in the bed, i sleep on the couch, its fine"
+      ],
+      [
+       "2028-04-03T09:20",
+       "me",
+       "hal walked here in the rain to give me a card for milo. he made me promise not to open it til tonight"
+      ],
+      [
+       "2028-04-03T09:24",
+       "luc",
+       "that old man is the sweetest"
+      ],
+      [
+       "2028-04-03T09:25",
+       "me",
+       "he came in smiling like hed robbed a bank"
+      ],
+      [
+       "2028-04-03T20:41",
+       "me",
+       "LUCIA"
+      ],
+      [
+       "2028-04-03T20:41",
+       "me",
+       "ITS NOT A CARD"
+      ],
+      [
+       "2028-04-03T20:42",
+       "luc",
+       "what do you mean its not a card"
+      ],
+      [
+       "2028-04-03T20:42",
+       "me",
+       "i have to call him. this is a mistake"
+      ],
+      [
+       "2028-04-03T21:15",
+       "luc",
+       "WELL???"
+      ],
+      [
+       "2028-04-03T21:16",
+       "me",
+       "he says its not a mistake"
+      ],
+      [
+       "2028-04-10T15:31",
+       "luc",
+       "i got milo at 3:15. hes ok. he keeps asking"
+      ]
+     ]
+    },
+    {
+     "id": "hal",
+     "name": "Hal",
+     "msgs": [
+      [
+       "2028-03-24T15:31",
+       "hal",
+       "TELL MILO HAPPY BIRTHDAY FROM ME AND JUNE. HAL"
+      ],
+      [
+       "2028-03-24T15:40",
+       "me",
+       "he taped your check to the fridge!! he won’t let me cash it"
+      ],
+      [
+       "2028-04-03T21:02",
+       "me",
+       "Hal I can’t keep this. I’m bringing it back tomorrow"
+      ],
+      [
+       "2028-04-04T06:50",
+       "hal",
+       "NO. IT HAS YOUR NAME ON IT. I WROTE IT MYSELF. GET THE BOY A YARD. HAL"
+      ],
+      [
+       "2028-04-04T06:52",
+       "hal",
+       "DONT TELL DENNIS. HAL"
+      ],
+      [
+       "2028-04-04T07:05",
+       "me",
+       "Hal that’s your money"
+      ],
+      [
+       "2028-04-04T07:07",
+       "hal",
+       "IM 81. WHAT WOULD I BUY. HAL"
+      ],
+      [
+       "2028-04-04T07:08",
+       "me",
+       "thank you. thank you. I don’t know what else to say"
+      ]
+     ]
+    },
+    {
+     "id": "vic",
+     "name": "Vic (work)",
+     "msgs": [
+      [
+       "2028-04-04T10:30",
+       "vic",
+       "State called. We sold the big one on Saturday!!! We get a sign for the window"
+      ],
+      [
+       "2028-04-04T10:31",
+       "vic",
+       "Do you know who it was?"
+      ],
+      [
+       "2028-04-04T10:44",
+       "me",
+       "i can’t say vic"
+      ],
+      [
+       "2028-04-04T10:45",
+       "vic",
+       "Can’t or won’t?"
+      ],
+      [
+       "2028-04-05T16:02",
+       "me",
+       "can i have tomorrow morning off. it’s personal"
+      ],
+      [
+       "2028-04-05T16:10",
+       "vic",
+       "Fine. You’re being weird"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "milo_house.webp",
+     "2028-04-02T17:12",
+     "Home"
+    ],
+    [
+     "park_day.webp",
+     "2027-07-26T13:40",
+     "Mill Park"
+    ],
+    [
+     "walk_home.webp",
+     "2027-05-08T18:20",
+     "No location"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-04-03T20:44",
+     "out",
+     "Hal",
+     "9 min"
+    ],
+    [
+     "2028-04-06T11:02",
+     "out",
+     "Lucia",
+     "21 min"
+    ],
+    [
+     "2028-04-10T14:20",
+     "in",
+     "No caller ID",
+     "2 min"
+    ]
+   ],
+   "notes": [
+    [
+     "rnn1",
+     "2028-04-04T23:12",
+     "if its real",
+     "if its real\n\n1. pay lucia back\n2. first and last month on a place with a yard\n3. hal: new porch steps. those steps are going to kill him\n4. hal: a better phone\n5. dont buy anything stupid"
+    ],
+    [
+     "rnn2",
+     "2028-01-08T21:30",
+     "hal and june",
+     "hal and june\n\ndrive them to: eye doctor, church, the cemetery now\nhe likes the corner table\njune’s birthday apr 11. roses not carnations"
+    ]
+   ],
+   "cal": [
+    [
+     "2028-04-06",
+     "claim office 10:00"
+    ],
+    [
+     "2028-04-11",
+     "june’s bday. take hal to the cemetery"
+    ]
+   ],
+   "play": "orders",
+   "device": {
+    "batt": 52,
+    "health": 79,
+    "used": 90,
+    "ring": "Bloom",
+    "mail": "renee.c@inboxly.example",
+    "avg": "4h 11m"
+   },
+   "history": [
+    [
+     "2028-04-03T22:58",
+     "can someone just give you a lottery ticket",
+     "findit.example",
+     "gift"
+    ],
+    [
+     "2028-04-03T23:20",
+     "houses for rent with yard harrow falls",
+     "findit.example"
+    ]
+   ],
+   "pages": {
+    "gift": {
+     "site": "findit.example/lottery-ticket-gift",
+     "title": "Can somebody give you a winning ticket?",
+     "body": [
+      [
+       "p",
+       "Yes. A ticket belongs to the person whose name is written on the back. If somebody writes your name on it and hands it to you, it’s yours."
+      ],
+      [
+       "h",
+       "Will people believe me?"
+      ],
+      [
+       "p",
+       "Keep anything they wrote to you about it."
+      ]
+     ]
+    }
+   },
+   "feed": [
+    {
+     "id": "r1",
+     "who": "renee",
+     "at": "renee.cas",
+     "img": "milo_house.webp",
+     "t": "2028-04-02T17:30",
+     "text": "i asked him who the third person is and he said “hal, he lives in the shed”",
+     "likes": 61,
+     "says": [
+      [
+       "rn.g.0",
+       "luc",
+       "lu.castillo",
+       "does hal know",
+       "2028-04-02T17:41"
+      ],
+      [
+       "rn.g.1",
+       "renee",
+       "renee.cas",
+       "hal said the shed sounds nice",
+       "2028-04-02T18:02"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "renee.cas": {
+     "who": "renee",
+     "name": "Renee",
+     "bio": "milo’s mom. ask me about the coffee at hallorans (dont)",
+     "fans": 148
+    },
+    "lu.castillo": {
+     "who": "luc",
+     "name": "Lucia",
+     "bio": "",
+     "fans": 290
+    }
+   }
+  },
+  {
+   "id": "dn",
+   "model": "tern-navy",
+   "called": "navy phone",
+   "tag": [
+    "Dennis Nyberg"
+   ],
+   "owner_id": "dennis",
+   "wall": "dn_wall.webp",
+   "bagnote": "He lent it to us so we could see how upset he is. Not locked.",
+   "threads": [
+    {
+     "id": "dad",
+     "name": "Dad",
+     "msgs": [
+      [
+       "2028-03-02T12:11",
+       "hal",
+       "DENNIS THE BANK SAYS I HAVE 900 DOLLARS. HAL"
+      ],
+      [
+       "2028-03-02T12:40",
+       "me",
+       "You spend more than you think Dad"
+      ],
+      [
+       "2028-03-29T18:02",
+       "hal",
+       "DENNIS DID YOU WRITE A CHECK TO THE MARINA. HAL"
+      ],
+      [
+       "2028-03-29T18:20",
+       "me",
+       "That was you Dad. You forget things now"
+      ],
+      [
+       "2028-03-29T18:31",
+       "hal",
+       "I DO NOT FORGET THINGS. HAL"
+      ],
+      [
+       "2028-04-05T18:12",
+       "me",
+       "Dad did you win something? The paper’s got a ring around your numbers"
+      ],
+      [
+       "2028-04-05T18:30",
+       "hal",
+       "FOUR DOLLARS. HAL"
+      ]
+     ]
+    },
+    {
+     "id": "sheila",
+     "name": "Sheila",
+     "msgs": [
+      [
+       "2028-04-05T18:05",
+       "me",
+       "I’m at Dad’s. Saturday’s numbers are his numbers. ALL of them"
+      ],
+      [
+       "2028-04-05T18:06",
+       "sheila",
+       "How much???"
+      ],
+      [
+       "2028-04-05T18:07",
+       "me",
+       "218 thousand"
+      ],
+      [
+       "2028-04-05T18:33",
+       "me",
+       "He says he won four dollars"
+      ],
+      [
+       "2028-04-05T18:35",
+       "sheila",
+       "Then somebody switched it on him. That clerk"
+      ],
+      [
+       "2028-04-05T18:36",
+       "me",
+       "Or he’s hiding it from me"
+      ],
+      [
+       "2028-04-07T08:50",
+       "me",
+       "He fell on the porch steps. They took him in. He left me a letter on the table"
+      ],
+      [
+       "2028-04-07T08:52",
+       "sheila",
+       "What does it say?"
+      ],
+      [
+       "2028-04-07T09:20",
+       "me",
+       "Nothing. Garbage"
+      ],
+      [
+       "2028-04-08T10:05",
+       "me",
+       "I reported her"
+      ],
+      [
+       "2028-04-08T10:07",
+       "sheila",
+       "Good. If they give it back, does it go in the account with your name on it?"
+      ],
+      [
+       "2028-04-08T10:08",
+       "me",
+       "Not on here"
+      ]
+     ]
+    },
+    {
+     "id": "marina",
+     "name": "Lakeside Marina",
+     "msgs": [
+      [
+       "2028-02-26T09:00",
+       "marina",
+       "Mr. Nyberg, your boat’s slip is three months behind. We need $2,350 by the 1st"
+      ],
+      [
+       "2028-02-28T16:12",
+       "me",
+       "Check’s in the mail"
+      ],
+      [
+       "2028-03-04T10:20",
+       "marina",
+       "Got it, thank you! Check 2049 cleared"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "dn_lake.webp",
+     "2027-08-14T19:52",
+     "Lakeside Marina"
+    ],
+    [
+     "dn_wall.webp",
+     "2027-08-14T20:10",
+     "Lakeside Marina"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-04-08T09:20",
+     "out",
+     "Harrow Co. Sheriff",
+     "14 min"
+    ],
+    [
+     "2028-04-07T07:44",
+     "in",
+     "Harrow General",
+     "5 min"
+    ]
+   ],
+   "notes": [
+    [
+     "dnn1",
+     "2028-02-08T22:40",
+     "practice",
+     "practice\n\nput it on the window. sun behind it. go slow on the N"
+    ]
+   ],
+   "play": "jacks",
+   "device": {
+    "batt": 71,
+    "health": 95,
+    "used": 52,
+    "ring": "Harbor",
+    "mail": "d.nyberg@inboxly.example",
+    "avg": "4h 50m"
+   },
+   "feed": [
+    {
+     "id": "d1",
+     "who": "dennis",
+     "at": "dennis.nyberg",
+     "t": "2028-04-09T19:00",
+     "text": "Pray for my dad. And check your parents’ lottery tickets, people. There are some real thieves out there",
+     "likes": 133,
+     "says": [
+      [
+       "dn.g.0",
+       "sheila",
+       "sheila.nyberg",
+       "Disgusting what that woman did",
+       "2028-04-09T19:04"
+      ],
+      [
+       "dn.g.1",
+       "vic",
+       "hallorans.corner",
+       "Dennis, she’s worked for me for six years. Let them do their job",
+       "2028-04-09T20:15"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "dennis.nyberg": {
+     "who": "dennis",
+     "name": "Dennis Nyberg",
+     "bio": "Boat life",
+     "fans": 402
+    },
+    "sheila.nyberg": {
+     "who": "sheila",
+     "name": "Sheila Nyberg",
+     "bio": "Boat wife",
+     "fans": 377
+    },
+    "hallorans.corner": {
+     "who": "vic",
+     "name": "Halloran’s Corner",
+     "bio": "Open 6 to 10. Coffee’s hot, that’s all we promise",
+     "fans": 512
+    }
+   }
+  },
+  {
+   "id": "jn",
+   "model": "orrin",
+   "called": "old black phone",
+   "tag": [
+    "June Nyberg"
+   ],
+   "owner_id": "june",
+   "clean": 1,
+   "code": "0411",
+   "wall": "jn_wall.webp",
+   "bagnote": "It was in the drawer by his bed, on a charger. Locked: 4 numbers.",
+   "lock": [
+    [
+     "dent",
+     "Happy birthday, June! From all of us at Harrow Dental",
+     "2028-04-11T09:00"
+    ],
+    [
+     "hal",
+     "GOODNIGHT JUNIE. HAL",
+     "2028-04-06T20:05"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "hal",
+     "name": "Hal",
+     "msgs": [
+      [
+       "2026-02-11T14:20",
+       "me",
+       "Are you at the store? We need milk"
+      ],
+      [
+       "2026-02-11T14:31",
+       "hal",
+       "I AM GETTING THE TICKET. AND MILK. HAL"
+      ],
+      [
+       "2026-02-11T14:32",
+       "me",
+       "You don’t have to sign them Hal. It tells me who it is"
+      ],
+      [
+       "2026-02-11T14:40",
+       "hal",
+       "OK. HAL"
+      ],
+      [
+       "2026-03-02T21:14",
+       "me",
+       "If we ever win I want to give it all away and watch their faces"
+      ],
+      [
+       "2026-03-02T21:20",
+       "hal",
+       "ALL OF IT. HAL"
+      ],
+      [
+       "2026-03-02T21:21",
+       "me",
+       "All of it. What would we buy?"
+      ],
+      [
+       "2026-03-20T20:00",
+       "hal",
+       "THE HOUSE IS VERY QUIET JUNIE. HAL"
+      ],
+      [
+       "2026-09-14T20:02",
+       "hal",
+       "I KEPT YOUR PHONE ON SO I HAVE SOMEBODY TO TELL. HAL"
+      ],
+      [
+       "2027-12-25T20:10",
+       "hal",
+       "RENEE AND THE BOY CAME FOR CHRISTMAS. DENNIS HAD THE BOAT SHOW. HAL"
+      ],
+      [
+       "2028-03-29T20:06",
+       "hal",
+       "DENNIS IS WRITING CHECKS AND HE SAYS ITS ME. I AM NOT CONFUSED. HAL"
+      ],
+      [
+       "2028-04-02T07:12",
+       "hal",
+       "JUNIE. SIT DOWN. ALL SIX. HAL"
+      ],
+      [
+       "2028-04-02T07:19",
+       "hal",
+       "IM GOING TO PUT RENEES NAME ON IT FOR THE BOY. I WANT TO SEE HER FACE BUT ILL TELL HER TO OPEN IT AT HOME. HAL"
+      ],
+      [
+       "2028-04-02T07:21",
+       "hal",
+       "DENNIS WOULD ONLY SINK IT. HAL"
+      ],
+      [
+       "2028-04-03T21:00",
+       "hal",
+       "SHE CALLED. SHE CRIED. YOU WOULD HAVE LOVED IT. HAL"
+      ],
+      [
+       "2028-04-05T20:04",
+       "hal",
+       "BANK LADY SHOWED ME THE CHECKS. IM WRITING HIM A LETTER. HAL"
+      ],
+      [
+       "2028-04-06T20:05",
+       "hal",
+       "GOODNIGHT JUNIE. HAL"
+      ]
+     ]
+    },
+    {
+     "id": "dennis",
+     "name": "Dennis",
+     "msgs": [
+      [
+       "2025-12-25T11:10",
+       "me",
+       "Merry Christmas sweetheart. Are you coming by?"
+      ],
+      [
+       "2025-12-25T16:45",
+       "dennis",
+       "Running late. Maybe tomorrow"
+      ],
+      [
+       "2026-01-08T10:02",
+       "me",
+       "Your dad’s eyes are bad today. Could you drive us Thursday?"
+      ],
+      [
+       "2026-01-08T19:30",
+       "dennis",
+       "Can’t. Ask that girl from the store"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "jn_wall.webp",
+     "2025-10-02T10:02",
+     "Miller Creek"
+    ],
+    [
+     "jn_garden.webp",
+     "2025-06-14T15:20",
+     "Home"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-04-06T20:00",
+     "in",
+     "Hal",
+     "Missed"
+    ],
+    [
+     "2028-04-05T20:00",
+     "in",
+     "Hal",
+     "Missed"
+    ],
+    [
+     "2028-04-04T20:01",
+     "in",
+     "Hal",
+     "Missed"
+    ],
+    [
+     "2028-04-03T20:00",
+     "in",
+     "Hal",
+     "Missed"
+    ],
+    [
+     "2028-04-02T20:00",
+     "in",
+     "Hal",
+     "Missed"
+    ]
+   ],
+   "notes": [
+    [
+     "jnn1",
+     "2024-04-11T19:30",
+     "hal’s numbers",
+     "hal’s numbers\n\n4 and 11, my birthday\n19, how old I was when he asked\n23, our house\n36, his years at the mill\n52, how long we’ve been married. it goes up every year and he won’t change it, he says it’s bad luck"
+    ]
+   ],
+   "play": "none",
+   "device": {
+    "batt": 100,
+    "health": 61,
+    "used": 12,
+    "ring": "Marimba",
+    "mail": "june.nyberg@inboxly.example"
+   }
+  }
+ ],
+ "papers": [
+  {
+   "id": "ti.report",
+   "look": "form",
+   "name": "Theft report",
+   "no": "HF-28-0419",
+   "title": "THEFT REPORT",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    [
+     "Reported by",
+     "NYBERG, Dennis, 54, son"
+    ],
+    [
+     "Date",
+     "Sat Apr 8, 2028"
+    ],
+    "His father Harold, 81, plays the same numbers every Saturday. On April 1 all six came up. On Monday he walked to Halloran’s to have the ticket checked and came home saying he’d won **four dollars**.",
+    "Son says his father’s confused and easy to fool. He believes the clerk switched the ticket.",
+    "Harold Nyberg is at Harrow General and can’t be interviewed."
+   ]
+  },
+  {
+   "id": "ti.news",
+   "look": "print",
+   "name": "Newspaper, winning numbers",
+   "title": "HIGH COUNTRY SIX",
+   "sub": "Harrow Ledger, Sunday, April 2, 2028",
+   "lines": [
+    "Saturday’s winning numbers:",
+    "**04   11   19   23   36   52**",
+    "One ticket matched all six and wins **$218,400**. It was sold in Harrow Falls. The winner has 180 days to come forward.",
+    {
+     "hand": "JUNIE"
+    }
+   ]
+  },
+  {
+   "id": "ti.stub",
+   "look": "lined",
+   "name": "Shoebox of old tickets",
+   "title": "shoebox from his closet",
+   "below": "T.: There are 1,611 of these. I looked at a lot of them. They’re all the same.",
+   "lines": [
+    {
+     "table": [
+      [
+       "Year",
+       "Numbers"
+      ],
+      [
+       "1997",
+       "4 11 19 23 36 52"
+      ],
+      [
+       "2004",
+       "4 11 19 23 36 52"
+      ],
+      [
+       "2015",
+       "4 11 19 23 36 52"
+      ],
+      [
+       "2028",
+       "4 11 19 23 36 52"
+      ]
+     ]
+    },
+    {
+     "hand": "The one from April 1 isn’t in here"
+    }
+   ]
+  },
+  {
+   "id": "ti.wallet",
+   "look": "receipt",
+   "name": "Ticket from Hal’s wallet",
+   "title": "HIGH COUNTRY SIX",
+   "sub": "Halloran’s Corner",
+   "lines": [
+    [
+     "SOLD",
+     "MON APR 3 2028 9:06 AM"
+    ],
+    [
+     "FOR DRAWING",
+     "SAT APR 8 2028"
+    ],
+    [
+     "NUMBERS",
+     "07 12 20 28 31 44"
+    ],
+    [
+     "PICKED BY",
+     "THE MACHINE"
+    ],
+    [
+     "COST",
+     "2.00"
+    ],
+    {
+     "hand": "GAVE MINE AWAY"
+    }
+   ]
+  },
+  {
+   "id": "ti.claim",
+   "look": "form",
+   "name": "Prize claim",
+   "no": "CLAIM 28-0337",
+   "title": "PRIZE CLAIM",
+   "org": "State Lottery Office",
+   "stamp": "PAID",
+   "lines": [
+    [
+     "Ticket",
+     "Sold Apr 1, 2028, 9:06 AM, Halloran’s Corner"
+    ],
+    [
+     "Prize",
+     "$218,400.00"
+    ],
+    [
+     "Claimed by",
+     "Renee Castillo"
+    ],
+    [
+     "Date",
+     "Thu Apr 6, 2028, 10:20 AM"
+    ],
+    [
+     "Name on the back",
+     "RENEE CASTILLO, in block capitals"
+    ],
+    "Claimant works at the store that sold the ticket. **Money held for 30 days. Sheriff told.**"
+   ]
+  },
+  {
+   "id": "ti.who",
+   "look": "form",
+   "name": "Who’s who",
+   "no": "HF-28-0419-C",
+   "title": "PEOPLE",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    {
+     "face": "id_hal.webp",
+     "who": "Harold “Hal” Nyberg, 81",
+     "t": "Retired from the lumber mill. His wife June died in March 2026. Lives alone at 23 Mill Street."
+    },
+    {
+     "face": "id_renee.webp",
+     "who": "Renee Castillo, 33",
+     "t": "Works the counter at Halloran’s. One son, Milo, 7. Behind on her rent."
+    },
+    {
+     "face": "id_dennis.webp",
+     "who": "Dennis Nyberg, 54",
+     "t": "Hal’s son. Sells boats, when he sells them."
+    },
+    {
+     "face": "id_vic.webp",
+     "who": "Vic Halloran, 58",
+     "t": "Owns the store."
+    }
+   ]
+  },
+  {
+   "id": "ti.term",
+   "look": "ledger",
+   "name": "Lottery machine log",
+   "title": "HALLORAN’S CORNER",
+   "sub": "Lottery machine, Monday, April 3, 2028",
+   "lines": [
+    {
+     "table": [
+      [
+       "Time",
+       "What",
+       "By"
+      ],
+      [
+       "8:12 AM",
+       "Machine on",
+       "Clerk 3"
+      ],
+      [
+       "9:01 AM",
+       "Checked: 04 11 19 23 36 52. WINNER, CLAIM AT STATE OFFICE",
+       "Customer checker"
+      ],
+      [
+       "9:04 AM",
+       "Paid: old ticket, $4.00",
+       "Clerk 3"
+      ],
+      [
+       "9:06 AM",
+       "Sold: 1 ticket",
+       "Clerk 3"
+      ],
+      [
+       "9:40 AM",
+       "Sold: 5 tickets",
+       "Clerk 3"
+      ]
+     ]
+    },
+    "Clerk 3 is R. Castillo. The customer checker is on the wall by the door. Its screen faces the customer, and the clerk can’t see it."
+   ]
+  },
+  {
+   "id": "ti.talk",
+   "look": "form",
+   "name": "Renee’s interview",
+   "no": "HF-28-0419-D",
+   "title": "INTERVIEW",
+   "org": "Harrow County Sheriff",
+   "face": "id_renee.webp",
+   "lines": [
+    [
+     "Name",
+     "CASTILLO, Renee, 33"
+    ],
+    [
+     "Date",
+     "Mon Apr 10, 2028"
+    ],
+    {
+     "who": "Q",
+     "t": "How did you get the ticket?"
+    },
+    {
+     "who": "A",
+     "t": "I promised I wouldn’t talk about it."
+    },
+    {
+     "who": "Q",
+     "t": "Promised who?"
+    },
+    {
+     "who": "A",
+     "t": "Is Hal awake yet?"
+    },
+    {
+     "who": "Q",
+     "t": "You’re looking at five years, Ms. Castillo."
+    },
+    {
+     "who": "A",
+     "t": "Is he awake yet? Can somebody please just tell me if he’s awake?"
+    }
+   ]
+  },
+  {
+   "id": "ti.poa",
+   "look": "form",
+   "name": "Medical paper, signed",
+   "mug": [
+    64,
+    14,
+    80
+   ],
+   "title": "MEDICAL PERMISSION",
+   "org": "Harrow General Hospital",
+   "sub": "November 9, 2027",
+   "photo": "sg_poa.webp",
+   "cap": "Signed at the front desk",
+   "lines": [
+    "I, Harold J. Nyberg, allow my son **Dennis Nyberg** to speak to my doctors for me if I can’t.",
+    "This paper is for **medical decisions only**. It does not cover money, bank accounts or property.",
+    [
+     "Copy given to",
+     "D. Nyberg"
+    ]
+   ]
+  },
+  {
+   "id": "ti.bank",
+   "look": "bill",
+   "name": "Bank statement",
+   "title": "VALLEY SAVINGS",
+   "sub": "Harold J. Nyberg. February and March 2028",
+   "lines": [
+    {
+     "table": [
+      [
+       "Check",
+       "Paid to",
+       "Amount"
+      ],
+      [
+       "2041",
+       "Harrow Power",
+       "84.12"
+      ],
+      [
+       "2044",
+       "Cash",
+       "1,900.00"
+      ],
+      [
+       "2049",
+       "Lakeside Marina",
+       "2,350.00"
+      ],
+      [
+       "2050",
+       "Halloran’s Corner",
+       "41.10"
+      ],
+      [
+       "2053",
+       "Cash",
+       "2,800.00"
+      ],
+      [
+       "2055",
+       "Harrow Power",
+       "79.66"
+      ],
+      [
+       "2057",
+       "Milo Castillo",
+       "25.00"
+      ]
+     ]
+    },
+    [
+     "Balance on Feb 1",
+     "$8,212.40"
+    ],
+    [
+     "Balance on Mar 31",
+     "$932.18"
+    ],
+    {
+     "hand": "Mr. Nyberg came in on April 5 and asked to see every one of these. He looked at them for a long time. Pam"
+    }
+   ]
+  },
+  {
+   "id": "ti.nurse",
+   "look": "lined",
+   "name": "Nurse’s note",
+   "title": "harrow general, 4th floor",
+   "sub": "Tue Apr 11, 4:40 PM",
+   "lines": [
+    "He woke up for a few minutes. He knew his name, the year and who’s president.",
+    "He asked me what day it was. When I told him, he said **“Then I’m late. I owe my wife roses.”**",
+    "He isn’t confused. He’s just tired."
+   ]
+  },
+  {
+   "id": "ti.letter",
+   "look": "lined",
+   "name": "Torn letter",
+   "torn": "lt",
+   "below": "Found in six pieces in the ashtray of Dennis Nyberg’s truck. The handwriting is Hal’s.",
+   "title": "Dennis,",
+   "lines": [
+    {
+     "hand": "I won. It isn’t yours and it isn’t mine now either."
+    },
+    {
+     "hand": "I gave it to Renee for the boy. Your mother would have."
+    },
+    {
+     "hand": "I saw the checks. I know what I signed and what I didn’t."
+    },
+    {
+     "hand": "I’m not mad. I’m tired."
+    },
+    {
+     "hand": "Pay back the $7,050 and come to supper."
+    },
+    {
+     "hand": "Dad"
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "NYBERG, Harold",
+   "year": "2028",
+   "job": "THEFT. Where’s the winning ticket?",
+   "phones": [
+    "hn"
+   ],
+   "photo": "id_hal.webp",
+   "after": [],
+   "story": "Hal Nyberg has played the same six numbers every Saturday since 1997. On April 1 they finally came up. He walked to the store on Monday to have his ticket checked, and he told his son he’d won four dollars.",
+   "goal": "Find out if he really won, and who’s got his ticket now.",
+   "papers": [
+    "ti.report",
+    "ti.news",
+    "ti.stub",
+    "ti.wallet",
+    "ti.claim",
+    "ti.who"
+   ],
+   "recap": "Hal’s an old man with the same six numbers every week. They came up, and he told everybody he won four dollars. We need to know where that ticket went",
+   "who": "Dennis is his son, Renee’s the clerk, Vic owns the store. June was his wife, she died two years ago",
+   "leave": [
+    "Hal’s not going anywhere, poor guy. Go ahead",
+    "Ok. I keep thinking about him calling her every night"
+   ],
+   "report": [
+    {
+     "id": "won",
+     "title": "Did he win?",
+     "parts": [
+      {
+       "slot": "t1",
+       "label": "What Hal always plays",
+       "look": "He keeps his old tickets.",
+       "ok": [
+        "d.ti.stub"
+       ],
+       "wrong": "That doesn’t tell me what he plays. He’s got a whole shoebox of them."
+      },
+      {
+       "slot": "t2",
+       "label": "What came up on April 1",
+       "look": "It was in Sunday’s paper.",
+       "ok": [
+        "d.ti.news"
+       ],
+       "wrong": "I need the winning numbers. Where would he have read them?"
+      },
+      {
+       "pick": "tp",
+       "label": "What’s wrong with the ticket in his wallet?",
+       "options": [
+        [
+         "old",
+         "It’s too old to cash"
+        ],
+        [
+         "num",
+         "It isn’t his numbers"
+        ],
+        [
+         "fake",
+         "It’s a fake"
+        ]
+       ],
+       "ok": "num",
+       "wrong": {
+        "old": "It was sold on April 3. Read the numbers on it.",
+        "fake": "The store really sold it. Read the numbers on it."
+       }
+      }
+     ],
+     "right": "Thirty-one years, the same six numbers, and they finally came up. And the ticket in his wallet isn’t the one. His was worth $218,400."
+    },
+    {
+     "id": "claim",
+     "title": "Who has the ticket?",
+     "parts": [
+      {
+       "pick": "tq",
+       "label": "Who cashed it?",
+       "options": [
+        "renee",
+        "dennis",
+        "vic"
+       ],
+       "ok": "renee",
+       "wrong": {
+        "dennis": "If he had it, he wouldn’t be yelling at my front desk. Who went to the state office?",
+        "vic": "The store gets a sign for the window. That’s it. Who went to the state office?"
+       }
+      },
+      {
+       "slot": "t3",
+       "label": "Proof",
+       "look": "You have to fill out a form.",
+       "ok": [
+        "d.ti.claim"
+       ],
+       "wrong": "That doesn’t show who cashed it. There’s a form for that."
+      }
+     ],
+     "right": "Renee Castillo, on Thursday morning, on her day off. So he goes home with four dollars and she goes to the claim office. I’d arrest her too. I did, actually."
+    }
+   ],
+   "learned": "Hal’s numbers won $218,400. Renee Castillo, the clerk who served him, cashed the ticket three days later."
+  },
+  {
+   "id": "f2",
+   "tab": "CASTILLO, Renee",
+   "year": "2028",
+   "job": "SUSPECT. She cashed it",
+   "phones": [
+    "rn"
+   ],
+   "photo": "id_renee.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Renee Castillo has worked at Halloran’s for six years. She’s behind on her rent. She was at the counter when Hal came in, and three days later she cashed his ticket. She won’t tell us how she got it.",
+   "goal": "Find out when she knew it was a winner, and how it got into her hands.",
+   "papers": [
+    "ti.term",
+    "ti.talk"
+   ],
+   "recap": "Everything points at Renee, and she won’t defend herself. She just keeps asking if Hal’s awake. I’d find out why",
+   "who": "Lucia’s her sister, Milo’s her son, Vic’s her boss",
+   "leave": [
+    "Renee’s still down in holding, so don’t take too long",
+    "Ok. Somebody should tell her he’s not awake yet. I’ll do it"
+   ],
+   "say": [
+    "Here’s the clerk. It looks simple. But I’ve done this a long time, and I’ve never had a thief ask me eleven times how the victim’s doing."
+   ],
+   "report": [
+    {
+     "id": "knew",
+     "title": "When did she know?",
+     "ask": "If she stole it at the counter, she had to know it was a winner at the counter.",
+     "parts": [
+      {
+       "do": "ro",
+       "tool": "order",
+       "label": "Monday, April 3",
+       "look": "Six cards. First at the top.",
+       "go": "Put the day in order",
+       "ok": [
+        "scan",
+        "four",
+        "card",
+        "open",
+        "call",
+        "give"
+       ],
+       "wrong": "Not quite.",
+       "items": [
+        {
+         "id": "open",
+         "s": "she opens it",
+         "t": "Renee opens Milo’s card"
+        },
+        {
+         "id": "four",
+         "s": "$4",
+         "t": "Renee pays Hal $4.00 for an old ticket"
+        },
+        {
+         "id": "give",
+         "s": "“I can’t keep this”",
+         "t": "Renee texts Hal: I can’t keep this"
+        },
+        {
+         "id": "scan",
+         "s": "the winner’s checked",
+         "t": "The machine says WINNER"
+        },
+        {
+         "id": "call",
+         "s": "the phone call",
+         "t": "Renee talks to Hal for nine minutes"
+        },
+        {
+         "id": "card",
+         "s": "the card",
+         "t": "Hal gives Renee a card for Milo"
+        }
+       ]
+      },
+      {
+       "slot": "r1",
+       "label": "Who checked the winning ticket?",
+       "look": "The machine writes down which screen was used.",
+       "ok": [
+        "d.ti.term"
+       ],
+       "wrong": "That doesn’t say who scanned it. The lottery machine keeps a log."
+      },
+      {
+       "slot": "r2",
+       "label": "The moment she found out",
+       "look": "She told somebody right away, in capitals.",
+       "ok": [
+        "rn.luc.6",
+        "rn.luc.7"
+       ],
+       "wrong": "That’s not when she found out. When does she start yelling?"
+      }
+     ],
+     "right": "Hal scanned it himself, on the screen by the door, where she couldn’t see. He knew at 9:01 that morning. She didn’t know until 8:41 that night. She never told him it was four dollars."
+    },
+    {
+     "id": "how",
+     "title": "So how did she get it?",
+     "parts": [
+      {
+       "pick": "rq",
+       "label": "How did Renee get the ticket?",
+       "options": [
+        [
+         "stole",
+         "She took it off the counter"
+        ],
+        [
+         "lost",
+         "He left it behind by accident"
+        ],
+        [
+         "gave",
+         "He gave it to her"
+        ]
+       ],
+       "ok": "gave",
+       "wrong": {
+        "stole": "She didn’t know what it was until that night. You just showed me that.",
+        "lost": "Then why was it in an envelope? Read what he wrote to her on Tuesday."
+       }
+      },
+      {
+       "slot": "r3",
+       "label": "Hal, in his own words",
+       "look": "His phone’s Sent folder is empty. Hers isn’t.",
+       "ok": [
+        "rn.hal.3"
+       ],
+       "wrong": "I want Hal saying it. What did he write back to her?"
+      },
+      {
+       "slot": "r4",
+       "label": "Proof she tried to give it back",
+       "look": "She did it the same night.",
+       "ok": [
+        "rn.hal.2"
+       ],
+       "wrong": "That isn’t her giving it back. What did she tell Hal that night?"
+      }
+     ],
+     "right": "“It has your name on it. I wrote it myself. Get the boy a yard.” Well. There’s no thief here. But why couldn’t she just say so? And why “don’t tell Dennis”?"
+    }
+   ],
+   "learned": "Hal checked the ticket himself, wrote Renee’s name on it, and gave it to her in a card for her son. She tried to give it back."
+  },
+  {
+   "id": "f3",
+   "tab": "NYBERG, Dennis",
+   "year": "2028",
+   "job": "WITNESS. He reported it",
+   "phones": [
+    "dn"
+   ],
+   "photo": "id_dennis.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Dennis Nyberg says his father’s confused and can’t look after his own money. He’s asked us twice when the $218,400 will be paid out. In February Hal had $8,212 in the bank. By the end of March he had $932.",
+   "goal": "Find out where Hal’s money’s been going.",
+   "papers": [
+    "ti.bank",
+    "ti.poa"
+   ],
+   "recap": "Dennis says Hal can’t handle money. But Hal’s account went from eight thousand to nine hundred in two months. Look at the checks",
+   "who": "Sheila’s Dennis’s wife. The marina’s where he keeps his boat",
+   "leave": [
+    "Dennis can wait. He’s already called up here twice today"
+   ],
+   "say": [
+    "This is the son. He’s very worried about the money. I’m sure he’s worried about his dad too, he just hasn’t mentioned it yet."
+   ],
+   "report": [
+    {
+     "id": "checks",
+     "title": "Who signed these?",
+     "ask": "Hal’s 81 and his hands shake. No one signs their name exactly the same way twice.",
+     "parts": [
+      {
+       "do": "cs",
+       "tool": "match",
+       "ok": [
+        "k2044",
+        "k2049",
+        "k2053"
+       ],
+       "tick": "Not signed by Hal",
+       "label": "Which checks didn’t Hal sign?",
+       "look": "Seven checks. Look for ones that match each other a little too well.",
+       "go": "Look at the checks",
+       "note": "Tick every check that Hal didn’t sign himself.",
+       "wrong": "That’s not it. Forget which one’s the neatest. Look for signatures that are exactly the same, line for line.",
+       "items": [
+        {
+         "id": "k2041",
+         "name": "No. 2041",
+         "side": "$84.12",
+         "img": "sg_2041.webp"
+        },
+        {
+         "id": "k2044",
+         "name": "No. 2044",
+         "side": "$1,900.00",
+         "img": "sg_2044.webp"
+        },
+        {
+         "id": "k2049",
+         "name": "No. 2049",
+         "side": "$2,350.00",
+         "img": "sg_2049.webp"
+        },
+        {
+         "id": "k2050",
+         "name": "No. 2050",
+         "side": "$41.10",
+         "img": "sg_2050.webp"
+        },
+        {
+         "id": "k2053",
+         "name": "No. 2053",
+         "side": "$2,800.00",
+         "img": "sg_2053.webp"
+        },
+        {
+         "id": "k2055",
+         "name": "No. 2055",
+         "side": "$79.66",
+         "img": "sg_2055.webp"
+        },
+        {
+         "id": "k2057",
+         "name": "No. 2057",
+         "side": "$25.00",
+         "img": "sg_2057.webp"
+        }
+       ]
+      },
+      {
+       "slot": "s1",
+       "label": "What they were traced from",
+       "look": "He had a copy of his dad’s signature.",
+       "ok": [
+        "d.ti.poa"
+       ],
+       "wrong": "Those three are copies of one real signature. Which paper did Dennis have a copy of?"
+      }
+     ],
+     "right": "Three signatures, exactly the same, right down to the wobble. They’re all the signature from the hospital form. He put it on a window and traced it."
+    },
+    {
+     "id": "much",
+     "title": "How much did he take?",
+     "parts": [
+      {
+       "do": "cn",
+       "tool": "num",
+       "ok": 7050,
+       "unit": "$",
+       "label": "How much, all together?",
+       "look": "Only the ones Hal didn’t sign.",
+       "go": "Add it up",
+       "note": "Add up the three checks Hal didn’t sign.",
+       "wrong": "That’s not what I get. Only the three he traced."
+      },
+      {
+       "slot": "s2",
+       "label": "Dennis telling Hal it was his own fault",
+       "look": "Hal asked him straight out.",
+       "ok": [
+        "dn.dad.3"
+       ],
+       "wrong": "I want him blaming it on Hal. What did he say when Hal asked about the marina?"
+      }
+     ],
+     "right": "$7,050. And when Hal asked him about it, he told his own father he was losing his mind. I’ve arrested people for murder that I liked better."
+    }
+   ],
+   "learned": "Dennis traced his father’s signature onto three checks and took $7,050. When Hal noticed, Dennis told him he was getting forgetful."
+  },
+  {
+   "id": "f4",
+   "tab": "NYBERG, June",
+   "year": "died 2026",
+   "job": "WITNESS. Hal told her everything",
+   "phones": [
+    "jn"
+   ],
+   "photo": "jn_garden.webp",
+   "after": [
+    "f2",
+    "f3"
+   ],
+   "story": "Hal calls his wife every night at eight. She’s been dead for two years. He still pays for her phone, and it was on a charger next to his bed. Dennis’s lawyer says Hal’s too confused to give anything to anybody.",
+   "goal": "Prove Hal knew exactly what he was doing, and that Dennis knew it too.",
+   "papers": [
+    "ti.letter",
+    "ti.nurse"
+   ],
+   "recap": "The lawyer’s going to say Hal didn’t understand what he was doing. Hal told June everything, so it’ll be on her phone",
+   "who": "June was Hal’s wife for 52 years",
+   "say": [
+    "Last thing. A lawyer’s going to stand up and say Hal didn’t know what he was signing. So let’s ask the only person he tells the truth to."
+   ],
+   "report": [
+    {
+     "id": "letter",
+     "title": "What did Hal write?",
+     "parts": [
+      {
+       "do": "lt",
+       "tool": "torn",
+       "paper": "ti.letter",
+       "rows": 3,
+       "cols": 2,
+       "seed": 17,
+       "label": "The letter from the truck",
+       "look": "Dennis tore it up on Friday.",
+       "go": "Put it back together",
+       "wrong": "It’s still in pieces."
+      },
+      {
+       "slot": "j1",
+       "label": "Proof Dennis read it before he reported her",
+       "look": "He told somebody about it.",
+       "ok": [
+        "dn.sheila.8",
+        "dn.sheila.6"
+       ],
+       "wrong": "That doesn’t show he’d read it. Who did he tell about the letter?"
+      }
+     ],
+     "right": "So on Friday morning Dennis read that his dad gave the ticket away. On Saturday morning he told us it was stolen. That’s a false report, on top of everything else."
+    },
+    {
+     "id": "last",
+     "title": "What happened to the ticket?",
+     "parts": [
+      {
+       "pick": "jp",
+       "label": "Who stole the winning ticket?",
+       "options": [
+        "renee",
+        "dennis",
+        "vic",
+        [
+         "no",
+         "Nobody did"
+        ]
+       ],
+       "ok": "no",
+       "wrong": {
+        "renee": "He put her name on it. He told her to keep it. Twice.",
+        "dennis": "He’d have liked to. But he never had it.",
+        "vic": "Vic didn’t even know who won."
+       }
+      },
+      {
+       "pick": "js",
+       "label": "Who’s been stealing from Hal?",
+       "options": [
+        "renee",
+        "dennis",
+        "sheila",
+        "vic"
+       ],
+       "ok": "dennis",
+       "must": true,
+       "wrong": {
+        "renee": "She wants to buy him new porch steps. Try again.",
+        "sheila": "She knew, I think. But whose hand was holding the pen?",
+        "vic": "No. Look at who had a copy of his signature."
+       }
+      },
+      {
+       "slot": "j2",
+       "label": "Proof Hal had already decided",
+       "look": "He told June on Sunday morning, before he ever went to the store.",
+       "ok": [
+        "jn.hal.12"
+       ],
+       "wrong": "I want him saying what he’s going to do with it, before Monday. What did he tell June?"
+      }
+     ],
+     "right": "He told his wife on Sunday, he did it on Monday, and he was so happy about it he bought another ticket. Nobody stole anything from Hal except his son."
+    }
+   ],
+   "learned": "Hal decided on Sunday to give the ticket to Renee and her son. Dennis found out on Friday, tore up the letter, and reported a theft that never happened."
+  }
+ ],
+ "events": [
+  {
+   "after": "open:hn",
+   "wait": 40,
+   "say": [
+    [
+     "T.",
+     "He signs all of his texts. That’s so cute I can’t stand it"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 80,
+   "say": [
+    [
+     "T.",
+     "I told Renee he’s still asleep. She said thank you, like I did something"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 70,
+   "say": [
+    [
+     "T.",
+     "Dennis just asked the front desk if we validate parking"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 25,
+   "say": [
+    [
+     "T.",
+     "It’s her birthday today. June’s"
+    ]
+   ]
+  },
+  {
+   "after": "open:jn",
+   "wait": 50,
+   "say": [
+    [
+     "T.",
+     "Is it weird that I kind of want to text her back for him"
+    ]
+   ]
+  }
+ ],
+ "outro": [
+  "Renee’s charges are dropped. I walked her out to her car myself.",
+  "She asked me if visiting hours were over. I said I’d make a call."
+ ],
+ "ending": [
+  "Hal Nyberg woke up at 7:15 that evening. There was a woman asleep in the chair, a boy asleep on the woman, and a dozen roses in the sink.",
+  [
+   "jn_wall.webp",
+   "Dennis Nyberg pleaded guilty to forging three checks and lying to the police. He sold the boat to pay back the $7,050."
+  ],
+  "The state paid Renee Castillo her $218,400 in May. The first thing she bought was a set of porch steps, with a railing.",
+  [
+   "milo_house.webp",
+   "The house on Alder Street has a yard. It also has a shed, which has a bed in it, and a radio, and a sign on the door in crayon that says HAL."
+  ],
+  "He still plays the same six numbers. June’s phone is on the shelf by the window. He calls at eight, and these days there’s usually somebody in the room to say hi to her too."
+ ],
+ "who": "Read the who’s who in the folder, it’s got everybody",
+ "help": {
+  "lock.rn": [
+   "What does she have to do every single day?",
+   "The school won’t let her forget it, look at the lock screen",
+   "0315, for 3:15"
+  ],
+  "lock.jn": [
+   "What’s today?",
+   "It’s on her lock screen, and it’s the first two of Hal’s numbers",
+   "0411, April 11"
+  ],
+  "t1": [
+   "He never throws anything away",
+   "There’s a shoebox full of old tickets",
+   "Bag the shoebox of old tickets"
+  ],
+  "t2": [
+   "They print them every Sunday",
+   "It’s the newspaper in the folder",
+   "Bag the newspaper"
+  ],
+  "tp": [
+   "Read the numbers on it, and then read the ones in the shoebox",
+   "07 12 20 28 31 44. He’s never played those",
+   "It isn’t his numbers"
+  ],
+  "tq": [
+   "Somebody went to the state office on Thursday",
+   "It’s on the claim form",
+   "Renee"
+  ],
+  "t3": [
+   "There’s a form when you win that much",
+   "It’s called Prize claim",
+   "Bag the prize claim"
+  ],
+  "ro": [
+   "The lottery machine log has the morning, and Renee’s phone has the night",
+   "He checks it at 9:01, gets four dollars at 9:04, and then gives her the card. She opens it at 8:41 that night",
+   "Winner, $4, the card, she opens it, the call, “I can’t keep this”"
+  ],
+  "r1": [
+   "The log has a column that says who did it",
+   "There’s a screen by the door that only customers use",
+   "Bag the lottery machine log"
+  ],
+  "r2": [
+   "Look at her texts with her sister on Monday night",
+   "8:41 PM. She’s yelling",
+   "“ITS NOT A CARD”"
+  ],
+  "rq": [
+   "Read her texts with Hal, all the way to the end",
+   "Hal wrote her name on it himself",
+   "He gave it to her"
+  ],
+  "r3": [
+   "He emptied the Sent folder on his phone, but she’s got the other half",
+   "Her texts with Hal, Tuesday morning",
+   "“NO. IT HAS YOUR NAME ON IT”"
+  ],
+  "r4": [
+   "What did she text him on Monday night?",
+   "9:02 PM",
+   "“Hal I can’t keep this”"
+  ],
+  "cs": [
+   "Nobody signs their name exactly the same twice. So if two of them match perfectly, what does that mean?",
+   "Put your eye on the big N, and the tail at the end. Three of them are the same",
+   "2044, 2049 and 2053"
+  ],
+  "s1": [
+   "He needed one real signature to trace",
+   "The hospital gave Dennis a copy of something Hal signed",
+   "Bag the medical paper"
+  ],
+  "cn": [
+   "It’s the three checks you ticked",
+   "1,900 and 2,350 and 2,800",
+   "7050"
+  ],
+  "s2": [
+   "Read Dennis’s texts with his dad",
+   "Hal asked about the marina on March 29",
+   "“That was you Dad. You forget things now”"
+  ],
+  "lt": [
+   "Start with the corners",
+   "Match up the lines on the paper",
+   "Just drag them until they click"
+  ],
+  "j1": [
+   "He texted his wife on Friday morning",
+   "He told her Hal left him a letter",
+   "“Nothing. Garbage”"
+  ],
+  "jp": [
+   "Did anybody actually steal it?",
+   "He wrote her name on it and handed it to her",
+   "Nobody did"
+  ],
+  "js": [
+   "Whose name should go on the arrest?",
+   "Who traced the checks?",
+   "Dennis"
+  ],
+  "j2": [
+   "Hal texts June about everything",
+   "Sunday, April 2, a little after seven in the morning",
+   "The one that says he’s putting Renee’s name on it"
+  ]
+ },
+ "fair": {
+  "same": [
+   [
+    "rn.luc.6",
+    "rn.luc.7",
+    "rn.luc.9"
+   ],
+   [
+    "dn.sheila.6",
+    "dn.sheila.8"
+   ],
+   [
+    "dn.dad.3",
+    "hn.in.3"
+   ],
+   [
+    "rn.hal.2",
+    "hn.in.2"
+   ]
+  ],
+  "slots": {
+   "t1": {
+    "also": [
+     "jnn1"
+    ],
+    "near": {
+     "d.ti.wallet": "That’s one ticket, and it’s not his numbers. What does he always play?",
+     "d.ti.news": "That’s what won. What does Hal play?",
+     "hn.cal.1": "That tells me he plays. Which numbers?"
+    }
+   },
+   "t2": {
+    "also": [
+     "d.ti.term"
+    ],
+    "near": {
+     "d.ti.claim": "That says how much. What were the numbers?"
+    }
+   },
+   "t3": {
+    "near": {
+     "d.ti.report": "That’s Dennis guessing. Who actually cashed it?",
+     "d.ti.who": "That’s who she is. Where does it say she cashed it?"
+    }
+   },
+   "r1": {
+    "near": {
+     "d.ti.claim": "That’s Thursday. Who checked it on Monday?"
+    }
+   },
+   "r2": {
+    "also": [
+     "rn.luc.9"
+    ],
+    "near": {
+     "rn.luc.3": "That’s when she got it. She still thinks it’s a card there.",
+     "rn.call.0": "That’s her calling Hal. She found out just before that.",
+     "rn.web.gift": "That’s after she knew. When did she find out?"
+    }
+   },
+   "r3": {
+    "also": [
+     "jn.hal.12"
+    ],
+    "near": {
+     "rn.hal.4": "I’ll come back to that one, believe me. But where does he say it’s hers?",
+     "rn.hal.6": "Ha. But where does he say it’s hers?",
+     "d.ti.wallet": "“Gave mine away.” Nice. But who to?"
+    }
+   },
+   "r4": {
+    "also": [
+     "hn.in.2"
+    ],
+    "near": {
+     "rn.luc.9": "That’s her telling her sister. What did she tell Hal?",
+     "rn.hal.5": "That’s Tuesday. What did she tell him on Monday night?"
+    }
+   },
+   "s1": {
+    "near": {
+     "d.ti.bank": "That’s the list of checks. What did he copy the signature from?",
+     "dnn1": "Oh, that’s him doing it, alright. What did he have on the window, though?"
+    }
+   },
+   "s2": {
+    "also": [
+     "hn.in.3"
+    ],
+    "near": {
+     "dn.dad.1": "That’s the start of it. Is there one where he tells Hal it’s his memory?",
+     "dn.dad.2": "That’s Hal asking. What did Dennis say?"
+    }
+   },
+   "j1": {
+    "near": {
+     "dn.sheila.9": "That’s him reporting her. When did he read the letter?",
+     "dn.sheila.5": "That’s Wednesday. He hadn’t seen the letter yet."
+    }
+   },
+   "j2": {
+    "also": [
+     "jn.hal.13"
+    ],
+    "near": {
+     "jn.hal.11": "That’s him winning. What’s he going to do with it?",
+     "jn.hal.14": "That’s after. I want to know what he planned.",
+     "rn.hal.3": "That’s Tuesday. A lawyer would say she talked him into it by then."
+    }
+   }
+  },
+  "picks": {},
+  "more": {
+   "won": [
+    "d.ti.wallet",
+    "hn.cal.1",
+    "d.ti.claim",
+    "d.ti.report"
+   ],
+   "claim": [
+    "d.ti.who",
+    "d.ti.report",
+    "hn.in.1",
+    "hn.in.2"
+   ],
+   "knew": [
+    "rn.call.0",
+    "rn.luc.3",
+    "rn.luc.5",
+    "rn.luc.9",
+    "rn.web.gift",
+    "d.ti.wallet"
+   ],
+   "how": [
+    "rn.hal.4",
+    "rn.hal.6",
+    "rn.web.gift",
+    "d.ti.wallet",
+    "d.ti.claim",
+    "rn.luc.11",
+    "rnn1",
+    "d.ti.talk",
+    "hn.in.1"
+   ],
+   "checks": [
+    "dnn1",
+    "d.ti.bank",
+    "dn.marina.2",
+    "dn.dad.2"
+   ],
+   "much": [
+    "dn.marina.2",
+    "dn.marina.0",
+    "d.ti.bank",
+    "dn.dad.4",
+    "dnn1",
+    "dn.dad.0",
+    "dn.dad.1"
+   ],
+   "letter": [
+    "dn.sheila.5",
+    "dn.sheila.9",
+    "dn.sheila.10",
+    "dn.sheila.11",
+    "d.ti.report",
+    "jn.hal.15",
+    "hn.in.0"
+   ],
+   "last": [
+    "jn.hal.13",
+    "jn.hal.14",
+    "jn.hal.10",
+    "jn.hal.4",
+    "jn.hal.6",
+    "d.ti.nurse",
+    "d.ti.wallet",
+    "rn.hal.3",
+    "dnn1",
+    "jn.hal.11"
+   ]
+  },
+  "bare": {
+   "won": "That’s right, it isn’t his. The numbers he plays came up on April 1.",
+   "claim": "Renee Castillo. I’d like to have the form on file, but yes.",
+   "knew": "So she didn’t know until that night. I’d have liked to see it in writing, but alright.",
+   "how": "He gave it to her. It’s hard to believe without proof, but I believe you.",
+   "checks": "Three signatures, exactly the same. Those are traced.",
+   "much": "$7,050. That’s a lot of money to a man with nine hundred dollars.",
+   "letter": "So Dennis knew. He tore it up and then he called us.",
+   "last": "Nobody stole it. And Dennis is going to have a long night."
+  }
+ },
+ "lookup": [
+  [
+   "Hal Nyberg",
+   0,
+   "Worked at the mill for 36 years. No record. The whole town waves at him"
+  ],
+  [
+   "High Country Six",
+   0,
+   "Six numbers, every Saturday. The odds are about one in 14 million"
+  ],
+  [
+   "Halloran’s Corner",
+   0,
+   "I get my coffee there. It’s bad"
+  ],
+  [
+   "June Nyberg",
+   0,
+   "She died in March of 2026. She was the school librarian. She let me keep a book once"
+  ],
+  [
+   "Vic Halloran",
+   1,
+   "Two fines for selling fireworks. That’s it"
+  ],
+  [
+   "Renee Castillo",
+   1,
+   "No record. She found a wallet in 2025 and drove it to the guy’s house"
+  ],
+  [
+   "Lakeside Marina",
+   2,
+   "A slip there costs more than my rent"
+  ],
+  [
+   "Dennis Nyberg",
+   2,
+   "He’s been sued twice, both times over boats"
+  ],
+  [
+   "Valley Savings",
+   2,
+   "Pam at the bank flagged the account herself. She said Hal’s hands shake too much for a signature that neat"
+  ],
+  [
+   "Traced signatures",
+   2,
+   "A real one’s a little different every time. If two are exactly the same, one of them’s a copy. I looked it up for this"
+  ]
+ ],
+ "read": {
+  "milo_house.webp": {
+   "title": "Milo’s drawing",
+   "lines": [
+    "A house with a yard",
+    "Mom, me and Hal",
+    "A shed"
+   ]
+  },
+  "sg_poa.webp": {
+   "title": "Signature",
+   "lines": [
+    "Harold J. Nyberg"
+   ]
+  }
+ }
+}

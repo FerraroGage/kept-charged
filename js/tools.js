@@ -2,29 +2,31 @@
 //   num    a calculator: work out one number            order  put cards in the order they happened
 //   rings  three phone towers and a map                 scrub  find the one clear frame of a recording
 //   torn   put a torn paper back together               tune   clean up a bad recording
+//   pulse  nights off a watch: tick the odd ones         match  the same with pictures or water meters
+//   spot   put a pin on a drawing
 import { S, OPT, save, h, emit, photo, thumb, when, PAPERS, BENCH } from './state.js';
 import { icon } from './icons.js';
 import { paper } from './papers.js';
 import * as snd from './sound.js';
-import { graph, low } from './pulse.js';
+import { graph, bars } from './pulse.js';
 
 const fast = () => window.__fast || 1;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* what a finished one looks like in its box */
 export function summary(x) {
   const v = S.form[x.do]; if (x.tool === 'state') return S.open[x.open] ? x.done || 'Open' : null; if (v == null || v === '') return null;
-  if (x.tool === 'num') return (x.unit || '') + Number(v).toLocaleString('en-US'); if (x.tool === 'order') return v.map((id, i) => `${i + 1}. ${x.items.find((q) => q.id === id)?.s || ''}`).join('  '); if (x.tool === 'rings') return 'Pin on the map'; if (x.tool === 'pulse') return v.map((i) => nightOf(x, i)).join(' and ') || 'None of them'; if (x.tool === 'scrub') return `Frame ${v + 1} of ${x.n}`; return x.done || 'Done';
+  if (x.tool === 'num') return (x.unit || '') + Number(v).toLocaleString('en-US'); if (x.tool === 'order') return v.map((id, i) => `${i + 1}. ${x.items.find((q) => q.id === id)?.s || ''}`).join('  '); if (x.tool === 'rings') return 'Pin on the map'; if (x.tool === 'pulse') return v.map((i) => nightOf(x, i)).join(' and ') || 'None of them'; if (x.tool === 'match') return v.map((i) => x.items.find((q) => q.id === i)?.name).join(', ') || 'None of them'; if (x.tool === 'spot') return 'Marked on the plan'; if (x.tool === 'scrub') return `Frame ${v + 1} of ${x.n}`; return x.done || 'Done';
 }
-export const good = (x) => { const v = S.form[x.do]; if (x.tool === 'state') return !!S.open[x.open]; if (v == null) return false; if (x.tool === 'num') return +v === x.ok; if (x.tool === 'order') return v.join() === x.ok.join(); if (x.tool === 'rings') return Math.hypot(v[0] - x.at[0], v[1] - x.at[1]) <= (x.r || 26); if (x.tool === 'pulse') return [...v].sort().join() === [...x.ok].sort().join(); if (x.tool === 'scrub') return x.ok.includes(v); return !!v; };
+export const good = (x) => { const v = S.form[x.do]; if (x.tool === 'state') return !!S.open[x.open]; if (v == null) return false; if (x.tool === 'num') return +v === x.ok; if (x.tool === 'order') return v.join() === x.ok.join(); if (x.tool === 'rings') return Math.hypot(v[0] - x.at[0], v[1] - x.at[1]) <= (x.r || 26); if (x.tool === 'spot') return v[0] >= x.ok[0] && v[0] <= x.ok[0] + x.ok[2] && v[1] >= x.ok[1] && v[1] <= x.ok[1] + x.ok[3]; if (x.tool === 'pulse' || x.tool === 'match') return [...v].sort().join() === [...x.ok].sort().join(); if (x.tool === 'scrub') return x.ok.includes(v); return !!v; };
 /* how near a wrong answer was. Knowing you are close is worth more than a hint */
-export const near = (x) => { const v = S.form[x.do]; if (x.tool === 'order' && v) { const n = v.filter((id, i) => id === x.ok[i]).length; return n ? `${n} of the ${v.length} are in the right place.` : 'None of those are in the right place.'; } if (x.tool === 'pulse' && v) { const n = v.filter((i) => x.ok.includes(i)).length; return n && n < x.ok.length && n === v.length ? 'One of those is right, but there\u2019s another one.' : n ? 'One of those is right.' : ''; } return ''; };
+export const near = (x) => { const v = S.form[x.do]; if (x.tool === 'order' && v) { const n = v.filter((id, i) => id === x.ok[i]).length; return n ? `${n} of the ${v.length} are in the right place.` : 'None of those are in the right place.'; } if ((x.tool === 'pulse' || (x.tool === 'match' && x.ok.length > 1)) && v) { const n = v.filter((i) => x.ok.includes(i)).length; return n && n < x.ok.length && n === v.length ? 'Right so far, but that\u2019s not all of them.' : n ? (n === 1 ? 'One of those is right.' : `${n} of those are right.`) : ''; } return ''; };
 /* a night on somebody's watch, by its id */
 const night = (id) => Object.values(BENCH).flatMap((d) => d.pulse || []).find((p) => p.id === id), nightOf = (x, id) => { const w = when(night(id).day + 'T12:00'); return `${w.mon} ${w.d}`; };
 
 let up = null; export const close = () => { up?.off?.(); up?.remove(); up = null; };
 export function open(host, x, done) {
   close(); const set = (v) => { S.form[x.do] = v; save(); }, finish = (v, ms = 0) => { set(v); setTimeout(() => { close(); done(); }, ms * fast()); };
-  const T = { num, order, rings, scrub, torn, tune, pulse }[x.tool](x, { set, finish, val: S.form[x.do] });
+  const T = { num, order, rings, scrub, torn, tune, pulse, match, spot }[x.tool](x, { set, finish, val: S.form[x.do] });
   up = h('div.work.w-' + x.tool, { role: 'dialog', 'aria-label': x.label }, h('header', null, h('b', null, x.label), h('button.strip', { onclick: () => { snd.click(); close(); done(); } }, 'file')), T.el, T.foot && h('footer', null, T.foot)); up.off = T.off; host.append(up); T.ready?.(); snd.page(); return up;
 }
 const use = (t, f, dis) => h('button.send', { onclick: f, disabled: dis }, t);
@@ -43,6 +45,21 @@ function pulse(x, { finish, set, val }) {
   let V = [...(val || [])]; const btn = use('', () => finish([...V])), paint = () => { btn.disabled = !V.length; btn.textContent = V.length ? `Not ${x.whose}: ${V.map((i) => nightOf(x, i)).join(', ')}` : 'Tick the ones that don\u2019t match'; };
   const el = h('div.wk.wkp', null, h('p.wn', null, x.note), x.nights.map((id) => { const p = night(id), w = when(p.day + 'T12:00'), n = h('b'), t = h('span'), box = h('button.pk', { 'aria-pressed': V.includes(id) ? 'true' : 'false', 'aria-label': `${w.mon} ${w.d}`, onclick: () => { V = V.includes(id) ? V.filter((i) => i !== id) : [...V, id].sort(); box.setAttribute('aria-pressed', V.includes(id) ? 'true' : 'false'); snd.scratch(); snd.hap(8); set([...V]); paint(); } }, h('i'), h('span', null, `${w.wd.slice(0, 3)}, ${w.mon} ${w.d}`));
     return h('div.pn', null, h('header', null, box, h('span.pv', null, n, t)), graph(p, { hh: 74, lo: 34, hi: 112, start: p.at, say: (v, c) => { n.textContent = v; t.textContent = ' at ' + c.replace(' ', '').toLowerCase(); } })); })); paint(); return { el, foot: btn };
+}
+
+/* ---- a stack of strips to compare. Tick what does not belong, or the only one that does ---- */
+function match(x, { finish, set, val }) {
+  let V = [...(val || [])]; const one = x.ok.length === 1, btn = use('', () => finish([...V])), nm = (i) => x.items.find((q) => q.id === i)?.name, boxes = {}, paint = () => { btn.disabled = !V.length; btn.textContent = V.length ? `${x.tick}: ${V.length > 2 ? V.length + ' of them' : V.map(nm).join(', ')}` : one ? 'Tick one' : 'Tick the ones that don\u2019t belong'; for (const k in boxes) boxes[k].setAttribute('aria-pressed', V.includes(k) ? 'true' : 'false'); };
+  const el = h('div.wk.wkp', null, h('p.wn', null, x.note), x.items.map((q) => { const n = h('b'), t = h('span'), box = boxes[q.id] = h('button.pk', { 'aria-label': q.name, onclick: () => { V = V.includes(q.id) ? V.filter((i) => i !== q.id) : one ? [q.id] : [...V, q.id].sort(); snd.scratch(); snd.hap(8); set([...V]); paint(); } }, h('i'), h('span', null, q.name));
+    return h('div.pn', { 'data-m': q.id }, h('header', null, box, h('span.pv', null, q.bars ? [n, ' gal', t] : q.side || '')), q.sub && OPT.help > 0 && h('p.psub', null, q.sub), q.bars && bars(q.bars, { from: q.from || 0, hh: 66, start: q.at, say: (v, c) => { n.textContent = v; t.textContent = ' at ' + c; } }), q.img && h('img.pimg', { src: photo(q.img), alt: '', draggable: 'false' })); })); paint(); return { el, foot: btn };
+}
+
+/* ---- a drawing and a pin ---- */
+function spot(x, { finish, val }) {
+  const box = h('div.mapb.spotb', { html: x.svg }), svg = box.querySelector('svg'), pin = document.createElementNS('http://www.w3.org/2000/svg', 'g'); let at = val || null; pin.setAttribute('class', 'pinm'); pin.innerHTML = '<g transform="scale(.8)"><ellipse cx="3" cy="2" rx="9" ry="4" fill="#000" opacity=".3"/><path d="M0 0C-4-12-13-17-13-28a13 13 0 0 1 26 0C13-17 4-12 0 0z" fill="#c1272d" stroke="#5e0d10" stroke-width="1.500"/><circle cy="-28" r="4.500" fill="#fff"/></g>'; svg.append(pin);
+  const btn = use('', () => finish(at)), paint = () => { pin.setAttribute('transform', at ? `translate(${at})` : 'translate(-99 -99)'); btn.disabled = !at; btn.textContent = at ? x.go2 || 'It\u2019s here' : 'Tap the drawing'; }; paint();
+  svg.addEventListener('click', (e) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; at = [Math.round((e.clientX - r.left) / r.width * vb.width), Math.round((e.clientY - r.top) / r.height * vb.height)]; pin.classList.remove('drop'); paint(); pin.getBoundingClientRect(); pin.classList.add('drop'); snd.put(); snd.hap(14); });
+  return { el: h('div.wk.wk2', null, h('p.wn', null, x.note), box), foot: btn };
 }
 
 /* ---- cards on a line of string ---- */

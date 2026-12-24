@@ -1,0 +1,8 @@
+{
+  "name": "Rook wall panel",
+  "year": 2027,
+  "skin": "rook",
+  "body": "body.webp",
+  "css": "phone.css",
+  "module": "panel.js"
+}

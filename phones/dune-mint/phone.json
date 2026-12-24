@@ -1,0 +1,65 @@
+{
+  "name": "Dune in mint",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#8fc4ae",
+  "look": {
+    "accent": "#2f8f74",
+    "soft": "#8fdcc3"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "calendar",
+      "Calendar",
+      "calendar-dots",
+      "b4"
+    ],
+    [
+      "social",
+      "Glance",
+      "aperture",
+      "b10"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "settings",
+      "Settings",
+      "gear-six",
+      "b8"
+    ],
+    [
+      "game",
+      "Moth",
+      "butterfly",
+      "b12"
+    ]
+  ],
+  "os": "dune",
+  "emoji": "g",
+  "walls": [
+    "w_dune"
+  ]
+}

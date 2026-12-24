@@ -23,3 +23,4 @@
 .opt.strip+.bopen,.bopen{width:92px;height:42px}.top .bopen{margin:0 8px 0 auto;rotate:-2deg}
 .hang.brd{transform:translate(68px,calc(min(100cqw,64cqh)*-.098))}.hang.h1.lft{transform:translate(-68px,calc(min(100cqw,64cqh)*-.098))}.hang.h1.two{transform:translate(-117px,calc(min(100cqw,64cqh)*-.098))}.hang.h2{transform:translate(117px,calc(min(100cqw,64cqh)*-.098))}.hang.h2~.hang.brd,.hang.brd.mid{transform:translate(0,calc(min(100cqw,64cqh)*-.115))}.hang.brd span,.hang.h1.two span,.hang.h2 span{width:110px;font-size:26px}
 @media(prefers-reduced-motion:reduce){.board{transition:none}}
+.bhead:has(.rub) b{text-align:left;padding-right:74px;font-size:18px}.bhead:has(.rub) .rub{top:14px;right:-10px}

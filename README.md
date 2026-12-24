@@ -8,7 +8,7 @@ Every missing person has a folder. The front page says what happened and what yo
 
 ![The folders, a missing person, a photo on a flip phone, a map with three phone towers, a security camera and a text from an unknown number](docs-img/screens.webp)
 
-The drawer underneath holds three more cases. **Dear Margaret** is a missing person and a theft. **Quarry Road** is a hit and run. **Hard Fall** is a girl who went running, and a watch that asked her if she was OK.
+The drawer underneath holds five more cases. **Dear Margaret** is a missing person and a theft. **Quarry Road** is a hit and run. **Hard Fall** is a girl who went running, and a watch that asked her if she was OK. **Somebody Home** is a woman who vanished from a locked house, and a phone call that came from inside it. **Four Dollars** is an old man's lottery ticket.
 
 It is made for a phone held upright. It also runs on a computer.
 

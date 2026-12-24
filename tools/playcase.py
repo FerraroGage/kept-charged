@@ -34,6 +34,19 @@ with sync_playwright() as p:
                     for i in range(g.locator(top + ' .wrow').count()): g.locator(top + ' .wrow').nth(i).tap(); W(260); seen.update(J(f"[...document.querySelectorAll('{top} [data-id]')].map(e=>e.dataset.id)")); shot(f'{k}-{a}-{i}'); g.locator(w + ' .crown').tap(force=True); W(260)
                     g.locator(w + ' .crown').tap(force=True); W(260)
                 J(f"__game.go('f:{f['id']}')"); W(100); continue
+            if m['skin'] == 'rook':
+                w = '.held:not(.off) .rook'; top = w + ' .view.in:last-child'
+                for x in d.get('code') or '': g.locator(f'{w} .rpad button:text-is("{x}")').tap(force=True); W(60)
+                W(400); assert J(f"__game.phoneOf('{k}').unlocked()"), 'code ' + k
+                shot(k + '-home'); back = lambda: (g.locator(top + ' .rh button').tap(force=True), W(300))
+                for a in J(f"[...document.querySelectorAll('{top} [data-app]')].map(e=>e.dataset.app)"):
+                    g.locator(f'{top} [data-app="{a}"]').tap(); W(300); shot(f'{k}-{a}')
+                    for i in range(g.locator(top + ' .rrow').count()):
+                        g.locator(top + ' .rrow').nth(i).tap(); W(300); seen.update(J(f"[...document.querySelectorAll('{top} [data-id]')].map(e=>e.dataset.id)"))
+                        if a == 'Rooms': g.locator(top + ' .rjog button').last.tap(); W(90); g.locator(top + ' .rjog button').last.tap(); W(90)
+                        shot(f'{k}-{a}-{i}'); back()
+                    back()
+                J(f"__game.go('f:{f['id']}')"); W(100); continue
             root = f'.held:not(.off) .{m["skin"]}'
             if d.get('code'):
                 g.locator(root + ' .unlock').tap(force=True); W(300)
@@ -62,8 +75,10 @@ with sync_playwright() as p:
                 if 'do' in x:
                     clear(); J(f"document.querySelector('[data-k=\"{x['do']}\"] .toolb').click()"); W(350); shot('tool-' + x['do'])
                     if x['tool'] == 'pulse': [g.locator('.wkp .pk').nth(x['nights'].index(i)).tap() for i in x['ok']]
+                    if x['tool'] == 'match': [g.locator(f'.wkp [data-m="{i}"] .pk').tap() for i in x['ok']]; W(150); shot('tool-' + x['do'] + '-done')
+                    if x['tool'] == 'spot': bb = g.locator('.spotb svg').bounding_box(); vb = [float(v) for v in x['svg'].split('viewBox="')[1].split('"')[0].split()]; o = x['ok']; g.mouse.click(bb['x'] + (o[0] + o[2] / 2) / vb[2] * bb['width'], bb['y'] + (o[1] + o[3] / 2) / vb[3] * bb['height']); W(300); shot('tool-' + x['do'] + '-done')
                     if x['tool'] == 'num': [g.locator('.ck button', has_text=ch).first.tap() for ch in str(x['ok'])]
-                    if x['tool'] in ('num', 'scrub', 'rings', 'pulse'): g.locator('.work footer .send').tap()
+                    if x['tool'] in ('num', 'scrub', 'rings', 'pulse', 'match', 'spot'): g.locator('.work footer .send').tap()
                     else: J(f"__game.S.form['{x['do']}']={json.dumps(x['ok'] if x['tool'] == 'order' else 1)}"); J("document.querySelector('.work .strip').click()")
                     W(250); continue
                 if 'pick' in x: g.locator(f'[data-k="{x["pick"]}"]').select_option(x['ok']); W(80); continue

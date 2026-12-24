@@ -24,3 +24,10 @@ export function graph(p, { w = 260, hh = 96, say, lo = 35, hi = 185, start } = {
   at(start ? rel(p, start) : a + (b - a) * .5); return s;
 }
 export const wrap = (...x) => h('div.pwrap', null, ...x);
+/* one bar an hour. Tap or slide to read one */
+export function bars(vals, { from = 0, w = 260, hh = 96, say, start } = {}) {
+  const n = vals.length, top = Math.max(...vals, 1), bw = w / n, H = hh - 15, s = document.createElementNS(NS, 'svg'), name = (i) => { const x = (from + i) % 24; return `${x % 12 || 12} ${x < 12 ? 'AM' : 'PM'}`; }; s.setAttribute('viewBox', `0 0 ${w} ${hh}`); s.setAttribute('class', 'pbars'); s.setAttribute('role', 'slider'); s.setAttribute('aria-label', 'By the hour'); s.setAttribute('tabindex', '0');
+  s.innerHTML = `${vals.map((v, i) => `<rect class="b" x="${(i * bw + bw * .14).toFixed(1)}" y="${(H - v / top * (H - 4)).toFixed(1)}" width="${(bw * .72).toFixed(1)}" height="${(v / top * (H - 4)).toFixed(1)}"/>`).join('')}<path class="ax" d="M0 ${H}H${w}"/>${vals.map((_, i) => ((from + i) % 6 ? '' : `<text x="${(i * bw + 1).toFixed(1)}" y="${hh - 3}">${name(i)}</text>`)).join('')}`;
+  const B = [...s.querySelectorAll('.b')], at = (i) => { i = Math.min(n - 1, Math.max(0, i)); s.i = i; B.forEach((b, k) => b.classList.toggle('at', k === i)); say?.(vals[i], name(i)); }, go = (e) => { const r = s.getBoundingClientRect(); at(Math.floor((e.clientX - r.left) / r.width * n)); };
+  s.addEventListener('pointerdown', (e) => { e.stopPropagation(); s.setPointerCapture(e.pointerId); s.drag = 1; go(e); }); s.addEventListener('pointermove', (e) => s.drag && go(e)); for (const k of ['pointerup', 'pointercancel']) s.addEventListener(k, () => { s.drag = 0; }); s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') at(s.i + 1); if (e.key === 'ArrowLeft') at(s.i - 1); }); at(start ?? Math.floor(n / 2)); return s;
+}

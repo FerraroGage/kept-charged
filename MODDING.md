@@ -55,6 +55,19 @@ A phone can have a `log` too. Give the phone an app called `log:Watch` and it li
 
 `bagnote` on any device is the small line beside it in the folder.
 
+### A wall panel
+
+`rook` is the panel off a hallway wall. It has a `code` and a `log` like a watch, with `Locks`, `Door`, `Heat` and `Settings` as the third part, and:
+
+| Key | What it is |
+|---|---|
+| `plan` | `{ "w": 240, "h": 176, "rooms": [["hall", "Hall", 48, 66, 192, 28]] }`: a short name, the name on the screen, then x, y, width and height |
+| `nights` | `{ "id", "day", "from", "to", "name", "mv": [["02:38", "02:39", "hall"]] }`. `mv` is when something moved, and in which room |
+| `water` | `{ "id", "day", "name", "vals": [0, 0, 3] }`, gallons for each hour |
+| `home` | `state`, `temp`, `note` and `ask`: the words on its first screen |
+
+The event `"ping": ["<panel>", "Movement. Hall"]` makes it report something while the player is busy with something else.
+
 ### A device that is not a phone
 
 Set `module` to a script in the same folder:
@@ -277,6 +290,8 @@ This gives the photo a magnifying glass that shows the words as plain text. Pape
 | `num` | Works out a number on a calculator | `ok`, and `unit` such as `$` |
 | `order` | Drags cards into order | `items` with `id`, `t` and a short `s`. `ok` is the ids in order |
 | `pulse` | Ticks the nights on a watch that belong to somebody else | `nights` and `ok`, both lists of pulse ids, `whose` and `note` |
+| `match` | Ticks the odd ones out, or the only one that fits | `items`, each with `id`, `name` and either `img` or `bars` (a list of numbers, one an hour). `ok` is a list of ids. `tick` goes on the button, such as `Not signed by Hal`. `sub` is a line of help that is left out at the hardest setting |
+| `spot` | Puts a pin on a drawing | `svg` with a `viewBox` of `0 0 600 700`, and `ok` as `[x, y, width, height]` |
 | `torn` | Puts a paper back together | `paper`, `rows`, `cols`, `seed` |
 | `rings` | Sets three distances and drops a pin | `map`, `towers`, `at`, `r` |
 | `scrub` | Finds one clear frame | `sheet`, `cols`, `n`, `ok` |
@@ -299,7 +314,7 @@ The key is the box, or `lock.<phone>`, `lock.<phone>.attic` and `lock.<phone>.vm
 { "after": "open:yellow", "wait": 25, "say": ["A line from Okafor."] }
 ```
 
-`after` is `start`, `open:<phone>`, `bag:<evidence id>`, `folder:<folder id>`, `chat:<phone>` or `solved:<report id>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`. `"fall": "<watch>"` sets off the fall alarm on a watch. Give that watch `"answer"`, three lists of lines: for nobody answering, for "I'm OK" and for "Call for help".
+`after` is `start`, `open:<phone>`, `bag:<evidence id>`, `folder:<folder id>`, `chat:<phone>` or `solved:<report id>`. `wait` is in seconds. An event can `say` lines, play a `sound` (`knock` `steps` `thud` `buzz`) or turn the `lights` `off` or `on`. `"fall": "<watch>"` sets off the fall alarm on a watch. Give that watch `"answer"`, three lists of lines: for nobody answering, for "I'm OK" and for "Call for help". `"before": "<report id>"` drops an event once that report has been accepted.
 
 ## Photos
 

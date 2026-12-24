@@ -1,0 +1,59 @@
+{
+  "name": "Vela in slate",
+  "year": 2026,
+  "skin": "vela",
+  "case": "#3d434b",
+  "look": {
+    "accent": "#4a6fa5",
+    "soft": "#9dbbe6"
+  },
+  "apps": [
+    [
+      "photos",
+      "Photos",
+      "images-square",
+      "b1"
+    ],
+    [
+      "notes",
+      "Notes",
+      "note",
+      "b2"
+    ],
+    [
+      "log:Panels",
+      "Panels",
+      "house-line",
+      "b13"
+    ],
+    [
+      "weather",
+      "Weather",
+      "cloud-sun",
+      "b6"
+    ],
+    [
+      "camera",
+      "Camera",
+      "camera",
+      "b7"
+    ],
+    [
+      "settings",
+      "Settings",
+      "gear-six",
+      "b8"
+    ],
+    [
+      "game",
+      "Moth",
+      "butterfly",
+      "b12"
+    ]
+  ],
+  "os": "vela",
+  "emoji": "a",
+  "walls": [
+    "w_vela"
+  ]
+}

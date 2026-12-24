@@ -108,6 +108,8 @@ const slabItems = (dev, D, owner) => {
   (D.log || []).forEach(([id, t, app, title, body]) => add(app === 'Messages' ? { id, dev, app, kind: 'note', when: t, text: body, body: `From ${title}` } : { id, dev, app, kind: 'note', when: t, text: title, body: (body || '').split('\n')[0] }));
   (D.pulse || []).forEach((p) => add({ id: p.id, dev, app: 'Pulse', kind: 'note', when: `${p.day}T${p.from}`, text: p.name || 'Pulse', body: p.sub }));
   (D.runs || []).forEach((r) => add({ id: r.id, dev, app: 'Runs', kind: 'note', when: r.t, text: r.name, body: (r.stats || []).slice(0, 2).map((x) => x[1]).join(', ') }));
+  (D.nights || []).forEach((p) => add({ id: p.id, dev, app: 'Rooms', kind: 'note', when: `${p.day}T${p.from}`, text: p.name, body: p.sub }));
+  (D.water || []).forEach((p) => add({ id: p.id, dev, app: 'Water', kind: 'note', when: `${p.day}T00:00`, text: `Water, ${p.name}`, body: p.sub }));
   (D.memos || []).forEach(([id, t, name]) => add({ id, dev, app: 'Recordings', kind: 'sound', when: t, text: name }));
   (D.mail || []).forEach(([id, t, from, subj, body, x = {}]) => add({ id, dev, app: 'Mail', kind: 'mail', when: t, author: from, text: subj, body, tic: x.tic }));
   (D.calls || []).forEach(([t, d, n, x], i) => add({ id: `${dev}.call.${i}`, dev, app: 'Phone', kind: 'call', when: t, text: `${/Missed/.test(x) ? 'Missed call from' : d === 'out' ? 'Call to' : 'Call from'} ${n}${/Missed/.test(x) ? '' : ', ' + x}` }));

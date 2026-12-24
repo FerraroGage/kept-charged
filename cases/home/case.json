@@ -1,0 +1,3199 @@
+{
+ "title": "Somebody Home",
+ "label": "14 LARCH STREET",
+ "note": "the alarm was still set",
+ "date": "2028",
+ "now": "2028-01-22T19:10",
+ "small": true,
+ "goal": "Find Tess Marlow. She’s been gone since Friday morning, and she might still be alive.",
+ "wanted": {
+  "name": "Aaron Vick",
+  "photo": "id_vick.webp"
+ },
+ "people": {
+  "tess": "Tess Marlow",
+  "mom": "Mom",
+  "nadia": "Nadia Ferris",
+  "walter": "Walter Gant",
+  "derek": "Derek Sloan",
+  "mel": "Mel Sloan",
+  "vick": "Aaron Vick",
+  "office": "Lockridge office",
+  "wes": "Wes Harlan",
+  "vet": "Harrow Animal Clinic",
+  "deanna": "Deanna"
+ },
+ "intro": [
+  "You’re in early. Good, because this one’s got a clock on it. Tess Marlow, 29. She didn’t show up for work on Friday.",
+  "Her front door was locked. Her alarm was set. Her car’s in the driveway and her phone was on the nightstand. She’s just not there.",
+  "And somebody called 911 from inside that house at three minutes past two in the morning. It wasn’t her.",
+  [
+   "T.",
+   "I took the alarm panel off her wall for you. It’s in the folder with her phone"
+  ]
+ ],
+ "phones": [
+  {
+   "id": "tm",
+   "model": "dune-mint",
+   "called": "mint phone",
+   "tag": [
+    "Tess Marlow"
+   ],
+   "owner_id": "tess",
+   "code": "0119",
+   "wall": "walk_eve.webp",
+   "bagnote": "It was on her nightstand, charging. Locked: 4 numbers.",
+   "lock": [
+    [
+     "vet",
+     "Happy birthday to Biscuit! 5 years old on January 19. Come in for a free treat",
+     "2028-01-19T09:00"
+    ],
+    [
+     "nadia",
+     "tess where are you. your 8:00 is here",
+     "2028-01-21T08:04"
+    ],
+    [
+     "missed",
+     "Mom, 14 missed calls",
+     "2028-01-22T15:20"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "nadia",
+     "name": "Nadia (work)",
+     "msgs": [
+      [
+       "2028-01-05T12:10",
+       "tess",
+       "ok so my house is haunted"
+      ],
+      [
+       "2028-01-05T12:11",
+       "nadia",
+       "go on"
+      ],
+      [
+       "2028-01-05T12:13",
+       "tess",
+       "the panel says something walks into the kitchen every night at like 2:30"
+      ],
+      [
+       "2028-01-05T12:14",
+       "nadia",
+       "you have a cat tess"
+      ],
+      [
+       "2028-01-05T12:14",
+       "tess",
+       "i know i KNOW its biscuit"
+      ],
+      [
+       "2028-01-05T12:20",
+       "tess",
+       "does biscuit also eat peanut butter. because im on my third jar this month"
+      ],
+      [
+       "2028-01-13T07:51",
+       "tess",
+       "the heat was on 66 again when i got up. i did not do that"
+      ],
+      [
+       "2028-01-13T07:53",
+       "nadia",
+       "sleepwalking??"
+      ],
+      [
+       "2028-01-13T07:54",
+       "tess",
+       "i guess?? ive never done that"
+      ],
+      [
+       "2028-01-20T16:30",
+       "nadia",
+       "drinks tomorrow after the last patient"
+      ],
+      [
+       "2028-01-20T16:31",
+       "tess",
+       "YES. ive been so jumpy this week i need it"
+      ],
+      [
+       "2028-01-21T08:04",
+       "nadia",
+       "tess where are you. your 8:00 is here"
+      ],
+      [
+       "2028-01-21T09:15",
+       "nadia",
+       "im coming over at lunch"
+      ]
+     ]
+    },
+    {
+     "id": "mom",
+     "name": "Mom",
+     "msgs": [
+      [
+       "2027-09-16T08:10",
+       "tess",
+       "happy anniversary to my favorite two people"
+      ],
+      [
+       "2027-09-16T08:22",
+       "mom",
+       "38 years today and he still can’t find the butter"
+      ],
+      [
+       "2027-09-16T08:30",
+       "tess",
+       "i used your year for my new alarm so i wont ever forget it ha"
+      ],
+      [
+       "2027-09-16T08:31",
+       "mom",
+       "That’s sweet. Now I know how to get in"
+      ],
+      [
+       "2028-01-16T19:05",
+       "mom",
+       "Did the alarm man come?"
+      ],
+      [
+       "2028-01-16T19:09",
+       "tess",
+       "yesterday. he says its the cat. he was here for an HOUR"
+      ],
+      [
+       "2028-01-16T19:10",
+       "mom",
+       "An hour for a cat?"
+      ],
+      [
+       "2028-01-16T19:12",
+       "tess",
+       "he kept talking. he asked if i live by myself"
+      ],
+      [
+       "2028-01-16T19:12",
+       "mom",
+       "What did you say"
+      ],
+      [
+       "2028-01-16T19:15",
+       "tess",
+       "i said my boyfriend’s a cop. i dont even have a boyfriend"
+      ]
+     ]
+    },
+    {
+     "id": "walter",
+     "name": "Walter (landlord)",
+     "msgs": [
+      [
+       "2028-01-07T13:40",
+       "walter",
+       "Stopping by at 2 to put new batteries in the smoke alarms. You don’t need to be home"
+      ],
+      [
+       "2028-01-07T17:52",
+       "tess",
+       "thank you!! and thanks for fixing the bathroom tap, it was driving me crazy"
+      ],
+      [
+       "2028-01-07T18:20",
+       "walter",
+       "What tap?"
+      ],
+      [
+       "2028-01-07T18:22",
+       "tess",
+       "the one in the bathroom. it was dripping and now its not"
+      ],
+      [
+       "2028-01-07T18:31",
+       "walter",
+       "I only did the batteries. Maybe it fixed itself"
+      ]
+     ]
+    },
+    {
+     "id": "vick",
+     "name": "Aaron, Lockridge Alarm",
+     "msgs": [
+      [
+       "2028-01-14T17:20",
+       "tess",
+       "hi, this is tess at 14 larch. the panel says theres movement in my kitchen every night. can someone look at it?"
+      ],
+      [
+       "2028-01-14T17:22",
+       "vick",
+       "Hi Tess! It’s Aaron, I put it in for you in August. I can come tomorrow at 10."
+      ],
+      [
+       "2028-01-15T12:40",
+       "vick",
+       "All good now. It’s only the cat. Call me any time, day or night."
+      ],
+      [
+       "2028-01-17T21:14",
+       "vick",
+       "Saw you got home late. Long day?"
+      ],
+      [
+       "2028-01-17T21:30",
+       "tess",
+       "how did you see that"
+      ],
+      [
+       "2028-01-17T21:31",
+       "vick",
+       "Ha, the system tells me when a customer’s door opens. It’s just part of the job."
+      ],
+      [
+       "2028-01-17T21:44",
+       "tess",
+       "please only message me about the alarm"
+      ],
+      [
+       "2028-01-17T21:45",
+       "vick",
+       "Sure thing."
+      ]
+     ]
+    },
+    {
+     "id": "derek",
+     "name": "derek (dont)",
+     "msgs": [
+      [
+       "2028-01-18T20:02",
+       "derek",
+       "i still have ur spare key and the cat carrier"
+      ],
+      [
+       "2028-01-18T20:40",
+       "tess",
+       "leave them on the porch please"
+      ],
+      [
+       "2028-01-20T23:39",
+       "derek",
+       "im outside"
+      ],
+      [
+       "2028-01-20T23:58",
+       "derek",
+       "ur lights are off. nvm. ill mail it"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "hall_night.webp",
+     "2028-01-13T02:44",
+     "Home"
+    ],
+    [
+     "moved_in.webp",
+     "2027-08-27T16:12",
+     "Home"
+    ],
+    [
+     "walk_day.webp",
+     "2027-09-12T12:20",
+     "Harrow Falls Park"
+    ],
+    [
+     "walk_eve.webp",
+     "2027-12-28T16:40",
+     "No location"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-01-22T15:20",
+     "in",
+     "Mom",
+     "Missed"
+    ],
+    [
+     "2028-01-21T08:06",
+     "in",
+     "Work",
+     "Missed"
+    ],
+    [
+     "2028-01-21T08:31",
+     "in",
+     "Nadia",
+     "Missed"
+    ],
+    [
+     "2028-01-20T18:10",
+     "out",
+     "Mom",
+     "22 min"
+    ],
+    [
+     "2028-01-15T09:58",
+     "in",
+     "Lockridge Alarm",
+     "1 min"
+    ]
+   ],
+   "notes": [
+    [
+     "tn1",
+     "2028-01-13T02:50",
+     "2:44 am",
+     "2:44 am\n\ngot up for water. the hall was freezing and the closet door was open like an inch\n\ni always close it because of biscuit\n\nbiscuit is at the vet until tomorrow"
+    ],
+    [
+     "tn2",
+     "2028-01-10T18:05",
+     "groceries",
+     "groceries\n\npeanut butter AGAIN\nbread AGAIN\ncat food\nbatteries\na lock for the closet??"
+    ],
+    [
+     "tn3",
+     "2027-11-02T21:12",
+     "house things",
+     "house things\n\nwalter says the lady before me was born here\nshe died last march. ida something\nthe closet smells like cedar and soup. how does a closet smell like soup"
+    ]
+   ],
+   "cal": [
+    [
+     "2028-01-11",
+     "biscuit teeth, drop off 4:00"
+    ],
+    [
+     "2028-01-12",
+     "get biscuit, 5:30"
+    ],
+    [
+     "2028-01-15",
+     "alarm guy 10:00"
+    ],
+    [
+     "2028-01-21",
+     "drinks w nadia"
+    ]
+   ],
+   "play": "hunch",
+   "device": {
+    "batt": 100,
+    "health": 91,
+    "used": 58,
+    "ring": "Drift",
+    "mail": "tess.marlow@inboxly.example",
+    "avg": "3h 40m",
+    "week": "Week of January 16 to January 22",
+    "screen": [
+     [
+      "Glance",
+      "7h 02m"
+     ],
+     [
+      "Messages",
+      "5h 31m"
+     ],
+     [
+      "Browser",
+      "3h 12m",
+      "Mostly at night"
+     ]
+    ]
+   },
+   "history": [
+    [
+     "2028-01-13T03:02",
+     "house makes noise at same time every night",
+     "findit.example",
+     "noise"
+    ],
+    [
+     "2028-01-17T21:50",
+     "can alarm company see inside my house",
+     "findit.example",
+     "alarm"
+    ]
+   ],
+   "pages": {
+    "noise": {
+     "site": "findit.example/old-house-noises",
+     "title": "Why does my house make noise at the same time every night?",
+     "body": [
+      [
+       "p",
+       "Pipes and boards shrink as the house cools. It’s nearly always the heat turning off."
+      ],
+      [
+       "h",
+       "And if it isn’t?"
+      ],
+      [
+       "p",
+       "Write down the time and the room for a week. Look for a pattern before you worry."
+      ]
+     ]
+    },
+    "alarm": {
+     "site": "findit.example/alarm-company-access",
+     "title": "What can my alarm company see?",
+     "body": [
+      [
+       "p",
+       "The person who set up your alarm may still have a code for testing. Ask for a list of every code, and delete any that has no name on it."
+      ]
+     ]
+    }
+   },
+   "feed": [
+    {
+     "id": "t1",
+     "who": "tess",
+     "at": "tess.marlow",
+     "img": "moved_in.webp",
+     "t": "2027-08-27T18:00",
+     "text": "MY OWN HOUSE (rented). nobody to share the bathroom with",
+     "likes": 88,
+     "says": [
+      [
+       "tm.g.0",
+       "nadia",
+       "nadia.f",
+       "so much light!!",
+       "2027-08-27T18:20"
+      ],
+      [
+       "tm.g.1",
+       "derek",
+       "dsloan",
+       "looks lonely",
+       "2027-08-27T23:51"
+      ]
+     ]
+    },
+    {
+     "id": "t2",
+     "who": "tess",
+     "at": "tess.marlow",
+     "t": "2028-01-08T21:15",
+     "text": "biscuit just stared at the hall closet for eleven minutes. im fine. everythings fine",
+     "likes": 54,
+     "says": [
+      [
+       "tm.g.2",
+       "nadia",
+       "nadia.f",
+       "MOVE",
+       "2028-01-08T21:17"
+      ],
+      [
+       "tm.g.3",
+       "mom",
+       "carol.marlow",
+       "It’s a mouse honey",
+       "2028-01-08T21:40"
+      ]
+     ]
+    }
+   ],
+   "people": {
+    "tess.marlow": {
+     "who": "tess",
+     "name": "Tess",
+     "bio": "teeth. one cat",
+     "fans": 231
+    },
+    "nadia.f": {
+     "who": "nadia",
+     "name": "Nadia",
+     "bio": "also teeth",
+     "fans": 310
+    },
+    "dsloan": {
+     "who": "derek",
+     "name": "Derek",
+     "bio": "",
+     "fans": 72
+    },
+    "carol.marlow": {
+     "who": "mom",
+     "name": "Carol",
+     "bio": "Married since 1989",
+     "fans": 41
+    }
+   }
+  },
+  {
+   "id": "hp",
+   "model": "rook",
+   "called": "wall panel",
+   "tag": [
+    "14 Larch Street"
+   ],
+   "owner_id": "tess",
+   "code": "1989",
+   "bagnote": "T. took it off the hallway wall. Locked: 4 numbers.",
+   "home": {
+    "state": "Disarmed by the police",
+    "temp": "58°",
+    "note": "The sensors are still in the house.",
+    "ask": "14 Larch Street"
+   },
+   "plan": {
+    "w": 240,
+    "h": 176,
+    "rooms": [
+     [
+      "living",
+      "Living",
+      0,
+      0,
+      86,
+      66
+     ],
+     [
+      "kitchen",
+      "Kitchen",
+      86,
+      0,
+      76,
+      66
+     ],
+     [
+      "bed",
+      "Bedroom",
+      162,
+      0,
+      78,
+      66
+     ],
+     [
+      "hall",
+      "Hall",
+      48,
+      66,
+      192,
+      28
+     ],
+     [
+      "entry",
+      "Entry",
+      0,
+      66,
+      48,
+      28
+     ],
+     [
+      "bath",
+      "Bath",
+      0,
+      94,
+      62,
+      82
+     ],
+     [
+      "util",
+      "Laundry",
+      62,
+      94,
+      78,
+      82
+     ],
+     [
+      "spare",
+      "Spare room",
+      140,
+      94,
+      100,
+      82
+     ]
+    ]
+   },
+   "nights": [
+    {
+     "id": "hp.n4",
+     "day": "2028-01-04",
+     "from": "22:00",
+     "to": "07:00",
+     "name": "Night of Jan 4",
+     "mv": [
+      [
+       "22:12",
+       "22:20",
+       "bath"
+      ],
+      [
+       "22:24",
+       "22:41",
+       "bed"
+      ],
+      [
+       "02:35",
+       "02:36",
+       "hall"
+      ],
+      [
+       "02:36",
+       "02:41",
+       "kitchen"
+      ],
+      [
+       "02:41",
+       "02:42",
+       "hall"
+      ],
+      [
+       "06:02",
+       "06:09",
+       "bed"
+      ],
+      [
+       "06:10",
+       "06:24",
+       "bath"
+      ],
+      [
+       "06:26",
+       "06:44",
+       "kitchen"
+      ]
+     ]
+    },
+    {
+     "id": "hp.n8",
+     "day": "2028-01-08",
+     "from": "22:00",
+     "to": "07:00",
+     "name": "Night of Jan 8",
+     "mv": [
+      [
+       "22:30",
+       "23:40",
+       "living"
+      ],
+      [
+       "23:42",
+       "23:51",
+       "bath"
+      ],
+      [
+       "23:52",
+       "23:58",
+       "bed"
+      ],
+      [
+       "03:05",
+       "03:06",
+       "hall"
+      ],
+      [
+       "03:06",
+       "03:12",
+       "kitchen"
+      ],
+      [
+       "03:12",
+       "03:14",
+       "living"
+      ],
+      [
+       "03:14",
+       "03:15",
+       "hall"
+      ]
+     ]
+    },
+    {
+     "id": "hp.n11",
+     "day": "2028-01-11",
+     "from": "22:00",
+     "to": "07:00",
+     "name": "Night of Jan 11",
+     "mv": [
+      [
+       "22:05",
+       "22:14",
+       "bath"
+      ],
+      [
+       "22:15",
+       "22:33",
+       "bed"
+      ],
+      [
+       "02:38",
+       "02:39",
+       "hall"
+      ],
+      [
+       "02:39",
+       "02:46",
+       "kitchen"
+      ],
+      [
+       "02:46",
+       "02:47",
+       "hall"
+      ],
+      [
+       "06:01",
+       "06:08",
+       "bed"
+      ],
+      [
+       "06:09",
+       "06:22",
+       "bath"
+      ]
+     ]
+    },
+    {
+     "id": "hp.n16",
+     "day": "2028-01-16",
+     "from": "22:00",
+     "to": "07:00",
+     "name": "Night of Jan 16",
+     "mv": [
+      [
+       "22:01",
+       "22:20",
+       "living"
+      ],
+      [
+       "22:24",
+       "22:31",
+       "bath"
+      ],
+      [
+       "22:32",
+       "22:50",
+       "bed"
+      ],
+      [
+       "02:51",
+       "02:52",
+       "hall"
+      ],
+      [
+       "02:52",
+       "02:55",
+       "kitchen"
+      ],
+      [
+       "02:55",
+       "02:56",
+       "hall"
+      ],
+      [
+       "06:03",
+       "06:08",
+       "bed"
+      ],
+      [
+       "06:09",
+       "06:25",
+       "bath"
+      ]
+     ]
+    },
+    {
+     "id": "hp.n20",
+     "day": "2028-01-20",
+     "from": "22:00",
+     "to": "07:00",
+     "name": "Night of Jan 20",
+     "mv": [
+      [
+       "22:31",
+       "22:42",
+       "bath"
+      ],
+      [
+       "22:43",
+       "22:52",
+       "bed"
+      ],
+      [
+       "01:52",
+       "01:53",
+       "entry"
+      ],
+      [
+       "01:53",
+       "01:54",
+       "hall"
+      ],
+      [
+       "01:54",
+       "01:57",
+       "bed"
+      ],
+      [
+       "01:57",
+       "01:58",
+       "hall"
+      ],
+      [
+       "01:58",
+       "01:59",
+       "entry"
+      ],
+      [
+       "02:01",
+       "02:02",
+       "hall"
+      ],
+      [
+       "02:02",
+       "02:03",
+       "bed"
+      ],
+      [
+       "02:03",
+       "02:03",
+       "hall"
+      ],
+      [
+       "02:33",
+       "02:35",
+       "hall"
+      ],
+      [
+       "02:35",
+       "02:36",
+       "entry"
+      ]
+     ]
+    }
+   ],
+   "water": [
+    {
+     "id": "hp.w11",
+     "day": "2028-01-12",
+     "name": "Wednesday, Jan 12",
+     "at": 2,
+     "vals": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      21,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      6,
+      3,
+      2,
+      14,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "hp.w9",
+     "day": "2028-01-09",
+     "name": "Sunday, Jan 9",
+     "at": 3,
+     "vals": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      18,
+      6,
+      2,
+      0,
+      4,
+      1,
+      0,
+      22,
+      2,
+      0,
+      5,
+      3,
+      0,
+      2,
+      15,
+      0
+     ]
+    },
+    {
+     "id": "hp.w20",
+     "day": "2028-01-20",
+     "name": "Thursday, Jan 20",
+     "at": 2,
+     "vals": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      20,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      7,
+      2,
+      1,
+      1,
+      16,
+      0
+     ]
+    }
+   ],
+   "log": [
+    [
+     "hp.car",
+     "2028-01-20T23:38",
+     "Door",
+     "Car stopped outside",
+     "Stayed for 31 minutes. Nobody came to the door."
+    ],
+    [
+     "hp.cam",
+     "2028-01-21T01:49",
+     "Door",
+     "Can’t see",
+     "Something is covering the doorbell camera."
+    ],
+    [
+     "hp.cam2",
+     "2028-01-21T01:59",
+     "Door",
+     "Can see again",
+     "The doorbell camera is clear."
+    ],
+    [
+     "hp.pol",
+     "2028-01-21T02:21",
+     "Door",
+     "Somebody at the door",
+     "Rang twice. Left after 6 minutes."
+    ],
+    [
+     "hp.in",
+     "2028-01-21T01:52",
+     "Locks",
+     "Alarm turned off",
+     "Code 4\nFront door unlocked and opened"
+    ],
+    [
+     "hp.out",
+     "2028-01-21T01:59",
+     "Locks",
+     "Alarm set",
+     "Code 4\nFront door closed and locked"
+    ],
+    [
+     "hp.arm",
+     "2028-01-20T22:50",
+     "Locks",
+     "Alarm set for the night",
+     "Code 1"
+    ],
+    [
+     "hp.l3",
+     "2028-01-20T17:44",
+     "Locks",
+     "Alarm turned off",
+     "Code 1\nFront door opened"
+    ],
+    [
+     "hp.l15",
+     "2028-01-15T10:05",
+     "Locks",
+     "Alarm turned off",
+     "Code 1\nFront door opened"
+    ],
+    [
+     "hp.l7",
+     "2028-01-07T14:02",
+     "Locks",
+     "Alarm turned off",
+     "Code 3\nFront door opened"
+    ],
+    [
+     "hp.l7b",
+     "2028-01-07T14:20",
+     "Locks",
+     "Alarm set",
+     "Code 3\nFront door closed and locked"
+    ],
+    [
+     "hp.h1",
+     "2028-01-09T03:13",
+     "Heat",
+     "Set to 66 by hand",
+     "It was 60."
+    ],
+    [
+     "hp.h2",
+     "2028-01-09T07:40",
+     "Heat",
+     "Set to 60 by hand",
+     "It was 66."
+    ],
+    [
+     "hp.h3",
+     "2028-01-12T02:47",
+     "Heat",
+     "Set to 66 by hand",
+     "It was 60."
+    ],
+    [
+     "hp.h4",
+     "2028-01-17T02:56",
+     "Heat",
+     "Set to 64 by hand",
+     "It was 60."
+    ],
+    [
+     "hp.codes",
+     "2028-01-20T00:00",
+     "Settings",
+     "Who has a code",
+     "Code 1. Tess\nCode 2. Mom\nCode 3. Walter (landlord)\nCode 4. No name"
+    ],
+    [
+     "hp.added",
+     "2027-08-28T11:31",
+     "Settings",
+     "Code 4 was added",
+     "Added at the panel, on the day it was put in."
+    ],
+    [
+     "hp.leak",
+     "2027-08-28T11:40",
+     "Settings",
+     "Water watch is on",
+     "If a tap runs every hour, day and night, we take it for a leak and a real person looks at it."
+    ]
+   ]
+  },
+  {
+   "id": "ds",
+   "model": "pico",
+   "called": "Derek’s phone",
+   "tag": [
+    "Derek Sloan"
+   ],
+   "owner_id": "derek",
+   "wall": "ds_wall.webp",
+   "bagnote": "He unlocked it for us and walked out. Not locked.",
+   "wifi": [
+    [
+     "BLUEBIRD-GUEST",
+     "Joined Jan 21, 12:34 AM. Left 2:41 AM",
+     "2028-01-21T00:34"
+    ],
+    [
+     "SloanHome",
+     "Joined Jan 21, 3:02 AM",
+     "2028-01-21T03:02"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "tess",
+     "name": "T",
+     "msgs": [
+      [
+       "2028-01-18T20:02",
+       "me",
+       "i still have ur spare key and the cat carrier"
+      ],
+      [
+       "2028-01-18T20:40",
+       "tess",
+       "leave them on the porch please"
+      ],
+      [
+       "2028-01-20T23:39",
+       "me",
+       "im outside"
+      ],
+      [
+       "2028-01-20T23:58",
+       "me",
+       "ur lights are off. nvm. ill mail it"
+      ],
+      [
+       "2028-01-22T10:15",
+       "me",
+       "tess your mom called me. please be ok"
+      ]
+     ]
+    },
+    {
+     "id": "mel",
+     "name": "mel",
+     "msgs": [
+      [
+       "2028-01-20T23:44",
+       "me",
+       "im outside her house like an idiot"
+      ],
+      [
+       "2028-01-20T23:45",
+       "mel",
+       "DEREK. go home"
+      ],
+      [
+       "2028-01-21T00:12",
+       "mel",
+       "did you leave"
+      ],
+      [
+       "2028-01-21T00:36",
+       "me",
+       "im at the bluebird. can u come get me i dont want to be by myself"
+      ],
+      [
+       "2028-01-21T00:37",
+       "mel",
+       "20 min. order me fries"
+      ],
+      [
+       "2028-01-21T01:55",
+       "mel",
+       "im paying, go start the car. and give me her key, im mailing it tomorrow"
+      ],
+      [
+       "2028-01-21T01:56",
+       "me",
+       "its been like an hour can we finish the pie"
+      ]
+     ]
+    },
+    {
+     "id": "deanna",
+     "name": "Deanna (Bluebird)",
+     "msgs": [
+      [
+       "2028-01-21T11:02",
+       "deanna",
+       "you left your hat. also you cried on my menu"
+      ],
+      [
+       "2028-01-21T11:30",
+       "me",
+       "sorry deanna"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "walk_eve2.webp",
+     "2027-12-05T16:31",
+     "No location"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-01-22T10:02",
+     "in",
+     "Carol Marlow",
+     "6 min"
+    ],
+    [
+     "2028-01-22T10:12",
+     "out",
+     "T",
+     "Not answered"
+    ]
+   ],
+   "notes": [
+    [
+     "dn1",
+     "2028-01-19T22:10",
+     "things to say",
+     "things to say\n\n1. sorry\n2. heres your key\n3. leave\n\ndo not do a 4"
+    ]
+   ],
+   "play": "jacks",
+   "device": {
+    "batt": 44,
+    "health": 68,
+    "used": 81,
+    "ring": "Marimba 2",
+    "mail": "d.sloan@inboxly.example",
+    "avg": "6h 02m"
+   }
+  },
+  {
+   "id": "av",
+   "model": "vela-slate",
+   "called": "work phone",
+   "tag": [
+    "Aaron Vick"
+   ],
+   "owner_id": "vick",
+   "code": "2046",
+   "wall": "w_vela",
+   "bagnote": "It’s the company’s phone. Locked: 4 numbers.",
+   "lock": [
+    [
+     "office",
+     "Tech 2046, please bring the van back by 6. Tech 2046, please confirm",
+     "2028-01-22T14:30"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "office",
+     "name": "Lockridge office",
+     "msgs": [
+      [
+       "2028-01-14T17:35",
+       "me",
+       "I’ll take 14 Larch tomorrow."
+      ],
+      [
+       "2028-01-14T17:40",
+       "office",
+       "That’s Rob’s street"
+      ],
+      [
+       "2028-01-14T17:41",
+       "me",
+       "She asked for me."
+      ],
+      [
+       "2028-01-20T15:02",
+       "office",
+       "Did you ever delete the test code at 14 Larch? The August sheet’s not ticked"
+      ],
+      [
+       "2028-01-20T15:10",
+       "me",
+       "Yes. Long time ago."
+      ],
+      [
+       "2028-01-21T07:15",
+       "me",
+       "Not coming in today. Stomach."
+      ],
+      [
+       "2028-01-22T14:30",
+       "office",
+       "Tech 2046, please bring the van back by 6. Tech 2046, please confirm"
+      ]
+     ]
+    },
+    {
+     "id": "tess",
+     "name": "Tess 14 Larch",
+     "msgs": [
+      [
+       "2028-01-14T17:20",
+       "tess",
+       "hi, this is tess at 14 larch. the panel says theres movement in my kitchen every night. can someone look at it?"
+      ],
+      [
+       "2028-01-14T17:22",
+       "me",
+       "Hi Tess! It’s Aaron, I put it in for you in August. I can come tomorrow at 10."
+      ],
+      [
+       "2028-01-17T21:14",
+       "me",
+       "Saw you got home late. Long day?"
+      ],
+      [
+       "2028-01-17T21:44",
+       "tess",
+       "please only message me about the alarm"
+      ],
+      [
+       "2028-01-17T21:45",
+       "me",
+       "Sure thing."
+      ]
+     ]
+    },
+    {
+     "id": "mom",
+     "name": "Mother",
+     "msgs": [
+      [
+       "2028-01-21T12:10",
+       "mom",
+       "Are you coming Sunday?"
+      ],
+      [
+       "2028-01-21T12:44",
+       "me",
+       "Can’t. I’ve got company."
+      ],
+      [
+       "2028-01-21T12:45",
+       "mom",
+       "Well that’s nice! Who?"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "van_lot.webp",
+     "2028-01-20T18:22",
+     "No location"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-01-22T14:41",
+     "in",
+     "Lockridge office",
+     "Missed"
+    ],
+    [
+     "2028-01-22T15:05",
+     "in",
+     "Lockridge office",
+     "Missed"
+    ]
+   ],
+   "notes": [
+    [
+     "vn1",
+     "2028-01-19T23:50",
+     "list",
+     "list\n\nwater, crackers\nblanket\nnew lock, inside knob taken off\nsmoke alarm: leave it in, not a monster"
+    ]
+   ],
+   "log": [
+    [
+     "av.p1",
+     "2028-01-20T18:04",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Alarm off, 2 lights on"
+    ],
+    [
+     "av.p2",
+     "2028-01-20T23:12",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Alarm set, no lights"
+    ],
+    [
+     "av.p3",
+     "2028-01-21T01:31",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Bedroom, no movement for 2 hours"
+    ],
+    [
+     "av.p4",
+     "2028-01-21T02:38",
+     "Panels",
+     "Address hidden",
+     "Alarm turned off by technician 2046. You asked for this address to be hidden"
+    ],
+    [
+     "av.p5",
+     "2028-01-19T22:58",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Alarm set, no lights"
+    ],
+    [
+     "av.p6",
+     "2028-01-18T23:05",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Alarm set, no lights"
+    ],
+    [
+     "av.p7",
+     "2028-01-17T21:13",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Front door opened"
+    ],
+    [
+     "av.p8",
+     "2028-01-16T22:51",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Alarm set, no lights"
+    ],
+    [
+     "av.p9",
+     "2027-12-24T23:40",
+     "Panels",
+     "14 Larch Street",
+     "You looked at this panel. Nobody home"
+    ]
+   ],
+   "play": "patience",
+   "device": {
+    "batt": 27,
+    "health": 88,
+    "used": 35,
+    "ring": "Office",
+    "mail": "a.vick@lockridge.example",
+    "avg": "5h 15m"
+   },
+   "history": [
+    [
+     "2028-01-21T03:20",
+     "can a customer see who looked at their panel",
+     "findit.example",
+     "who"
+    ]
+   ],
+   "pages": {
+    "who": {
+     "site": "findit.example/lockridge-panel-history",
+     "title": "Can a customer see when a technician looks?",
+     "body": [
+      [
+       "p",
+       "No. Views by a technician are saved on the technician’s phone, not on the customer’s panel."
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "papers": [
+  {
+   "id": "ho.miss",
+   "look": "form",
+   "name": "Missing person report",
+   "no": "HF-28-0061",
+   "face": "id_tess.webp",
+   "title": "MISSING PERSON",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    [
+     "Name",
+     "MARLOW, Tess Ann, 29"
+    ],
+    [
+     "Lives",
+     "14 Larch Street, alone"
+    ],
+    [
+     "Last seen",
+     "Thu Jan 20, 5:35 PM, leaving work"
+    ],
+    "Didn’t come in on Friday. A coworker went by the house at lunch and called us. **All the doors and windows were locked.** Alarm set. Car in the driveway. Purse, coat and shoes still there.",
+    "No blood, nothing knocked over. The covers on her bed were on the floor.",
+    {
+     "hand": "Her cat was sitting in the hall in front of the closet. It wouldn’t move. I.O."
+    }
+   ]
+  },
+  {
+   "id": "ho.first",
+   "look": "form",
+   "name": "Officer’s note, Friday 2:21 AM",
+   "no": "HF-28-0058",
+   "title": "CALL FOR SERVICE",
+   "org": "Harrow County Sheriff",
+   "lines": [
+    [
+     "Time",
+     "Fri Jan 21, 2:21 AM"
+    ],
+    [
+     "Place",
+     "14 Larch Street"
+    ],
+    "911 call with somebody whispering. Rang the bell twice. No answer. Walked around the house. Every door and window locked, alarm on, no lights.",
+    "**No sign of a break-in.** Took it for a prank and left at 2:27 AM."
+   ]
+  },
+  {
+   "id": "ho.vet",
+   "look": "receipt",
+   "name": "Vet’s bill",
+   "title": "HARROW ANIMAL CLINIC",
+   "sub": "412 Mill Street",
+   "lines": [
+    [
+     "BISCUIT, CAT, 11 LB",
+     ""
+    ],
+    [
+     "IN",
+     "TUE JAN 11 4:05 PM"
+    ],
+    [
+     "OUT",
+     "WED JAN 12 5:30 PM"
+    ],
+    [
+     "TEETH CLEANING",
+     "185.00"
+    ],
+    [
+     "ONE NIGHT STAY",
+     "40.00"
+    ],
+    [
+     "TOTAL",
+     "225.00"
+    ],
+    {
+     "hand": "such a good boy!! he slept all night"
+    }
+   ]
+  },
+  {
+   "id": "ho.call",
+   "look": "fax",
+   "name": "911 call, typed out",
+   "no": "CAD 0121-0203",
+   "title": "911 TRANSCRIPT",
+   "org": "Harrow County Dispatch",
+   "sub": "Fri Jan 21, 2028, 2:03 AM. Landline, 14 Larch Street",
+   "lines": [
+    {
+     "who": "911",
+     "t": "911, where is your emergency?"
+    },
+    {
+     "who": "Caller",
+     "t": "(whispering) 14 Larch. He took her."
+    },
+    {
+     "who": "911",
+     "t": "Who took who, sir?"
+    },
+    {
+     "who": "Caller",
+     "t": "The man with the lanyard. He knew the code. He turned it back on when he left."
+    },
+    {
+     "who": "911",
+     "t": "Are you in the house right now?"
+    },
+    {
+     "who": "Caller",
+     "t": "I’m always in the house."
+    },
+    {
+     "who": "911",
+     "t": "Sir, what’s your name?"
+    },
+    {
+     "who": "Caller",
+     "t": "Please don’t tell her I was here."
+    },
+    "(line closed, 41 seconds)"
+   ]
+  },
+  {
+   "id": "ho.plan",
+   "look": "print",
+   "name": "Rental listing, floor plan",
+   "mug": [
+    66,
+    80,
+    30
+   ],
+   "title": "14 LARCH STREET",
+   "sub": "Built 1931. One floor, 2 bedrooms, 1 bath",
+   "lines": [
+    "Charming older home with original wood floors. Rooms measured on the inside.",
+    {
+     "table": [
+      [
+       "Left side, front to back",
+       "Length"
+      ],
+      [
+       "Living room",
+       "14 ft"
+      ],
+      [
+       "Kitchen",
+       "11 ft"
+      ],
+      [
+       "Bedroom",
+       "10 ft"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Right side, front to back",
+       "Length"
+      ],
+      [
+       "Entry",
+       "8 ft"
+      ],
+      [
+       "Bath",
+       "8 ft"
+      ],
+      [
+       "Laundry",
+       "9 ft"
+      ],
+      [
+       "Spare room",
+       "14 ft"
+      ]
+     ]
+    },
+    "Add 1 foot on each side for the walls between rooms. Linen closet in the hall."
+   ]
+  },
+  {
+   "id": "ho.tape",
+   "look": "lined",
+   "name": "T.’s measurements, outside",
+   "title": "14 larch, from outside",
+   "sub": "Sat, 2:15 PM. it’s 19 degrees out",
+   "lines": [
+    {
+     "table": [
+      [
+       "Side",
+       "Front to back"
+      ],
+      [
+       "Left",
+       "40 ft"
+      ],
+      [
+       "Right",
+       "40 ft"
+      ]
+     ]
+    },
+    "Windows on the left side, counting from the front corner:",
+    {
+     "table": [
+      [
+       "What",
+       "Feet back"
+      ],
+      [
+       "living room",
+       "6"
+      ],
+      [
+       "kitchen",
+       "20"
+      ],
+      [
+       "painted black??",
+       "28"
+      ],
+      [
+       "bedroom",
+       "35"
+      ]
+     ]
+    },
+    {
+     "hand": "I don’t remember seeing that third one from in there. T."
+    }
+   ]
+  },
+  {
+   "id": "ho.line",
+   "look": "bill",
+   "name": "Phone company letter",
+   "fold": 1,
+   "title": "HARROW VALLEY TELEPHONE",
+   "sub": "January 21, 2028",
+   "lines": [
+    "To the Harrow County Sheriff:",
+    "The 911 call came from a landline at 14 Larch Street. The line was put in on **June 2, 1961** and has never been turned off.",
+    [
+     "Name on the account",
+     "Ida Harlan"
+    ],
+    [
+     "Paid",
+     "Every month, in cash, at our counter"
+    ],
+    [
+     "Last paid",
+     "January 3, 2028"
+    ],
+    "Our records say Mrs. Harlan is 91 years old."
+   ]
+  },
+  {
+   "id": "ho.sale",
+   "look": "print",
+   "name": "Auction notice",
+   "title": "HOUSE SOLD",
+   "sub": "Harrow Ledger, June 14, 2027",
+   "lines": [
+    "The home of the late **Ida Harlan**, who died in March at 91, was sold at the courthouse on Friday to Walter Gant for $118,000 in unpaid taxes.",
+    "Her husband Carl, a carpenter, did most of the work on it himself. Neighbors say he closed off part of the back of the house in 1961 and never said why.",
+    "Mrs. Harlan’s grandson **Wesley, 26**, who took care of her, was told to be out by June 30. He could not be reached."
+   ]
+  },
+  {
+   "id": "ho.room",
+   "look": "photo",
+   "name": "Photo from behind the closet",
+   "img": "sc_room.webp",
+   "cap": "behind the linen closet, 4 ft by 11 ft. The phone works. T."
+  },
+  {
+   "id": "ho.talk",
+   "look": "form",
+   "name": "Derek’s interview",
+   "no": "HF-28-0061-C",
+   "title": "INTERVIEW",
+   "org": "Harrow County Sheriff",
+   "face": "id_derek.webp",
+   "lines": [
+    [
+     "Name",
+     "SLOAN, Derek James, 31"
+    ],
+    [
+     "Date",
+     "Sat Jan 22, 2028"
+    ],
+    {
+     "who": "Q",
+     "t": "Your car was outside her house on Thursday night."
+    },
+    {
+     "who": "A",
+     "t": "I know. I was going to give her the key back. I sat there and didn’t do it."
+    },
+    {
+     "who": "Q",
+     "t": "For half an hour?"
+    },
+    {
+     "who": "A",
+     "t": "It’s hard to give somebody a key back."
+    },
+    {
+     "who": "Q",
+     "t": "And after that?"
+    },
+    {
+     "who": "A",
+     "t": "I went and got pie."
+    },
+    "He has a key to the door. He says he never had a code for the alarm."
+   ]
+  },
+  {
+   "id": "ho.diner",
+   "look": "receipt",
+   "name": "Diner receipt",
+   "title": "BLUEBIRD DINER",
+   "sub": "Open all night",
+   "lines": [
+    [
+     "FRI JAN 21 2028",
+     "2:36 AM"
+    ],
+    [
+     "TABLE 4",
+     "2 GUESTS"
+    ],
+    [
+     "CHERRY PIE X 2",
+     "9.50"
+    ],
+    [
+     "FRIES",
+     "4.25"
+    ],
+    [
+     "COFFEE X 5",
+     "12.50"
+    ],
+    [
+     "TOTAL",
+     "26.25"
+    ],
+    [
+     "SAT DOWN",
+     "12:34 AM"
+    ],
+    {
+     "hand": "feel better hon. Deanna"
+    }
+   ]
+  },
+  {
+   "id": "ho.install",
+   "look": "form",
+   "name": "Alarm job sheet",
+   "mug": [
+    24,
+    70,
+    120
+   ],
+   "no": "JOB 8812",
+   "title": "JOB SHEET",
+   "org": "Lockridge Alarm Company",
+   "sub": "Sat Aug 28, 2027. 14 Larch Street, T. Marlow",
+   "lines": [
+    [
+     "Technician",
+     "A. Vick, No. 2046"
+    ],
+    {
+     "table": [
+      [
+       "AM",
+       "Done"
+      ],
+      [
+       "11:05",
+       "Panel on the wall"
+      ],
+      [
+       "11:31",
+       "Test code added (code 4)"
+      ],
+      [
+       "11:40",
+       "Water watch turned on"
+      ],
+      [
+       "11:52",
+       "Customer shown how to use it"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Before you leave",
+       "Tick"
+      ],
+      [
+       "Tools packed",
+       "X"
+      ],
+      [
+       "Test code deleted",
+       ""
+      ],
+      [
+       "Customer signed",
+       "X"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ho.wes",
+   "look": "form",
+   "name": "Wesley Harlan’s statement",
+   "no": "HF-28-0061-F",
+   "title": "STATEMENT",
+   "org": "Harrow County Sheriff",
+   "face": "id_wes.webp",
+   "lines": [
+    [
+     "Name",
+     "HARLAN, Wesley Carl, 26"
+    ],
+    [
+     "Date",
+     "Sat Jan 22, 2028"
+    ],
+    "I grew up in that house. I didn’t have anywhere to go, so I didn’t go. I only came out when she was asleep. I fixed her tap. I ate some of her bread. I know how that sounds.",
+    "On Thursday I heard the door and it wasn’t her. It was the alarm man, the one from last week. He put the code in with the lights off. He told her __“It’s only Aaron, Tess. There’s a gas leak.”__ and she went with him in her socks.",
+    {
+     "hand": "He asked four times if she’s alive. He asked if somebody is feeding the cat."
+    }
+   ]
+  },
+  {
+   "id": "ho.list",
+   "look": "ledger",
+   "name": "Lockridge winter list",
+   "title": "AWAY FOR THE WINTER",
+   "sub": "Lockridge Alarm Company. Customers we keep an eye on",
+   "lines": [
+    {
+     "table": [
+      [
+       "Address",
+       "Notes"
+      ],
+      [
+       "9 Orchard Lane",
+       "Pipe in the basement drips. Owner knows, will fix in spring"
+      ],
+      [
+       "31 Quail Run",
+       "Empty until April. Nobody has a key but us"
+      ],
+      [
+       "118 Ridge Road",
+       "Cleaner comes on Fridays, 9 to noon"
+      ],
+      [
+       "5 Mill Court",
+       "Pump keeps the driveway from freezing. Runs every 6 hours"
+      ],
+      [
+       "204 Bell Avenue",
+       "Nephew feeds the fish, morning and evening"
+      ],
+      [
+       "16 Colton Place",
+       "Water shut off at the street"
+      ]
+     ]
+    },
+    {
+     "hand": "A. Vick checks all of these. He asked for the job."
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "MARLOW, Tess",
+   "year": "2028",
+   "job": "MISSING. She’s been gone since Friday",
+   "phones": [
+    "tm",
+    "hp"
+   ],
+   "photo": "id_tess.webp",
+   "after": [],
+   "story": "Tess Marlow is 29 and cleans teeth for a living. She rents a small old house and lives there with a cat. On Friday, January 21 she didn’t come to work. The house was locked up tight with the alarm on, and she wasn’t in it.",
+   "goal": "Find out when somebody came in, how they did it, and what’s been moving around in that house at night.",
+   "papers": [
+    "ho.miss",
+    "ho.first",
+    "ho.vet"
+   ],
+   "recap": "Tess vanished out of a locked house with the alarm on. The panel off her wall wrote down every door and every room that moved. Start there",
+   "who": "Nadia’s from work, Walter’s the landlord, Derek’s the ex, Aaron’s from the alarm company. Biscuit’s the cat",
+   "leave": [
+    "Ok, but come back to Tess soon. She’s still out there",
+    "Moving on from Tess? Just don’t forget her"
+   ],
+   "report": [
+    {
+     "id": "when",
+     "title": "How did they get in?",
+     "ask": "No broken window, no broken lock. But the panel saw it happen.",
+     "parts": [
+      {
+       "pick": "gp",
+       "label": "How did they get in?",
+       "look": "The panel keeps a list of every time the door opened.",
+       "options": [
+        [
+         "broke",
+         "They broke in"
+        ],
+        [
+         "let",
+         "Tess let them in"
+        ],
+        [
+         "code",
+         "They had a code"
+        ]
+       ],
+       "ok": "code",
+       "wrong": {
+        "broke": "Nothing’s broken. Not a window, not a lock. Look at what the panel says about the door.",
+        "let": "She was in bed. The bedroom’s the last place anything moved before that door opened."
+       }
+      },
+      {
+       "slot": "g1",
+       "label": "The moment they came in",
+       "look": "In the middle of the night, under Locks.",
+       "ok": [
+        "hp.in"
+       ],
+       "wrong": "That’s not somebody coming in. Look for the front door in the middle of the night."
+      },
+      {
+       "slot": "g2",
+       "label": "Proof it wasn’t one of her people",
+       "look": "The panel knows who each code belongs to.",
+       "ok": [
+        "hp.codes"
+       ],
+       "wrong": "That doesn’t tell me whose code it was. The panel has a list."
+      }
+     ],
+     "right": "1:52 in the morning, code 4, and code 4 doesn’t have a name on it. In and out in seven minutes. And then they set the alarm again on the way out. Who does that?"
+    },
+    {
+     "id": "cat",
+     "title": "Is it just the cat?",
+     "ask": "Something walks into her kitchen every night. Everybody told her it was the cat.",
+     "parts": [
+      {
+       "slot": "c1",
+       "label": "A night it can’t have been the cat",
+       "look": "Compare the nights on the panel with where the cat was.",
+       "ok": [
+        "hp.n11"
+       ],
+       "wrong": "The cat was home that night, so it could’ve been the cat. Is there a night he wasn’t there?",
+       "must": true
+      },
+      {
+       "slot": "c2",
+       "label": "Where the cat was that night",
+       "look": "There’s a bill for it.",
+       "ok": [
+        "d.ho.vet"
+       ],
+       "wrong": "That doesn’t tell me where the cat was."
+      },
+      {
+       "pick": "c3",
+       "label": "What was it?",
+       "options": [
+        [
+         "tess",
+         "Tess was sleepwalking"
+        ],
+        [
+         "pipes",
+         "It’s an old house, old houses do that"
+        ],
+        [
+         "else",
+         "Somebody else was in there"
+        ]
+       ],
+       "ok": "else",
+       "wrong": {
+        "tess": "Then her bedroom would’ve moved first. Watch that night again. Nothing moves in the bedroom until six.",
+        "pipes": "Pipes don’t eat peanut butter. Watch that night on the panel again."
+       }
+      }
+     ],
+     "right": "The cat was at the vet. Tess was in bed. And something still came out into the hall at 2:38, stood in that kitchen for seven minutes, and turned up the heat. Somebody else was living in that house."
+    }
+   ],
+   "learned": "Somebody with an unnamed alarm code took Tess at 1:52 AM on Friday. Separate from that, somebody has been living in her house for months."
+  },
+  {
+   "id": "f2",
+   "tab": "14 LARCH STREET",
+   "year": "1931",
+   "job": "UNKNOWN CALLER. Where were they?",
+   "phones": [],
+   "photo": "moved_in.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "At 2:03 AM a man whispered to 911 from inside Tess’s house. The police were there 18 minutes later and found it locked and empty. T. has been over there all afternoon, and there’s no phone in any room.",
+   "goal": "Find out where in the house that call came from.",
+   "papers": [
+    "ho.call",
+    "ho.plan",
+    "ho.tape",
+    "ho.line",
+    "ho.sale"
+   ],
+   "recap": "Somebody called 911 from inside a locked, empty house. I measured the outside for you. The listing has the inside",
+   "who": "Ida Harlan owned the house before. Wesley’s her grandson. Walter bought it at the auction",
+   "leave": [
+    "Hey, I’m still in this house. Don’t be too long",
+    "Ok. I’m going to go wait on the porch"
+   ],
+   "say": [
+    "That call wasn’t made by whoever took her. Whoever took her was already in the car. T.’s at the house right now if you need something checked."
+   ],
+   "report": [
+    {
+     "id": "room",
+     "title": "Where did the call come from?",
+     "ask": "There’s no phone in any room of that house.",
+     "parts": [
+      {
+       "do": "rn",
+       "tool": "num",
+       "ok": 4,
+       "unit": "",
+       "label": "How many feet are missing?",
+       "look": "The outside of the house and the inside of the house should match.",
+       "go": "Work it out",
+       "note": "Outside, front to back, take away everything on the left side of the plan. Don’t forget the walls.",
+       "wrong": "I get something else. Take the left side, add the rooms and the walls, and compare it to the outside."
+      },
+      {
+       "do": "rs",
+       "tool": "spot",
+       "ok": [
+        96,
+        415,
+        216,
+        110
+       ],
+       "svg": "<svg viewBox=\"0 0 600 700\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"700\" fill=\"#e9e4d3\"/><g fill=\"none\" stroke=\"#2b2b28\" stroke-width=\"5\"><rect x=\"110\" y=\"40\" width=\"380\" height=\"620\" stroke-width=\"9\"/><rect x=\"110\" y=\"40\" width=\"176\" height=\"241\"/><rect x=\"110\" y=\"281\" width=\"176\" height=\"190\"/><rect x=\"110\" y=\"471\" width=\"176\" height=\"189\"/><rect x=\"352\" y=\"40\" width=\"138\" height=\"130\"/><rect x=\"352\" y=\"170\" width=\"138\" height=\"130\"/><rect x=\"352\" y=\"300\" width=\"138\" height=\"140\"/><rect x=\"352\" y=\"440\" width=\"138\" height=\"220\"/><path d=\"M262 452H286V492H262Z\" stroke-width=\"4\"/></g><g stroke=\"#e9e4d3\" stroke-width=\"7\"><path d=\"M302 40H336M286 120V165M286 330V375M286 540V585M352 80V120M352 210V250M352 345V385M352 500V545\"/></g><g fill=\"#2b2b28\" font-family=\"Barlow Condensed,sans-serif\" font-weight=\"500\" text-anchor=\"middle\"><text x=\"198\" y=\"150\" font-size=\"21\">LIVING ROOM</text><text x=\"198\" y=\"178\" font-size=\"21\">14 ft</text><text x=\"198\" y=\"366\" font-size=\"21\">KITCHEN</text><text x=\"198\" y=\"394\" font-size=\"21\">11 ft</text><text x=\"190\" y=\"570\" font-size=\"21\">BEDROOM</text><text x=\"190\" y=\"598\" font-size=\"21\">10 ft</text><text x=\"421\" y=\"98\" font-size=\"21\">ENTRY</text><text x=\"421\" y=\"124\" font-size=\"21\">8 ft</text><text x=\"421\" y=\"228\" font-size=\"21\">BATH</text><text x=\"421\" y=\"254\" font-size=\"21\">8 ft</text><text x=\"421\" y=\"362\" font-size=\"21\">LAUNDRY</text><text x=\"421\" y=\"388\" font-size=\"21\">9 ft</text><text x=\"421\" y=\"546\" font-size=\"21\">SPARE ROOM</text><text x=\"421\" y=\"574\" font-size=\"21\">14 ft</text><text x=\"319\" y=\"250\" font-size=\"19\">HALL</text><text transform=\"translate(248 486)\" text-anchor=\"end\" font-size=\"17\">LINEN</text><text x=\"319\" y=\"28\" font-size=\"18\">FRONT DOOR</text></g></svg>",
+       "label": "Where are they?",
+       "look": "T. counted one window too many on that side.",
+       "go": "Mark the plan",
+       "go2": "Check here",
+       "note": "The plan draws the rooms touching each other. They don’t. Put the pin where the missing feet are.",
+       "wrong": "T. knocked on that wall. It’s just a wall. How far back is the window that nobody’s seen from the inside?"
+      }
+     ],
+     "right": "T. says the back of the linen closet comes right off. There’s a room behind it. There’s a bed, some food, a telephone from the eighties, and a very scared young man holding a can opener."
+    },
+    {
+     "id": "who",
+     "title": "Who made the call?",
+     "parts": [
+      {
+       "pick": "wp",
+       "label": "Who’s been living in there?",
+       "look": "Who knew that room was there?",
+       "options": [
+        "walter",
+        "wes",
+        "derek",
+        "vick"
+       ],
+       "ok": "wes",
+       "wrong": {
+        "walter": "He bought the place at an auction. He told Tess the tap fixed itself. I don’t think he knows.",
+        "derek": "He’s never lived there. Who grew up in that house?",
+        "vick": "He’s been in the house twice. Somebody’s been in there every night since summer."
+       }
+      },
+      {
+       "slot": "w1",
+       "label": "Proof he had a phone in there",
+       "look": "Somebody’s been paying for it.",
+       "ok": [
+        "d.ho.line"
+       ],
+       "wrong": "That doesn’t tell me about the phone. Who’s been paying that bill?"
+      },
+      {
+       "slot": "w2",
+       "label": "Proof he was awake when she was taken",
+       "look": "The panel saw him come out after the front door closed.",
+       "ok": [
+        "hp.n20"
+       ],
+       "wrong": "That’s not that night. What moved in the house after they’d gone?"
+      }
+     ],
+     "right": "Wesley Harlan. He grew up in that house, and when they sold it he just didn’t leave. He came out two minutes after they drove away, checked her bed, and called us. He’s the best witness we’ve got."
+    }
+   ],
+   "learned": "Wesley Harlan, 26, has been living in a hidden room behind the closet. He didn’t hurt Tess. He saw who did, and he called 911."
+  },
+  {
+   "id": "f3",
+   "tab": "CODE 4",
+   "year": "2028",
+   "job": "SUSPECTS. Whose code was it?",
+   "phones": [
+    "ds"
+   ],
+   "photo": "id_derek.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Tess’s ex, Derek Sloan, sat outside her house in his car for half an hour that night. He still had a key. But a key doesn’t turn off an alarm, and whoever it was typed in code 4.",
+   "goal": "Find out where Derek was at 1:52, and find out who code 4 belongs to.",
+   "papers": [
+    "ho.talk",
+    "ho.diner",
+    "ho.install"
+   ],
+   "recap": "Derek was outside her house that night, so everybody likes him for it. But somebody used code 4. I’d find out where that code came from",
+   "who": "Mel’s his sister, Deanna’s a waitress at the Bluebird",
+   "leave": [
+    "Leaving Derek? That’s ok, he’s downstairs eating my crackers"
+   ],
+   "say": [
+    "The ex-boyfriend’s downstairs. He was parked outside her house two hours before it happened, so I need him cleared or I need him charged."
+   ],
+   "report": [
+    {
+     "id": "ex",
+     "title": "Was it Derek?",
+     "parts": [
+      {
+       "pick": "dp",
+       "label": "Did he take her?",
+       "options": [
+        [
+         "yes",
+         "Yes, he went back for her"
+        ],
+        [
+         "no",
+         "No, he was somewhere else"
+        ]
+       ],
+       "ok": "no",
+       "wrong": {
+        "yes": "Then who ate all that pie? Look at where he was between 12:30 and 2:40."
+       }
+      },
+      {
+       "slot": "d1",
+       "label": "Where he was at 1:52",
+       "look": "Phones remember every network they join.",
+       "ok": [
+        "ds.wifi.0",
+        "d.ho.diner"
+       ],
+       "wrong": "That doesn’t cover 1:52. Where was he sitting?"
+      }
+     ],
+     "right": "He was at the Bluebird from 12:34 to 2:36, crying on a menu. He’s not our guy. He’s just sad."
+    },
+    {
+     "id": "code",
+     "title": "Whose is code 4?",
+     "parts": [
+      {
+       "pick": "cp",
+       "label": "Who made code 4?",
+       "look": "Find out when it was made, and who was in the house that day.",
+       "options": [
+        "walter",
+        "mom",
+        "derek",
+        "vick"
+       ],
+       "ok": "vick",
+       "wrong": {
+        "walter": "He’s code 3, and it’s got his name on it.",
+        "mom": "She’s code 2. Code 4’s the one with no name.",
+        "derek": "He says he never had one, and I believe him. Who was standing at that panel when code 4 was made?"
+       }
+      },
+      {
+       "slot": "k1",
+       "label": "Proof",
+       "look": "Somebody was supposed to delete it, and there’s a box they never ticked.",
+       "ok": [
+        "d.ho.install"
+       ],
+       "wrong": "That doesn’t tell me who made it. There’s paperwork for the day it went on the wall."
+      }
+     ],
+     "right": "A test code. The installer makes one to try the alarm, and he’s supposed to delete it before he goes. Aaron Vick left it in there for five months. I’m sending a car to his place now."
+    }
+   ],
+   "learned": "Derek was at a diner. Code 4 was made by Aaron Vick, the man who installed the alarm, and he never deleted it."
+  },
+  {
+   "id": "f4",
+   "tab": "VICK, Aaron",
+   "year": "2028",
+   "job": "KIDNAPPING. Where is she?",
+   "phones": [
+    "av"
+   ],
+   "photo": "id_vick.webp",
+   "after": [
+    "f2",
+    "f3"
+   ],
+   "story": "We picked up Aaron Vick at 4:10 this afternoon. She isn’t at his place and she isn’t in the van. He won’t say one word. It was 11 degrees last night. If she’s somewhere without heat, she doesn’t have long.",
+   "goal": "Prove he was watching her, and find out where he put her. Fast.",
+   "papers": [
+    "ho.wes",
+    "ho.room",
+    "ho.list"
+   ],
+   "recap": "We’ve got him, but not her, and he won’t talk. He looks after a list of empty houses. She’s got to be in one of them",
+   "who": "Lockridge is the alarm company he works for. Rob’s the other guy there",
+   "say": [
+    "We’ve got him and he won’t talk. Wesley picked him out of six photos in about a second. I need a place. Lockridge sent over the water meters for every house he looks after."
+   ],
+   "report": [
+    {
+     "id": "watch",
+     "title": "Was he watching her?",
+     "parts": [
+      {
+       "slot": "v1",
+       "label": "Proof he was watching right before it happened",
+       "look": "His phone has an app for looking at other people’s alarms.",
+       "ok": [
+        "av.p3"
+       ],
+       "wrong": "I want him looking at her house just before 1:52. His phone keeps a list.",
+       "must": true
+      },
+      {
+       "slot": "v2",
+       "label": "Proof he lied to his boss about the code",
+       "look": "They asked him about it the same day.",
+       "ok": [
+        "av.office.4"
+       ],
+       "wrong": "That’s not him lying about the code. What did he tell the office?"
+      }
+     ],
+     "right": "He sat there and waited until her bedroom hadn’t moved for two hours. That’s him. Now where is she?"
+    },
+    {
+     "id": "where",
+     "title": "Where is she?",
+     "ask": "She’s in one of six empty houses. The nearest one’s twenty minutes away, so pick right.",
+     "parts": [
+      {
+       "do": "mw",
+       "tool": "match",
+       "ok": [
+        "quail"
+       ],
+       "tick": "Send them to",
+       "items": [
+        {
+         "id": "orchard",
+         "sub": "Dripping pipe",
+         "name": "9 Orchard Lane",
+         "bars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "at": 1
+        },
+        {
+         "id": "quail",
+         "sub": "Empty until April",
+         "name": "31 Quail Run",
+         "bars": [
+          0,
+          0,
+          4,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1
+         ],
+         "at": 1
+        },
+        {
+         "id": "ridge",
+         "sub": "Cleaner on Fridays",
+         "name": "118 Ridge Road",
+         "bars": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          23,
+          15,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "at": 1
+        },
+        {
+         "id": "mill",
+         "sub": "Driveway pump, every 6 hours",
+         "name": "5 Mill Court",
+         "bars": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "at": 1
+        },
+        {
+         "id": "bell",
+         "sub": "Nephew feeds the fish",
+         "name": "204 Bell Avenue",
+         "bars": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+         ],
+         "at": 1
+        },
+        {
+         "id": "colton",
+         "sub": "Water shut off",
+         "name": "16 Colton Place",
+         "bars": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "at": 1
+        }
+       ],
+       "label": "Which house has somebody in it?",
+       "look": "The winter list says what each house should be using.",
+       "go": "Look at the water meters",
+       "note": "Water used each hour, from the start of Friday to noon on Saturday. Tap a bar to read it.",
+       "wrong": "They’re knocking there now. Nobody. There’s a reason for that water on the winter list. Which one doesn’t have a reason?"
+      },
+      {
+       "slot": "q1",
+       "label": "Why would she run the tap every hour?",
+       "look": "She’s smart, and she read what the panel told her.",
+       "ok": [
+        "hp.leak"
+       ],
+       "wrong": "That doesn’t explain it. What did the alarm company tell her about water?"
+      }
+     ],
+     "right": "31 Quail Run. Nobody has a reason to be there, and since four on Friday morning somebody’s been turning on a tap every single hour. That’s not a leak. That’s Tess, asking for help. They’re on their way."
+    }
+   ],
+   "learned": "Aaron Vick hid Tess in the basement of an empty house he was paid to look after. She ran the tap once an hour for a day and a half, because she knew a leak would make somebody look."
+  }
+ ],
+ "events": [
+  {
+   "after": "open:hp",
+   "wait": 45,
+   "say": [
+    [
+     "T.",
+     "I stood in her hallway for ten minutes today and I felt like I should whisper"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 22,
+   "before": "room",
+   "say": [
+    [
+     "T.",
+     "I’m in the house now. It’s really quiet"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 55,
+   "before": "room",
+   "ping": [
+    "hp",
+    "Movement. Hall"
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 60,
+   "before": "room",
+   "say": [
+    [
+     "T.",
+     "Did something just come up on the panel? I’m in the kitchen"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 80,
+   "before": "room",
+   "say": [
+    [
+     "T.",
+     "Never mind, it’s probably the cat"
+    ],
+    [
+     "T.",
+     "The cat’s sitting on my foot"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 110,
+   "before": "room",
+   "sound": "knock"
+  },
+  {
+   "after": "folder:f3",
+   "wait": 70,
+   "say": [
+    [
+     "T.",
+     "I deleted a code off my own alarm just now. I don’t know whose it was"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 40,
+   "say": [
+    [
+     "T.",
+     "It’s 9 degrees out"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 95,
+   "say": [
+    "No pressure. But it’s dark out there now."
+   ]
+  }
+ ],
+ "outro": [
+  "They’ve got her. She’s cold and she’s furious, and she’s going to be fine.",
+  "She had one hand on the tap when they opened the door."
+ ],
+ "ending": [
+  "Tess Marlow was carried out of 31 Quail Run at 8:52 PM in a deputy’s coat. She told him she’d been counting to 3,600 since Friday, and that she’d only lost her place twice.",
+  [
+   "hall_night.webp",
+   "Aaron Vick said nothing for two days. Then they read him the water meter, one hour at a time."
+  ],
+  "Lockridge found eleven more test codes he’d never deleted. All eleven people changed their locks the same afternoon.",
+  "Wesley Harlan was offered a bed at the shelter. Tess went to see him there. She brought the cat, a jar of peanut butter, and a lease with two names on it.",
+  [
+   "moved_in.webp",
+   "He pays $200 a month for the spare room. The closet has been opened up, and the window’s been scraped clean. At 2:30 in the morning somebody still walks into the kitchen, and nobody minds."
+  ]
+ ],
+ "who": "Read her texts with Nadia first, she tells her everything",
+ "help": {
+  "lock.tm": [
+   "Look at her lock screen. Who’s she crazy about?",
+   "The vet sent something nice to the cat",
+   "0119, Biscuit’s birthday"
+  ],
+  "lock.hp": [
+   "She told somebody how she picked it. Check the texts with her mom",
+   "It’s the year her parents got married. They’d been married 38 years in 2027",
+   "1989"
+  ],
+  "lock.av": [
+   "What does the office call him instead of his name?",
+   "It’s his technician number",
+   "2046"
+  ],
+  "gp": [
+   "Go to Locks on the wall panel and find Friday morning",
+   "It says somebody used a code",
+   "They had a code"
+  ],
+  "g1": [
+   "It’s on the wall panel, under Locks",
+   "Look for 1:52 AM",
+   "Bag the 1:52 one, “Alarm turned off”"
+  ],
+  "g2": [
+   "The panel has a list of who’s got a code",
+   "It’s under Settings on the panel",
+   "Bag “Who has a code”"
+  ],
+  "c1": [
+   "Was there a night the cat slept somewhere else?",
+   "The vet’s bill has the dates",
+   "The night of January 11"
+  ],
+  "c2": [
+   "There’s a paper for that in the folder",
+   "The cat had his teeth cleaned",
+   "Bag the vet’s bill"
+  ],
+  "c3": [
+   "Play the night of January 11 on the panel. Where does the movement start?",
+   "It starts in the hall, not in her bedroom",
+   "Somebody else was in there"
+  ],
+  "rn": [
+   "The outside is 40 feet. Now add up the left side of the inside",
+   "14, 11 and 10, plus 1 for the walls",
+   "4"
+  ],
+  "rs": [
+   "There’s a window on the left side that I couldn’t see from inside",
+   "It’s 28 feet back. The living room and the kitchen only take up 25 and a half",
+   "Between the kitchen and the bedroom, by the linen closet"
+  ],
+  "wp": [
+   "Who lived in that house before it got sold?",
+   "Read the auction notice",
+   "Wesley Harlan, the grandson"
+  ],
+  "w1": [
+   "Who still pays for a landline?",
+   "The phone company sent a letter",
+   "Bag the phone company letter"
+  ],
+  "w2": [
+   "Play Friday morning on the panel, and keep going after the door closes",
+   "It’s the night of January 20. The hall moves at 2:01",
+   "Bag the night of January 20"
+  ],
+  "dp": [
+   "Check where his phone was",
+   "He joined somebody’s Wi-Fi at 12:34 and stayed on it for two hours",
+   "No, he was somewhere else"
+  ],
+  "d1": [
+   "Check the Wi-Fi in his settings, or look through the papers",
+   "The Bluebird Diner",
+   "The diner receipt or the BLUEBIRD Wi-Fi"
+  ],
+  "cp": [
+   "Look at Settings on the wall panel. When was code 4 made?",
+   "August 28, 11:31 AM. Who was in the house then?",
+   "Aaron Vick, from the alarm company"
+  ],
+  "k1": [
+   "There’s a paper about the day the alarm went in",
+   "The box that says “Test code deleted” is empty",
+   "Bag the alarm job sheet"
+  ],
+  "v1": [
+   "His phone has an app called Panels",
+   "Look at Friday, right before 1:52",
+   "The one at 1:31 AM"
+  ],
+  "v2": [
+   "Read his texts with the office",
+   "They asked him on Thursday afternoon",
+   "“Yes. Long time ago.”"
+  ],
+  "mw": [
+   "Go down the winter list and cross off every house that has a reason to use water",
+   "One of them should be completely empty, and it isn’t",
+   "31 Quail Run"
+  ],
+  "q1": [
+   "What happens if a tap runs every hour?",
+   "The wall panel explains it, under Settings",
+   "Bag “Water watch is on”"
+  ]
+ },
+ "fair": {
+  "same": [
+   [
+    "ds.wifi.0",
+    "d.ho.diner",
+    "ds.mel.3"
+   ],
+   [
+    "hp.in",
+    "hp.out"
+   ]
+  ],
+  "slots": {
+   "g1": {
+    "also": [
+     "hp.n20"
+    ],
+    "near": {
+     "hp.cam": "That’s them covering the camera three minutes before. When did the door open?",
+     "hp.out": "That’s them leaving. When did they come in?",
+     "hp.l7": "That’s two weeks before, and code 3 has a name on it."
+    }
+   },
+   "g2": {
+    "also": [
+     "hp.added"
+    ],
+    "near": {
+     "hp.in": "That says it was code 4. Whose is code 4?",
+     "tm.web.alarm": "That’s a good article. She was onto it. But what does her own panel say?"
+    }
+   },
+   "c1": {
+    "also": [
+     "tn1",
+     "hp.w11",
+     "hp.h3"
+    ],
+    "near": {
+     "hp.n4": "The cat was home that night. Find one where he wasn’t.",
+     "hp.n8": "The cat was home that night. Find one where he wasn’t.",
+     "hp.n16": "The cat was home again by then. Find one where he wasn’t."
+    }
+   },
+   "c2": {
+    "also": [
+     "tn1"
+    ],
+    "near": {}
+   },
+   "w1": {
+    "near": {
+     "d.ho.call": "That’s the call. I want to know whose phone it was.",
+     "d.ho.sale": "That tells me who he is. Who’s been paying for the phone?"
+    }
+   },
+   "w2": {
+    "near": {
+     "d.ho.call": "That’s him talking, but I’d like something that shows him moving around.",
+     "hp.pol": "That’s the police at the door. What moved inside, right after they drove off?"
+    }
+   },
+   "d1": {
+    "also": [
+     "ds.mel.3",
+     "ds.mel.5",
+     "ds.mel.6"
+    ],
+    "near": {
+     "hp.car": "That’s where he was before midnight. What about 1:52?",
+     "ds.deanna.0": "Ha. But that doesn’t say what time. Is there something with a time on it?",
+     "ds.tess.3": "That’s 11:58. Where was he two hours later?"
+    }
+   },
+   "k1": {
+    "also": [
+     "hp.added"
+    ],
+    "near": {
+     "hp.codes": "That says it hasn’t got a name. I want the person who made it.",
+     "av.office.3": "Interesting, but show me the day it was made."
+    }
+   },
+   "v1": {
+    "near": {
+     "av.p2": "That’s two and a half hours before. Is there one closer?",
+     "av.p4": "That’s after he took her. I want before.",
+     "av.p7": "That’s Monday. I want Friday morning.",
+     "av.tess.2": "Creepy, yes. But I want him looking right before 1:52."
+    }
+   },
+   "v2": {
+    "near": {
+     "av.office.3": "That’s them asking. What did he say?",
+     "av.office.5": "That’s a lie too, but it’s not about the code."
+    }
+   },
+   "q1": {
+    "near": {
+     "d.ho.list": "That tells me why the others use water. Why would she think of doing it?",
+     "tm.web.alarm": "That’s about codes. What about water?"
+    }
+   }
+  },
+  "picks": {},
+  "more": {
+   "when": [
+    "hp.cam",
+    "hp.out",
+    "hp.n20",
+    "hp.arm",
+    "hp.added",
+    "d.ho.miss",
+    "d.ho.first",
+    "d.ho.call",
+    "tm.web.alarm"
+   ],
+   "cat": [
+    "tn1",
+    "tn2",
+    "hp.w11",
+    "hp.h3",
+    "hp.h1",
+    "hp.n4",
+    "hp.n8",
+    "hp.n16",
+    "hp.w9",
+    "tm.nadia.6",
+    "tm.nadia.5",
+    "tm.walter.4",
+    "tm.walter.2",
+    "tn3",
+    "p.hall_night.webp",
+    "tm.post.t2"
+   ],
+   "room": [
+    "d.ho.plan",
+    "d.ho.tape",
+    "tn1",
+    "tn3",
+    "d.ho.sale",
+    "tm.post.t2",
+    "d.ho.miss"
+   ],
+   "who": [
+    "d.ho.sale",
+    "d.ho.call",
+    "tn2",
+    "tm.walter.4",
+    "hp.w20",
+    "hp.h4",
+    "tn3"
+   ],
+   "ex": [
+    "ds.mel.0",
+    "ds.mel.3",
+    "ds.mel.5",
+    "ds.deanna.0",
+    "dn1",
+    "hp.car",
+    "ds.tess.3",
+    "tm.derek.3",
+    "d.ho.talk"
+   ],
+   "code": [
+    "hp.added",
+    "hp.codes",
+    "tm.vick.1",
+    "tm.mom.7",
+    "tm.vick.5",
+    "tm.vick.3",
+    "tm.web.alarm",
+    "hp.in"
+   ],
+   "watch": [
+    "av.p2",
+    "av.p4",
+    "av.p7",
+    "av.tess.2",
+    "tm.vick.3",
+    "av.office.2",
+    "av.office.0",
+    "vn1",
+    "av.web.who",
+    "d.ho.wes",
+    "av.p9",
+    "av.p5",
+    "av.p6",
+    "av.p8",
+    "tm.mom.7",
+    "tm.vick.5"
+   ],
+   "where": [
+    "av.p4",
+    "d.ho.list",
+    "vn1",
+    "av.mom.1",
+    "av.web.who"
+   ]
+  },
+  "bare": {
+   "when": "Somebody had a code, I agree. I’d like to see it written down, but alright.",
+   "cat": "Then somebody else was in that house with her.",
+   "room": "T.’s pulling the closet apart now. There’s a room back there.",
+   "who": "It’s Wesley. I’d have liked more proof, but he just told me himself.",
+   "ex": "I don’t think it was him either. I’ll let him go home.",
+   "code": "The installer. I’ll take it. I’m sending a car.",
+   "watch": "That’s enough for me. Now find her.",
+   "where": "31 Quail Run. They’re on their way."
+  }
+ },
+ "lookup": [
+  [
+   "Tess Marlow",
+   0,
+   "No record. She gave us a really nice card once for finding her bike"
+  ],
+  [
+   "14 Larch Street",
+   0,
+   "Built in 1931. The same family had it until last summer"
+  ],
+  [
+   "Rook wall panel",
+   0,
+   "Every sensor in the house reports to it. If something moves, it writes it down, and nobody can erase it from the panel"
+  ],
+  [
+   "Biscuit",
+   0,
+   "He’s a cat. I’ve got him at my desk right now, he’s eating my sandwich"
+  ],
+  [
+   "Ida Harlan",
+   1,
+   "She taught piano. She died last March, and nobody told the phone company"
+  ],
+  [
+   "Carl Harlan",
+   1,
+   "Carpenter. He built half the porches in this town. He used to say every house should have one door nobody knows about"
+  ],
+  [
+   "Wesley Harlan",
+   1,
+   "No record. He’s got eleven library books out and none of them are late"
+  ],
+  [
+   "Walter Gant",
+   1,
+   "He owns nine rentals. People complain about him, but only about the heat"
+  ],
+  [
+   "Derek Sloan",
+   2,
+   "One parking ticket. It’s from outside the Bluebird"
+  ],
+  [
+   "Lockridge Alarm Company",
+   2,
+   "About 900 customers. They’re being really helpful all of a sudden"
+  ],
+  [
+   "Aaron Vick",
+   3,
+   "He got fired from another alarm company in 2024. A customer said he kept showing up"
+  ],
+  [
+   "31 Quail Run",
+   3,
+   "It’s the end of the road out there. The owners are in Arizona until April"
+  ]
+ ],
+ "read": {
+  "sc_room.webp": {
+   "title": "Behind the closet",
+   "lines": [
+    "A bed on the floor, a green blanket",
+    "An old push-button telephone on a crate",
+    "Library books, a mug, some tins",
+    "A window, painted black"
+   ]
+  },
+  "hall_night.webp": {
+   "title": "The hall at 2:44 AM",
+   "lines": [
+    "The front door is shut",
+    "The closet is open"
+   ]
+  }
+ }
+}
