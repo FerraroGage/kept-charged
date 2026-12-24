@@ -29,7 +29,7 @@ with sync_playwright() as p:
     def box(k, text): clear(); tap(f'[data-k={k}] .slot, [data-k={k}] .ev'); g.locator('.chooser .ev', has_text=text).first.tap(); W(150)
     def send(q): clear(); tap(f'[data-q={q}] .send')
     def paper(name): clear(); tap(f'.thing:has-text("{name}")'); g.locator('.bagit').tap(); W(120); tap('.paperv .edge2')
-    shot('00-full'); g.locator('.full .pen').first.tap(); W(200); shot('00-menu'); tap('.hang.pull span'); W(2600); J('window.__fast=.12'); shot('01-bench')
+    shot('00-full'); g.locator('.full .pen').first.tap(); W(200); shot('00-menu'); tap('.drawer.mid .hang .swg'); W(2600); J('window.__fast=.12'); shot('01-bench')
     # your phone: unlock it, say how much help you want, bag two texts
     tap('.o-me'); shot('02-lock'); code('0417', '.mine'); W(900); clear(); tap('.mine [data-app=Messages]'); tap('[data-th=t]'); shot('03-T'); tap('.quick button', 2 - HELP); W(1500); assert J('__game.OPT.help') == HELP
     tap('.mine .back'); tap('[data-th=room]'); bag('.bub:has-text("I QUIT")'); shot('04-bagged'); bag('.bub:has-text("best chilli")'); has('me.room.5'); has('me.room.3')

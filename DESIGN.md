@@ -212,7 +212,18 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 - `js/apps.js` has the video app and Moth. Worm and Paddle are in `js/flip.js`, the rest of the games in `js/games.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
-- `js/menu.js` is the cabinet. The lower drawer shows whatever is in `cases/index.json`.
+- `js/menu.js` is the cabinet. It has a drawer for whatever is in `cases/index.json`. A swipe only looks through them and a tap opens one.
+
+## Weak phones
+
+It should look the same on a cheap phone as on a good one, so anything that saves work has to be invisible.
+
+- Nothing runs while nobody is doing anything. An open folder or phone should cost close to nothing.
+- What is behind something else is not drawn. That goes for the desk behind the cabinet and the corkboard.
+- Slow, endless movement (dust, the swinging tag, the wandering light) takes twenty small steps a second, not sixty. `ebb` and `dust` in `js/moves.js` do that. Do not move things like that from a script.
+- Scrolling is left to the phone. No script moves anything while a finger is on it.
+- Nothing that changes over and over may change a width or a height. Move it instead.
+- A small screen gets a smaller picture of the desk.
 
 ## Making it hard to put down
 

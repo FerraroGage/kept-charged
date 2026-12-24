@@ -7,28 +7,35 @@ const awake = async () => { try { if (on && document.visibilityState === 'visibl
 document.addEventListener('visibilitychange', awake);
 
 /* ---- full screen: ask when the game is not in it. "Not now" is remembered until the tab is closed ---- */
-const alone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-const iphone = /iPhone|iPod/.test(navigator.userAgent);
+const D = document, E = D.documentElement, alone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+/* iPads call themselves Macs. Older ones only know the names that start with webkit */
+const apple = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), now1 = () => D.fullscreenElement || D.webkitFullscreenElement;
+export const canFull = () => !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
+/* no website can fill the screen of an iPhone. A game on the Home Screen can */
+const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull() || byHand();
 let no = false, yes = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); yes = !!sessionStorage.getItem('kc-full'); } catch {}
-export const canFull = () => !!document.fullscreenEnabled;
-const full = () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { screen.orientation?.lock?.('portrait').catch(() => {}); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); }).catch(() => {});
+const ask = () => { try { return Promise.resolve(E.requestFullscreen ? E.requestFullscreen({ navigationUI: 'hide' }) : E.webkitRequestFullscreen?.()); } catch (e) { return Promise.reject(e); } };
+const full = () => ask().then(() => { screen.orientation?.lock?.('portrait')?.catch(() => {}); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); }).catch(() => {});
 const never = () => { no = true; try { sessionStorage.setItem('kc-nofull', '1'); } catch {} };
-export const toggleFull = () => { if (document.fullscreenElement) { never(); document.exitFullscreen(); } else { no = false; full(); } };
-export function askFull(stage) {
-  host = stage || host; if (yes && stage) return; /* already said yes once: the next tap that starts something does it */ if (no || card || alone() || document.fullscreenElement || !host || !(canFull() || iphone)) return;
-  const shut = () => { card?.remove(); card = null; };
-  card = h('div.options.full', { role: 'dialog', 'aria-label': 'Play full screen' }, h('div.sticky', null, h('h2', null, 'full screen?'), h('p', null, iphone ? 'tap Share, then \u201cAdd to Home Screen\u201d. open it from there and nothing gets in the way.' : 'it\u2019s better with nothing else on the screen.'),
-    h('div.two', null, h('button.pen', { onclick: () => { never(); shut(); } }, iphone ? 'just play' : 'not now'), !iphone && h('button.pen.ok', { onclick: () => { full(); shut(); } }, 'yes'))));
+export const toggleFull = (stage) => { if (byHand()) { host = stage || host; return note(); } if (now1()) { never(); (D.exitFullscreen || D.webkitExitFullscreen).call(D); } else { no = false; full(); } };
+/* Safari only says yes in the same moment as the tap, so on an iPad it is asked before the drawer has even moved */
+export const tapFull = () => { if (apple && canFull() && !no && !alone() && !now1()) full(); };
+const SHARE = '<svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H4 V26 H20 V10 H16 M12 18 V2 M7 7 L12 2 L17 7"/></svg>', PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M12 7 V17 M7 12 H17"/></svg>';
+function note() {
+  if (card || !host) return; const shut = () => { card?.remove(); card = null; }, hand = byHand(), pic = (s) => h('i.fsi', { html: s });
+  card = h('div.options.full', { role: 'dialog', 'aria-label': 'Play full screen' }, h('div.sticky', null, h('h2', null, 'full screen?'), hand ? [h('p', null, 'iPhones only do this from the Home Screen:'), h('ol.fsl', null, h('li', null, 'tap ', pic(SHARE), ' Share', h('small', null, 'no Share button? tap \u2022\u2022\u2022 first')), h('li', null, 'tap ', pic(PLUS), ' Add to Home Screen'), h('li', null, 'open the game from there')), h('p.fsn', null, 'it keeps its own save, so do it before you start.')] : h('p', null, 'it\u2019s better with nothing else on the screen.'),
+    h('div.two', null, h('button.pen', { onclick: () => { never(); shut(); } }, hand ? 'just play here' : 'not now'), !hand && h('button.pen.ok', { onclick: () => { full(); shut(); } }, 'yes'))));
   host.append(card);
 }
-document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) { try { sessionStorage.setItem('kc-full', '1'); } catch {} card?.remove(); card = null; } else setTimeout(() => { if (!document.hidden) askFull(); }, 500); });
+export function askFull(stage) { host = stage || host; if (yes && stage) return; /* already said yes once: the next tap that starts something does it */ if (no || card || alone() || now1() || !offerFull()) return; note(); }
+for (const t of ['fullscreenchange', 'webkitfullscreenchange']) D.addEventListener(t, () => { if (now1()) { try { sessionStorage.setItem('kc-full', '1'); } catch {} card?.remove(); card = null; } else setTimeout(() => { if (!D.hidden) askFull(); }, 500); });
 
 /* call from a tap, or the browser says no */
 export function holdScreen(onBack) {
   if (on) return; on = true; awake(); if (!touch) return;
-  const el = document.documentElement, standalone = alone();
-  const turn = () => screen.orientation?.lock?.('portrait').catch(() => {});
-  if (!standalone && !no && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).then(turn).catch(() => {}); else turn();
+  const standalone = alone();
+  const turn = () => screen.orientation?.lock?.('portrait')?.catch(() => {});
+  if (!standalone && !no && !now1() && canFull()) ask().then(turn).catch(() => {}); else turn();
   /* the back gesture and the back button land here instead of leaving, and work as the phone's own back */
   try { history.pushState({ hold: 1 }, ''); addEventListener('popstate', () => { history.pushState({ hold: 1 }, ''); onBack?.(); }); } catch {}
 }

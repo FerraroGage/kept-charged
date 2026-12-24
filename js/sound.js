@@ -1,13 +1,16 @@
 // Most sounds are made here, in the browser. The music and the voices are files.
 import { OPT } from './state.js';
 let ac, out, room;
+/* the echo of the room and a stretch of hiss are only random numbers, but a lot of them. They are made while nothing is going on, not when the first finger lands */
+const SR = 48000, spare = {}; const echo = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } return d; }, hissy = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return d; };
+const idle = self.requestIdleCallback || ((f) => setTimeout(f, 60)); if (typeof document !== 'undefined') setTimeout(() => [['a', echo, 1.9], ['b', echo, 1.9], ['n', hissy, 2]].forEach(([k, f, t]) => idle(() => { spare[k] ||= f(Math.floor(SR * t)); })), 1200);
+const ready1 = (k, f, n) => (spare[k]?.length === n ? spare[k] : f(n));
 export function wake() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     out = ac.createGain(); const soft = ac.createDynamicsCompressor(); soft.threshold.value = -16; soft.ratio.value = 5; out.connect(soft); soft.connect(ac.destination);
-    room = ac.createConvolver(); const n = Math.floor(ac.sampleRate * 1.9), b = ac.createBuffer(2, n, ac.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } }
-    room.buffer = b; const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
+    room = ac.createConvolver(); /* the echo is ready a blink after the first touch, so that touch does not have to wait for it */
+    setTimeout(() => { const n = Math.floor(ac.sampleRate * 1.9), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) b.copyToChannel(ready1('ab'[c], echo, n), c); room.buffer = b; }, 40); const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
   }
   foley(); if (ac.state !== 'running') ac.resume();
   level();
@@ -17,7 +20,7 @@ const G = (v, to = out) => { const g = ac.createGain(); g.gain.value = v; g.conn
 function osc(f, type, g, t0, t1) { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(t0); o.stop(t1); return o; }
 let nb;
 function noise(g, t0, t1, f = 800, type = 'lowpass', q = 0.7) {
-  if (!nb) { nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  if (!nb) { nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); nb.copyToChannel(ready1('n', hissy, nb.length), 0); }
   const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; const l = ac.createBiquadFilter(); l.type = type; l.frequency.value = f; l.Q.value = q; s.connect(l); l.connect(g); s.start(t0, Math.random()); s.stop(t1); return l;
 }
 const env = (g, t, pts) => { g.gain.setValueAtTime(0.0001, t); pts.forEach(([dt, v]) => g.gain.linearRampToValueAtTime(v, t + dt)); };

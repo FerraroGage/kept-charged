@@ -7,6 +7,16 @@ const run = (el, frames, ms, o = {}) => el.animate(frames, { duration: ms * slow
 const place = (el, host) => { const a = el.getBoundingClientRect(), b = host.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
 const from = (r, W, top) => { const s = r.w / W; return `translate(${r.x}px,${r.y - top * s}px) scale(${s})`; };
 
+/* slow drifting that never ends: dust, a swinging tag, a wandering light. Twenty small steps a second look the same as sixty when something only moves a hair at a time,
+   and the phone can rest in between. These are written as CSS, so they stop by themselves when what they move is gone or hidden. at(0 to 1) gives the style */
+const made = {}; let sheet = null; const rule = (key, css) => { if (made[key]) return key; made[key] = 1; sheet ||= document.head.appendChild(h('style')).sheet; sheet.insertRule(`@keyframes ${key}{${css()}}`, sheet.cssRules.length); return key; };
+export const ebb = (el, key, at, secs) => { const n = Math.round(secs * 20); rule(key, () => Array.from({ length: n + 1 }, (_, i) => `${(i / n * 100).toFixed(4)}%{${at(i / n)}}`).join('')); el.style.animation = `${key} ${secs}s step-end infinite`; };
+export function dust(el, secs, late) {
+  const k = (a, b) => `animation-timing-function:steps(${Math.max(1, Math.round((b - a) * secs * 20))})`, id = String(secs).replace('.', '_');
+  rule('motx' + id, () => `0%{translate:0 0;${k(0, .5)}}50%{translate:26px -46px;${k(.5, 1)}}100%{translate:-8px -110px}`); rule('moto' + id, () => `0%{opacity:0;${k(0, .2)}}20%{opacity:.5}70%{opacity:.5;${k(.7, 1)}}100%{opacity:0}`);
+  el.style.animation = `motx${id} ${secs}s -${late}s infinite,moto${id} ${secs}s -${late}s infinite`;
+}
+
 /* the name tab starts where it was on the pile and slides over as the folder comes up */
 const tabFrom = (fold, file, host, r, W) => { const a = place(fold.querySelector('.tab'), host), t = file.querySelector('.fh .tab'), k = r.w / W; return [t, `translateX(${(a.x - r.x - t.offsetLeft * k) / k}px)`]; };
 /* host holds both: the bench being left, and the folder that is already built but still closed */

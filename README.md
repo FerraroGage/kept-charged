@@ -76,7 +76,7 @@ More cases and more phones are coming, and you can add your own.
 ## Known problems
 
 - Tested in Chrome at phone sizes, not yet on real iPhones or Androids.
-- iPhones do not let websites vibrate or go full screen. Add it to your home screen for that.
+- iPhones do not let websites vibrate, and only fill the screen with a game that is on the Home Screen. That copy keeps its own save. iPads can go full screen from the browser.
 - The game stops accidental back swipes, refreshes and rotation. It can not stop the swipe up that leaves the app. To lock that too, use Guided Access on iPhone or app pinning on Android.
 - Most small sounds are made in the browser. The voices, footsteps, knocks and doors are recordings.
 

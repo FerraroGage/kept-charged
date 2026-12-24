@@ -5,7 +5,7 @@ import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
 import { menu } from './menu.js';
-import { holdScreen, askFull, canFull, toggleFull } from './hold.js';
+import { holdScreen, askFull, offerFull, toggleFull, tapFull } from './hold.js';
 import * as moves from './moves.js';
 import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, isOpen, forget, working, ready, wanted, short } from './files.js';
 import { award } from './kudos.js';
@@ -32,10 +32,12 @@ let where = '';
 function cap(t) { if (!OPT.captions) return; const l = h('button.line.cap', { onclick: () => l.remove() }, h('span', null, t)); document.getElementById('lines').append(l); setTimeout(() => l.remove(), (1600 + t.length * 60) * (window.__fast || 1)); }
 
 /* ------------------------------------------------------------- places --- */
+/* nine specks in the lamp light */
+const motes = () => { const L = [11, 12.75, 14.5, 16, 17.75, 19.5, 21.25, 23, 24.5].map((d, i) => { const el = h('i', { style: `--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 23) % 90 + 5}%;--s:${1 + (i % 3) * .6}px` }); if (!still()) moves.dust(el, d, i * 3.1); return el; }); return h('div.dust', { 'aria-hidden': 'true' }, L); };
 function table() {
   const m = PHONES[BENCH.me.model], first = !S.flags.f_me;
-  return h('div.table', null, h('div.dust', { 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 23) % 90 + 5}%;--d:${11 + i * 1.7}s;--s:${1 + (i % 3) * .6}px;animation-delay:-${i * 3.1}s` }))),
-    h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
+  return h('div.table', null, motes(),
+    h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), h('button.tocab.strip', { onclick: () => { snd.put(); cabinet(); } }, 'cases'), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
     shelf(go),
     h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? 'your work phone' : 'stuck?'), h('span', null, S.open.me || PACK ? 'text T.' : 'code 0417')),
       /* tied right round the phone */ h('span.tied', { html: string('0 0 100 204', 'M-10 151 C-6 142 -3 141 1 141 C35 145 66 143 98 137 C100 136 100 138 100 140', 'M-10 151 C-7 158 -4 157 1 156') })));
@@ -75,7 +77,9 @@ function aim() {
 }
 function paintBag() { const s1 = surface(), id = s1 && aim(), k = !s1 ? 'x' : !id ? '-' : (isBagged(id) ? 'out' : 'in'); if (k === aimed) return; aimed = k; bagB.hidden = k === 'x'; bagB.classList.toggle('ready', k === 'in'); bagB.classList.toggle('out', k === 'out'); bagB.textContent = k === 'out' ? 'take out' : 'bag it'; }
 function aimAt(el) { sel?.classList.remove('picked'); sel = el; el?.classList.add('picked'); paintBag(); }
-setInterval(() => { if (!document.hidden) paintBag(); }, 180);
+/* it only looks again while something is going on, or once a second */
+let stir = 0, beats = 0; for (const t of ['pointerdown', 'pointerup', 'keydown', 'scroll']) addEventListener(t, () => { stir = performance.now(); }, { capture: true, passive: true });
+setInterval(() => { if (document.hidden || (performance.now() - stir > 1800 && ++beats % 6)) return; paintBag(); }, 180);
 const note1 = (b, ms) => { document.querySelectorAll('#lines .bagnote').forEach((x) => x.remove()); document.getElementById('lines').append(b); setTimeout(() => b.remove(), ms); };
 const hint = (t) => note1(h('div.bagnote', null, t), 1500);
 stage.addEventListener('pointerdown', (e) => {
@@ -114,7 +118,7 @@ function options() {
     h('label.vol', null, h('span', null, 'music'), h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: OPT.music, 'aria-label': 'Music', oninput: (e) => { OPT.music = +e.target.value; saveOpt(); snd.musicLevel(); } })),
     h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren(`the ${short(current())} folder starts over, and this run won\u2019t count for a difficulty in Kudos. `, h('button.pen', { onclick: () => { set(); warn.replaceChildren(); off(); S.mixed = 1; const f = current(); clearFile(f); save(); where = ''; go('table'); T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + `. You\u2019re starting the ${short(f)} folder over`); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
-    canFull() && act('full screen', toggleFull),
+    offerFull() && act('full screen', () => { off(); toggleFull(stage); }),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
     !!S.started && !$('.cabinet') && act('back to the cabinet', () => { off(); cabinet(); }),
     !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
@@ -246,11 +250,11 @@ async function arrive(to) { snd.lights(true); crossing(); mine.badge(); if (S.qu
 try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Kept Charged'); } catch {}
 const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Kept Charged');
 /* another case is another page. The loading screen covers the join */
-export function leave(id) { save(); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }); }
+export function leave(id) { save(); navigator.serviceWorker?.controller?.postMessage('again'); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }); }
 const enter = (id) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id); };
 /* the cabinet again, without loading anything */
 let inside = false; const begin = () => { if (inside) { where = ''; go('table'); if (S.ended) return ending(); mine.badge(); return; } inside = true; start(); };
-function cabinet() { mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
+function cabinet() { mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
 
 addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { snd.stopRec(); snd.stopAlarm(); } else if (night.ringNow()) snd.alarm(); });
@@ -258,7 +262,7 @@ document.body.classList.toggle('calm', !!OPT.calm); S.pumping = 0; S.flags.typin
 /* the real phone's back button: close what is on top, then one step back */
 function goBack() {
   if (shut() || board.close()) return;
-  if ($('.sticky')) return $('.sticky .ok').click(); if ($('.chooser')) return $('.chooser').remove(); if ($('.cabinet') || $('.end')) return; if (mine.back()) return; if (where === 'table') return;
+  if ($('.sticky')) return $('.sticky .ok').click(); if ($('.chooser')) return $('.chooser').remove(); if ($('.cabinet') || $('.end')) return; if (mine.back()) return; if (where === 'table') return cabinet();
   if (PH[where]?.back?.()) return; if (where.startsWith('f:')) return go('table'); go('f:' + (where.startsWith('d:') ? fileOf : FILES.find((x) => x.phones.includes(where)).id));
 }
 const crossing = () => { try { const t = sessionStorage.getItem('kc-from'); sessionStorage.removeItem('kc-from'); if (t) mine.crossed(t); } catch {} };
@@ -282,9 +286,9 @@ window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, 
 lab.wake(stage);
 /* the loading screen goes when what is behind it can really be seen, and not before */
 if (!PACK?.broken) (async () => {
-  const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);
+  const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);
   const see = (u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }, face = (f) => document.fonts?.load(f).catch(() => {});
-  await Promise.race([Promise.all([face('16px "Reenie Beanie"'), face('600 16px "Barlow Condensed"'), face('500 16px "Barlow Condensed"'), ...['bench', ...(c ? ['drawer', 'drawer2', 'cables', 'tag_v'] : ['folder', 'manila', 'sheet', 'tag_h'])].map((n) => see(`img/bodies/${n}.webp`))]), wait(12)]);
+  await Promise.race([Promise.all([face('16px "Reenie Beanie"'), face('600 16px "Barlow Condensed"'), face('500 16px "Barlow Condensed"'), ...[matchMedia('(max-width:480px) and (max-height:853px) and (max-resolution:2dppx)').matches ? 'bench_s' : 'bench', ...(c ? ['drawer', 'drawer2', 'cables', 'tag_v', 'tape'] : ['folder', 'manila', 'sheet', 'tag_h'])].map((n) => see(`img/bodies/${n}.webp`))]), wait(12)]);
   await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }
   snd.wake(); snd.music(); holdScreen(goBack); inside = true; if (to === '*') start(); else arrive(to);
 })();
