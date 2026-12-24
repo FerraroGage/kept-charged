@@ -117,11 +117,11 @@ export function make(dev) {
   const mail = () => app('mail', 'Inbox', h('div.rows', null, D.mail.map(([id, t, f, s, b]) => h('button.row', { onclick: () => push(doc('letter', id, t, s, b, nameOf(f))) }, h('span.rt', null, h('b', null, nameOf(f)), h('span', null, s), h('small', null, b.split('\n').slice(2).join(' ').trim())), h('time', null, `${when(t).mon} ${when(t).d}`)))));
   function stop() { if (playing) { clearInterval(playing.i); playing.off(); playing = null; } snd.stopRec(); }
   const sounds = () => app('sounds', [...M.apps, ...(M.dock || [])].find((a) => a[0] === 'sounds')?.[1] || 'Recordings', h('div.rows', null, memoRows(D.memos || [])));
-  const memoRows = (L) => L.map(([id, t, n, len, kind, caps]) => {
+  const memoRows = (L) => L.map(([id, t, n, len, kind, caps, x]) => {
     const w = when(t), line = h('p.cc'), pg = h('i'), btn = h('button.pl', { 'aria-label': 'Play ' + n }, I(w8 + 'play'));
     const wave = h('div.wv', null, Array.from({ length: 48 }, (_, k) => h('u', { style: `height:${10 + Math.abs(Math.sin(k * 1.3 + len) * Math.cos(k * 0.5)) * 88}%` })), pg);
     btn.onclick = () => { const was = playing?.id === id; stop(); if (was) return; snd.play(kind, len); const t0 = performance.now(); btn.innerHTML = icon(w8 + 'stop'); playing = { id, off: () => { btn.innerHTML = icon(w8 + 'play'); pg.style.width = 0; line.textContent = ''; }, i: setInterval(() => { const s = (performance.now() - t0) / 1000; pg.style.width = `${Math.min(100, s / len * 100)}%`; if (OPT.captions) line.textContent = caps.filter((c) => c[0] <= s).at(-1)?.[1] || ''; if (s > len) { stop(); emit('seen', id); } }, 120) }; };
-    return tagd(h('div.rec', null, btn, h('div.rb', null, h('b', null, n), h('small', null, `${w.mon} ${w.d}, ${w.time} ${w.ap}, 0:${String(len).padStart(2, '0')}`), wave, line)), id);
+    return tagd(h('div.rec', null, btn, h('div.rb', null, h('b', null, n), h('small', null, `${w.mon} ${w.d}, ${w.time} ${w.ap}, 0:${String(len).padStart(2, '0')}`), x?.wip && h('span.wip', null, x.wip), wave, line)), id);
   });
   const air = () => { S.airplane = S.airplane ? 0 : 1; save(); snd.click(1); bars(); root.querySelectorAll('[data-air]').forEach((x) => { x.setAttribute(x.classList.contains('sw') ? 'aria-checked' : 'aria-pressed', S.airplane ? 'true' : 'false'); }); emit('air'); };
   const airSw = () => h('button.sw', { role: 'switch', 'aria-checked': S.airplane ? 'true' : 'false', 'aria-label': 'Airplane mode', 'data-air': '1', onclick: air }, h('i'));

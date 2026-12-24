@@ -19,11 +19,11 @@
   "box": "Mail & More"
  },
  "intro": [
-  "This one’s live. Margaret Dunn, sixty-eight. She got on a bus this morning to meet a man from the internet and nobody knows where she got off.",
-  "It’s twenty-six degrees and dropping. She has a raincoat.",
+  "This one’s happening right now. Margaret Dunn, 68. She got on a bus this morning to meet a man she met online, and nobody knows where she got off.",
+  "It’s 26 degrees out and all she has is a raincoat.",
   [
    "T.",
-   "i’ve got her phone on your bench. go"
+   "Her phone’s on your bench. Text me if you need anything, I’m staying up"
   ]
  ],
  "phones": [
@@ -209,7 +209,7 @@
       [
        "2027-01-22T17:40",
        "helen",
-       "Margaret, have you ever talked to him? With your ears? On the telephone?"
+       "Margaret, have you ever actually talked to him? On the phone?"
       ],
       [
        "2027-01-22T18:02",
@@ -224,7 +224,7 @@
       [
        "2027-02-14T09:00",
        "helen",
-       "I’m sorry I yelled. Come for supper Thursday. Bring your appetite and don’t bring your phone"
+       "I’m sorry I yelled. Come over for supper Thursday, I’ll make the pot roast"
       ],
       [
        "2027-02-14T09:30",
@@ -756,7 +756,7 @@
         "say": [
          [
           "T.",
-          "ok. she thinks you’re him. use it. keep her talking"
+          "Ok, she thinks you’re him. I hate it but go with it, just keep her talking"
          ]
         ]
        },
@@ -772,13 +772,13 @@
          }
         ],
         "say": [
-         "All right. It’s done. Be gentle with her."
+         "Ok. She was going to find out anyway. Go easy on her."
         ]
        },
        {
         "text": "Go back to the road. Please.",
         "then": [
-         "I can’t find the road, love. It’s all just sand",
+         "I can’t find the road. It’s all just sand",
          {
           "id": "pw.live.towers",
           "text": "I can only see the two tall buildings and they’ve got no lights on"
@@ -903,7 +903,7 @@
     "Ticket clerk says she bought a one-way ticket for the coast line. Navy raincoat, green scarf. \"She looked like she was going to a wedding.\"",
     "Left her own phone on the kitchen table.",
     {
-     "hand": "low tonight is 24. she can’t be outside. I.O."
+     "hand": "Low tonight is 24. We have to find her tonight. I.O."
     }
    ]
   },
@@ -932,7 +932,7 @@
    "lines": [
     "Flights, breakfast and a room on the canal. Ask for Marie.",
     {
-     "hand": "this was in her kitchen drawer. she’d cut out the coupon. T."
+     "hand": "Found this in her kitchen drawer. T."
     }
    ],
    "fold": 1
@@ -962,7 +962,7 @@
     ],
     "A tree came down on Orchard Street. No storm. It was not on the news.",
     {
-     "hand": "212 houses knew about this. and a man in Rotterdam. I.O."
+     "hand": "Only 212 homes lost power. I.O."
     }
    ],
    "fold": 1
@@ -1013,7 +1013,7 @@
      "$311.08"
     ],
     {
-     "hand": "He knew exactly how much there was. to the dollar. I.O."
+     "hand": "That’s nearly all of it. How did he know what she had? I.O."
     }
    ]
   },
@@ -1075,7 +1075,7 @@
     },
     "Same man all four times. Whoever he is, he was free at **all four** of these.",
     {
-     "hand": "four times. four people. cross them off. T."
+     "hand": "Check these against where everybody was. T."
     }
    ],
    "mug": [
@@ -1150,7 +1150,7 @@
     },
     "One bus a day in winter. It turns around and leaves at 4:50. There isn’t another one until morning.",
     {
-     "hand": "she was out there with the driver’s tail lights going away. T."
+     "hand": "So once it left she had no way back. T."
     }
    ]
   },
@@ -1196,8 +1196,8 @@
     "mg.ad",
     "mg.power"
    ],
-   "recap": "margaret’s been sending money to a captain she’s never met. he says he’s in rotterdam",
-   "who": "helen’s her sister. kyle’s helen’s son. paul’s from her choir. victor fixed the fence. daniel’s daniel",
+   "recap": "Margaret’s been sending money to a ship’s captain she’s never met. He says he’s in Rotterdam",
+   "who": "Helen’s her sister and Kyle’s Helen’s son. Paul’s in her choir, Victor fixed her fence, and Daniel’s the guy she met online",
    "report": [
     {
      "id": "lies",
@@ -1211,7 +1211,7 @@
         "p.canal.webp",
         "md.daniel.12"
        ],
-       "wrong": "That one doesn’t prove anything. Which picture isn’t where he says it is?"
+       "wrong": "That one doesn’t prove anything. I need a picture that isn’t what he said it was."
       },
       {
        "slot": "m2",
@@ -1220,10 +1220,10 @@
        "ok": [
         "d.mg.ad"
        ],
-       "wrong": "That’s not where it’s from. Look at the papers. You’ve seen that canal."
+       "wrong": "I don’t think that’s where it came from. Check the papers in her folder."
       }
      ],
-     "right": "That’s Venice, off a travel ad. He never took that picture. I don’t think he’s ever been on a ship either."
+     "right": "That’s Venice, and it’s straight out of a travel ad. So he’s lying about where he is. He probably isn’t a captain either."
     },
     {
      "id": "daniel",
@@ -1237,7 +1237,7 @@
         "md.daniel.9",
         "d.mg.power"
        ],
-       "wrong": "That doesn’t put him here. What did he know that only the east side knew?"
+       "wrong": "That doesn’t tell me where he is. Did he ever mention something he shouldn’t have known about?"
       },
       {
        "pick": "land",
@@ -1262,11 +1262,11 @@
        ],
        "ok": "here",
        "wrong": {
-        "*": "Then how did he know her lights went out?"
+        "*": "If he’s there, how did he know her power was out?"
        }
       }
      ],
-     "right": "He asked about her lights before they were even back on. 212 houses knew about that. He isn’t in Rotterdam. He’s one of us."
+     "right": "He asked about her lights while the power was still out, and only 212 houses lost it. So he lives in Harrow Falls, and he probably knows her."
     }
    ],
    "learned": "Daniel’s pictures came off the internet. He knew about a power cut that only 212 houses had. He lives in Harrow Falls, and he knows her."
@@ -1287,14 +1287,14 @@
     "mg.box"
    ],
    "say": [
-    "Okay. He’s local and he knows her. Four people knew she had savings.",
+    "Ok. So he’s local and he knows her. As far as we can tell, four people knew she had savings.",
     [
      "T.",
-     "this one’s a puzzle not a phone. two lists. cross people off till there’s one left"
+     "There’s no phone for this part, just papers. Compare the two lists and rule people out"
     ]
    ],
-   "recap": "somebody picked up the cash four times. three of the four people couldn’t have",
-   "who": "joanne’s from the bank. kyle’s the nephew. victor’s the fence. paul’s the choir",
+   "recap": "Somebody picked up her cash four different times. We need to work out who was free for all four",
+   "who": "Joanne works at the bank, Kyle’s her nephew, Victor fixed her fence and Paul’s in her choir",
    "report": [
     {
      "id": "sum",
@@ -1309,10 +1309,10 @@
        "look": "Five months. Add it up.",
        "go": "Add it up",
        "note": "October to February, all of it.",
-       "wrong": "That’s not what I get."
+       "wrong": "That’s not the total I have. Check it again."
       }
      ],
-     "right": "Eighty-six thousand four hundred dollars. She worked in a school library for thirty-one years."
+     "right": "$86,400. That’s basically everything she had."
     },
     {
      "id": "thief",
@@ -1331,9 +1331,9 @@
        "ok": "paul",
        "cost": 1,
        "wrong": {
-        "joanne": "She was inside the bank at 9:20 on February 4 and 3:05 on the 10th. And she’s the only one who tried to stop it.",
-        "kyle": "He was in Spokane on February 4. The hotel checked.",
-        "victor": "He was under Helen’s sink on January 29. Helen was holding the flashlight."
+        "joanne": "Joanne was at work for two of those pickups. She’s also the one who tried to warn her.",
+        "kyle": "Kyle was in Spokane on February 4. The hotel confirmed it.",
+        "victor": "Victor was at Helen’s house fixing her sink on January 29. Helen was with him."
        }
       },
       {
@@ -1355,7 +1355,7 @@
        "wrong": "Which paper says where they all were?"
       }
      ],
-     "right": "Three of them couldn’t have been there. That leaves the nice man from the choir. I want more than that before I knock on his door."
+     "right": "So that leaves Paul Whitcomb. It’s not enough for a warrant though, I need something that ties him to Daniel."
     },
     {
      "id": "voice",
@@ -1371,10 +1371,10 @@
         "md.gl.1",
         "md.post.mg3"
        ],
-       "wrong": "That doesn’t sound like Daniel. Daniel says kindly. Daniel says to-morrow."
+       "wrong": "That doesn’t sound like Daniel. Look for words Daniel uses a lot, like “kindly” or “to-morrow”."
       }
      ],
-     "right": "Paul Whitcomb. He did her taxes, so he knew what she had to the dollar. We’re at his house. He’s at choir. But there’s a phone taped inside the piano bench."
+     "right": "That’s him. He did her taxes, so he knew exactly how much she had. We’re at his house now. He’s at choir practice, but we found a phone taped inside the piano bench."
     }
    ],
    "learned": "Paul Whitcomb did Margaret’s taxes. He was the only one free all four times, and he says “kindly” and “to-morrow” just like Daniel does."
@@ -1396,14 +1396,14 @@
     "mg.bus"
    ],
    "say": [
-    "This is Daniel’s phone. She has the number. If she’s still texting, she’s texting that.",
+    "This is the phone he used as Daniel. She only has this number, so if she’s still texting, it’ll come here.",
     [
      "T.",
-     "if she writes, answer her. be nice"
+     "If she texts, answer her. She’s probably scared"
     ]
    ],
-   "recap": "she’s on a beach, in the dark, and there’s one helicopter",
-   "who": "it’s just her now. and you",
+   "recap": "She’s on one of three beaches and there’s only one helicopter, so we have to pick the right one",
+   "who": "It’s just Margaret on that phone now",
    "report": [
     {
      "id": "find",
@@ -1471,8 +1471,8 @@
        "ok": "sand",
        "cost": 1,
        "wrong": {
-        "heron": "There’s a lighthouse at Heron Point. She’d have said so. She says there’s no light at all.",
-        "ferry": "There’s a cafe and street lights at the Landing. She says there’s nothing."
+        "heron": "There’s a lighthouse at Heron Point. She said there aren’t any lights.",
+        "ferry": "Ferry Landing has a cafe and street lights. She said there’s nothing around her."
        }
       },
       {
@@ -1488,10 +1488,10 @@
         "d.mg.bus",
         "p.beach_towers.webp"
        ],
-       "wrong": "I need something that points to one beach. What can she see from where she is?"
+       "wrong": "That could be any of them. I need something that only fits one beach."
       }
      ],
-     "right": "Sandhurst. They’re in the air. Eleven minutes. Keep her talking if she’ll talk."
+     "right": "Sandhurst. They’re on their way, about eleven minutes. Keep her talking if you can."
     },
     {
      "id": "others",
@@ -1510,10 +1510,10 @@
         "md.gl.3",
         "md.gl.4"
        ],
-       "wrong": "That’s about Margaret. Were there others?"
+       "wrong": "That’s about Margaret. I’m asking if he did this to anybody else."
       }
      ],
-     "right": "Three more. God. I’ll call every one of them myself."
+     "right": "Three more women. I’ll call each of them myself."
     }
    ],
    "learned": "Paul picked Sandhurst because nobody goes there in winter."
@@ -1524,7 +1524,7 @@
    "after": "open:md",
    "wait": 45,
    "say": [
-    "Helen Marsh is in our lobby. She won’t sit down. If you find anything, tell me first."
+    "Her sister Helen’s here in the lobby. If you find anything, tell me first."
    ]
   },
   {
@@ -1533,7 +1533,7 @@
    "say": [
     [
      "T.",
-     "he liked green. she wore a green scarf for him. i’m going to be sick"
+     "She wore a green scarf because he said he liked green. That makes me so mad"
     ]
    ]
   },
@@ -1541,21 +1541,21 @@
    "after": "open:pw",
    "wait": 100,
    "say": [
-    "Coast Rescue’s asking which beach. I can’t send them to all three."
+    "Coast Rescue needs to know which beach. They can’t search all three."
    ]
   },
   {
    "after": "open:pw",
    "wait": 190,
    "say": [
-    "It’s twenty-five out there now."
+    "It’s 25 out there now. We need to hurry."
    ]
   }
  ],
  "outro": [
-  "They’ve got the searchlight on the sand.",
-  "There. There she is. She’s standing up.",
-  "She’s cold and she’s furious. She wants to know who she’s been talking to."
+  "The helicopter’s over the beach now.",
+  "They see her. She’s standing up.",
+  "She’s ok. She’s really cold and she’s asking who was texting her. That was you. Good job tonight."
  ],
  "ending": [
   {
@@ -1587,80 +1587,80 @@
  ],
  "help": {
   "lock.md": [
-   "there’s something in her folder that isn’t about daniel at all",
-   "the back of a wedding photo. it’s got a date on it",
-   "june 14. so 0614"
+   "There’s something in her folder that isn’t about Daniel at all",
+   "It’s the back of a wedding photo. Look at the date on it",
+   "June 14, so 0614"
   ],
   "m1": [
-   "read her texts with daniel. one of his pictures isn’t what he says it is",
-   "rotterdam in december does not look like that",
-   "the canal picture he sent on christmas eve. bag it"
+   "Read her texts with Daniel. One of his pictures isn’t what he says it is",
+   "Rotterdam in December doesn’t look like that",
+   "The canal picture he sent on Christmas Eve. Bag it"
   ],
   "m2": [
-   "i’ve seen that canal somewhere",
-   "it’s in the papers in her folder",
-   "bag the travel ad. it’s the same picture"
+   "I’ve seen that canal somewhere",
+   "It’s in one of the papers in her folder",
+   "Bag the travel ad, it’s the same picture"
   ],
   "m3": [
-   "how close is he? he slipped up once. think about lights",
-   "november 3. he asked about her lights. it wasn’t on the news and she hadn’t told anybody",
-   "bag the text about the lights, or the power cut notice"
+   "He slipped up once and said something he shouldn’t have known. Look for the part about her lights",
+   "He asked about it on November 3. It wasn’t on the news and she hadn’t told anybody",
+   "Bag the text about the lights, or the power cut notice"
   ],
   "land": [
-   "so where is he, really?",
-   "he knew what happened on one side of one small town",
-   "harrow falls"
+   "So where is he really?",
+   "He knew about something that only happened on one side of a small town",
+   "Harrow Falls"
   ],
   "who": [
-   "take the four pickup times and check them against each person",
-   "joanne’s at work. kyle was in spokane. victor was under a sink",
-   "paul"
+   "Take the four pickup times and check them against where each person was",
+   "Joanne was at work, Kyle was in Spokane and Victor was fixing Helen’s sink",
+   "Paul"
   ],
   "m4": [
-   "bag the paper that says where everybody was",
-   "it’s the one with the four faces",
-   "where were they?"
+   "Bag the paper that says where everybody was",
+   "It’s the one with four faces on it",
+   "It’s called Where they were"
   ],
   "m5": [
-   "bag the paper with the pickup times",
-   "it’s from the camera at the mailbox place",
-   "pickup times"
+   "Bag the paper with the pickup times",
+   "It’s from the camera at the mailbox place",
+   "It’s called Pickup times"
   ],
   "m6": [
-   "daniel says kindly a lot. who else does?",
-   "her phone, Messages, Paul (choir)",
-   "the one about taxes, or the one that says to-morrow"
+   "Daniel says “kindly” all the time. Who else does?",
+   "On her phone, Messages, then Paul (choir)",
+   "The one about her taxes, or the one that says “to-morrow”"
   ],
   "lock.pw": [
-   "read the front of it. it’s about his mailbox",
-   "the number of the box, with the zeros",
+   "Read the lock screen, there’s a message about his mailbox",
+   "It’s the box number, with the zeros",
    "0118"
   ],
   "m9": [
-   "only if you’ve got a second. was she the first?",
-   "his Notes. he keeps accounts",
-   "bag the note called accounts"
+   "Only if you’ve got time: was she the first one he did this to?",
+   "Check his Notes, he keeps a list",
+   "Bag the note called accounts"
   ],
   "beach": [
-   "what can she see? check it against the beach sheet",
-   "two tall buildings, no lights. last stop on the bus",
-   "sandhurst"
+   "What can she see? Check it against the beach sheet",
+   "Two tall buildings with no lights on, at the last stop on the bus",
+   "Sandhurst"
   ],
   "m7": [
-   "bag whatever tells you which beach it is",
-   "her text about the two buildings works. so does the bus paper",
-   "bag the coast rescue sheet"
+   "Bag whatever shows which beach it is",
+   "Her text about the two buildings works, and so does the bus schedule",
+   "Bag the coast rescue sheet"
   ],
   "total": [
-   "it’s just adding. okafor wants one number",
-   "oct, nov, dec, jan, feb. all five lines on the bank paper",
-   "86,400"
+   "It’s just adding everything on the bank paper. Okafor wants one number",
+   "October through February, all five lines",
+   "$86,400"
   ],
   "day": [
-   "the bus only goes one way. so did she",
-   "the bus sheet has every stop in order. the coast sheet says what’s at each one",
-   "ticket, dunmore, lighthouse, pier, last stop"
+   "The bus only goes one way, so just follow the stops",
+   "The bus sheet has every stop in order and the coast sheet says what’s at each one",
+   "Ticket, Dunmore, lighthouse, pier, last stop"
   ]
  },
- "who": "margaret’s the one we want back"
+ "who": "Margaret’s the one who’s missing"
 }

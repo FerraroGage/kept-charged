@@ -63,6 +63,7 @@ More cases and more phones are coming, and you can add your own.
 
 ## Known problems
 
+- The voices are a work in progress. The driver on the Quarry Road recording has no voice yet, only captions.
 - Tested in Chrome at phone sizes, not yet on real iPhones or Androids.
 - iPhones do not let websites vibrate or go full screen. Add it to your home screen for that.
 - The game stops accidental back swipes, refreshes and rotation. It can not stop the swipe up that leaves the app. To lock that too, use Guided Access on iPhone or app pinning on Android.

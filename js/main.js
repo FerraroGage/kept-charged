@@ -74,7 +74,7 @@ function doBag(id) {
 }
 const usefulNow = (id) => { const t = helpLevel() > 1 && todo(); return !!t && t.parts.some((x) => x.slot && !S.okd[x.slot] && okIds(x).some((o) => (ITEMS[o]?.id2 || o) === id)); };
 on('dobag', doBag);
-on('poke', () => { if (S.flags.poked) return; S.flags.poked = 1; save(); setTimeout(() => T_('did you just tap the screen. it\u2019s from 2008. it has BUTTONS'), 900 * (window.__fast || 1)); });
+on('poke', () => { if (S.flags.poked) return; S.flags.poked = 1; save(); setTimeout(() => T_('Did you just try to tap the screen? It\u2019s from 2008, you have to use the buttons haha'), 900 * (window.__fast || 1)); });
 
 /* ------------------------------------------------------------ options --- */
 // Options are written on a sticky note, stuck over whatever is in front of you.
@@ -98,7 +98,7 @@ function options() {
 
 
 /* who and what the game is made of. The long version is CREDITS.md */
-const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['the voicemail', 'a computer voice, meSpeak'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
+const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices', 'elevenlabs.io. still a work in progress'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
 function credits(m) {
   const note = m.querySelector('.sticky'), was = [...note.childNodes]; snd.page(); m.setAttribute('aria-label', 'Credits');
   note.replaceChildren(h('h2', null, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
@@ -122,14 +122,14 @@ async function solvedFile(f, words) {
 async function nextFile() {
   const from = S.file; if (!done(FILES[from])) return; S.file++; S.since = 0; save();
   S.miss = 0; if (PACK) { where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9); talk(FILES[S.file].say || []); checkpoint(); return; }
-  if (from === 0) { T_('ok, warm-up\u2019s over. okafor\u2019s got the real thing'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
+  if (from === 0) { T_('Ok, that\u2019s the warm-up done. Okafor has the real one for you'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
   where = ''; go('table'); $(`[data-f="${FILES[S.file].id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); await wait(0.9);
   ok([,
-    'Three phones came out of one drawer at Harrow Memorial Hall. Three people, gone years apart. All of them texted home to say they were fine. I don\u2019t believe any of it.',
-    'Next is Curtis Bell. Same hall, six years later. The families never knew about each other.',
-    'This one\u2019s Claire. Nine days. I think she\u2019s still alive, so this is the one with a clock on it.',
-    'Now put it together. Same hall, same weekend, same kind of text. Who did it, and where is she?'][S.file]);
-  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt. Her folder\u2019s on your bench. And every one of those phones was fully charged when they found it. I can\u2019t stop thinking about that.'); checkpoint(); }
+    'This is Detective Okafor. Three phones were turned in from Harrow Memorial Hall yesterday. They belong to three people who went missing years apart, and all three families got a text saying they were fine. I don\u2019t think any of them sent those texts.',
+    'Next is Curtis Bell. Same hall, six years after Jo. As far as I can tell nobody ever connected the two.',
+    'This one\u2019s Claire Halloway. She\u2019s been missing nine days, and I think there\u2019s a good chance she\u2019s alive. So work fast, but be careful.',
+    'Now we put it together. Same hall, same weekend every time, same kind of text. I need to know who did this and where Claire is.'][S.file]);
+  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt, her folder\u2019s on your bench. One more thing: all three phones were fully charged when we got them. Somebody was taking care of them.'); checkpoint(); }
 }
 function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me = 1; S.flags.askhelp = 0; S.solved.f0 = 1; save(); mine.lower(); nextFile(); }
 
@@ -171,11 +171,11 @@ night.setup({ go, where: () => where, vela: PH.wh, cap, clock, ending });
 mine.mount(stage, () => where);
 if (PACK && !PACK.broken) chat.setup({ go, where: () => where, phone: (k) => PH[k] });
 on('mine', (up) => { stage.classList.toggle('minedup', up); mine.stubFor(where); if (!up && where === 'table') { where = ''; go('table'); } });
-on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1; save(); await wait(0.5); S.flags.askhelp = 1; T_('you\u2019re in! hi, i\u2019m T., day shift. welcome to the evidence lab'); await wait(1.6); T_('we get dead people\u2019s phones. we work out what happened. how much help do you want tonight?'); });
+on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1; save(); await wait(0.5); S.flags.askhelp = 1; T_('Hey, you got it open. I\u2019m T., I work days. Welcome to the evidence lab'); await wait(1.6); T_('So basically detectives send us phones and we figure out what happened. How much help do you want tonight?'); });
 /* T. minds a lot about his score */
-on('score', ([dev, n, b0]) => { if (PACK) return; if (dev === 'me' && n > 24 && b0 <= 24) T_('did you just beat my moth score'); else if (dev !== 'me' && b0 === 0 && n > 3 && !S.flags.gamed) { S.flags.gamed = 1; T_('are you playing games on the evidence'); } });
+on('score', ([dev, n, b0]) => { if (PACK) return; if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 3 && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
-on('helpset', async () => { pointers(); checkpoint(); if (S.stage !== 'first') return; await wait(0.4); T_('ok warm-up. yesterday somebody got on my phone and texted the whole break room I QUIT'); await wait(2.2); T_('there\u2019s a practice file on your bench for it. find the text i didn\u2019t write. it\u2019s in Messages, Break room. tap it, then tap bag it'); });
+on('helpset', async () => { pointers(); checkpoint(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
 setInterval(() => { if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 export function leave(id) { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }
 
@@ -194,7 +194,7 @@ async function start() {
 }
 for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "Reenie Beanie"', '600 16px "Barlow Condensed"', '400 16px "Courier Prime"', '700 16px "Courier Prime"']) document.fonts?.load(f);
 if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table'); const back = sessionStorage.getItem('kc-back'); sessionStorage.removeItem('kc-back');
-  if (back && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.lights(true); snd.music(); holdScreen(goBack); }, { once: true }); start(); setTimeout(() => T_(['ok, no help. i\u2019m only here if you text me', 'ok, i\u2019ll wait till you\u2019re stuck', 'ok, i\u2019ll walk you through it'][OPT.help] + '. this folder starts over'), 700); }
+  if (back && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.lights(true); snd.music(); holdScreen(goBack); }, { once: true }); start(); setTimeout(() => T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + '. You\u2019re starting this folder over'), 700); }
   else stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); askFull(stage); }
-window.__game = { phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES };
+window.__game = { quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

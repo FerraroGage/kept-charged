@@ -40,7 +40,7 @@ Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the
 
 "Mysterious Ambience" by [cynicmusic](https://opengameart.org/content/mysterious-ambience-song21) (The Cynic Project, pixelsphere.org), listed on OpenGameArt under CC0 among other licences. This copy came from [FreeBlocks](https://github.com/dorkster/freeblocks), which joined two of his pieces together. `tools/music.py` slows it down and makes it sound like it is in another room.
 
-The voice on the voicemail is not a person. It is [meSpeak](https://www.masswerk.at/mespeak/), a copy of eSpeak for JavaScript, slowed down by `tools/voice.sh`.
+The voices are not real people. They were made with [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) on its free plan, so they can be used here for free but not sold. If you use this game in anything commercial, replace `audio/voicemail.mp3` and `audio/ride.mp3`. The phone line and wind effects are added by `tools/calls.py`.
 
 ## Fonts and icons
 

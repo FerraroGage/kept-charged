@@ -9,11 +9,11 @@ export const papers = [
     ['Account', 'Estate of Margaret PRYCE'], ['Service at', '41 Alder Court'], ['Status', 'House empty since 2014'],
     { bars: [['Sep', 9], ['Oct', 10], ['Nov 1-8', 9], ['Nov 9-14', 78]] },
     'Use this week is nine times higher than normal. If you did not expect this, check for a heater left on.',
-    { hand: 'nobody lives there. so who\u2019s warm? T.' } ] },
+    { hand: 'Nobody\u2019s lived there since 2014. Why is the heat on? T.' } ] },
   { id: 'hall.style', look: 'lined', mug: [52, 44, 210], name: 'How the texts are written', title: 'THREE TEXTS, ONE WRITER?', sub: 'From the lab. Read the odd bits out loud', lines: [
     { table: [['2008', '2014', '2026'], ['untill', 'untill', 'untill'], ['7.40', '8.15', '9.20'], ['my self', '\u2014', 'can not']] },
     'Two habits in all three. "Until" with two Ls. Times written with a **dot**, not two dots.',
-    { hand: 'plenty of people do one. find the one who does both' } ] },
+    { hand: 'A lot of people do one of these. Who does both?' } ] },
   { id: 'hall.drawer', look: 'form', name: 'The drawer', no: 'ITEM 1', title: 'PROPERTY REPORT', org: 'Harrow County Evidence Lab', lines: [
     ['Found', 'Bottom drawer, lost and found, Memorial Hall'], ['By', 'R. Amberley, who called us'],
     'Three phones on one power strip, wrapped in a clean tea towel. All at 100%.',
@@ -28,18 +28,18 @@ export const file = {
   sections: [
     { id: 'who', title: 'Who wrote the three texts?', parts: [
       { pick: 'who', label: 'Name', options: ['martin', 'pryce', 'ruth', 'frank'], ok: 'pryce', wrong: {
-        ruth: 'She spells it \u201cuntill\u201d too, I\u2019ll give you that. But she writes 9:30 like a normal person. It\u2019s not her.', frank: 'He writes his times like that, sure. But he never spells it that way. Not Frank.', martin: 'Sayle is only hiding that he signs things without reading them. Forty people saw him.' } },
-      { slot: 's1', label: 'Something he wrote as himself, with the same habits', look: 'He\u2019s on all three phones.', style: 1, wrong: 'I need something he wrote as himself, with \u201cuntill\u201d or a time with a dot in it.' },
-      { slot: 's2', label: 'The words from the voicemail, in writing', look: 'He has said it before.', ok: ['cb.crew.5'], wrong: 'Those aren\u2019t the same words. Think about what the voice said.' },
-      { slot: 's3', label: 'Something only the man in the photo could know', look: 'He knew what time it was.', ok: ['p.ws_comment'], wrong: 'Anybody could know that. The last person to see Jo saw her at 11:15.' } ],
-      right: 'Eleven thirty. Nobody knew that but her and him. He ran the search party. He sat with her mother. Oh, that\u2019s cold.' },
+        ruth: 'I looked at her too. She spells it \u201cuntill\u201d, but she writes 9:30 with a colon. It has to be somebody who does both.', frank: 'He writes his times with a dot, but he doesn\u2019t spell it \u201cuntill\u201d. It has to be somebody who does both.', martin: 'Forty people saw Sayle at the party. He signed things he shouldn\u2019t have, but it\u2019s not him.' } },
+      { slot: 's1', label: 'Something he wrote as himself, with the same habits', look: 'He\u2019s on all three phones.', style: 1, wrong: 'That won\u2019t do it. I need something he sent under his own name, with \u201cuntill\u201d or a time with a dot in it.' },
+      { slot: 's2', label: 'The words from the voicemail, in writing', look: 'He has said it before.', ok: ['cb.crew.5'], wrong: 'That\u2019s not what he said on the voicemail. Listen to it again if you need to.' },
+      { slot: 's3', label: 'Something only the man in the photo could know', look: 'He knew what time it was.', ok: ['p.ws_comment'], wrong: 'Anyone could have known that. The report has her last seen at 11:15, so I need something about after that.' } ],
+      right: '11:30. We never released that. The only people who knew were Jo and whoever was in there with her. He ran the search for her. He sat with her mother.' },
     { id: 'place', title: 'Where is Claire?', parts: [
-      { pick: 'place', label: 'Place', options: [['blower', 'Blower room, Memorial Hall'], ['shop', 'Scene shop, Memorial Hall'], ['trail', 'Miller Creek trail'], ['shelter', 'The creek shelter'], ['colonnade', 'Founders Colonnade'], ['alder', '41 Alder Court']], ok: 'alder', wrong: { '*': 'I sent a car. Nobody\u2019s there. Think about where that pin was. Think about the lamp on the wall.' }, cost: 1 },
-      { slot: 'r1', label: 'A photo from inside that house', look: 'Somebody has been in there before her.', ok: ['p.cb_piano_room', 'p.cb_piano_door'], wrong: 'That isn\u2019t the house. Look at the lamp on her wall, then look for another one like it.' },
-      { slot: 'r2', label: 'Proof she\u2019s there now', look: 'A picture, or a bill.', ok: ['p.wr_sconce', 'p.wr_floor', 'd.hall.power'], wrong: 'That doesn\u2019t put her there. Look at the lamp in the photo she took.' } ],
-      right: 'Same lamp, same window. That\u2019s his mother\u2019s house. I have units moving now.' },
+      { pick: 'place', label: 'Place', options: [['blower', 'Blower room, Memorial Hall'], ['shop', 'Scene shop, Memorial Hall'], ['trail', 'Miller Creek trail'], ['shelter', 'The creek shelter'], ['colonnade', 'Founders Colonnade'], ['alder', '41 Alder Court']], ok: 'alder', wrong: { '*': 'I sent a car and nobody\u2019s there. Go back to where that text was sent from, and look at the lamp in her photo.' }, cost: 1 },
+      { slot: 'r1', label: 'A photo from inside that house', look: 'Somebody has been in there before her.', ok: ['p.cb_piano_room', 'p.cb_piano_door'], wrong: 'I don\u2019t think that\u2019s the house. Look at the lamp in her photo and find another one like it.' },
+      { slot: 'r2', label: 'Proof she\u2019s there now', look: 'A picture, or a bill.', ok: ['p.wr_sconce', 'p.wr_floor', 'd.hall.power'], wrong: 'That doesn\u2019t show me she\u2019s there now.' } ],
+      right: 'Same lamp. That\u2019s his mother\u2019s house. I\u2019m sending everybody.' },
     { id: 'keeper', extra: 1, title: 'And who kept the phones charged?', parts: [
-      { pick: 'keeper', label: 'Name', options: ['martin', 'pryce', 'ruth', 'frank'], ok: 'ruth', wrong: { '*': 'I don\u2019t think so. Whoever it was wanted these found. Read the drafts on the red phone.' } } ],
-      right: 'Every Sunday for eighteen years. I\u2019ll go and see her in the morning. Gently.' },
+      { pick: 'keeper', label: 'Name', options: ['martin', 'pryce', 'ruth', 'frank'], ok: 'ruth', wrong: { '*': 'I don\u2019t think so. Read the drafts on the red phone again. Whoever wrote those is who I mean.' } } ],
+      right: 'Every Sunday for eighteen years. I\u2019ll go talk to her in the morning. I don\u2019t think she\u2019s in trouble.' },
   ],
 };

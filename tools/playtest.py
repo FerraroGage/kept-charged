@@ -16,7 +16,7 @@ with sync_playwright() as p:
     def tap(sel, n=None): el = g.locator(sel); el = el.last if n is None else el.nth(n); el.scroll_into_view_if_needed(); el.tap(force=True); W(330)
     def clear(): 
         for _ in range(6):
-            if not J("(b => (b && b.click(), !!b))(document.querySelector('.tban'))"): return
+            if not J("(b => { if (b) __game.quietly(); return !!b })(document.querySelector('.tban'))"): return
             W(60)
     def bag(sel): clear(); tap(sel); g.locator('.bagit').tap(); W(150)
     def key(*ks):

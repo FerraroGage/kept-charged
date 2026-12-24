@@ -21,11 +21,11 @@
   "num": "(509) 555-0177"
  },
  "intro": [
-  "Evening. New box. A man got killed on his bike on Friday and the wrong person might be in jail for it.",
-  "He sees a judge at nine tomorrow morning. So we’ve got tonight.",
+  "Evening. New case. A man on a bike was hit and killed on Friday night, and I think we’ve got the wrong person in jail for it.",
+  "He goes in front of a judge at nine tomorrow morning, so I need this tonight.",
   [
    "T.",
-   "folder’s on your bench. start with the bike"
+   "The folder’s on your bench. Start with Marcus, he’s the one who was hit"
   ]
  ],
  "phones": [
@@ -122,22 +122,22 @@
       [
        "2027-05-07T22:55",
        "me",
-       "i have a light. i have the yellow helmet you hate. i have a song in my head"
+       "i’ve got lights and that yellow helmet you hate. i’m good"
       ],
       [
        "2027-05-07T22:56",
        "andre",
-       "send me the song"
+       "ok text me when you’re home"
       ],
       [
        "2027-05-07T23:16",
        "me",
-       "recording it right now. don’t laugh"
+       "got a song idea, recording it real quick. don’t laugh when i send it"
       ],
       [
        "2027-05-07T23:41",
        "andre",
-       "well?"
+       "so where’s the song"
       ],
       [
        "2027-05-08T00:20",
@@ -188,7 +188,7 @@
       [
        "2027-05-07T22:48",
        "me",
-       "you’re the best one here and i’m including the pie"
+       "you’re the best dana, i owe you one"
       ]
      ]
     },
@@ -199,12 +199,12 @@
       [
        "2027-05-04T09:10",
        "lou",
-       "Marcus. I put you down for head cook. Its only a dollar more but its a hat"
+       "Marcus. Im making you head cook starting Monday. Its only a dollar more but its something"
       ],
       [
        "2027-05-04T09:26",
        "me",
-       "lou. i’ll take the hat"
+       "are you serious?? thank you lou"
       ]
      ]
     }
@@ -258,7 +258,7 @@
        "[wind, a bike chain, a man humming]"
       ],
       [
-       8,
+       8.5,
        "[he laughs] \"no. slower\""
       ],
       [
@@ -285,7 +285,10 @@
        34,
        "[a phone, dialing] \"Ray. Ray, pick up.\""
       ]
-     ]
+     ],
+     {
+      "wip": "Audio is a work in progress"
+     }
     ]
    ],
    "calls": [
@@ -373,7 +376,7 @@
     ],
     [
      "denise",
-     "The sign shop called. Your banner is ready. 59 YEARS OF COLVIN GRAVEL. I told them to keep it",
+     "The sign shop called. The 59 YEARS OF COLVIN GRAVEL banner is ready. I told them we don’t need it",
      "2027-05-11T09:02"
     ]
    ],
@@ -395,7 +398,7 @@
       [
        "2027-05-07T22:49",
        "me",
-       "Breaking up. One of them’s had a few. I told him sleep on the couch but he wants his own bed"
+       "Breaking up now. One of the guys had a few too many. I told him he could have the couch but he wants to go home"
       ],
       [
        "2027-05-07T22:50",
@@ -405,12 +408,12 @@
       [
        "2027-05-07T22:58",
        "me",
-       "It’s ten minutes, Denise"
+       "It’s ten minutes, he’ll be fine"
       ],
       [
        "2027-05-08T00:12",
        "denise",
-       "I just heard the truck come up the drive. Why has it only got one headlight on"
+       "I just heard the truck come back. Why does it only have one headlight on"
       ],
       [
        "2027-05-08T00:14",
@@ -440,7 +443,7 @@
       [
        "2027-05-08T07:18",
        "denise",
-       "It was here at midnight. I heard it"
+       "The truck was here at midnight Ray, I heard it"
       ],
       [
        "2027-05-08T07:18",
@@ -615,7 +618,7 @@
      {
       "say": [
        "Where are you",
-       "Denise says they took your phone. Tell me that isn’t true"
+       "Denise says they took your phone. Is that true?"
       ],
       "pick": [
        {
@@ -624,7 +627,7 @@
          "Good",
          {
           "id": "rc.live.del",
-          "text": "Then delete the call. 11:18. And the pictures of the shop. Do it now while I’m typing"
+          "text": "Delete my call from Friday, the 11:18 one. And any pictures of the shop. Do it now"
          }
         ]
        },
@@ -641,7 +644,7 @@
         "then": [
          {
           "id": "rc.live.what",
-          "text": "You know what I did. You put the tarp on it"
+          "text": "You know what happened. You’re the one who put the tarp on it"
          }
         ]
        }
@@ -649,7 +652,7 @@
      },
      {
       "say": [
-       "I’m going to go get the box from the lab myself. Then there’s nothing"
+       "I’m going to go get that evidence myself. Then they’ve got nothing"
       ],
       "pick": [
        {
@@ -663,7 +666,7 @@
        {
         "text": "Which lab?",
         "then": [
-         "County. Third floor. One person on at night"
+         "The county lab, third floor. There’s only one person there at night"
         ]
        }
       ]
@@ -915,7 +918,7 @@
     [
      "2027-05-07T23:21",
      "erin",
-     "im inside. dont worry. sending you a pic of my new roof ha"
+     "im inside dont worry. sending you a pic of my new place ha"
     ],
     [
      "2027-05-06T19:10",
@@ -925,7 +928,7 @@
     [
      "2027-05-05T12:31",
      "erin",
-     "they took my car too. its fine i have legs"
+     "they towed my car too. its fine i can walk"
     ],
     [
      "2027-04-23T16:40",
@@ -1024,11 +1027,11 @@
      "Found",
      "Sat May 8, 6:20 AM, Quarry Road, by a quarry worker"
     ],
-    "Rode home from work every night by the same road. Lights on the bike were working. Lights still on when he was found.",
+    "Rode home from work by the same road most nights. Front and rear lights on the bike were working and still on when he was found.",
     "Struck from behind. [[Injuries listed on page 2. Page 2 held back for the family.]]",
-    "Medical examiner puts it between 11:00 PM and midnight. **He did not die right away.** Somebody could have called.",
+    "Medical examiner puts the crash between 11:00 PM and midnight. **He did not die right away.** Estimated survival time 20 to 40 minutes.",
     {
-     "hand": "i keep reading that line. I.O."
+     "hand": "If the driver had called 911 he might have lived. I.O."
     }
    ]
   },
@@ -1066,7 +1069,7 @@
    "lines": [
     [
      "Glass",
-     "Left headlight. All of it. It isn’t on that truck any more"
+     "Left headlight, complete. That truck will be missing it"
     ],
     [
      "Paint",
@@ -1078,7 +1081,7 @@
     ],
     "There are four like that in the county. One of them was reported stolen on Saturday morning.",
     {
-     "hand": "guess whose. T."
+     "hand": "It’s Ray Colvin’s. T."
     }
    ]
   },
@@ -1120,7 +1123,7 @@
     },
     "M. HALE, cook",
     {
-     "hand": "best cook I ever had. he hummed. Lou"
+     "hand": "Best cook I ever had. Lou"
     }
    ],
    "mug": [
@@ -1144,7 +1147,7 @@
     "**CALLER:** I just mean. If they were driving crazy.",
     "**911:** Nobody’s reported anything, sir.",
     {
-     "hand": "Marcus was found at 6:20. fifteen minutes later. I.O."
+     "hand": "Marcus wasn’t found until 6:20. I.O."
     }
    ]
   },
@@ -1179,7 +1182,7 @@
     ],
     "Owner states an employee he let go in April, Troy BECKER, was angry and knew where the keys were kept.",
     {
-     "hand": "taken by Dep. N. Colvin. his BROTHER took the report?? I.O."
+     "hand": "His own brother took this report?? I.O."
     }
    ],
    "fold": 1
@@ -1222,7 +1225,7 @@
     },
     "The quarry opens at 6:00. Nobody works Saturdays at five.",
     {
-     "hand": "in at 5:02 with a truck. out at 5:31 without one? T."
+     "hand": "What’s he doing there at 5 am on a Saturday? T."
     }
    ]
   },
@@ -1293,11 +1296,11 @@
     ],
     "PAID BY E. BECKER",
     {
-     "hand": "thank you for waiting, Erin"
+     "hand": "Thanks for your patience, Erin"
     }
    ],
    "torn": "bits",
-   "below": "Found in the trash at the sheriff’s station. Somebody tore it up. T."
+   "below": "Found torn up in the trash at the sheriff’s station. T."
   },
   {
    "id": "qr.talk",
@@ -1306,12 +1309,12 @@
    "title": "TROY BECKER",
    "sub": "Sat May 8, 1:10 PM. My notes. Okafor",
    "lines": [
-    "Says he didn’t do it. Says it very quietly.",
+    "Says he didn’t do it.",
     "Asked where he was at eleven Friday night. Won’t say. Asked again. \"Inside.\" Inside where? \"Just inside.\"",
     "Asked if he’s protecting somebody. He laughed. \"No ma’am. It’s just embarrassing.\"",
     "Boots are size 9.",
     {
-     "hand": "what’s so embarrassing you’d go to prison for it?"
+     "hand": "He’d rather be charged than tell me. Why?"
     }
    ],
    "mug": [
@@ -1388,7 +1391,7 @@
     },
     "Helmet was **under** loose gravel by the gate, about 60 yards from the road. Took eleven people most of Sunday to find.",
     {
-     "hand": "under it. somebody kicked gravel over it. in the dark. I.O."
+     "hand": "It was buried. Somebody hid it. I.O."
     }
    ]
   },
@@ -1454,7 +1457,7 @@
     {
      "who": "Denise Colvin, 53",
      "face": "id_denise.webp",
-     "t": "His wife. Home all night. Hears everything. Has stopped answering our calls."
+     "t": "His wife. Home all night. Has stopped answering our calls."
     },
     {
      "who": "Neil Colvin, 47",
@@ -1488,8 +1491,8 @@
     "qr.scene",
     "qr.glass"
    ],
-   "recap": "marcus was riding home. somebody hit him, got out, looked at him, and left",
-   "who": "andre’s his brother. dana and lou are from the diner. marcus was about to get promoted. i hate this one",
+   "recap": "Marcus was riding home from work and somebody hit him. They got out, saw him, and left",
+   "who": "Andre’s his brother. Dana and Lou are from the diner, and Lou had just promoted him",
    "report": [
     {
      "id": "ride",
@@ -1503,7 +1506,7 @@
        "ok": [
         "mh.ride"
        ],
-       "wrong": "That doesn’t give me the minute. What was he doing on his phone when it happened?"
+       "wrong": "That doesn’t give me an exact time. What was he doing on his phone when it happened?"
       },
       {
        "do": "last",
@@ -1554,7 +1557,7 @@
        ]
       }
      ],
-     "right": "11:17 at night. Somebody got out, and stood there, and called a man named Ray. He didn’t call us."
+     "right": "So he was hit just after 11:17, and it’s all on the recording. The driver got out, saw him, and called somebody named Ray instead of 911."
     },
     {
      "id": "hit",
@@ -1567,7 +1570,7 @@
        "ok": [
         "d.qr.glass"
        ],
-       "wrong": "I need to know what kind of car. The lab has the pieces."
+       "wrong": "That doesn’t tell me what kind of vehicle it was. The lab has the glass and the paint."
       },
       {
        "slot": "q3",
@@ -1576,10 +1579,10 @@
        "ok": [
         "d.qr.scene"
        ],
-       "wrong": "That doesn’t put anybody on the road. Look at the ground."
+       "wrong": "That doesn’t show anybody getting out. What did they find on the ground?"
       }
      ],
-     "right": "A grey pickup. The driver got out, he stood there, he knelt down, and then he left him. All right. Let’s find the truck."
+     "right": "A grey full-size pickup, and the driver got out and knelt next to him before he left. Ok. Let’s find that truck."
     }
    ],
    "learned": "Marcus was hit at 11:17 PM by a grey pickup. The driver got out, knelt next to him, called somebody named Ray, and drove away."
@@ -1602,14 +1605,14 @@
     "qr.gate"
    ],
    "say": [
-    "Ray Colvin says somebody took his truck. He was very quick to say who. Go through his phone.",
+    "Next is Ray Colvin. He says his truck was stolen, and he had a name ready before we even asked. Go through his phone.",
     [
      "T.",
-     "a gravel guy. i bet there’s gravel on his gravel"
+     "That’s the quarry guy. He sponsors like every little league team in town"
     ]
    ],
-   "recap": "ray says his truck was stolen. it wasn’t. his wife heard it come home",
-   "who": "ray owns the quarry. denise is his wife. neil’s his brother. bob runs the day crew. i don’t know who the number is",
+   "recap": "Ray says his truck was stolen that night, but I don’t think it was. We need to prove it and find the truck",
+   "who": "Ray owns the quarry and Denise is his wife. Neil’s his brother, and Bob runs the day crew. I don’t know whose number that other one is",
    "report": [
     {
      "id": "lie",
@@ -1622,7 +1625,7 @@
        "ok": [
         "d.qr.911"
        ],
-       "wrong": "That’s not it. What did he ask before anybody had found Marcus?"
+       "wrong": "That’s not it. I’m looking for something he shouldn’t have known yet when he called."
       },
       {
        "slot": "q5",
@@ -1632,10 +1635,10 @@
         "rc.denise.5",
         "rc.denise.11"
        ],
-       "wrong": "That doesn’t put the truck at his house. Who was awake at midnight?"
+       "wrong": "That doesn’t put the truck at his house. Was anybody else home that night?"
       }
      ],
-     "right": "He asked if anybody was hurt, fifteen minutes before anybody found Marcus. And his wife heard the truck come home."
+     "right": "He asked if anybody was hurt fifteen minutes before Marcus was found. And his wife heard the truck pull in at midnight. It was never stolen."
     },
     {
      "id": "truck",
@@ -1664,9 +1667,9 @@
        ],
        "ok": "shop",
        "wrong": {
-        "creek": "We dragged the creek. It’s three feet deep.",
-        "tow": "Everything in the tow yard is on a list. It isn’t there.",
-        "drive": "We’ve been to the house. No truck."
+        "creek": "We checked the creek. It’s about three feet deep, you couldn’t hide a truck in there.",
+        "tow": "I called the tow yard and they don’t have it.",
+        "drive": "We’ve been to the house. It’s not there."
        }
       },
       {
@@ -1679,10 +1682,10 @@
         "rc.bob.3",
         "rc.bob.4"
        ],
-       "wrong": "That doesn’t tell me where it is. Where did he go before the sun came up?"
+       "wrong": "That doesn’t tell me where it is. Where did he go early Saturday morning?"
       }
      ],
-     "right": "It’s in the machine shop, under a tarp, with no left headlight. Nobody stole it. But I don’t think Ray was driving."
+     "right": "We found it. It’s in the machine shop under a tarp and the left headlight’s gone. But Ray was home, so I don’t think he was driving."
     }
    ],
    "learned": "The truck came home at 12:12 AM with one headlight. Before dawn Ray hid it in the machine shop, and then he called 911 and said it was stolen."
@@ -1705,14 +1708,14 @@
     "qr.talk"
    ],
    "say": [
-    "This is the one that’s in jail. I don’t like it. The key was in his car, but he won’t tell me where he was, and he won’t tell me why.",
+    "This is Troy, the one we’re holding. The truck key was found in his car, but he won’t say where he was that night and he won’t say why not. Something’s off about it.",
     [
      "T.",
-     "flip phone. arrows and the middle button, same as the other one"
+     "It’s another flip phone, so it’s arrows and the middle button"
     ]
    ],
-   "recap": "troy’s in jail because a key turned up in his car. but where was his car?",
-   "who": "troy lost his job and then his apartment. erin’s his sister. he doesn’t want his mom to know",
+   "recap": "Troy’s in jail because the truck key was found in his car. We need to know where he was that night, and how the key got there",
+   "who": "Troy got laid off from the quarry and then lost his apartment. Erin’s his sister",
    "report": [
     {
      "id": "troy",
@@ -1726,10 +1729,10 @@
         "p.tb_shelter.webp",
         "tb.out.0"
        ],
-       "wrong": "That doesn’t cover 11:17 on Friday night. What did he send, and who to?"
+       "wrong": "That doesn’t cover 11:17 on Friday night. Did he text anybody around then?"
       }
      ],
-     "right": "He was sleeping in the shelter at Miller Creek. That’s what was so embarrassing. He’d rather sit in a cell than have his mother find out."
+     "right": "He was sleeping in the shelter at Miller Creek. He’s been homeless and he didn’t want his mom to find out, so he just wouldn’t say. That poor kid."
     },
     {
      "id": "key",
@@ -1756,7 +1759,7 @@
         "d.qr.search",
         "d.qr.tow"
        ],
-       "wrong": "No. Where was his car on Saturday morning? Two papers say two different things."
+       "wrong": "Those two don’t contradict each other. Where was his car on Saturday morning?"
       },
       {
        "slot": "q9",
@@ -1769,7 +1772,7 @@
        "wrong": "I need the second paper about his car."
       }
      ],
-     "right": "His car had been in the tow yard since Wednesday, so nobody found a key in it on Saturday. Look who signed that search. And look where that receipt was found."
+     "right": "His car was in the tow yard from Wednesday on, so nobody could’ve searched it on Miller Street on Saturday. That report’s a lie, and a deputy signed it."
     }
    ],
    "learned": "Troy was nine miles away, sleeping in a park shelter. His car was in the tow yard. The deputy who said he found the key there was lying."
@@ -1790,11 +1793,11 @@
     "qr.roster"
    ],
    "say": [
-    "Now we need the driver. I need this one to be perfect, so take your time.",
-    "Everything from the other folders still counts."
+    "Ok, now I need the driver. This has to hold up in court, so take your time with it.",
+    "You can use anything from the other folders too."
    ],
-   "recap": "somebody left that card game in ray’s truck. he called ray one minute after he hit marcus",
-   "who": "ray, denise, neil, troy. there’s a who’s who in the folder",
+   "recap": "Somebody left that card game in Ray’s truck and called Ray right after he hit Marcus. We need to know who",
+   "who": "Ray, Denise, Neil and Troy. There’s a Who’s Who sheet in the folder",
    "report": [
     {
      "id": "caller",
@@ -1808,7 +1811,7 @@
        "ok": [
         "rc.call.2"
        ],
-       "wrong": "That’s not the call. Marcus was hit at 11:17."
+       "wrong": "That’s not the one. I need the call right after Marcus was hit, so 11:18."
       },
       {
        "slot": "e4",
@@ -1820,7 +1823,7 @@
        "wrong": "That doesn’t tell me who the number belongs to."
       }
      ],
-     "right": "That’s a county phone. That’s one of ours. I’ve had that number in my own contacts for nineteen years."
+     "right": "That’s one of our phones. That’s Neil Colvin’s number. I’ve worked with him for years."
     },
     {
      "id": "driver",
@@ -1838,9 +1841,9 @@
        "ok": "neil",
        "cost": 1,
        "wrong": {
-        "ray": "On the recording the driver is calling Ray. You don’t call yourself.",
-        "denise": "She was home texting her husband when the truck came up the drive.",
-        "troy": "We just cleared him. He was nine miles away with no car."
+        "ray": "It can’t be Ray. On the recording the driver’s calling Ray.",
+        "denise": "Denise was home. She was texting Ray when the truck pulled in.",
+        "troy": "We just cleared Troy. He was nine miles away without a car."
        }
       },
       {
@@ -1850,7 +1853,7 @@
        "ok": [
         "d.qr.first"
        ],
-       "wrong": "That isn’t it. What’s in his report that nobody had found yet?"
+       "wrong": "That’s not it. Look at what he wrote on Saturday morning. Is there anything in it that nobody had found yet?"
       },
       {
        "slot": "e2",
@@ -1859,10 +1862,10 @@
        "ok": [
         "d.qr.helmet"
        ],
-       "wrong": "I need the date we found it."
+       "wrong": "That doesn’t say when we found it."
       }
      ],
-     "right": "He wrote about the yellow helmet on Saturday morning. We didn’t find it till Sunday afternoon. The only person who knew where it was is the one who kicked gravel over it."
+     "right": "He described the helmet and where it was on Saturday morning. We didn’t find it until Sunday afternoon. He could only have known that if he put it there. I’m calling the state police."
     }
    ],
    "learned": "Neil Colvin was drunk, and driving his brother’s truck. In the morning he put his uniform on, went back, and wrote the report himself."
@@ -1875,7 +1878,7 @@
    "say": [
     [
      "T.",
-     "if you find a recording on there, sit down first"
+     "Heads up, there’s a recording on that phone and it’s rough"
     ]
    ]
   },
@@ -1885,7 +1888,7 @@
    "say": [
     [
      "T.",
-     "hey the front desk says there’s a deputy here for the quarry road box. says okafor sent him"
+     "Hey, front desk just called me. There’s a deputy downstairs asking for the Quarry Road box, he says Okafor sent him"
     ]
    ]
   },
@@ -1893,10 +1896,10 @@
    "after": "folder:f4",
    "wait": 128,
    "say": [
-    "I didn’t send anybody. What’s on his name tag?",
+    "I didn’t send anybody. What’s his name?",
     [
      "T.",
-     "colvin"
+     "They said Colvin"
     ]
    ]
   },
@@ -1905,7 +1908,7 @@
    "wait": 142,
    "sound": "steps",
    "say": [
-    "Lock your door. Finish the form. I have state police ten minutes away and I need a name on paper."
+    "Lock your door and don’t give him anything. State police are ten minutes out. I need you to finish that report."
    ]
   },
   {
@@ -1917,13 +1920,13 @@
    "after": "folder:f4",
    "wait": 206,
    "say": [
-    "Don’t answer that."
+    "Don’t open the door."
    ]
   }
  ],
  "outro": [
-  "That was the state police on your stairs. He was standing outside your door in uniform. He said there’d been a mix-up about a box.",
-  "He asked them to be quick, because his brother would worry."
+  "State police have him. He was outside your door in uniform. He told them there was a mix-up about some evidence.",
+  "You ok? Take tomorrow off. I’ll call Troy’s sister."
  ],
  "ending": [
   "Neil Colvin, 47, was arrested in the hallway of the county building. He had written reports for that hallway for nineteen years.",
@@ -1941,100 +1944,100 @@
  ],
  "help": {
   "lock.mh": [
-   "there’s a number on the front of that phone",
-   "he stole it off the front of the diner and hung it over his bed",
+   "Read the messages on his lock screen, there’s a number in one of them",
+   "It’s the diner’s street number. He took the sign and hung it over his bed",
    "1180"
   ],
   "q1": [
-   "he told andre he was recording a song. find the recording",
-   "open Recorder on the blue phone. there’s only one in there",
-   "the one from friday, 11:17. listen to it, then tap it and tap bag it. sorry in advance"
+   "He told Andre he was recording a song. Find that recording",
+   "Open Recorder on the blue phone, there’s only one in there",
+   "It’s the one from Friday at 11:17. Listen to it, then tap it and tap bag it. It’s hard to listen to, sorry"
   ],
   "q2": [
-   "what kind of car was it? the lab got glass and paint off the road",
-   "there’s a paper called glass and paint",
-   "bag the glass and paint paper"
+   "What kind of vehicle was it? The lab got glass and paint off the road",
+   "There’s a paper called Glass and paint",
+   "Bag the Glass and paint paper"
   ],
   "q3": [
-   "did he stop? look at the ground",
-   "the scene report talks about boots",
-   "bag the scene report"
+   "Did the driver stop? Look at what they found on the ground",
+   "The scene report mentions boot prints",
+   "Bag the scene report"
   ],
   "lock.rc": [
-   "what’s the one thing ray’s proud of?",
-   "59 years. count back. or look at the stolen truck report, under Company",
+   "He’s really proud of that quarry. Did you see the banner thing on his lock screen?",
+   "59 years, so count back from 2027. It’s also on the stolen truck report, next to Company",
    "1968"
   ],
   "q4": [
-   "read his 911 call. he asks a really weird question",
-   "he asks if anybody’s hurt. nobody had found marcus yet",
-   "bag the 911 call"
+   "Read his 911 call. He asks something weird",
+   "He asks if anybody’s hurt, and nobody had found Marcus yet",
+   "Bag the 911 call"
   ],
   "q5": [
-   "his wife was awake. look at their texts, around midnight",
-   "Messages, Denise. she heard something in the driveway",
-   "the one about only one headlight, 12:12 AM"
+   "His wife was home. Look at their texts from around midnight",
+   "Messages, Denise. She heard something in the driveway",
+   "The one about the truck only having one headlight on, at 12:12 AM"
   ],
   "spot": [
-   "where would you hide a truck if you owned a quarry?",
-   "bob can’t get into one of the buildings",
-   "the machine shop"
+   "If you owned a quarry, where would you hide a truck?",
+   "Bob can’t get into one of the buildings all of a sudden",
+   "The machine shop"
   ],
   "q6": [
-   "he was somewhere at five in the morning. there’s a gate log, and he deleted a photo",
-   "Photos, scroll down, Recently Deleted",
-   "bag the gate log, or that deleted photo"
+   "He went somewhere around 5 that morning. There’s a gate log, and he deleted a photo",
+   "Photos, then scroll down to Recently Deleted",
+   "Bag the gate log or that deleted photo"
   ],
   "q7": [
-   "what was troy doing at 11:17? he was texting his sister",
-   "Pictures, on the flip phone. look at the times",
-   "the picture called MY NEW ROOF. open it and press the button under Bag"
+   "What was Troy doing at 11:17? He was texting his sister",
+   "Pictures on the flip phone. Look at the times",
+   "The picture called MY NEW ROOF. Open it and press the button under Bag"
   ],
   "q8": [
-   "they say they found the key in his car. so where was his car?",
-   "one paper says it was parked on miller street on saturday. the other one was in pieces",
-   "bag the car search report and the towing receipt"
+   "They say they found the key in his car, so where was the car?",
+   "One paper says it was parked on Miller Street on Saturday. The other one’s the torn receipt",
+   "Bag the car search report and the towing receipt"
   ],
   "q9": [
-   "now the other one. you need both",
-   "car search, and towing receipt",
-   "bag whichever one you haven’t used"
+   "Now the other one, you need both",
+   "It’s the car search and the towing receipt",
+   "Bag whichever one you haven’t used yet"
   ],
   "who": [
-   "you’ve got the number. whose is it?",
-   "he was off duty on friday. he was first on the scene on saturday",
-   "neil. the deputy"
+   "You’ve got the number, so whose is it?",
+   "He was off duty on Friday and first on the scene on Saturday",
+   "Neil, the deputy"
   ],
   "e1": [
-   "neil wrote the first report. there’s something in it he couldn’t know",
-   "what color was the helmet? and when did he write that?",
-   "bag the first deputy’s report"
+   "Neil wrote the first report. There’s something in there he couldn’t have known yet",
+   "What does he say about the helmet, and when did he write it?",
+   "Bag the first deputy’s report"
   ],
   "e2": [
-   "when did we actually find the helmet?",
-   "the evidence log has a day for everything",
-   "bag the evidence log"
+   "When did we actually find the helmet?",
+   "The evidence log has a date for everything",
+   "Bag the evidence log"
   ],
   "e3": [
-   "somebody rang ray right after it happened",
-   "ray’s Phone app. what came in at 11:18?",
-   "the call from 555-0177"
+   "Somebody called Ray right after it happened",
+   "Open Ray’s Phone app. What came in at 11:18?",
+   "The call from 555-0177"
   ],
   "last": [
-   "the recording does most of it. the time card does the rest",
-   "he clocks out, he texts, he records. then listen",
-   "clocks out, texts andre, starts the song, the crash, boots, ray"
+   "Most of it’s on the recording. The time card and his texts have the rest",
+   "He clocks out, texts Andre, then starts recording. After that just listen to it",
+   "Clocks out, texts Andre, starts the song, the crash, the boots, the call to Ray"
   ],
   "bits": [
-   "it’s a receipt. the name goes at the top",
-   "HARROW TOWING goes across the first two",
-   "corners first, then the middle"
+   "It’s a receipt, so the business name goes at the top",
+   "HARROW TOWING goes across the first two pieces",
+   "Do the corners first and then the middle"
   ],
   "e4": [
-   "one of the papers in this folder has phone numbers on it",
-   "what kind of person has a county phone?",
-   "bag the duty roster. 0177 is colvin"
+   "One of the papers in this folder has phone numbers on it",
+   "Who would have a county phone?",
+   "Bag the duty roster. 0177 is Colvin"
   ]
  },
- "who": "marcus is the one who died. everybody else is in the folder"
+ "who": "Marcus is the one who died. Everybody else is in the folder"
 }

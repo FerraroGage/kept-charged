@@ -14,7 +14,7 @@ with sync_playwright() as p:
     def shot(x): n[0] += 1; SHOT and g.screenshot(path=f'{SHOT}/{n[0]:02d}-{x}.png')
     def clear():
         for _ in range(8):
-            if not J("(b => (b && b.click(), !!b))(document.querySelector('.tban,.toast'))") : return
+            if not J("(b => { if (b) { __game.quietly(); document.querySelectorAll('.toast').forEach(t => t.remove()) } return !!b })(document.querySelector('.tban,.toast'))") : return
             W(50)
     def tap(sel, i=-1): clear(); el = g.locator(sel); el = el.last if i < 0 else el.nth(i); el.scroll_into_view_if_needed(); el.tap(force=True); W(300)
     g.locator('.full .pen').first.tap(); W(200); shot('menu'); g.locator('.hang.pull span').tap(force=True); W(2600); J(f"window.__fast=.05;__game.OPT.help={HELP}"); W(300); shot('bench'); seen = set()

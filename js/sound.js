@@ -1,4 +1,4 @@
-// The sounds are made here, in the browser. The music is the one audio file.
+// Most sounds are made here, in the browser. The music and the voices are files.
 import { OPT } from './state.js';
 let ac, out, room;
 export function wake() {
@@ -93,7 +93,7 @@ export const play = safe((name, secs) => {
   if (name === 'ride') {
     const w = G(0, hp); env(w, t, [[1, 0.12], [22, 0.16], [22.6, 0.05], [secs - 1, 0.05], [secs, 0]]); noise(w, t, end, 700, 'bandpass', 0.6);
     for (let i = 0; i < 58; i++) { const c = G(0, hp); env(c, t + 1 + i * 0.37, [[0.002, 0.05], [0.03, 0]]); noise(c, t + 1 + i * 0.37, t + 1.05 + i * 0.37, 3200, 'bandpass', 6); }
-    let n = 1.2; for (const [f, d] of [[196, 0.7], [220, 0.35], [247, 0.9], [220, 0.5], [196, 0.5], [165, 1.3], [0, 0.5], [196, 0.7], [220, 0.35], [247, 0.6], [0, 1.9], [196, 1], [220, 0.5], [247, 1.3], [294, 0.8], [247, 0.8], [220, 0.7], [196, 1.6], [220, 0.5], [247, 1.2], [220, 0.8], [196, 1.6]]) { if (f && n < 21) { const g = G(0, hp); env(g, t + n, [[0.08, 0.15], [d * 0.8, 0.12], [d, 0]]); osc(f, 'triangle', g, t + n, t + n + d); osc(f * 2.01, 'sine', G(0.2, g), t + n, t + n + d); } n += d; }
+    file('audio/ride.mp3').then((b) => { if (!rec) return; const q = ac.createBufferSource(); q.buffer = b; q.connect(G(.75, hp)); const late = ac.currentTime - t; if (late < b.duration) q.start(Math.max(t, ac.currentTime), Math.max(0, late)); }).catch(() => {});
     const e = G(0, hp), l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.setValueAtTime(140, t + 13); l.frequency.linearRampToValueAtTime(900, t + 22.4); l.frequency.setValueAtTime(260, t + 23); l.connect(e); env(e, t + 13, [[0.1, 0.01], [6, 0.14], [9.4, 0.55], [9.9, 0.1], [secs - 14, 0.09], [secs - 13, 0]]); const m = ac.createOscillator(); m.type = 'sawtooth'; m.frequency.setValueAtTime(62, t + 13); m.frequency.linearRampToValueAtTime(96, t + 22.4); m.frequency.setValueAtTime(41, t + 23.2); m.connect(l); m.start(t + 13); m.stop(end); noise(l, t + 13, end, 500);
     const k = G(0, hp); env(k, t + 22.4, [[0.004, 0.9], [0.25, 0.1], [0.6, 0]]); noise(k, t + 22.4, t + 23.1, 420); for (let i = 0; i < 9; i++) { const s = t + 22.45 + Math.random() * 0.9, g = G(0, hp); env(g, s, [[0.002, 0.22], [0.07, 0]]); noise(g, s, s + 0.09, 3600 + Math.random() * 2400, 'bandpass', 9); }
     { const s = t + 26, g = G(0, hp); env(g, s, [[0.004, 0.4], [0.12, 0]]); noise(g, s, s + 0.15, 380); } walk(28, 4, 0.62, 0.7);

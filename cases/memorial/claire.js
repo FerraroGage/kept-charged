@@ -3,33 +3,33 @@ import { MAP } from './map.js';
 export const phone = {
   code: '1116',
   lock: [
-    ['kate', 'if a cop is reading this CALL ME', '2026-11-16T22:04'],
-    ['kate', 'happy birthday claire. 25. i got the cake anyway', '2026-11-16T08:00'],
+    ['kate', 'if this is the police please call me. kate 509 555 0171', '2026-11-16T22:04'],
+    ['kate', 'happy birthday claire. i got your cake anyway', '2026-11-16T08:00'],
     ['kate', 'claire your parents are dead', '2026-11-09T07:15'],
   ],
   threads: [
     { id: 'kate', name: 'Kate', with: 'kate', msgs: [
-      ['2026-11-01T11:20', 'claire', 'episode 3 is up. eleven whole listeners'],
-      ['2026-11-01T11:21', 'kate', 'im four of them'],
-      ['2026-11-06T17:02', 'claire', 'ruth gave me an ENVELOPE kate'],
-      ['2026-11-06T17:02', 'claire', 'old rotas. a key log. she just handed it over and said people come back for things'],
-      ['2026-11-06T17:05', 'kate', 'ruth is the ghost'],
+      ['2026-11-01T11:20', 'claire', 'episode 3 is up!! eleven whole listeners'],
+      ['2026-11-01T11:21', 'kate', 'i\u2019m like four of them'],
+      ['2026-11-06T17:02', 'claire', 'kate ruth gave me an ENVELOPE'],
+      ['2026-11-06T17:02', 'claire', 'it\u2019s old schedules and a key log. she just handed it to me and said people come back for things'],
+      ['2026-11-06T17:05', 'kate', 'ok ruth is definitely the ghost'],
       ['2026-11-08T18:12', 'claire', 'going back to the hall tonight. i think i know who took the money'],
-      ['2026-11-08T18:13', 'kate', 'what money. i thought this was a murder'],
-      ['2026-11-08T18:14', 'claire', 'it\u2019s always money. it\u2019s so boring'],
-      ['2026-11-08T18:15', 'claire', 'if i\u2019m not back by 12 you can have my good pan'],
+      ['2026-11-08T18:13', 'kate', 'what money?? i thought this was about a murder'],
+      ['2026-11-08T18:14', 'claire', 'i think it might be both'],
+      ['2026-11-08T18:15', 'claire', 'if i\u2019m not back by midnight you can have my good pan'],
       ['2026-11-08T18:15', 'kate', 'not funny'],
-      ['2026-11-08T21:34', 'claire', 'ok weird. everyone\u2019s gone home and someone\u2019s playing the organ'],
-      ['2026-11-08T21:35', 'claire', 'door\u2019s open. going to say hi lol'],
+      ['2026-11-08T21:34', 'claire', 'ok weird. everybody went home but somebody\u2019s playing the organ'],
+      ['2026-11-08T21:35', 'claire', 'the door\u2019s open, gonna go say hi lol'],
       ['2026-11-08T23:58', 'kate', 'pan?'],
       ['2026-11-09T00:40', 'kate', 'claire'],
       ['2026-11-09T07:14', 'claire', 'Hello Katherine. I have decided to stay with my parents untill Christmas. My train is at 9.20. Please do not fuss, I can not talk just now.', { forged: 1, tic: 1 }],
       ['2026-11-09T07:15', 'kate', 'claire your parents are dead'],
       ['2026-11-09T07:15', 'kate', 'who is this'],
       ['2026-11-09T07:16', 'kate', 'WHO IS THIS', { read: '7:16 AM' }],
-      ['2026-11-13T19:20', 'kate', 'i fed your sourdough. it hates me. come home'],
-      ['2026-11-16T08:00', 'kate', 'happy birthday claire. 25. i got the cake anyway'],
-      ['2026-11-16T22:04', 'kate', 'if a cop is reading this CALL ME'],
+      ['2026-11-13T19:20', 'kate', 'i\u2019ve been feeding your sourdough. please come home'],
+      ['2026-11-16T08:00', 'kate', 'happy birthday claire. i got your cake anyway'],
+      ['2026-11-16T22:04', 'kate', 'if this is the police please call me. kate 509 555 0171'],
     ] },
     { id: 'frank', name: 'Frank (hall)', with: 'frank', msgs: [
       ['2026-10-30T18:02', 'frank', 'ghost tours 8.30 sat if u want to record. til then stay off the balcony floors bad', { tic: 1 }],
@@ -37,12 +37,12 @@ export const phone = {
       ['2026-10-30T18:15', 'frank', 'my old man said the hall takes one every 6 yrs'],
       ['2026-10-30T18:15', 'frank', '2008. 2014. 2020 we was shut for covid'],
       ['2026-10-30T18:16', 'frank', 'so shes hungry'],
-      ['2026-10-30T18:21', 'claire', 'frank that\u2019s the best thing anyone has ever said to me. can i use it'],
+      ['2026-10-30T18:21', 'claire', 'frank that\u2019s amazing. can i use that in the show?'],
       ['2026-10-30T18:22', 'frank', 'use what'],
     ] },
     { id: 'deb', name: 'Deb Bell', with: 'deb', msgs: [
       ['2026-11-04T12:01', 'claire', 'hi ms bell, it\u2019s claire from the memorial hall podcast. no pressure at all, but i\u2019d love to hear about curtis'],
-      ['2026-11-04T20:44', 'deb', 'he called me debs. put that in. whoever sent that last text did not know him'],
+      ['2026-11-04T20:44', 'deb', 'He called me Debs. You can put that in. Whoever sent me that last text didn\u2019t know him'],
       ['2026-11-04T20:46', 'claire', 'i will. thank you'],
     ] },
   ],
@@ -95,18 +95,18 @@ export const phone = {
   },
   /* posts you only see on somebody\u2019s own page */
   more: [
-    { id: 'gm1', who: 'claire', at: 'claire.halloway', img: 'wr_trail', t: '2025-08-17T18:40', text: 'rip gerald. four years is a lot for a county fair goldfish. best roommate i ever had. we did a small service at the creek', likes: 41, says: [['wh.gm.0', 'kate', 'kate.okada', 'i live here too', '2025-08-17T18:52'], ['wh.gm.1', 'claire', 'claire.halloway', 'and yet', '2025-08-17T18:53']] },
+    { id: 'gm1', who: 'claire', at: 'claire.halloway', img: 'wr_trail', t: '2025-08-17T18:40', text: 'rip gerald. four years is pretty good for a goldfish from the county fair. best roommate i ever had', likes: 41, says: [['wh.gm.0', 'kate', 'kate.okada', 'um excuse me', '2025-08-17T18:52'], ['wh.gm.1', 'claire', 'claire.halloway', 'i said what i said', '2025-08-17T18:53']] },
     { id: 'gm2', who: 'claire', at: 'claire.halloway', img: 'wr_pillars', t: '2026-10-24T11:20', text: 'found the only good bench in harrow falls', likes: 17, says: [] },
-    { id: 'gm3', who: 'claire', at: 'claire.halloway', img: 'wr_night', t: '2026-10-17T23:50', text: 'can\u2019t sleep, went for a drive, there is nothing here', likes: 9, says: [['wh.gm.2', 'kate', 'kate.okada', 'you took MY car', '2026-10-18T08:02']] },
+    { id: 'gm3', who: 'claire', at: 'claire.halloway', img: 'wr_night', t: '2026-10-17T23:50', text: 'couldn\u2019t sleep so i went for a drive', likes: 9, says: [['wh.gm.2', 'kate', 'kate.okada', 'you took MY car', '2026-10-18T08:02']] },
     { id: 'gm4', who: 'pryce', at: 'alan.pryce.organ', img: 'cb_piano_room', t: '2026-04-05T10:30', text: 'Mother\u2019s front room on a Sunday. I keep it just as she left it. One can not sell the light.', likes: 6, says: [['wh.gm.3', 'ruth', 'ruth.amberley', 'You should let it go, Alan.', '2026-04-05T12:00']] },
     { id: 'gm5', who: 'frank', at: 'frank.voss', img: 'wr_shop', t: '2026-10-31T21:10', text: 'tour was sold out. 11 people. 1 fainted. 5 stars', likes: 33, says: [] },
     { id: 'gm6', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-05-02T20:15', text: 'she made me hike for this', likes: 64, says: [['wh.gm.4', 'claire', 'claire.halloway', 'it was a hill', '2026-05-02T20:20']] },
   ],
   /* Glance: the photo app. [who, handle, picture, date, words, likes, comments] */
   feed: [
-    { id: 'gl0', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-11-10T09:12', text: 'HAVE YOU SEEN CLAIRE. last seen sunday night at memorial hall, 9:30. red hair, jean jacket. she did NOT go to her parents. please share', likes: 412, says: [
-      ['wh.gl.0', 'frank', 'frank.voss', 'put 1 up at the stage door', '2026-11-10T09:40'], ['wh.gl.1', 'pryce', 'alan.pryce.organ', 'Praying for her safe return. The hall will stay open untill 9.30 tonight for anyone who would like to light a candle.', '2026-11-10T10:05', 1], ['wh.gl.2', 'kate', 'kate.okada', 'thank you mr pryce', '2026-11-10T10:06']] },
-    { id: 'gl1', who: 'claire', at: 'dead.air.pod', img: 'wr_seats', t: '2026-11-08T21:31', text: 'recording tonight. ep 4 is the good one', likes: 11, says: [['wh.gl.3', 'kate', 'kate.okada', 'eleven likes. we\u2019re famous', '2026-11-08T21:33']] },
+    { id: 'gl0', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-11-10T09:12', text: 'PLEASE SHARE. claire has been missing since sunday night. last seen at memorial hall around 9:30. red hair, jean jacket. she did NOT go to her parents. if you know anything please call me or the sheriff', likes: 412, says: [
+      ['wh.gl.0', 'frank', 'frank.voss', 'put one of these up at the stage door', '2026-11-10T09:40'], ['wh.gl.1', 'pryce', 'alan.pryce.organ', 'Praying for her safe return. The hall will stay open untill 9.30 tonight for anyone who would like to light a candle.', '2026-11-10T10:05', 1], ['wh.gl.2', 'kate', 'kate.okada', 'thank you mr pryce', '2026-11-10T10:06']] },
+    { id: 'gl1', who: 'claire', at: 'dead.air.pod', img: 'wr_seats', t: '2026-11-08T21:31', text: 'recording ep 4 tonight. i\u2019m really excited about this one', likes: 11, says: [['wh.gl.3', 'kate', 'kate.okada', 'eleven likes, you\u2019re famous', '2026-11-08T21:33']] },
     { id: 'gl2', who: 'martin', at: 'harrow.memorial.hall', img: 'wr_hall', t: '2026-11-06T12:00', text: 'FOUNDERS GALA!! Two nights only!! Dress up!!', likes: 58, says: [['wh.gl.4', 'frank', 'frank.voss', 'ghosts get in free', '2026-11-06T12:30'], ['wh.gl.5', 'ruth', 'ruth.amberley', 'Please use the coat check this year. R. Amberley', '2026-11-06T13:15']] },
     { id: 'gl3', who: 'claire', at: 'dead.air.pod', img: 'wr_shop', t: '2026-10-31T13:20', text: 'happy halloween from the least haunted room in the building. it smells like paint', likes: 19, says: [] },
   ],
@@ -134,7 +134,7 @@ export const papers = [
     'Roommate received a text at 7:14 AM Nov 9 saying subject had gone to stay with her parents.',
     'Both parents died in 2019. There is no 9:20 train.',
     'Bicycle still chained outside the stage door. Inhaler still in the basket.',
-    { hand: 'this one is not closed. not this time. Okafor' } ] },
+    { hand: 'Do not close this one. Okafor' } ] },
   { id: 'wh.towers', look: 'fax', name: 'Phone company reply', title: 'FAX', sub: 'From: Northline Wireless, legal desk', lines: [
     ['Re', 'Phone of C. HALLOWAY'], ['When', 'Mon Nov 9, 2026, 7:14 AM'],
     'The text was sent on Wi-Fi, but the phone still checked in with three towers. Distance from each:',
@@ -143,7 +143,7 @@ export const papers = [
   { id: 'wh.scene', look: 'form', name: 'Workshop scene report', no: 'LAB 26-3388', title: 'SCENE REPORT', org: 'Harrow County Evidence Lab', stamp: 'OPEN', photo: 'sc_drops', cap: 'Markers 5 and 6. Walking toward the back door.', lines: [
     ['Place', 'Scene shop, Harrow Memorial Hall'], ['Date', 'Mon Nov 16, 2026'],
     'Four drops on the floor, each about the size of a dime, a step apart. They lead from the blower room to the loading door. Round, so she was **upright and walking**.',
-    'Type O positive. W. Halloway is O positive.',
+    'Type O positive. C. Halloway is O positive.',
     'A dish towel was found in the bin by the door, folded, [[with hair on it]]. Somebody had tried to stop the bleeding.',
     'The shop has one camera. The recording from 10:12 PM is badly damaged. **Most frames show nothing.** We have not had time to go through it.' ] },
   { id: 'wh.rota', look: 'photo', name: 'Who carried the bag, 2008', img: 'wr_rota', cap: 'Copy of the night drop list Ruth Amberley gave to Claire.' },
@@ -157,15 +157,15 @@ export const file = {
   sections: [
     { id: 'f3a', title: 'What did he delete?', ask: 'Two photos were wiped off this phone the morning after she vanished. Phones back things up.', parts: [
       { do: 'wha', tool: 'state', open: 'wh.attic', label: 'Get into her backup', look: 'There\u2019s an account on her phone that keeps copies.', done: 'You\u2019re in' },
-      { slot: 'wh3', label: 'A photo taken after she vanished', look: 'Check the dates.', ok: ['p.wr_sconce', 'p.wr_floor'], wrong: 'Check the date on it. She went missing the night of November 8.' } ],
-      right: 'Eight thirteen in the morning. She was awake, she had her phone, and she was in a room I don\u2019t recognize.' },
+      { slot: 'wh3', label: 'A photo taken after she vanished', look: 'Check the dates.', ok: ['p.wr_sconce', 'p.wr_floor'], wrong: 'That\u2019s from before. She went missing the night of November 8.' } ],
+      right: '8:13 the next morning, so she was alive and she still had her phone. I don\u2019t recognize that room. Do you?' },
     { id: 'f3b', title: 'Where was the phone?', parts: [
-      { do: 'whr', tool: 'rings', map: MAP, label: 'Where the 7:14 text came from', look: 'Three towers heard it. The phone company sent the distances.', go: 'Open the map', at: [418, 196], r: 30, note: 'Set how far each tower was. Then drop a pin where they agree.', towers: [{ k: 'A', at: [250, 420] }, { k: 'B', at: [520, 350] }, { k: 'C', at: [160, 110] }], wrong: 'I sent a car there. Nothing. All three distances have to meet at the same place.' } ],
-      right: 'Three little dead-end streets up behind St Anne\u2019s. Nothing there but houses. That\u2019s not the hall and it\u2019s not the creek.' },
+      { do: 'whr', tool: 'rings', map: MAP, label: 'Where the 7:14 text came from', look: 'Three towers heard it. The phone company sent the distances.', go: 'Open the map', at: [418, 196], r: 30, note: 'Set how far each tower was. Then drop a pin where they agree.', towers: [{ k: 'A', at: [250, 420] }, { k: 'B', at: [520, 350] }, { k: 'C', at: [160, 110] }], wrong: 'I had a car check that spot and there\u2019s nothing there. All three distances have to meet in one place.' } ],
+      right: 'That\u2019s up behind St Anne\u2019s, three dead-end streets. It\u2019s all houses. So he didn\u2019t keep her at the hall.' },
     { id: 'f3c', title: 'Who took her out of there?', parts: [
-      { do: 'whc', tool: 'scrub', sheet: 'cctv', cols: 6, n: 24, ok: [12, 13], label: 'One clear frame from the shop camera', look: 'The recording is a mess. There may be one good frame.', go: 'Watch the recording', note: 'Scene shop camera, November 8, 10:12 PM.', wrong: 'I can\u2019t show that to anybody. Is there a clearer one?' },
-      { slot: 'whh', label: 'The same man, eighteen years earlier', look: 'You have seen him before.', ok: ['p.jo_dark'], wrong: 'I don\u2019t see him in that. Look at the shape of him in the frame you printed.' } ],
-      right: 'Same coat. Same hat. It\u2019s the same man, eighteen years apart, and he\u2019s holding her up.' },
+      { do: 'whc', tool: 'scrub', sheet: 'cctv', cols: 6, n: 24, ok: [12, 13], label: 'One clear frame from the shop camera', look: 'The recording is a mess. There may be one good frame.', go: 'Watch the recording', note: 'Scene shop camera, November 8, 10:12 PM.', wrong: 'I can\u2019t use that, it\u2019s all static. Is there a clearer one?' },
+      { slot: 'whh', label: 'The same man, eighteen years earlier', look: 'You have seen him before.', ok: ['p.jo_dark'], wrong: 'I don\u2019t see him in that. Compare it with the frame you just printed.' } ],
+      right: 'Same coat, same hat. That\u2019s the same man eighteen years apart, and he\u2019s holding her up. She was walking, so she was alive when they left.' },
   ],
   learned: 'A man in a hat walked Claire out of the hall at 10:12 PM. By 7:14 the next morning her phone was in a dead-end street behind St Anne\u2019s. She was alive at 8:13.',
 };

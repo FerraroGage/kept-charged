@@ -2,6 +2,7 @@
 // They are kept apart from the save, so starting a new shift does not lose them.
 import { S, OPT, h, on, emit, save, FILES, PACK, PAPERS, ITEMS } from './state.js';
 import { icon } from './icons.js';
+import { flick } from './flick.js';
 import * as snd from './sound.js';
 
 /* id: [name, what HR says about it, hint while it is locked ('' keeps it a secret)] */
@@ -16,7 +17,7 @@ export const LIST = {
   d0: ['Unsupervised', 'Finished the case with no help at all. HR has questions.', 'Finish the first case on \u201cnone\u201d without changing it.'],
   genz: ['Too Gen Z for This', 'Tapped the screen of a 2008 flip phone and waited.', ''],
   clean1: ['Measure Twice', 'Closed a folder without one wrong answer.', 'Close a real folder with no wrong answers.'],
-  noask: ['I\u2019ve Got It, Thanks', 'Closed a folder without asking T. what to do.', 'Close a real folder without asking \u201cwhat now?\u201d'],
+  noask: ['I\u2019ve Got It, Thanks', 'Closed a folder without asking T. what to do.', 'Close a real folder without asking \u201cWhat now?\u201d'],
   called: ['Called It', 'Told T. who did it before Okafor asked.', 'Tell T. your theory. Be right.'],
   goldfish: ['In Memory of Gerald', 'Guessed a password from a goldfish.', ''],
   locked: ['Have You Tried 1234', 'Got a passcode wrong five times on one phone.', ''],
@@ -44,7 +45,7 @@ export function award(id) {
   if (!LIST[id] || got[id]) return; got[id] = new Date().toISOString().slice(0, 10); try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} q.push(id); emit('kudos', id); if (!showing) next();
 }
 function next() {
-  const id = q.shift(); if (!id) { showing = 0; return; } showing = 1; const b = h('button.kdb', { 'aria-live': 'polite', onclick: () => { b.remove(); emit('openkudos'); } }, h('span.kdi', { html: icon('f:medal') }), h('span', null, h('small', null, 'Kudos'), h('b', null, LIST[id][0]), h('i', null, LIST[id][1])));
+  const id = q.shift(); if (!id) { showing = 0; return; } showing = 1; const b = h('button.kdb', { 'aria-live': 'polite' }, h('span.kdi', { html: icon('f:medal') }), h('span', null, h('small', null, 'Kudos'), h('b', null, LIST[id][0]), h('i', null, LIST[id][1]))); flick(b, { tap: () => { b.remove(); emit('openkudos'); }, gone: () => {} });
   const free = () => { if (document.querySelector('.busy')) return setTimeout(free, 300); document.getElementById('lines').append(b); snd.kudos(); snd.hap([20, 50, 20, 50, 40]); setTimeout(() => { b.classList.add('off'); setTimeout(() => { b.remove(); next(); }, 300); }, 4600 * (window.__fast || 1)); }; setTimeout(free, 500 * (window.__fast || 1));
 }
 /* the app itself */

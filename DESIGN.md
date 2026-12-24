@@ -93,7 +93,7 @@ The papers look like real ones and are written flat, the way police write. A rep
 T. from the day shift is the tutorial and the help line, on a phone that belongs to the player.
 
 - The first folder is a prank in the break room. It uses every control once.
-- "what now?" gives a hint for the box the player is on. There are three. The second needs a minute or more of being stuck, and the last one, which is the answer, needs four to nine.
+- "What now?" gives a hint for the box the player is on. There are three. The second needs a minute or more of being stuck, and the last one, which is the answer, needs four to nine.
 - Everything else to say comes and goes with the story. The lines are in `cases/memorial/talk.js`, each with a rule for when it makes sense. Once said, it is gone.
 - Any evidence can be sent to T., who has something to say about most of it.
 - T. asks who you think did it, and remembers.
