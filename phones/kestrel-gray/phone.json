@@ -1,0 +1,16 @@
+{
+  "name": "Kestrel",
+  "year": 2008,
+  "skin": "kestrel",
+  "body": "body.webp",
+  "open": "open.webp",
+  "look": {
+    "bar": "#24405f",
+    "sel": "#3f78b0",
+    "dark": "#0f1d2e",
+    "soft": "#c4d6ea"
+  },
+  "walls": [
+    "w_kestrel"
+  ]
+}

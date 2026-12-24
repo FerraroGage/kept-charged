@@ -3,6 +3,7 @@ import { S, OPT, save, h, on, emit, when, now, isToday, isYesterday, isBagged, n
 import { icon } from './icons.js';
 import { vidtube } from './apps.js';
 import { GAMES, played } from './games.js';
+import { emojify, emo } from './emoji.js';
 import { glance, browser as web, attic, voicemail } from './web.js';
 import { kudosApp } from './kudos.js';
 import { settings as setApp, wallOf, wallCss, arrange, orderOf } from './setup.js';
@@ -44,7 +45,7 @@ export function make(dev) {
   }
 
   /* home screen */
-  const offline = (t) => () => { const v = app('off', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
+  const offline = (t) => () => { const v = app('offapp', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
   function homeScreen() {
     const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), game: () => { const id = GAMES[D.play] ? D.play : 'moth'; played(id); return GAMES[id][3]({ D, dev, app }); } };
     const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos', attic: 'attic' };
@@ -57,7 +58,7 @@ export function make(dev) {
       const un = live().reduce((n, t) => n + t.msgs().filter((m) => !m.me && !m.seen).length, 0);
       const HOT = { messages: () => (D.threads || []).some((t) => hot(idsOf(t))), photos: () => hot([...(D.photos || []), ...(D.deleted || [])].map((p) => 'p.' + p[0])), mail: () => hot((D.mail || []).map((m) => m[0])), notes: () => hot((D.notes || []).map((m) => m[0])), social: () => false };
       const btn = ([n, i, f, c, k]) => h('button.appi' + (HOT[k]?.() ? '.hot' : ''), { 'data-app': n, 'data-k': k, onclick: () => { snd.click(1); push(f(), 'zoom'); emit('app', [dev, k, A.flat().map((a) => a[4])]); } }, h('span.sq.' + c, { html: icon(w8 + i) }), k === 'messages' && un ? h('em', null, String(un)) : null, h('span.lb', null, n));
-      v.replaceChildren(...[h('div.wall'), !old && h('div.hero', null, h('time', null, now().time), h('p', null, `${now().wd}, ${now().month} ${now().d}`)), neu && D.cal?.length && h('button.wid', { onclick: () => push(calendar(), 'zoom') }, h('small', null, `${when(D.cal[0][0]).wd}, ${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).d}`), h('b', null, D.cal[0][1])), h('div.grid', null, orderOf(dev, L, 'grid').map(btn)), A[1].length ? h('div.dock', null, orderOf(dev, L, 'dock').map(btn)) : '', ed && h('button.donew', { onclick: () => ar.done() }, 'Done')].filter(Boolean));
+      v.replaceChildren(...[h('div.wall'), !old && h('div.hero', null, h('time', null, now().time), h('p', null, `${now().wd}, ${now().month} ${now().d}`)), M.os === 'tern' && h('div.bigclock', null, h('time', null, now().time), h('p', null, `${now().wd}, ${now().month} ${now().d}`)), neu && D.cal?.length && h('button.wid', { onclick: () => push(calendar(), 'zoom') }, h('small', null, `${when(D.cal[0][0]).wd}, ${when(D.cal[0][0]).mon} ${when(D.cal[0][0]).d}`), h('b', null, D.cal[0][1])), h('div.grid', null, orderOf(dev, L, 'grid').map(btn)), A[1].length ? h('div.dock', null, orderOf(dev, L, 'dock').map(btn)) : '', M.os === 'dune' && h('div.srch', null, I('f:magnifying-glass'), h('span', null, 'Search'), I('f:microphone')), M.os === 'work' && h('p.mdm', null, 'Managed by Harrow County'), ed && h('button.donew', { onclick: () => ar.done() }, 'Done')].filter(Boolean));
     };
     v.refresh(); ar = arrange(v, dev, { L, refresh: v.refresh }); v.ar = ar; return v;
   }
@@ -82,8 +83,8 @@ export function make(dev) {
         const w = when(iso), mine = from === 'me' || (from === D.owner_id), stampd = Date.parse(iso + 'Z'); const dkey = iso.slice(0, 10);
         if (dkey !== day || stampd - prev > 36e5) out.push(h('p.ds', null, h('b', null, isToday(dkey) ? 'Today' : `${w.wd.slice(0, 3)}, ${w.mon} ${w.d}${dkey === day ? '' : ', ' + w.y}`), ` ${w.time} ${w.ap}`));
         if (t.with === 'group' && !mine && (from !== pf || dkey !== day)) out.push(h('p.from', null, nameOf(from).split(' ')[0]));
-        const b = x.img ? h('div.bub.pic', { onclick: () => push(viewer([[x.img, iso, '']], 0, id), 'zoom') }, h('img', { src: src(x.img), alt: 'Photo', draggable: 'false' })) : h('div.bub', null, text);
-        out.push(h('div.m' + (mine ? '.me' : '') + (from === pf && dkey === day ? '.join' : ''), null, tagd(b, id)));
+        const b = x.img ? h('div.bub.pic', { onclick: () => push(viewer([[x.img, iso, '']], 0, id), 'zoom') }, h('img', { src: src(x.img), alt: 'Photo', draggable: 'false' })) : h('div.bub', null, text); if (x.re) b.append(h('span.re', null, emo(x.re, M.emoji || 'g')));
+        out.push(h('div.m' + (x.re ? '.hasre' : '') + (mine ? '.me' : '') + (from === pf && dkey === day ? '.join' : ''), null, tagd(b, id)));
         if (x.read) out.push(h('p.read', null, 'Read ' + x.read)); day = dkey; prev = stampd; pf = from;
       }
       list.replaceChildren(...out);
@@ -144,14 +145,14 @@ export function make(dev) {
   const pct = () => Math.max(4, (D.device?.batt ?? 71) - Math.floor(S.t / 26));
   const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, !old && I(air0 && S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), `${pct()}%`, h('i.bat', { style: `--b:${pct()}%` })));
   function build() {
-    stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && h('i.crack', { style: `background-image:url("${new URL(D.crack ? src(D.crack) : M.crack ? M.dir + M.crack : 'img/bodies/crack.webp', location.href)}")` }), h('i.wear'));
+    stack = []; sb = h('div.sb'); views = h('div.views'); const scr = h('div.screen', null, views, sb, old && !D.clean && h('i.crack', { style: `background-image:url("${new URL(D.crack ? src(D.crack) : M.crack ? M.dir + M.crack : 'img/bodies/crack.webp', location.href)}")` }), h('i.wear'));
     if (mid) root = h('div.phone.pico', null, scr, h('div.soft', null, h('button', { onclick: pop, 'aria-label': 'Back' }, I('caret-left')), h('button', { onclick: () => home(), 'aria-label': 'Home' }, I('circle')), h('span', null, I('square'))));
-    else root = old ? h('div.phone.orrin', null, h('div.ear'), scr, h('button.hk', { onclick: () => { snd.click(0.6); snd.hap(12); home(); }, 'aria-label': 'Home button' }), h('div.gaffer')) : h('div.phone.vela', null, scr, h('button.gest', { 'aria-label': 'Home', onclick: () => home() }, h('i')));
+    else root = old ? h('div.phone.orrin', null, h('div.ear'), scr, h('button.hk', { onclick: () => { snd.click(0.6); snd.hap(12); home(); }, 'aria-label': 'Home button' }), !D.clean && h('div.gaffer')) : h(`div.phone.vela.os-${M.os || 'vela'}`, null, scr, M.os === 'tern' && h('div.nav3', null, h('button', { onclick: () => home(), 'aria-label': 'Recent apps' }, h('i.n1')), h('button', { onclick: () => home(), 'aria-label': 'Home' }, h('i.n2')), h('button', { onclick: pop, 'aria-label': 'Back' }, h('i.n3'))), h('button.gest', { 'aria-label': 'Home', onclick: () => home() }, h('i')));
     if (!old) { const edge = h('div.eb'); let x0 = null; edge.addEventListener('pointerdown', (e) => { x0 = e.clientX; edge.setPointerCapture(e.pointerId); }); edge.addEventListener('pointerup', (e) => { if (x0 != null && e.clientX - x0 > 46) pop(); x0 = null; }); scr.append(edge); }
     if (neu) { const pull = h('button.pull', { 'aria-label': 'Quick settings', onclick: shade }); /* a tap on the status bar, or a swipe down anywhere on the home screen. The very top edge belongs to the real phone */
       let y1 = null, x1 = 0; views.addEventListener('pointerdown', (e) => { y1 = stack.length === 1 && stack[0].classList.contains('home') && e.clientY > 60 ? e.clientY : null; x1 = e.clientX; }); views.addEventListener('pointermove', (e) => { if (y1 != null && e.clientY - y1 > 60 && Math.abs(e.clientX - x1) < 50) { y1 = null; const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; views.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => views.removeEventListener('click', eat, true), 400); shade(); } }); views.addEventListener('pointerup', () => { y1 = null; }); scr.append(pull); } dim();
     const g = root.querySelector('.gest'); if (g) { let y0 = null; g.addEventListener('pointerdown', (e) => { y0 = e.clientY; g.setPointerCapture(e.pointerId); }); g.addEventListener('pointerup', (e) => { if (y0 != null && y0 - e.clientY > 24) home(); y0 = null; }); }
-    bars(); root.dataset.dev = dev; setWall(); const look = { ...M.look, ...D.look }; for (const [k, v] of Object.entries({ accent: look.accent, soft: look.soft, face: look.font })) if (v) root.style.setProperty('--' + k, v);
+    bars(); root.dataset.dev = dev; setWall(); emojify(root, M.emoji || 'g'); const look = { ...M.look, ...D.look }; for (const [k, v] of Object.entries({ accent: look.accent, soft: look.soft, face: look.font })) if (v) root.style.setProperty('--' + k, v);
     if (S.open[dev] || !D.code) push(homeScreen(), 'zoom'); else { const l = lock(); views.append(l); stack.push(l); } return root;
   }
   const alive = () => root?.isConnected;

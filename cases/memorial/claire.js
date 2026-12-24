@@ -10,16 +10,16 @@ export const phone = {
   ],
   threads: [
     { id: 'kate', name: 'Kate', with: 'kate', msgs: [
-      ['2026-11-01T11:20', 'claire', 'episode 3 is up!! eleven whole listeners'],
-      ['2026-11-01T11:21', 'kate', 'i\u2019m like four of them'],
-      ['2026-11-06T17:02', 'claire', 'kate ruth gave me an ENVELOPE'],
+      ['2026-11-01T11:20', 'claire', 'episode 3 is up!! eleven whole listeners \u{1f389}'],
+      ['2026-11-01T11:21', 'kate', 'i\u2019m like four of them', { re: '\u{1f602}' }],
+      ['2026-11-06T17:02', 'claire', 'kate ruth gave me an ENVELOPE \u{1f440}'],
       ['2026-11-06T17:02', 'claire', 'it\u2019s old schedules and a key log. she just handed it to me and said people come back for things'],
-      ['2026-11-06T17:05', 'kate', 'ok ruth is definitely the ghost'],
+      ['2026-11-06T17:05', 'kate', 'ok ruth is definitely the ghost \u{1f47b}', { re: '\u{1f602}' }],
       ['2026-11-08T18:12', 'claire', 'going back to the hall tonight. i think i know who took the money'],
-      ['2026-11-08T18:13', 'kate', 'what money?? i thought this was about a murder'],
+      ['2026-11-08T18:13', 'kate', 'what money?? i thought this was about a murder \u{1f633}'],
       ['2026-11-08T18:14', 'claire', 'i think it might be both'],
-      ['2026-11-08T18:15', 'claire', 'if i\u2019m not back by midnight you can have my good pan'],
-      ['2026-11-08T18:15', 'kate', 'not funny'],
+      ['2026-11-08T18:15', 'claire', 'if i\u2019m not back by midnight you can have my good pan \u{1f373}'],
+      ['2026-11-08T18:15', 'kate', 'not funny \u{1f610}'],
       ['2026-11-08T21:34', 'claire', 'ok weird. everybody went home but somebody\u2019s playing the organ'],
       ['2026-11-08T21:35', 'claire', 'the door\u2019s open, gonna go say hi lol'],
       ['2026-11-08T23:58', 'kate', 'pan?'],
@@ -34,7 +34,7 @@ export const phone = {
     ] },
     { id: 'frank', name: 'Frank (hall)', with: 'frank', msgs: [
       ['2026-10-30T18:02', 'frank', 'ghost tours 8.30 sat if u want to record. til then stay off the balcony floors bad', { tic: 1 }],
-      ['2026-10-30T18:10', 'claire', 'is it true about 14C'],
+      ['2026-10-30T18:10', 'claire', 'is it true about 14C \u{1f47b}'],
       ['2026-10-30T18:15', 'frank', 'my old man said the hall takes one every 6 yrs'],
       ['2026-10-30T18:15', 'frank', '2008. 2014. 2020 we was shut for covid'],
       ['2026-10-30T18:16', 'frank', 'so shes hungry'],
@@ -96,20 +96,20 @@ export const phone = {
   },
   /* posts you only see on somebody\u2019s own page */
   more: [
-    { id: 'gm1', who: 'claire', at: 'claire.halloway', img: 'wr_trail', t: '2025-08-17T18:40', text: 'rip gerald. four years is pretty good for a goldfish from the county fair. best roommate i ever had', likes: 41, says: [['wh.gm.0', 'kate', 'kate.okada', 'um excuse me', '2025-08-17T18:52'], ['wh.gm.1', 'claire', 'claire.halloway', 'i said what i said', '2025-08-17T18:53']] },
+    { id: 'gm1', who: 'claire', at: 'claire.halloway', img: 'wr_trail', t: '2025-08-17T18:40', text: 'rip gerald. four years is pretty good for a goldfish from the county fair. best roommate i ever had \u{1f41f}', likes: 41, says: [['wh.gm.0', 'kate', 'kate.okada', 'um excuse me', '2025-08-17T18:52'], ['wh.gm.1', 'claire', 'claire.halloway', 'i said what i said', '2025-08-17T18:53']] },
     { id: 'gm2', who: 'claire', at: 'claire.halloway', img: 'wr_pillars', t: '2026-10-24T11:20', text: 'found the only good bench in harrow falls', likes: 17, says: [] },
     { id: 'gm3', who: 'claire', at: 'claire.halloway', img: 'wr_night', t: '2026-10-17T23:50', text: 'couldn\u2019t sleep so i went for a drive', likes: 9, says: [['wh.gm.2', 'kate', 'kate.okada', 'you took MY car', '2026-10-18T08:02']] },
     { id: 'gm4', who: 'pryce', at: 'alan.pryce.organ', img: 'cb_piano_room', t: '2026-04-05T10:30', text: 'Mother\u2019s front room on a Sunday. I keep it just as she left it. One can not sell the light.', likes: 6, says: [['wh.gm.3', 'ruth', 'ruth.amberley', 'You should let it go, Alan.', '2026-04-05T12:00']] },
-    { id: 'gm5', who: 'frank', at: 'frank.voss', img: 'wr_shop', t: '2026-10-31T21:10', text: 'tour was sold out. 11 people. 1 fainted. 5 stars', likes: 33, says: [] },
-    { id: 'gm6', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-05-02T20:15', text: 'she made me hike for this', likes: 64, says: [['wh.gm.4', 'claire', 'claire.halloway', 'it was a hill', '2026-05-02T20:20']] },
+    { id: 'gm5', who: 'frank', at: 'frank.voss', img: 'wr_shop', t: '2026-10-31T21:10', text: 'tour was sold out. 11 people. 1 fainted. 5 stars \u2b50\u2b50\u2b50\u2b50\u2b50', likes: 33, says: [] },
+    { id: 'gm6', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-05-02T20:15', text: 'she made me hike for this', likes: 64, says: [['wh.gm.4', 'claire', 'claire.halloway', 'it was a hill \u{1f644}', '2026-05-02T20:20']] },
   ],
   /* Glance: the photo app. [who, handle, picture, date, words, likes, comments] */
   feed: [
     { id: 'gl0', who: 'kate', at: 'kate.okada', img: 'us_claire', t: '2026-11-10T09:12', text: 'PLEASE SHARE. claire has been missing since sunday night. last seen at memorial hall around 9:30. red hair, jean jacket. she did NOT go to her parents. if you know anything please call me or the sheriff', likes: 412, says: [
       ['wh.gl.0', 'frank', 'frank.voss', 'put one of these up at the stage door', '2026-11-10T09:40'], ['wh.gl.1', 'pryce', 'alan.pryce.organ', 'Praying for her safe return. The hall will stay open untill 9.30 tonight for anyone who would like to light a candle.', '2026-11-10T10:05', 1], ['wh.gl.2', 'kate', 'kate.okada', 'thank you mr pryce', '2026-11-10T10:06']] },
     { id: 'gl1', who: 'claire', at: 'dead.air.pod', img: 'wr_seats', t: '2026-11-08T21:31', text: 'recording ep 4 tonight. i\u2019m really excited about this one', likes: 11, says: [['wh.gl.3', 'kate', 'kate.okada', 'eleven likes, you\u2019re famous', '2026-11-08T21:33']] },
-    { id: 'gl2', who: 'martin', at: 'harrow.memorial.hall', img: 'wr_hall', t: '2026-11-06T12:00', text: 'FOUNDERS GALA!! Two nights only!! Dress up!!', likes: 58, says: [['wh.gl.4', 'frank', 'frank.voss', 'ghosts get in free', '2026-11-06T12:30'], ['wh.gl.5', 'ruth', 'ruth.amberley', 'Please use the coat check this year. R. Amberley', '2026-11-06T13:15']] },
-    { id: 'gl3', who: 'claire', at: 'dead.air.pod', img: 'wr_shop', t: '2026-10-31T13:20', text: 'happy halloween from the least haunted room in the building. it smells like paint', likes: 19, says: [] },
+    { id: 'gl2', who: 'martin', at: 'harrow.memorial.hall', img: 'wr_hall', t: '2026-11-06T12:00', text: 'FOUNDERS GALA!! Two nights only!! Dress up!! \u{1f3a9}\u2728', likes: 58, says: [['wh.gl.4', 'frank', 'frank.voss', 'ghosts get in free \u{1f47b}', '2026-11-06T12:30'], ['wh.gl.5', 'ruth', 'ruth.amberley', 'Please use the coat check this year. R. Amberley', '2026-11-06T13:15']] },
+    { id: 'gl3', who: 'claire', at: 'dead.air.pod', img: 'wr_shop', t: '2026-10-31T13:20', text: 'happy halloween from the least haunted room in the building. it smells like paint \u{1f383}', likes: 19, says: [] },
   ],
   /* VidTube: her podcast. Each plays as a still picture with the words underneath */
   videos: [

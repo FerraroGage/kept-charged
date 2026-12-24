@@ -13,5 +13,8 @@
     ["camera", "Camera", "camera", "b7"],
     ["game", "Moth", "butterfly", "b12"],
     ["settings", "Settings", "gear-six", "b8"]
-  ]
+  ],
+  "os": "tern",
+  "emoji": "g",
+  "walls": ["w_tern"]
 }

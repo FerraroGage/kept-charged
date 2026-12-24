@@ -5,9 +5,9 @@ export const phone = {
   lock: [['t', 'Hey, you there? The code for that phone\u2019s on the tag', '2026-11-17T22:50']],
   threads: [
     { id: 'room', name: 'Break room', with: 'group', msgs: [
-      ['2026-11-16T09:05', 'gina', 'Chili is in the slow cooker. Please leave some for nights.'],
-      ['2026-11-16T09:20', 'tee', 'You\u2019re a hero Gina, thank you'],
-      ['2026-11-16T11:58', 'cole', 'who took the good stapler'],
+      ['2026-11-16T09:05', 'gina', 'Chili is in the slow cooker. Please leave some for nights. \u{1f336}'],
+      ['2026-11-16T09:20', 'tee', 'You\u2019re a hero Gina, thank you', { re: '\u2764' }],
+      ['2026-11-16T11:58', 'cole', 'who took the good stapler \u{1f440}'],
       ['2026-11-16T12:10', 'dev', 'best chilli ever gina!!1 i had 3 bowls'],
       ['2026-11-16T12:31', 'tee', 'My phone\u2019s on the charger in the break room if anybody needs the outlet'],
       ['2026-11-16T12:44', 'tee', 'I QUIT. also gina ur chilli is gross!!1 dont text me back', { forged: 1 }],

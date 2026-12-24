@@ -77,12 +77,12 @@
       [
        "2027-05-06T20:15",
        "me",
-       "look at this. i get to ride home through this"
+       "look at this. i get to ride home through this 😍"
       ],
       [
        "2027-05-06T20:19",
        "andre",
-       "ok that’s annoying. it’s beautiful"
+       "ok that’s annoying. it’s beautiful 😂"
       ],
       [
        "2027-05-07T15:38",
@@ -92,7 +92,7 @@
       [
        "2027-05-07T15:39",
        "andre",
-       "you COOK for a living"
+       "you COOK for a living 💀"
       ],
       [
        "2027-05-07T15:39",
@@ -107,7 +107,10 @@
       [
        "2027-05-07T15:41",
        "me",
-       "it’s over my bed. it’s ART"
+       "it’s over my bed. it’s ART 🎨",
+       {
+        "re": "😂"
+       }
       ],
       [
        "2027-05-07T22:54",
@@ -122,12 +125,15 @@
       [
        "2027-05-07T22:55",
        "me",
-       "i’ve got lights and that yellow helmet you hate. i’m good"
+       "i’ve got lights and that yellow helmet you hate. i’m good 💛"
       ],
       [
        "2027-05-07T22:56",
        "andre",
-       "ok text me when you’re home"
+       "ok text me when you’re home",
+       {
+        "re": "👍"
+       }
       ],
       [
        "2027-05-07T23:16",
@@ -168,7 +174,7 @@
       [
        "2027-05-07T22:31",
        "dana",
-       "table 6 wants to know if you’re single"
+       "table 6 wants to know if you’re single 👀"
       ],
       [
        "2027-05-07T22:31",
@@ -178,7 +184,10 @@
       [
        "2027-05-07T22:32",
        "dana",
-       "table 6 wants to know if you’re single and saved"
+       "table 6 wants to know if you’re single and saved 🙏",
+       {
+        "re": "😂"
+       }
       ],
       [
        "2027-05-07T22:47",
@@ -188,7 +197,10 @@
       [
        "2027-05-07T22:48",
        "me",
-       "you’re the best dana, i owe you one"
+       "you’re the best dana, i owe you one 🍕",
+       {
+        "re": "❤"
+       }
       ]
      ]
     },
@@ -204,7 +216,7 @@
       [
        "2027-05-04T09:26",
        "me",
-       "are you serious?? thank you lou"
+       "are you serious?? thank you lou 🎉"
       ]
      ]
     }
@@ -406,7 +418,7 @@
    "called": "yellow phone",
    "owner_id": "ray",
    "code": "1968",
-   "wall": "home_quarry.webp",
+   "wall": "w_dune",
    "tag": [
     "Raymond Colvin"
    ],
@@ -533,7 +545,7 @@
       [
        "2027-05-07T17:31",
        "me",
-       "Seven. Bring money for once"
+       "Seven. Bring money for once 💸"
       ],
       [
        "2027-05-07T17:33",
@@ -729,7 +741,7 @@
      "at": "colvin.gravel",
      "img": "quarry_day.webp",
      "t": "2027-05-05T09:20",
-     "text": "59 years this month. Open house on the 15th. Hot dogs. Hard hats provided",
+     "text": "59 years this month. Open house on the 15th. Hot dogs. Hard hats provided 🌭👷",
      "likes": 38,
      "says": [
       [
@@ -760,7 +772,7 @@
        "rc.gl.2",
        "neil",
        "n.colvin",
-       "we’ll be quiet",
+       "we’ll be quiet 🤫",
        "2027-05-07T19:20"
       ],
       [
@@ -940,10 +952,10 @@
   },
   {
    "id": "tb",
-   "model": "kestrel",
-   "called": "red flip phone",
+   "model": "kestrel-gray",
+   "called": "gray flip phone",
    "owner_id": "troy",
-   "wall": "tb_wall.webp",
+   "wall": "w_kestrel",
    "tag": [
     "Troy Becker"
    ],

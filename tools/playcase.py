@@ -57,7 +57,7 @@ with sync_playwright() as p:
                     W(250); continue
                 if 'pick' in x: g.locator(f'[data-k="{x["pick"]}"]').select_option(x['ok']); W(80); continue
                 for i in x['ok']:
-                    if i.startswith('d.') or PH.get(i.split('.')[0], {}).get('model') == 'kestrel' or any(i[2:] == y[0] for z in PH.values() for y in z.get('pics', [])): continue
+                    if i.startswith('d.') or MODELS.get(PH.get(i.split('.')[0], {}).get('model'), {}).get('skin') == 'kestrel' or any(i[2:] == y[0] for z in PH.values() for y in z.get('pics', [])): continue
                     if i.split('.')[1:2] != ['live']: assert i in seen, f'{i} can not be reached'
                 ok = next(i for i in x['ok'] if i not in used and '.live.' not in i); used.add(ok); J(f"__game.isBagged('{ok}')||__game.bag('{ok}')"); W(120); clear(); tap(f'[data-k="{x["slot"]}"] .slot, [data-k="{x["slot"]}"] .ev'); W(100)
                 txt = J(f"__game.ITEMS['{ok}'].text || __game.ITEMS['{ok}'].img"); J("(t=>{const e=[...document.querySelectorAll('.chooser .ev')].find(e=>e.textContent.includes(t));if(!e)throw Error('not offered: '+t);e.click()})(" + json.dumps(txt[:40]) + ")"); W(120)

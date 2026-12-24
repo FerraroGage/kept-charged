@@ -18,5 +18,6 @@
     ["messages", "Messages", "chat-circle-dots", "c1"],
     ["browser", "Browser", "compass", "c6"],
     ["camera", "Camera", "camera", "c7"]
-  ]
+  ],
+  "emoji": "g"
 }

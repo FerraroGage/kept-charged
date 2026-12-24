@@ -33,7 +33,7 @@
    "called": "white phone",
    "owner_id": "margaret",
    "code": "0614",
-   "wall": "us_margaret.webp",
+   "wall": "garden.webp",
    "tag": [
     "Margaret Dunn"
    ],
@@ -67,12 +67,12 @@
       [
        "2026-09-14T20:31",
        "me",
-       "Oh! Hello. Thank you. They were my husband’s roses, really"
+       "Oh! Hello. Thank you. They were my husband’s roses, really 🌹"
       ],
       [
        "2026-09-14T20:33",
        "daniel",
-       "Then he was a lucky man"
+       "Then he was a lucky man 🌹"
       ],
       [
        "2026-10-02T21:10",
@@ -90,7 +90,10 @@
       [
        "2026-10-02T21:14",
        "me",
-       "I think you look very kind"
+       "I think you look very kind 😊",
+       {
+        "re": "❤"
+       }
       ],
       [
        "2026-10-19T19:45",
@@ -133,7 +136,7 @@
       [
        "2026-12-24T18:41",
        "me",
-       "It’s lovely. It looks so warm for December!"
+       "It’s lovely. It looks so warm for December! 😍"
       ],
       [
        "2026-12-24T18:42",
@@ -163,12 +166,15 @@
       [
        "2027-02-17T21:04",
        "me",
-       "I bought a raincoat"
+       "I bought a raincoat 🌧",
+       {
+        "re": "❤"
+       }
       ],
       [
        "2027-02-18T07:12",
        "daniel",
-       "Soon my love"
+       "Soon my love ❤"
       ],
       [
        "2027-02-18T07:30",
@@ -224,12 +230,15 @@
       [
        "2027-02-14T09:00",
        "helen",
-       "I’m sorry I yelled. Come over for supper Thursday, I’ll make the pot roast"
+       "I’m sorry I yelled. Come over for supper Thursday, I’ll make the pot roast",
+       {
+        "re": "❤"
+       }
       ],
       [
        "2027-02-14T09:30",
        "me",
-       "I may be away Thursday. Love you"
+       "I may be away Thursday. Love you ❤"
       ],
       [
        "2027-02-18T13:20",
@@ -255,7 +264,7 @@
       [
        "2026-04-11T10:40",
        "me",
-       "Paul you are a treasure"
+       "Paul you are a treasure 😊"
       ],
       [
        "2026-09-08T16:30",
@@ -296,7 +305,7 @@
       [
        "2026-12-26T10:23",
        "kyle",
-       "its nights and its cold. dont change the subject"
+       "its nights and its cold. dont change the subject 🙄"
       ]
      ]
     },
@@ -312,7 +321,7 @@
       [
        "2027-01-12T09:10",
        "me",
-       "Oh dear, thank you Victor. My head’s in the clouds"
+       "Oh dear, thank you Victor. My head’s in the clouds 🙈"
       ]
      ]
     }
@@ -395,7 +404,7 @@
        "md.gl.0",
        "helen",
        "helen.marsh",
-       "He’d be so annoyed they look better than when he did it",
+       "He’d be so annoyed they look better than when he did it 😂",
        "2026-06-14T11:30"
       ],
       [
@@ -413,14 +422,14 @@
      "at": "capt.daniel.reed",
      "img": "captain.webp",
      "t": "2026-10-03T08:00",
-     "text": "Another day on the water. Kindly be good to one another",
+     "text": "Another day on the water. Kindly be good to one another ⚓",
      "likes": 3,
      "says": [
       [
        "md.gl.2",
        "margaret",
        "margaret.dunn",
-       "You have a kind face",
+       "You have a kind face 🌹",
        "2026-10-03T08:22"
       ]
      ]
@@ -474,7 +483,7 @@
      "at": "capt.daniel.reed",
      "img": "lagoon.webp",
      "t": "2026-09-12T19:30",
-     "text": "Sunset from my bridge",
+     "text": "Sunset from my bridge 🌅",
      "likes": 3,
      "says": [
       [
@@ -608,10 +617,10 @@
   {
    "id": "pw",
    "model": "orrin",
-   "called": "taped phone",
+   "called": "black phone",
    "owner_id": "paul",
    "code": "0118",
-   "wall": "choir_home.webp",
+   "wall": "w_orrin",
    "tag": [
     "Paul Whitcomb"
    ],
@@ -916,7 +925,8 @@
     "mail": "d.reed.captain@mail.example",
     "lock": "1 minute"
    },
-   "play": "none"
+   "play": "none",
+   "clean": 1
   }
  ],
  "papers": [

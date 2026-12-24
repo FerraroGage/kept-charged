@@ -23,5 +23,8 @@
     ["messages", "Messages", "chat-circle-dots", "b9"],
     ["mail", "Mail", "envelope-simple", "b6"],
     ["browser", "Browser", "compass", "b1"]
-  ]
+  ],
+  "os": "vela",
+  "emoji": "a",
+  "walls": ["w_vela"]
 }

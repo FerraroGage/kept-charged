@@ -4,6 +4,7 @@ import { icon } from './icons.js';
 import { paper } from './papers.js';
 import { glass, readPaper, big, bigPhoto, read } from './look.js';
 import * as G_ from './grade.js';
+import { plain as noEmo } from './emoji.js';
 import * as tools from './tools.js';
 import * as snd from './sound.js';
 
@@ -60,7 +61,7 @@ on('app', ([dev, id]) => { ((S.apps ||= {})[dev] ||= {})[id] = 1; save(); });
 
 /* ---- something you bagged, as a row ---- */
 const who = (it) => (it.author === 'you' ? 'You' : it.draft ? 'Unsigned draft' : it.live ? 'Unknown number' : nameOf(it.author));
-const label = (it) => (it.kind === 'photo' ? `Photo. ${it.text || ''}` : it.kind === 'sound' ? `Recording: ${it.text}` : it.kind === 'paper' ? it.text : it.text);
+const label = (it) => noEmo(it.kind === 'photo' ? `Photo. ${it.text || ''}` : it.kind === 'sound' ? `Recording: ${it.text}` : it.kind === 'paper' ? it.text : it.text);
 export function card(it, onclick, extra, bare) {
   const d = it.when && when(it.when), u = bare ? null : use(real(it.id));
   return h('button.ev' + (it.kind === 'paper' ? '.ispaper' : '') + (u ? '.u-' + u[0] : ''), { onclick }, it.img && h('img', { src: thumb(it.img), alt: '', class: it.img === 'jo_dark' ? 'dk' : null }), h('span.et', null, h('span.from1', null, source(it)), h('span.eq', null, label(it)), it.body && h('span.eb', null, it.body), it.kind !== 'paper' && h('small', null, [who(it), `${d.mon} ${d.d}, ${d.y}`, it.kind === 'note' && !it.body ? '' : `${d.time} ${d.ap}`].filter(Boolean).join(', ')), u && h('span.uz', null, u[1])), extra);
@@ -80,7 +81,7 @@ export function shelf(go) {
 /* ---- one folder, open ---- */
 let root = null, F = null, G = null;
 export function open(id, go) {
-  F = FILES.find((x) => x.id === id); G = go; root = h('div.filev', null); draw(); for (const k of F.phones) { const d = BENCH[k]; preload([k === FLIP && 'phones/kestrel/open.webp', d.wall && photo(d.wall), ...(d.pics || []).map((x) => photo(x[0])), ...(d.photos || []).map((x) => thumb(x[0]))]); } return root;
+  F = FILES.find((x) => x.id === id); G = go; root = h('div.filev', null); draw(); for (const k of F.phones) { const d = BENCH[k]; preload([k === FLIP && PHONES[d.model].dir + (PHONES[d.model].open || 'open.webp'), d.wall && photo(d.wall), ...(d.pics || []).map((x) => photo(x[0])), ...(d.photos || []).map((x) => thumb(x[0]))]); } return root;
 }
 /* a small copy of a paper is drawn once and kept */
 const minis = {}; const mini = (k) => (minis[k] ||= paper(k, 1));

@@ -14,5 +14,7 @@
     ["social", "Glance", "aperture", "a7"],
     ["game", "Moth", "butterfly", "a8"]
   ],
-  "dock": []
+  "dock": [],
+  "emoji": "b",
+  "walls": ["w_orrin"]
 }

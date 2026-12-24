@@ -109,6 +109,12 @@ Changing the level goes back to the start of the folder, so nobody can peek and 
 
 The hints are in `cases/memorial/help.js`. What T. can look up is in `cases/memorial/lookup.js`. The timing is in `js/mine.js`.
 
+## Whose phone is it
+
+Every phone should be recognizable from across the room. Claire has three friends pulling faces. Margaret has her garden, big icons and light mode. Ray never changed a thing. Marcus has his brother. The burner still has the wallpaper it was sold with. The lab phone belongs to the county and says so. Each make has its own icons, lock screen, emoji and way of showing a reaction.
+
+People use emoji the way they would. Margaret sends roses. Ruth and Pryce never use one, and neither do the texts he forged.
+
 ## Grades
 
 Evidence is optional. A right answer with nothing behind it is accepted, and it gets a bad grade. That way nobody is stuck on one box, and there is still a reason to look.

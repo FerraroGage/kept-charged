@@ -57,7 +57,7 @@ export function glance({ D, dev, app, push, tagd }) {
   }
   function profile(t) {
     const p = P[t], mine = all.filter((x) => x.at === t).sort((a, b) => (a.t < b.t ? 1 : -1)); emit('seen', `${dev}.at.${t}`);
-    return app('glance', t, h('div.ghd', null, face(p.who, t, 1), h('div', null, h('b', null, p.name), h('small', null, `${p.posts ?? mine.length} posts   ${p.fans} followers`), h('p', null, rich(p.bio)))), mine.length ? mine.map(post) : h('p.gnote', null, 'Posts from this account were not saved on the phone.'));
+    return app('glance', t, h('div.ghd', null, face(p.who, t, 1), h('div', null, h('b', null, p.name), h('small', null, `${p.posts ?? mine.length} ${(p.posts ?? mine.length) === 1 ? 'post' : 'posts'}   ${p.fans} followers`), h('p', null, rich(p.bio)))), mine.length ? mine.map(post) : h('p.gnote', null, 'Posts from this account were not saved on the phone.'));
   }
   return app('glance', 'Glance', h('p.gnote', null, 'Saved posts. No connection.'), D.feed.map(post));
 }

@@ -25,6 +25,9 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `case` | Colour of the body, if you have no picture |
 | `body` | Optional picture of the phone lying on the bench, front side up, clear background |
 | `look` | `accent` main colour, `soft` lighter one for links, `font` a font name |
+| `os` | For a `vela` phone, whose home screen it copies: `vela`, `dune` (round icons in the wallpaper’s colour, search bar), `tern` (big, bright, light, three buttons) or `work` (one colour, run by the county) |
+| `emoji` | Which emoji it draws: `a` glossy, `g` Android, `b` the old Android blobs |
+| `walls` | The wallpaper it came with: `w_vela`, `w_dune`, `w_tern`, `w_orrin`, `w_kestrel`, `w_county`, or one of your own |
 | `apps`, `dock` | Optional. Lists of `[app, label, icon, colour class]`. Left out, it uses the ones from its skin |
 | `css` | Optional file in the same folder for changes to the screens |
 | `crack` | Optional picture of broken glass for an `orrin` phone. A phone in a case can have its own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one |
@@ -33,6 +36,8 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 Apps: `messages` `photos` `calls` `notes` `sounds` `mail` `calendar` `maps` `browser` `settings` `camera` `weather` `social` `video` `game` `attic`. An app with nothing in it says it has no connection.
 
 Do not copy a real brand's name, logo or icons. Invent one.
+
+Give two people the same phone and they will still look different if one never changed the wallpaper and the other did. A photo name with no ending, such as `w_dune`, is one of the built-in pictures. A text can have a reaction on it: `["2026-11-01T11:21", "kate", "im like four of them", { "re": "😂" }]`. After using a new emoji, run `tools/emoji.py` to make its pictures.
 
 ### A device that is not a phone
 

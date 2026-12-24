@@ -21,5 +21,8 @@
     ["messages", "Messages", "chat-circle-dots", "b9"],
     ["notes", "Notes", "note", "b2"],
     ["browser", "Browser", "compass", "b1"]
-  ]
+  ],
+  "os": "work",
+  "emoji": "g",
+  "walls": ["w_county"]
 }

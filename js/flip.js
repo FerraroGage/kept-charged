@@ -1,5 +1,5 @@
 // The flip phone. The screen is a real 240 x 320 canvas and it only listens to buttons.
-import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP } from './state.js';
+import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP, PHONES } from './state.js';
 import * as snd from './sound.js';
 import { glass, canRead, readPhoto } from './look.js';
 import { played } from './games.js';
@@ -12,7 +12,8 @@ let cv, g, stack = [], ringing = null, raf = 0, imgs = {}, playing = null, root;
 
 const img = (n) => { if (!imgs[n]) { const i = new Image(); i.onload = draw; if (n !== 'none') i.src = photo(n); imgs[n] = i; } return imgs[n]; };
 const F = (px, w = 600) => `${w} ${px}px "Source Sans 3", sans-serif`;
-const C = { bg: '#eef0f4', ink: '#15161a', dim: '#5a5d66', bar: '#7a1c2c', sel: '#c9536a', line: '#cfd2da' };
+const MF = PHONES[BENCH[FLIP]?.model] || {}, LK = { bar: '#7a1c2c', sel: '#c9536a', dark: '#2b0c13', soft: '#f3cdd4', ...MF.look };
+const C = { bg: '#eef0f4', ink: '#15161a', dim: '#5a5d66', bar: LK.bar, sel: LK.sel, line: '#cfd2da' };
 
 function wrap(t, w, font) {
   g.font = font; const out = [];
@@ -24,12 +25,12 @@ const box = (x, y, w, hh, c) => { g.fillStyle = c; g.fillRect(x, y, w, hh); };
 const fit = (s, w, font) => { g.font = font; if (g.measureText(s).width <= w) return s; while (s && g.measureText(s + '\u2026').width > w) s = s.slice(0, -1); return s + '\u2026'; };
 
 function status(light) {
-  const c = light ? '#fff' : '#fff'; box(0, 0, W, 20, light ? 'rgba(0,0,0,.45)' : '#2b0c13');
+  const c = light ? '#fff' : '#fff'; box(0, 0, W, 20, light ? 'rgba(0,0,0,.45)' : LK.dark);
   g.strokeStyle = c; g.lineWidth = 1.4; for (let i = 0; i < 4; i++) g.strokeRect(6 + i * 5, 13 - i * 2.5, 2.4, 2 + i * 2.5); g.beginPath(); g.moveTo(5, 4); g.lineTo(26, 17); g.stroke();
   T(now().time + (now().ap === 'AM' ? 'a' : 'p'), W / 2, 11, F(13), c, 'center'); if (JO.alarms.some((a) => S.alarms[a[0]])) { g.beginPath(); g.arc(188, 10, 4.4, 0, 7); g.moveTo(188, 7); g.lineTo(188, 10); g.lineTo(190, 11.5); g.stroke(); }
   g.strokeRect(206, 5.5, 24, 10); box(231, 8, 2.5, 5, c); box(208, 7.5, 20, 6, c);
 }
-function softs(l, r) { box(0, 296, W, 24, '#2b0c13'); if (l === 'Bag') { box(0, 296, 46, 24, '#e3b53a'); T(l, 8, 309, F(15), '#241b04'); } else T(l || '', 8, 309, F(14), '#fff'); T(r || '', W - 8, 309, F(14), '#fff', 'right'); }
+function softs(l, r) { box(0, 296, W, 24, LK.dark); if (l === 'Bag') { box(0, 296, 46, 24, '#e3b53a'); T(l, 8, 309, F(15), '#241b04'); } else T(l || '', 8, 309, F(14), '#fff'); T(r || '', W - 8, 309, F(14), '#fff', 'right'); }
 function title(t) { box(0, 20, W, 24, C.bar); T(t, 8, 32.5, F(15), '#fff'); }
 const mark = (x, y) => { box(x, y, 11, 8, '#e3b53a'); box(x + 3, y - 3, 5, 3, '#e3b53a'); };
 
@@ -48,13 +49,13 @@ function glyph(i, x, y, c) {
   [() => { g.rect(-14, -9, 28, 19); g.moveTo(-14, -9); g.lineTo(0, 3); g.lineTo(14, -9); }, () => { g.arc(0, -5, 6, 0, 7); g.moveTo(-12, 12); g.arc(0, 13, 12, Math.PI, 0); }, () => { g.lineWidth = 6; g.arc(0, -8, 14, Math.PI * .2, Math.PI * .8); }, () => { g.rect(-14, -8, 28, 18); g.moveTo(6, 1); g.arc(0, 1, 6, 0, 7); g.rect(-5, -12, 10, 4); }, () => { [4, 9, 14, 7, 12, 5].forEach((v, j) => { g.moveTo(-13 + j * 5.2, -v); g.lineTo(-13 + j * 5.2, v); }); }, () => { g.rect(-12, -9, 24, 20); g.moveTo(-12, -3); g.lineTo(12, -3); g.moveTo(-6, -13); g.lineTo(-6, -6); g.moveTo(6, -13); g.lineTo(6, -6); }, () => { g.arc(0, 1, 11, 0, 7); g.moveTo(0, -5); g.lineTo(0, 1); g.lineTo(5, 4); g.moveTo(-12, -8); g.lineTo(-7, -13); g.moveTo(12, -8); g.lineTo(7, -13); }, () => { g.rect(-14, -8, 28, 17); g.moveTo(-9, 0); g.lineTo(-3, 0); g.moveTo(-6, -3); g.lineTo(-6, 3); g.moveTo(6, -2); g.lineTo(6.1, -2); g.moveTo(9, 3); g.lineTo(9.1, 3); }, () => { g.arc(0, 0, 5, 0, 7); for (let a = 0; a < 8; a++) { const q = a * Math.PI / 4; g.moveTo(Math.cos(q) * 9, Math.sin(q) * 9); g.lineTo(Math.cos(q) * 13, Math.sin(q) * 13); } }][i]();
   g.stroke(); g.restore();
 }
-function menu() { let s = 0; return { draw() { box(0, 0, W, H, C.bg); status(); title(APPS[s][0]); for (let i = 0; i < 9; i++) { const x = (i % 3) * 80, y = 50 + Math.floor(i / 3) * 80; if (i === s) box(x + 5, y + 3, 70, 72, C.sel); glyph(i, x + 40, y + 39, i === s ? '#fff' : '#6d1a2a'); } softs('Select', 'Back'); },
+function menu() { let s = 0; return { draw() { box(0, 0, W, H, C.bg); status(); title(APPS[s][0]); for (let i = 0; i < 9; i++) { const x = (i % 3) * 80, y = 50 + Math.floor(i / 3) * 80; if (i === s) box(x + 5, y + 3, 70, 72, C.sel); glyph(i, x + 40, y + 39, i === s ? '#fff' : LK.bar); } softs('Select', 'Back'); },
   key(k) { const o = s; if (k === 'left') s = (s + 8) % 9; if (k === 'right') s = (s + 1) % 9; if (k === 'up') s = (s + 6) % 9; if (k === 'down') s = (s + 3) % 9; if (/^[1-9]$/.test(k)) { s = k - 1; return push(APPS[s][1]()); } if (k === 'ok' || k === 'softL') return push(APPS[s][1]()); if (o !== s) draw(); } }; }
 
 function list(name, rows, { left = 'Open', two = true, empty = 'Empty' } = {}) {
   let s = 0, top = 0; const rh = two ? 42 : 30, vis = Math.floor(252 / rh);
   return { get item() { return rows[s]?.id; }, draw() {
-    box(0, 0, W, H, C.bg); status(); title(name); T(rows.length ? `${s + 1}/${rows.length}` : '', W - 8, 32.5, F(13), '#f3cdd4', 'right');
+    box(0, 0, W, H, C.bg); status(); title(name); T(rows.length ? `${s + 1}/${rows.length}` : '', W - 8, 32.5, F(13), LK.soft, 'right');
     if (!rows.length) T(empty, W / 2, 160, F(15), C.dim, 'center'); if (s < top) top = s; if (s >= top + vis) top = s - vis + 1;
     rows.slice(top, top + vis).forEach((r, j) => { const y = 44 + j * rh, on = top + j === s; if (on) box(0, y, W, rh, C.sel); else box(0, y + rh - 1, W, 1, C.line); const c = on ? '#fff' : C.ink; const dx = r.pic ? 58 : 8;
       if (r.pic) { const i = img(r.pic); if (i.naturalWidth) { g.drawImage(i, 6, y + 3, 48, 36); if (r.dark) box(6, y + 3, 48, 36, 'rgba(0,0,0,.93)'); } }
@@ -159,7 +160,7 @@ export function build() {
     const up = (e) => { if (!b.classList.contains('dn')) return; b.classList.remove('dn'); clearTimeout(tm); if (!ringing) cur()?.up?.(id); if (id === 'ok' && !ringing && !held && e.type === 'pointerup') press('ok'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('click', (e) => { if (e.detail === 0) press(id); }); return b; };
   const n = L.nav, scr = h('div.lcd', { style: `left:${pc(L.screen.x, L.w)};top:${pc(L.screen.y, L.h)};width:${pc(L.screen.w, L.w)};height:${pc(L.screen.h, L.h)}` }, cv);
   let tm; scr.addEventListener('pointerdown', () => { tm = setTimeout(() => { tm = 0; doBag(); }, 430); }); scr.addEventListener('pointerup', () => { if (tm) { clearTimeout(tm); emit('poke'); } });
-  root = h('div.flip', { style: `--ar:${L.w / L.h}` }, h('img', { src: 'phones/kestrel/open.webp', alt: '', draggable: 'false' }), scr, gb,
+  root = h('div.flip', { style: `--ar:${L.w / L.h}` }, h('img', { src: (MF.dir || 'phones/kestrel/') + (MF.open || 'open.webp'), alt: '', draggable: 'false' }), scr, gb,
     mk('up', n.x, n.y - 6.6, 11, 6.2, '.r'), mk('down', n.x, n.y + 6.6, 11, 6.2, '.r'), mk('left', n.x - 6.6, n.y, 6, 9, '.r'), mk('right', n.x + 6.6, n.y, 6, 9, '.r'), mk('ok', n.x, n.y, 7.4, 7.4, '.r'), L.keys.map((k) => mk(k.id, k.x, k.y, k.w + 0.8, k.h + 0.8)));
   setTimeout(draw); Promise.all([400, 600].map((w) => document.fonts?.load(F(16, w)))).then(draw); return root;
 }

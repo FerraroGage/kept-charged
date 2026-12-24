@@ -17,10 +17,10 @@ export const PEOPLE = {
   pryce: 'Alan Pryce', ruth: 'Ruth Amberley', frank: 'Frank Voss', martin: 'Martin Sayle',
 };
 export const PHONES_IN = {
-  me: { ...you.phone, model: 'work', wall: 'mt_bridge', owner_id: 'you', called: 'your phone' },
+  me: { ...you.phone, model: 'work', wall: 'w_county', owner_id: 'you', called: 'your phone' },
   jo: { ...jo.phone, model: 'kestrel', wall: 'us_jo', owner_id: 'jo', called: 'red flip phone' },
   cb: { ...curtis.phone, model: 'orrin', wall: 'us_curtis', owner_id: 'curtis', called: 'taped phone' },
-  wh: { ...claire.phone, model: 'vela', wall: 'us_claire', owner_id: 'claire', called: 'orange phone' },
+  wh: { ...claire.phone, model: 'vela', wall: 'us_three', owner_id: 'claire', called: 'orange phone' },
 };
 export const FILES = [you.file, jo.file, curtis.file, claire.file, hall.file];
 export const PAPERS = [you, jo, curtis, claire, hall].flatMap((m) => m.papers);
