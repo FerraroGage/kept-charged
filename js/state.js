@@ -40,7 +40,9 @@ if (!PACK) try { const o = localStorage.getItem(KEY); if (o && /wren|pip|teddy|v
 export let S = load(KEY, fresh());
 /* games started when folders came one at a time: the finished ones stay finished, and the ones already on the bench stay there */
 if (!S.v) { for (let i = 0; i < Math.min(S.file, FILES.length); i++) FILES[i].sections.forEach((q) => { if (!q.extra) S.solved[q.id] = 1; }); if (S.started) { S.landed = Object.fromEntries(FILES.slice(0, S.file + 1).map((f) => [f.id, 1])); S.cur = FILES[Math.min(S.file, FILES.length - 1)].id; } delete S.cp; S.v = 2; }
-export const OPT = load('kept-charged-opt' + LAB, { sound: 0.8, captions: 1, buzz: 1, calm: 0, help: 2, music: 0.5 });
+export const OPT = load('kept-charged-opt' + LAB, { sound: 1, captions: 1, buzz: 1, calm: 0, help: 2, music: 0.5 });
+/* the volume used to start at 0.8. Whoever never touched it gets the new one */
+if (!OPT.vol2) { if (OPT.sound === 0.8) OPT.sound = 1; OPT.vol2 = 1; }
 /* saving is put off a moment, so a burst of small changes is one write */
 let due = 0, off = false; const flush = () => { clearTimeout(due); due = 0; if (!off) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 export const save = () => { due ||= setTimeout(flush, 400); };

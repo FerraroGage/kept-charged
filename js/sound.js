@@ -1,6 +1,6 @@
 // Most sounds are made here, in the browser. The music and the voices are files.
 import { OPT } from './state.js';
-let ac, out, room;
+let ac, out, room, all, bed;
 /* the echo of the room and a stretch of hiss are only random numbers, but a lot of them. They are made while nothing is going on, not when the first finger lands */
 const SR = 48000, spare = {}; const echo = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } return d; }, hissy = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return d; };
 const idle = self.requestIdleCallback || ((f) => setTimeout(f, 60)); if (typeof document !== 'undefined') setTimeout(() => [['a', echo, 1.9], ['b', echo, 1.9], ['n', hissy, 2]].forEach(([k, f, t]) => idle(() => { spare[k] ||= f(Math.floor(SR * t)); })), 1200);
@@ -9,14 +9,16 @@ export function wake() { try { rouse(); } catch (e) { console.warn('No sound.', 
 function rouse() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    out = ac.createGain(); const soft = ac.createDynamicsCompressor(); soft.threshold.value = -16; soft.ratio.value = 5; out.connect(soft); soft.connect(ac.destination);
+    /* two lines into one volume knob. Sound effects have their own, turned well up. Music, the room and recordings stay as they were, and a loud drawer does not push them down */
+    all = ac.createGain(); const stop = ac.createDynamicsCompressor(); stop.threshold.value = -4; stop.knee.value = 3; stop.ratio.value = 20; stop.attack.value = .002; stop.release.value = .12; all.connect(stop); stop.connect(ac.destination);
+    const line = (v, k) => { const g = ac.createGain(), c = ac.createDynamicsCompressor(); g.gain.value = v; c.threshold.value = -16; c.ratio.value = k; g.connect(c); c.connect(all); return g; }; out = line(LOUD, 4); bed = line(.8, 5);
     room = ac.createConvolver(); /* the echo is ready a blink after the first touch, so that touch does not have to wait for it */
     setTimeout(() => { const n = Math.floor(ac.sampleRate * 1.9), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) b.copyToChannel(ready1('ab'[c], echo, n), c); room.buffer = b; }, 40); const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
   }
   foley(); if (ac.state !== 'running') ac.resume();
   level();
 }
-export const level = () => { if (out) out.gain.value = OPT.sound; };
+const LOUD = 1.75; export const level = () => { if (all) all.gain.value = OPT.sound; };
 const G = (v, to = out) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
 function osc(f, type, g, t0, t1) { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(t0); o.stop(t1); return o; }
 let nb;
@@ -74,6 +76,9 @@ export const peel = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [
 export const scratch = safe(() => { const t = ac.currentTime; for (const d of [0, 0.09]) { const g = G(0); env(g, t + d, [[0.01, 0.07], [0.06, 0]]); noise(g, t + d, t + d + 0.08, 3600, 'bandpass', 2.5); } });
 export const put = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.003, 0.5], [0.07, 0]]); noise(g, t, t + 0.09, 380); const o = G(0); env(o, t, [[0.003, 0.25], [0.08, 0]]); osc(88, 'sine', o, t, t + 0.1); });
 
+/* a folder pulled out past the others, and the same folder dropped flat on a wooden desk */
+export const slide = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.03, 0.07], [0.2, 0.16], [0.34, 0.1], [0.58, 0]]); const f = noise(g, t, t + 0.6, 1100, 'bandpass', 0.7); f.frequency.linearRampToValueAtTime(3400, t + 0.3); f.frequency.linearRampToValueAtTime(1500, t + 0.58); });
+export const land = safe(() => { const t = ac.currentTime, a = G(0), b = G(0), c = G(0); env(a, t, [[0.002, 0.42], [0.05, 0.1], [0.13, 0]]); noise(a, t, t + 0.15, 900, 'lowpass', 0.6); env(b, t, [[0.003, 0.38], [0.12, 0]]); osc(92, 'sine', b, t, t + 0.14); env(c, t + 0.012, [[0.004, 0.12], [0.16, 0]]); noise(c, t + 0.012, t + 0.2, 2600, 'bandpass', 0.6); b.connect(G(.3, room)); });
 export const page = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.05, 0.05], [0.16, 0.1], [0.34, 0]]); const f = noise(g, t, t + 0.36, 900, 'bandpass', 0.8); f.frequency.linearRampToValueAtTime(2600, t + 0.2); f.frequency.linearRampToValueAtTime(700, t + 0.35); });
 
 /* the room: air moving in a big old building, very quiet. It stops when the power does, and that is worse */
@@ -81,7 +86,7 @@ let air;
 export const lights = safe((on) => {
   if (on && !air) {
     const n = ac.sampleRate * 9, x = ac.sampleRate, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let q = 0; for (let i = 0; i < n; i++) { q = q * 0.985 + (Math.random() * 2 - 1) * 0.06; d[i] = q; } for (let i = 0; i < x; i++) { const k = i / x; d[i] = d[i] * Math.sqrt(k) + d[n - x + i] * Math.sqrt(1 - k); }
-    const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = (n - x) / ac.sampleRate; const l = ac.createBiquadFilter(); l.frequency.value = 420; const g = G(0); s.connect(l); l.connect(g); s.start(); g.gain.linearRampToValueAtTime(0.05, ac.currentTime + 4);
+    const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = (n - x) / ac.sampleRate; const l = ac.createBiquadFilter(); l.frequency.value = 420; const g = G(0, bed); s.connect(l); l.connect(g); s.start(); g.gain.linearRampToValueAtTime(0.05, ac.currentTime + 4);
     const w = ac.createOscillator(), wg = ac.createGain(); w.frequency.value = 0.07; wg.gain.value = 0.018; w.connect(wg); wg.connect(g.gain); w.start(); air = { g, s, w };
   }
   if (!on && air) { const o = air; air = null; o.g.gain.cancelScheduledValues(0); o.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); setTimeout(() => { o.s.stop(); o.w.stop(); }, 400); }
@@ -96,7 +101,7 @@ function dim(v, t = 1) { low = v; if (duck) { duck.gain.cancelScheduledValues(0)
 export async function music() {
   if (!ac || tuneBuf || !(OPT.music > 0) || !(OPT.sound > 0)) return; tuneBuf = 1;
   try { tuneBuf = await ac.decodeAudioData(await (await fetch('audio/night.mp3')).arrayBuffer()); } catch { tuneBuf = null; return; }
-  duck = ac.createGain(); duck.gain.value = low; duck.connect(out); mg = ac.createGain(); mg.gain.value = 0; mg.connect(duck); musicLevel();
+  duck = ac.createGain(); duck.gain.value = low; duck.connect(bed); mg = ac.createGain(); mg.gain.value = 0; mg.connect(duck); musicLevel();
   const once = () => { src = ac.createBufferSource(); src.buffer = tuneBuf; src.connect(mg); src.start(); src.onended = () => { gapT = setTimeout(once, 38000 + Math.random() * 25000); }; }; once();
 }
 document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
@@ -110,7 +115,7 @@ export const stopAlarm = () => { if (tune) { clearInterval(tune.i); tune.g.gain.
 let rec, recT;
 export const stopRec = () => { if (rec) { rec.gain.cancelScheduledValues(0); rec.gain.value = 0; rec.disconnect(); rec = null; if (air) dim(1, 2); } };
 export const play = safe((name, secs) => {
-  stopRec(); const t = ac.currentTime + 0.05, end = t + secs; rec = G(1); dim(0, 0.2); clearTimeout(recT); recT = setTimeout(() => { if (air) dim(1, 2); }, secs * 1000 + 600);
+  stopRec(); const t = ac.currentTime + 0.05, end = t + secs; rec = G(1, bed); dim(0, 0.2); clearTimeout(recT); recT = setTimeout(() => { if (air) dim(1, 2); }, secs * 1000 + 600);
   const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = name === 'organ3' || name === 'room' ? 110 : 190; const lp = ac.createBiquadFilter(); lp.frequency.value = name === 'organ3' ? 5200 : 2900; hp.connect(lp);
   /* a cheap recorder: few steps of loudness, and anything very quiet is thrown away. The recorded voices already went through that */
   if (name === 'ride' || name === 'vm') lp.connect(rec); else { const ws = ac.createWaveShaper(), old = /^organ2?$|^last$/.test(name), n = old ? 22 : 40, dead = old ? .024 : .012, c = new Float32Array(4097); for (let i = 0; i < 4097; i++) { const x = i / 2048 - 1, m = Math.abs(x); c[i] = m < dead ? 0 : Math.sign(x) * Math.round(Math.sqrt(m) * n) ** 2 / n / n; } ws.curve = c; const l2 = ac.createBiquadFilter(); l2.frequency.value = old ? 3100 : 4600; lp.connect(ws); ws.connect(l2); l2.connect(rec); }

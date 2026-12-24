@@ -250,10 +250,12 @@ async function arrive(to) { snd.lights(true); crossing(); mine.badge(); if (S.qu
 try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Kept Charged'); } catch {}
 const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Kept Charged');
 /* another case is another page. The loading screen covers the join */
-export function leave(id) { save(); navigator.serviceWorker?.controller?.postMessage('again'); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }); }
-const enter = (id) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id); };
+export function leave(id, cov) { save(); navigator.serviceWorker?.controller?.postMessage('again'); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }, cov); }
+const enter = (id, name, cov) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id, cov); };
+/* out of the drawer and onto the desk */
+const lay = (cov) => { if (cov) moves.deal(stage, cov, current().id, snd).catch(() => cov.remove()); };
 /* the cabinet again, without loading anything */
-let inside = false; const begin = () => { if (inside) { where = ''; go('table'); if (S.ended) return ending(); mine.badge(); return; } inside = true; start(); };
+let inside = false; const begin = (cov) => { if (inside) { where = ''; go('table'); if (S.ended) ending(); else mine.badge(); return lay(cov); } inside = true; start(); lay(cov); };
 function cabinet() { const up = $('.cabinet'); if (up) return up; mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
 
 addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
@@ -289,7 +291,7 @@ if (!PACK?.broken) (async () => {
   const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);
   const see = (u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }, face = (f) => document.fonts?.load(f).catch(() => {});
   await Promise.race([Promise.all([face('16px "Reenie Beanie"'), face('600 16px "Barlow Condensed"'), face('500 16px "Barlow Condensed"'), ...[matchMedia('(max-width:480px) and (max-height:853px) and (max-resolution:2dppx)').matches ? 'bench_s' : 'bench', ...(c ? ['drawer', 'drawer2', 'cables', 'tag_v', 'tape'] : ['folder', 'manila', 'sheet', 'tag_h'])].map((n) => see(`img/bodies/${n}.webp`))]), wait(12)]);
-  await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }
-  snd.wake(); snd.music(); holdScreen(goBack); inside = true; if (to === '*') start(); else arrive(to);
+  const got = await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }
+  snd.wake(); snd.music(); holdScreen(goBack); inside = true; if (to === '*') start(); else arrive(to); if (got) { stage.append(got.el); got.off(); lay(got.el); }
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

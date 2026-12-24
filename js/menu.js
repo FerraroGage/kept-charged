@@ -2,8 +2,9 @@
 // The phone does the scrolling itself, which is as smooth as that phone gets. Nothing in here runs while nobody is touching it.
 import { OPT, saveOpt, h, PACK, CASES, PHONES } from './state.js';
 import { progress } from './board.js';
-import { ebb } from './moves.js';
+import { ebb, rise } from './moves.js';
 import * as snd from './sound.js';
+import { settled } from './hold.js';
 
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000)), calm = () => OPT.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MAIN = { id: '', title: 'Kept Charged', label: 'MEMORIAL HALL. LOST AND FOUND', note: 'do not unplug', phones: [['kestrel', 'img/photos/us_jo.webp'], ['orrin', 'img/photos/us_curtis.webp'], ['vela', 'img/photos/us_three.webp']] };
@@ -41,7 +42,7 @@ export function menu({ start, options, enter, hold, board, early }) {
   const root = h('div.cabinet', { role: 'group', 'aria-label': 'Filing cabinet' }, rack, glo, h('div.top', null, h('span.clock.cwhich'), h('button.bopen.strip', { onclick: () => { snd.wake(); board(); } }, 'board'), h('button.opt.strip', { onclick: () => { snd.wake(); options(); } }, 'options')), h('div.cidx', { role: 'group', 'aria-label': 'Cases' }, up, nums, dn), tip);
 
   /* what is in a drawer is only put there when it is the one in front of you */
-  const fill = (i) => { const cave = D[i].firstChild; if (cave.firstChild) return; const c = LIST[i]; cave.append(...c.phones.map(([k, wall], j) => { const m = PHONES[k]; if (!m) return ''; const s = m.skin || k; return h(`span.gut.i${j}.k-${s}` + (c.phones.length === 1 ? '.one' : ''), null, m.body ? h('img', { src: m.dir + m.body, alt: '' }) : h('span.plain', { style: `--case:${m.case || '#3b6ea5'}` }), !/finch|rook/.test(s) && h('b', { style: wall && s !== 'kestrel' ? `background-image:url(${wall})` : null })); })); };
+  const fill = (i) => { const cave = D[i].firstChild; if (cave.firstChild) return; const c = LIST[i]; cave.append(h('span.hung', null, h('i'), h('i'), h('i')), ...c.phones.map(([k, wall], j) => { const m = PHONES[k]; if (!m) return ''; const s = m.skin || k; return h(`span.gut.i${j}.k-${s}` + (c.phones.length === 1 ? '.one' : ''), null, m.body ? h('img', { src: m.dir + m.body, alt: '' }) : h('span.plain', { style: `--case:${m.case || '#3b6ea5'}` }), !/finch|rook/.test(s) && h('b', { style: wall && s !== 'kestrel' ? `background-image:url(${wall})` : null })); })); };
   let sway = null, rest = 0; const stock = () => { rest = 0; if (root.isConnected) fill(at); };
   function mark(i, quiet) {
     D[at].classList.remove('mid'); nums[at].classList.remove('on'); at = i; D[at].classList.add('mid'); nums[at].classList.add('on'); up.disabled = !at; dn.disabled = at === N - 1; root.querySelector('.cwhich').replaceChildren(h('b', null, `${at + 1}`), ` of ${N}`);
@@ -59,15 +60,25 @@ export function menu({ start, options, enter, hold, board, early }) {
   /* until somebody has swiped once, the drawers slide up a little and back, so it can be seen that they do */
   let peek = 0; const nudge = () => { if (busy || document.hidden || !root.isConnected || calm() || document.querySelector('.options,.board')) return; const d = at === N - 1 ? 1 : -1, H = tall(); roll.animate([{ transform: 'none' }, { transform: `translateY(${d * .2 * H}px)`, offset: .42, easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: `translateY(${d * .19 * H}px)`, offset: .56, easing: 'cubic-bezier(.4,0,.2,1)' }, { transform: 'none' }], { duration: 1250, easing: 'cubic-bezier(.3,0,.2,1)' }); };
 
-  const tap = (i) => { try { snd.wake(); } catch {} if (dragged || busy) return; const k = seenAt(); if (k !== at) mark(k); try { early?.(); } catch {} if (i === at) return go();
+  const tap = (i) => { try { snd.wake(); } catch {} if (dragged || busy) return; const k = seenAt(); if (k !== at) mark(k); if (i === at) return go();
     /* one further up or down slides to the middle and then opens, so whatever drawer is tapped is the one that opens */
     look(i); clearTimeout(after); after = setTimeout(() => { if (busy || !root.isConnected) return; if (i !== at) mark(i); go(); }, calm() ? 60 : 560); }; let after = 0;
   /* whatever goes wrong with the sound or the movement, the case still opens. A cabinet that will not open is the end of the game */
-  const go = () => { if (busy) return; const c = LIST[at], same = c.id === mine; let left = false; const out = () => { if (left) return; left = true; if (!same) return enter(c.id, c.title); try { hold(); } catch {} if (root.isConnected) root.remove(); start(); }; const late = setTimeout(out, 4500); open(() => { clearTimeout(late); out(); }).catch((e) => { console.warn('The drawer stuck.', e); clearTimeout(late); out(); }); };
-  async function open(out) {
-    if (busy) return; busy = true; clearInterval(iv); clearInterval(peek); clearTimeout(first); tip?.classList.add('off'); fill(at); const main = D[at], set = (v) => main.style.setProperty('--p', v); rack.style.overflow = 'hidden'; place(); root.classList.add('going'); await snd.ready(); const r = snd.rail(); await glide(set, 0, 1, calm() ? .2 : .62, r);
-    snd.hap(26); if (!calm()) { roll.animate([{ translate: '0 0' }, { translate: '0 5px' }, { translate: '0 -2px' }, { translate: '0 0' }], { duration: 190, easing: 'ease-out' }); main.querySelector('.front').animate([{ translate: '0 0' }, { translate: '0 -1.6%' }, { translate: '0 0' }], { duration: 210, easing: 'ease-out' }); }
-    setTimeout(() => r.end(), 60); const c = LIST[at], same = c.id === mine; if (same) seen(); root.classList.add('open'); await sleep(.4); if (!same) return out(); try { hold(); } catch {} root.classList.add('away'); await sleep(.42); out();
+  const go = () => {
+    if (busy) return; const c = LIST[at], same = c.id === mine; let left = false, big = null; if (same) try { early?.(); hold(); } catch {}
+    const out = () => { if (left) return; left = true; clearTimeout(late); if (!same) return enter(c.id, c.title, big && c.front); if (root.isConnected) root.remove(); start(big); }, late = setTimeout(out, 5000);
+    open((e) => { big = e; }, () => left).catch((e) => { console.warn('The drawer stuck.', e); }).then(out);
+  };
+  async function open(give, gone) {
+    busy = true; clearInterval(iv); clearInterval(peek); clearTimeout(first); tip?.classList.add('off'); fill(at); const main = D[at], face = main.querySelector('.front'), cave = main.firstChild, set = (v) => main.style.setProperty('--p', v), soft = calm();
+    /* going full screen freezes the picture for a moment. The drawer waits for that, or nobody sees it move */
+    await settled(); rack.style.overflow = 'hidden'; place(); root.classList.add('going'); await snd.ready(); const r = snd.rail(), W = 760; snd.latch();
+    if (!soft) { face.animate([{ translate: '0 0' }, { translate: '0 -1%' }, { translate: '0 0' }], { duration: 110, easing: 'ease-out' }); const y = place && main.getBoundingClientRect(), b = rack.getBoundingClientRect(); rack.style.transformOrigin = `50% ${(y.top + y.height * .3 - b.top)}px`; rack.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: W, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }); }
+    await glide(set, 0, 1, soft ? .55 : .66, r); snd.hap(26); setTimeout(() => r.end(), 60); if (gone()) return;
+    /* the drawer stops and what is in it does not, quite */
+    if (!soft) { roll.animate([{ translate: '0 0' }, { translate: '0 6px' }, { translate: '0 -2px' }, { translate: '0 0' }], { duration: 210, easing: 'ease-out' }); face.animate([{ translate: '0 0' }, { translate: '0 -1.8%' }, { translate: '0 0' }], { duration: 230, easing: 'ease-out' }); cave.querySelectorAll('.gut,.hung i').forEach((g, i) => g.animate([{ translate: '0 0' }, { translate: `${i % 2 ? 1 : -1}px 7%` }, { translate: '0 -2%' }, { translate: '0 0' }], { duration: 330 + i * 25, easing: 'cubic-bezier(.2,.7,.4,1)' })); }
+    await sleep(soft ? .25 : .2); if (gone()) return; const s = root.getBoundingClientRect(), lip = face.getBoundingClientRect().top - s.top, deep = lip - (cave.getBoundingClientRect().top - s.top), cov = window.__load.front(LIST[at].front = { no: `CASE ${at + 1}`, title: LIST[at].title, label: LIST[at].label });
+    root.classList.add('open'); await rise(root.parentElement, cov, lip, deep, snd); if (gone()) return cov.remove(); give(cov);
   }
   /* a mouse can drag it too. Fingers do not need any of this */
   let m0 = null, dragged = false; root.addEventListener('pointerdown', (e) => { snd.wake(); held = true; dragged = false; clearTimeout(after); if (e.pointerType === 'mouse' && e.target.closest('.rack')) m0 = { y: e.clientY, s: rack.scrollTop }; });

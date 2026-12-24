@@ -14,7 +14,7 @@ export const canFull = () => !!(D.fullscreenEnabled || D.webkitFullscreenEnabled
 /* no website can fill the screen of an iPhone. A game on the Home Screen can */
 const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull() || byHand();
 let no = false, yes = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); yes = !!sessionStorage.getItem('kc-full'); } catch {}
-const ask = () => { try { return Promise.resolve(E.requestFullscreen ? E.requestFullscreen({ navigationUI: 'hide' }) : E.webkitRequestFullscreen?.()); } catch (e) { return Promise.reject(e); } };
+let since = 0; const ask = () => { since = performance.now(); try { return Promise.resolve(E.requestFullscreen ? E.requestFullscreen({ navigationUI: 'hide' }) : E.webkitRequestFullscreen?.()); } catch (e) { return Promise.reject(e); } };
 const full = () => ask().then(() => { screen.orientation?.lock?.('portrait')?.catch(() => {}); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); }).catch(() => {});
 const never = () => { no = true; try { sessionStorage.setItem('kc-nofull', '1'); } catch {} };
 export const toggleFull = (stage) => { if (byHand()) { host = stage || host; return note(); } if (now1()) { never(); (D.exitFullscreen || D.webkitExitFullscreen).call(D); } else { no = false; full(); } };
@@ -30,6 +30,9 @@ function note() {
 export function askFull(stage) { host = stage || host; if (yes && stage) return; /* already said yes once: the next tap that starts something does it */ if (no || card || alone() || now1() || !offerFull()) return; note(); }
 for (const t of ['fullscreenchange', 'webkitfullscreenchange']) D.addEventListener(t, () => { if (now1()) { try { sessionStorage.setItem('kc-full', '1'); } catch {} card?.remove(); card = null; } else setTimeout(() => { if (!D.hidden) askFull(); }, 500); });
 
+/* resolves when the screen has stopped changing size, or at once if nobody asked for that */
+export const settled = () => new Promise((ok) => { if (!since || performance.now() - since > 1200) return ok(); let t = 0, end = setTimeout(done, 1100); const quiet = () => { clearTimeout(t); t = setTimeout(done, 170); }; function done() { since = 0; clearTimeout(t); clearTimeout(end); removeEventListener('resize', quiet); for (const e of ['fullscreenchange', 'fullscreenerror', 'webkitfullscreenchange']) D.removeEventListener(e, quiet); requestAnimationFrame(() => ok()); }
+  addEventListener('resize', quiet); for (const e of ['fullscreenchange', 'fullscreenerror', 'webkitfullscreenchange']) D.addEventListener(e, quiet); if (now1()) quiet(); });
 /* call from a tap, or the browser says no */
 export function holdScreen(onBack) {
   if (on) return; on = true; awake(); if (!touch) return;

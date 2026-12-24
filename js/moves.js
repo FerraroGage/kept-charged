@@ -63,3 +63,28 @@ export async function stamp(host, sheet, snd, letter) {
   await run(im, [{ transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)' }, { transform: 'translate(-49%,-55%) scale(1.05) rotate(-5deg)', offset: .25 }, { transform: 'translate(-30%,-230%) scale(2.2) rotate(9deg)' }], 560, { easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.catch(() => {}); box.remove(); if (letter) { await wait(350); pen(); } await wait(letter ? 1900 : 1500);
 }
 export const where = place;
+
+/* out of the drawer. The folder comes up from behind the drawer's front edge (lip, measured from the top), over it, and right up to you */
+export function rise(host, cov, lip, deep, snd) {
+  const H = host.clientHeight; host.append(cov); cov.style.zIndex = 58; if (off()) { snd.slide(); return run(cov, [{ transform: 'translateY(112%)' }, { transform: 'none' }], 380, { easing: 'cubic-bezier(.2,.7,.3,1)' }).finished.catch(() => {}); }
+  const w = h('div.liftw', { style: 'position:absolute;inset:0;z-index:58;pointer-events:none' }); cov.replaceWith(w); w.append(cov); const top = cov.offsetTop, y = (v) => v - top;
+  snd.slide(); run(w, [{ clipPath: `inset(-60px 0 ${H - lip}px 0)`, easing: 'linear' }, { clipPath: `inset(-60px 0 ${H - lip}px 0)`, offset: .4, easing: 'cubic-bezier(.5,0,.6,1)' }, { clipPath: 'inset(-60px 0 -60px 0)', offset: .86 }, { clipPath: 'inset(-60px 0 -60px 0)' }], 640, { easing: 'linear' });
+  return run(cov, [{ transform: `translateY(${y(lip + 44)}px) scale(.8) rotate(.6deg)`, easing: 'cubic-bezier(.25,.6,.4,1)' }, { transform: `translateY(${y(lip - deep * .62)}px) scale(.81) rotate(-1.4deg)`, offset: .42, easing: 'cubic-bezier(.55,0,.3,1)' }, { transform: 'translateY(0) scale(1) rotate(0deg)' }], 640, { easing: 'linear' }).finished.catch(() => {}).then(() => { host.append(cov); w.remove(); cov.getAnimations().forEach((a) => a.cancel()); });
+}
+/* and down onto the desk: the front tips away and lies flat where that folder belongs, the rest of the pile spreads out from under it, and your phone slides in */
+export async function deal(host, cov, id, snd) {
+  const q = (x) => host.querySelector('#here ' + x), pile = [...host.querySelectorAll('#here .fold')], f = q(`.fold[data-f="${id}"]`) || pile.at(-1); cov.style.zIndex = 58;
+  if (cov.parentElement !== host) host.append(cov);
+  if (off() || !f || host.querySelector('.end')) { snd.slide(); return run(cov, [{ transform: 'none' }, { transform: `translateY(112%) rotate(${off() ? 0 : 5}deg)` }], 420, { easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.catch(() => {}).then(() => cov.remove()); }
+  const r = place(f.querySelector('.fface'), host), W = cov.offsetWidth, top = cov.offsetTop, k = r.w / W, x = r.x + r.w / 2 - (cov.offsetLeft + W / 2), y = r.y - top, P = 3000, tall = cov.offsetHeight * k; let lean = 60; while (lean < 89) { const n = lean * Math.PI / 180; if (tall * Math.cos(n) * P / (P - tall * Math.sin(n)) <= r.h) break; lean += .25; } /* so far over that it is just as tall as the folder it turns into */
+  const end = `translate(${x}px,${y}px) scale(${k}) rotateX(${lean}deg)`; host.style.perspective = P + 'px'; host.style.perspectiveOrigin = `50% ${r.y}px`;
+  const me = q('.o-me'), bar = q('.top'), rest = pile.filter((p) => p !== f), at = +f.style.getPropertyValue('--i'), F = { fill: 'backwards' };
+  /* nothing may be seen before its turn */
+  run(f, [{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], 400, F);
+  rest.forEach((p) => { const d = +p.style.getPropertyValue('--i') - at, b = place(p, host), a = place(f, host); run(p, [{ transform: `translateY(${a.y - b.y}px) scale(.96)`, opacity: 0 }, { transform: `translateY(${a.y - b.y}px) scale(.96)`, opacity: 1, offset: .01 }, { transform: `translateY(${d > 0 ? 7 : -5}px)`, offset: .78 }, { transform: 'none' }], 380, { ...F, delay: 400 + Math.abs(d) * 45, easing: 'cubic-bezier(.3,.6,.3,1)' }); if (Math.abs(d) < 3) setTimeout(() => snd.page(), (430 + Math.abs(d) * 90) * slow()); });
+  if (me) run(me, [{ transform: 'translate(150%,46%) rotate(24deg)' }, { transform: 'translate(-7%,-2%) rotate(-2.5deg)', offset: .74 }, { transform: 'none' }], 520, { ...F, delay: 330, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  if (bar) run(bar, [{ transform: 'translateY(-150%)' }, { transform: 'translateY(6%)', offset: .72 }, { transform: 'none' }], 360, { ...F, delay: 470 });
+  await run(cov, [{ transform: 'translate(0,0) scale(1) rotateX(0deg)', opacity: 1, easing: 'cubic-bezier(.5,0,.75,.6)' }, { transform: end, opacity: 1, offset: .9, easing: 'linear' }, { transform: end, opacity: 0 }], 450, { easing: 'linear' }).finished.catch(() => {}); cov.remove(); host.style.perspective = host.style.perspectiveOrigin = '';
+  snd.land(); snd.hap(28); run(f, [{ transform: 'translateY(-3px) scale(1.012)' }, { transform: 'translateY(2px)', offset: .4 }, { transform: 'none' }], 190, { fill: 'none' }); host.animate([{ translate: '0 0' }, { translate: '0 3px' }, { translate: '0 -1px' }, { translate: '0 0' }], { duration: 200 * slow(), easing: 'ease-out' });
+  for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, e = h('i.puff', { style: `left:${s > 0 ? r.x + r.w - 6 : r.x + 6}px;top:${r.y + r.h * (.2 + Math.random() * .8)}px` }); if (Math.random() < .5) e.style.left = r.x + r.w * Math.random() + 'px', e.style.top = r.y + r.h + 'px'; host.append(e); run(e, [{ transform: 'none', opacity: .7 }, { transform: `translate(${s * (8 + Math.random() * 26)}px,${6 + Math.random() * 22}px)`, opacity: 0 }], 500 + Math.random() * 500, { easing: 'cubic-bezier(.1,.7,.4,1)' }).finished.catch(() => {}).then(() => e.remove()); }
+}
