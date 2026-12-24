@@ -40,9 +40,9 @@ export function lift(host, r, view) {
   run(p, [{ transform: `translate(${r.x - q.x}px,${r.y - q.y}px) scale(${r.w / q.w}) rotate(-2deg)`, opacity: .5 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], 300, { fill: 'none' }); p.style.transformOrigin = '0 0';
 }
 /* the big rubber stamp: down out of nowhere, a hit, ink, and away again. Resolves when the ink has been looked at */
-export async function stamp(host, sheet, snd) {
+export async function stamp(host, sheet, snd, letter) {
   const s = slow(), wait = (ms) => new Promise((r) => setTimeout(r, ms * s)); const mark = h('span.bigmark', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB')); sheet.append(mark);
-  if (off()) { mark.classList.add('in'); snd.stamp(); return wait(1500); }
+  const pen = () => { if (!letter) return; const c = h('span.circ.new', null, letter); mark.after(c); snd.scratch(); setTimeout(() => snd.scratch(), 230 * s); }; if (off()) { mark.classList.add('in'); snd.stamp(); pen(); return wait(1900); }
   const r = place(mark, host), W = Math.min(host.clientWidth * .98, r.w * 1.5), box = h('div.stampw', { style: `left:${r.x + r.w / 2}px;top:${r.y + r.h / 2}px;width:${W}px` }, h('i.sh'), h('img', { src: 'img/bodies/stamp.webp', alt: '' })); host.append(box); const im = box.lastChild, sh = box.firstChild; await (im.decode?.() || Promise.resolve()).catch(() => {});
   run(sh, [{ transform: 'translate(-20%,26%) scale(1.5)', opacity: 0 }, { transform: 'translate(-34%,-20%) scale(1.25)', opacity: .5, offset: .62 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: .95 }], 620, { easing: 'linear' });
   await run(im, [{ transform: 'translate(-50%,-190%) scale(2.1) rotate(-20deg)', opacity: 1, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: 'translate(-50%,-76%) scale(1.62) rotate(-14deg)', opacity: 1, offset: .62, easing: 'cubic-bezier(.7,0,1,.6)' }, { transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)', opacity: 1 }], 620, { easing: 'linear' }).finished.catch(() => {});
@@ -50,6 +50,6 @@ export async function stamp(host, sheet, snd) {
   sheet.animate([{ scale: 1 }, { scale: .985 }, { scale: 1.004 }, { scale: 1 }], { duration: 300 * s });
   for (let i = 0; i < 16; i++) { const d = h('i.drop1', { style: `left:${r.x + r.w / 2}px;top:${r.y + r.h / 2}px;width:${2 + Math.random() * 5}px` }); host.append(d); const a = Math.random() * 6.3, R = r.w * (.42 + Math.random() * .4); run(d, [{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { transform: `translate(${Math.cos(a) * R}px,${Math.sin(a) * R * .55}px)`, opacity: .85, offset: .3 }, { transform: `translate(${Math.cos(a) * R * 1.06}px,${Math.sin(a) * R * .58}px)`, opacity: 0 }], 1900).finished.catch(() => {}).then(() => d.remove()); }
   await wait(240); snd.inkup(); run(sh, [{ transform: 'translate(-50%,-50%)', opacity: .95 }, { transform: 'translate(-20%,30%) scale(1.6)', opacity: 0 }], 520);
-  await run(im, [{ transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)' }, { transform: 'translate(-49%,-55%) scale(1.05) rotate(-5deg)', offset: .25 }, { transform: 'translate(-30%,-230%) scale(2.2) rotate(9deg)' }], 560, { easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.catch(() => {}); box.remove(); await wait(1500);
+  await run(im, [{ transform: 'translate(-50%,-50%) scale(1) rotate(-7deg)' }, { transform: 'translate(-49%,-55%) scale(1.05) rotate(-5deg)', offset: .25 }, { transform: 'translate(-30%,-230%) scale(2.2) rotate(9deg)' }], 560, { easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.catch(() => {}); box.remove(); if (letter) { await wait(350); pen(); } await wait(letter ? 1900 : 1500);
 }
 export const where = place;

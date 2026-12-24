@@ -17,6 +17,8 @@ export const LIST = {
   d0: ['Unsupervised', 'Finished the case with no help at all. HR has questions.', 'Finish the first case on \u201cnone\u201d without changing it.'],
   genz: ['Too Gen Z for This', 'Tapped the screen of a 2008 flip phone and waited.', ''],
   clean1: ['Measure Twice', 'Closed a folder without one wrong answer.', 'Close a real folder with no wrong answers.'],
+  aplus: ['Laminated', 'Got an A+ on a report. Somebody put it up by the microwave.', 'Get an A+ on a folder. It only counts the first time through.'],
+  straight: ['Honor Roll', 'Finished a whole case with nothing under an A.', 'Get an A or better on every folder in a case.'],
   noask: ['I\u2019ve Got It, Thanks', 'Closed a folder without asking T. what to do.', 'Close a real folder without asking \u201cWhat now?\u201d'],
   called: ['Called It', 'Told T. who did it before Okafor asked.', 'Tell T. your theory. Be right.'],
   goldfish: ['In Memory of Gerald', 'Guessed a password from a goldfish.', ''],
@@ -72,6 +74,7 @@ on('solvedfile', (f) => {
   if (PACK) return; if (f.easy) award('practice'); else award({ f1: 'f1', f2: 'f2', f3: 'f3' }[f.id]); if (f.easy) return;
   if (!S.miss) award('clean1'); if (!S.tally?.['now.' + f.id]) award('noask');
 });
+on('graded', ([, l]) => { if (l === 'A+' && !S.redo) award('aplus'); const L = FILES.filter((f) => !f.easy); if (L.length > 1 && L.every((f) => /^A/.test(S.best?.[f.id] || ''))) award('straight'); });
 on('solved', (id) => { if (id === 'keeper') award('keeper'); });
 on('ended', (how) => { if (PACK) return award(PACK.id); award('end'); award(how === 'clean' ? 'quiet' : 'heard'); if (!S.mixed && S.diff != null) award('d' + S.diff); });
 /* the difficulty of this run. Changing it part way means the run no longer counts for one */

@@ -1,8 +1,9 @@
 // File 2: Curtis Bell, 2014.
 export const phone = {
   code: '0823',
+  device: { batt: 63, health: 71, size: 16, used: 11.2, soft: '7.1.2', ring: 'Old Phone', tone: 'Tri-tone', lock: '1 minute', mail: 'cbell2214@mail.example', birth: 'May 27', item: '2 of 3', bt: [['TRUCK STEREO', 'Last connected Nov 9, 2014, 5:12 PM'], ['Shop radio', 'Last connected Nov 8, 2014']], use: [['Phone', '38%'], ['Moth', '31%'], ['Messages', '20%']] },
   voicemail: { pin: '2214', msgs: [['cb_vm', '2014-11-09T22:02', 'Memorial Hall', 13, 'vm', [[0, '[a motor running, very loud]'], [2, '[a voice under it. You can\u2019t make it out]'], [11, '[one low organ note]']]]] },
-  about: [['Phone', 'Curtis\u2019s Phone'], ['Software', '7.1.2'], ['SIM', 'None'], ['Battery', '100%, charging history: 604 Sundays'], ['Storage', '9 photos, 2 recordings']],
+  about: [['Phone', 'Curtis\u2019s Phone'], ['Software', '7.1.2'], ['SIM', 'None'], ['Model', 'Orrin 5 (2014)'], ['Storage', '9 photos, 2 recordings']],
   lock: [
     ['deb', 'theres one message saved on your voicemail and it wants a pin', '2014-11-16T20:31'],
     ['deb', 'please', '2014-11-14T02:12'],

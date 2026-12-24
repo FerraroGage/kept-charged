@@ -13,7 +13,8 @@
     ["camera", "Camera", "camera", "b7"],
     ["maps", "Maps", "map-trifold", "b5"],
     ["game", "Moth", "butterfly", "b12"],
-    ["kudos", "Kudos", "medal", "b14"]
+    ["kudos", "Kudos", "medal", "b14"],
+    ["settings", "Settings", "gear-six", "b8"]
   ],
   "dock": [
     ["calls", "Phone", "phone", "b5"],

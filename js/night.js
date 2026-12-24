@@ -43,7 +43,7 @@ const BEATS = [
   [() => all() && S.since > 10, finale],
 ];
 export async function beat() {
-  if (busy || !S.started || S.ended || document.hidden || PACK || S.stage === 'first') return; const n = S.beat; if (!BEATS[n]) return; S.since = (S.since || 0) + 1;
+  if (busy || !S.started || S.ended || document.hidden || PACK || S.redo || S.stage === 'first') return; const n = S.beat; if (!BEATS[n]) return; S.since = (S.since || 0) + 1;
   const m = Math.floor(S.t); S.t = Math.min(S.t + 1 / 22, AT[n] - 0.02); if (Math.floor(S.t) !== m) { emit('minute'); A.clock(); } if (S.since % 5 === 0) save();
   if (BEATS[n][0]()) { busy = true; S.t = AT[n]; S.since = 0; if (n < 4) S.beat++; save(); emit('minute'); A.clock(); await BEATS[n][1](); busy = false; }
 }

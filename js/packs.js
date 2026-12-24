@@ -62,5 +62,14 @@ export function problems(c, phones) {
   (c.papers || []).forEach((p) => { if (!/^[a-z0-9.]+$/.test(p.id || '')) say(`Paper "${p.name || p.id}": "id" must be lower-case letters, numbers and dots.`); if (!looks.includes(p.look)) say(`Paper "${p.id}": "look" must be one of ${looks.join(', ')}.`); if (!p.name) say(`Paper "${p.id}" needs a "name".`); if (p.look !== 'photo' && !p.lines) say(`Paper "${p.id}" needs "lines".`); });
   const boxes = all.flatMap((s) => (s.parts || []).map((q) => q.slot || q.pick || q.do)); boxes.forEach((k, i) => { if (boxes.indexOf(k) !== i) say(`Two boxes are both called "${k}". Each needs its own name.`); }); for (const k in c.help || {}) if (!boxes.includes(k) && !/^(lock\.|open|back|fill|send)/.test(k)) say(`"help" has hints for "${k}", which is not a box.`);
   all.forEach((s, i) => { if (!s.right) say(`Report block ${i + 1} needs "right", what the detective says when it is accepted.`); (s.parts || []).forEach((q) => { const n = `Report block ${i + 1}, box "${q.slot || q.pick || q.do}"`; if (q.do && !TOOLS.includes(q.tool)) say(`${n}: "tool" must be one of ${TOOLS.join(', ')}.`); if (q.tool === 'order' && q.ok?.length !== q.items?.length) say(`${n}: "ok" must list every card in "items".`); if (q.tool === 'torn' && !(c.papers || []).some((x) => x.id === q.paper && x.torn === q.do)) say(`${n}: the paper "${q.paper}" needs "torn": "${q.do}".`); if (!q.label) say(`${n} needs a "label".`); if (q.slot && !q.ok?.length) say(`${n} needs "ok".`); if (q.slot) (q.ok || []).forEach((g) => { if (!ids.has(g)) say(`${n} accepts "${g}", which is not on any phone or paper.`); }); if (q.pick && !(q.options || []).some((o) => (Array.isArray(o) ? o[0] : o) === q.ok)) say(`${n}: the answer "${q.ok}" is not one of its options.`); }); });
+  problemsFair(c.fair || {}, all, ids, say);
   return out;
+}
+
+/* "fair": other answers that count, near misses with a reply, and what is worth adding as extra */
+export function problemsFair(f, all, ids, say) {
+  const parts = all.flatMap((s) => s.parts || []), box = Object.fromEntries(parts.filter((x) => x.slot).map((x) => [x.slot, x])), known = (g, n) => { if (!ids.has(g)) say(`"fair", ${n}: "${g}" is not on any phone or paper.`); };
+  for (const k in f.slots || {}) { const x = box[k], w = f.slots[k]; if (!x) { say(`"fair" has a box called "${k}", which is not in any report.`); continue; } (w.also || []).forEach((g) => known(g, k)); for (const g in w.near || {}) { known(g, k); if ((x.ok || []).includes(g) || (w.also || []).includes(g)) say(`"fair", ${k}: "${g}" is both right and a near miss.`); } }
+  for (const k in f.picks || {}) if (!parts.some((x) => x.pick === k)) say(`"fair" has a choice called "${k}", which is not in any report.`);
+  for (const w of ['more', 'bare']) for (const k in f[w] || {}) { if (!all.some((s) => s.id === k)) say(`"fair", "${w}" names a report block "${k}" that does not exist.`); if (w === 'more') f.more[k].forEach((g) => known(g, k)); }
 }

@@ -2,6 +2,7 @@
 import { MAP } from './map.js';
 export const phone = {
   code: '1116',
+  device: { batt: 47, health: 94, size: 256, used: 118, soft: '19.4', ring: 'Clearwater', lock: '30 seconds', mail: 'claire.halloway@mail.example', birth: 'Nov 16', item: '3 of 3', avg: '5h 02m', week: 'Week of Nov 2 to Nov 8', bt: [['claire\u2019s earbuds', 'Last connected Nov 8, 9:28 PM'], ['kate\u2019s car', 'Last connected Oct 17, 11:36 PM']], day: [88, 81, 74, 70, 66, 61, 60, 58, 55, 53, 50, 47], use: [['Reel', '34%'], ['Glance', '21%'], ['Messages', '18%'], ['Camera', '11%']], screen: [['Glance', '9h 40m'], ['Reel', '7h 15m', 'Mostly after midnight'], ['Messages', '6h 02m'], ['Browser', '4h 48m'], ['Moth', '3h 20m', 'Over the limit you set 5 times']], also: [['kate + claire TV', 'Last used Nov 7']] },
   lock: [
     ['kate', 'if this is the police please call me. kate 509 555 0171', '2026-11-16T22:04'],
     ['kate', 'happy birthday claire. i got your cake anyway', '2026-11-16T08:00'],

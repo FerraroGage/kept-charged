@@ -107,7 +107,19 @@ T. from the day shift is the tutorial and the help line, on a phone that belongs
 
 Changing the level goes back to the start of the folder, so nobody can peek and switch back. `checkpoint()` in `js/state.js` saves that point.
 
-The hints are in `cases/memorial/help.js`. The timing is in `js/mine.js`.
+The hints are in `cases/memorial/help.js`. What T. can look up is in `cases/memorial/lookup.js`. The timing is in `js/mine.js`.
+
+## Grades
+
+Evidence is optional. A right answer with nothing behind it is accepted, and it gets a bad grade. That way nobody is stuck on one box, and there is still a reason to look.
+
+- Several things can prove the same point. If it would convince a reasonable person, it counts.
+- If something is close, say why it is not enough, and do not charge for it. If somebody sends it again anyway, take it for half.
+- A wrong answer costs more than an empty box, so guessing is never the best move.
+- Doing a folder over empties the bag and can raise the grade one letter, to an A at most. An A+ is only for the first try. Extra evidence that was already sent does not count twice.
+- Changing the difficulty does not wipe out wrong answers.
+
+`js/grade.js` does the sums. The other answers and near misses are in `cases/memorial/fair.js`.
 
 ## Passcodes
 
@@ -136,6 +148,7 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 - `phones/` holds the phones. `js/smart.js` runs every touch phone and `js/flip.js` runs the flip phone.
 - `cases/memorial/` is the main case, one file per person. It has a timed ending in `js/night.js`, so it is code and not a `case.json`.
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
+- `js/look.js` has pinch to zoom and the magnifying glass. `js/setup.js` has Settings, wallpapers and moving apps around.
 - `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
 - `js/apps.js` has the video app and Moth. Worm is in `js/flip.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.

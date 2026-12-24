@@ -1,5 +1,5 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { S, OPT, save, saveOpt, wipe, checkpoint, restore, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo } from './state.js';
+import { S, OPT, save, saveOpt, wipe, checkpoint, restore, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo } from './state.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
@@ -9,6 +9,9 @@ import * as moves from './moves.js';
 import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, todo, okIds } from './files.js';
 import { award } from './kudos.js';
 import * as mine from './mine.js';
+import { LETTERS, SAYS, letter, best, sheet, card as reportCard } from './grade.js';
+import { shut } from './look.js';
+import { icon } from './icons.js';
 import * as night from './night.js';
 import * as chat from './chat.js';
 
@@ -60,11 +63,11 @@ function offer(el) {
   pop = h('button.bagit', { onclick: (e) => { e.stopPropagation(); doBag(id); hideBag(); } }, inb ? 'take it out' : 'bag it'); stage.append(pop); const w = pop.offsetWidth, x = Math.min(s.width - w - 8, Math.max(8, r.right - s.left - w)), below = r.bottom - s.top + 8; pop.style.left = x + 'px'; pop.style.top = (below + 52 > s.height ? Math.max(60, r.top - s.top - 52) : below) + 'px';
 }
 stage.addEventListener('pointerdown', (e) => {
-  if (pop && !pop.contains(e.target)) hideBag(); const el = e.target.closest('[data-id]'); if (!el || !ITEMS[el.dataset.id] || e.target.closest('.bagit')) return;
+  if (!e.isPrimary) return drop(); if (pop && !pop.contains(e.target)) hideBag(); const el = e.target.closest('[data-id]'); if (!el || !ITEMS[el.dataset.id] || e.target.closest('.bagit')) return;
   const x = e.clientX, y = e.clientY; el.classList.add('hold');
   const t = setTimeout(() => { hold = null; el.classList.remove('hold'); doBag(el.dataset.id); const eat = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; el.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', eat, true), 500); }, 480); hold = { t, x, y, el };
 }, true);
-const drop = (e) => { if (!hold) return; const q = hold.el; clearTimeout(hold.t); q.classList.remove('hold'); hold = null; if (e?.type === 'pointerup' && !e.target.closest('button') && !q.matches('button') && !q.matches('.pp')) offer(q); };
+function drop(e) { if (!hold) return; const q = hold.el; clearTimeout(hold.t); q.classList.remove('hold'); hold = null; if (e?.type === 'pointerup' && !e.target.closest('button') && !q.matches('button') && !q.matches('.pp')) offer(q); }
 stage.addEventListener('pointermove', (e) => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) drop(); }, true);
 ['pointerup', 'pointercancel', 'scroll'].forEach((t) => stage.addEventListener(t, drop, true)); stage.addEventListener('contextmenu', (e) => e.preventDefault());
 /* bagging something says whether it was worth it, unless you asked for no help */
@@ -108,15 +111,34 @@ function credits(m) {
 
 /* ------------------------------------------------- handing in a form --- */
 on('submit', (id) => {
-  const [good, words] = judge(id), f = current(), F = window.__fast || 1; if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
+  const [good, words] = judge(id), f = FILES.find((x) => x.sections.some((q) => q.id === id)), F = window.__fast || 1; if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
   emit('solved', id); if (id === 'who' && S.flags.called) award('called'); save();
   if (f.sections.find((q) => q.id === id)?.extra || !done(f)) { snd.thud(); snd.hap(40); (f.easy ? T_ : ok)(words); emit('redraw'); setTimeout(() => { const b = $('.fbody'), q = $(`[data-q="${id}"]`); if (b && q) b.scrollTo({ top: q.offsetTop - 12, behavior: 'smooth' }); }, 80); if (PACK) checkpoint(); return; }
-  emit('solvedfile', f); solvedFile(f, words);
+  const l = grade(f); emit('solvedfile', f); if (l) emit('graded', [f, l]); solvedFile(f, words, l);
 });
+/* the grade only ever goes up. After the first try it moves one letter at a time, and stops at an A */
+function grade(f) {
+  const l = letter(f); if (!l) return ''; (S.best ||= {}); const a = LETTERS.indexOf(l), b = LETTERS.indexOf(S.best[f.id] || ''); if (a > b) S.best[f.id] = l; save(); return l;
+}
+/* doing one folder over. Everything else is put aside and comes back when it is finished, or given up on */
+on('redo', (id) => {
+  const i = FILES.findIndex((f) => f.id === id), f = FILES[i], { cp, ...now1 } = S, was = best(f), g = sheet(f), old = [...new Set([...(g.old || []), ...f.sections.flatMap((q) => S.extra?.[q.id] || [])])];
+  S.redo = { f: id, was, back: JSON.stringify(now1), cp }; S.file = i; S.ended = ''; S.miss = 0; S.bag = [...(PACK?.given || [])]; S.stuck = null;
+  for (const q of f.sections) { delete S.solved[q.id]; if (S.extra) delete S.extra[q.id]; for (const x of q.parts) { const k = x.slot || x.pick || x.do; for (const o of [S.form, S.okd, S.tried, S.lvl]) if (o) delete o[k]; } }
+  delete S.flags['st_' + id]; S.gr[id] = { secs: {}, old, cap: was ? Math.min(3, LETTERS.indexOf(was) + 1) : 3 }; if (was === 'A+') S.gr[id].cap = 3; save(); checkpoint(); go('table'); setTimeout(() => go('f:' + id), 260 * (window.__fast || 1)); T_(old.length ? 'Doing that one over? Ok. She already saw the extra evidence you sent last time, so try to find something new' : 'Doing that one over? Ok. Put in more proof this time and be sure before you send anything');
+});
+function unredo(keep) {
+  const r = S.redo; if (!r) return; const { tt, ot, hi, tally } = S, o = JSON.parse(r.back), l = S.best?.[r.f], g = S.gr[r.f], up = LETTERS.indexOf(l || '') > LETTERS.indexOf(r.was || '');
+  if (keep) { (o.best ||= {})[r.f] = l; if (up) o.gr = { ...o.gr, [r.f]: g }; else ((o.gr ||= {})[r.f] ||= { secs: {} }).old = g.old; } swap({ ...o, tt, ot, hi, tally, cp: r.cp }); checkpointed(r.cp, r.f); mine.badge(); emit('redraw'); return up;
+}
+/* the grade also goes into the saved checkpoint, so changing the difficulty later does not lose it */
+function checkpointed(cp, id) { if (!cp) return; try { const c = JSON.parse(cp); c.best = S.best; c.gr = { ...c.gr, [id]: S.gr?.[id] }; S.cp = JSON.stringify(c); save(); } catch {} }
+on('unredo', () => { const id = S.redo?.f; unredo(0); where = ''; go('f:' + id); });
 /* the last question of a folder is right: the stamp comes down, the folder shuts, and you are back at the bench */
-async function solvedFile(f, words) {
-  stage.classList.add('busy'); emit('redraw'); await wait(.25); const body = $('.fbody'); if (body) { body.scrollTo({ top: 0, behavior: 'smooth' }); await wait(.45); await moves.stamp(stage, $('.pp.brief'), snd); S.flags['st_' + f.id] = 1; save(); } stage.classList.remove('busy');
-  const last = S.file === FILES.length - 1; (f.easy ? T_ : ok)(words); if (!PACK && last) return; if (where !== 'table') go('table'); await wait(PACK && last ? 2.6 : 2.2); if (PACK && last) return closePack(); nextFile();
+async function solvedFile(f, words, l) {
+  stage.classList.add('busy'); emit('redraw'); await wait(.25); const body = $('.fbody'); if (body) { body.scrollTo({ top: 0, behavior: 'smooth' }); await wait(.45); await moves.stamp(stage, $('.pp.brief'), snd, l); S.flags['st_' + f.id] = 1; save(); } stage.classList.remove('busy');
+  if (S.redo) { const was = S.redo.was, up = unredo(1); where = ''; go('f:' + f.id); ok(!was ? `Got it. That one gets a${/^A/.test(best(f)) ? 'n' : ''} ${best(f)}.` : up ? `That\u2019s a better report. I\u2019ve changed your grade to ${best(f)}.` : was === 'A' || was === 'A+' ? 'Still good. I\u2019m leaving your grade where it was.' : `Thanks for going over it, but it isn\u2019t better than the last one. Your ${was} stands.`); return; }
+  const last = S.file === FILES.length - 1; (f.easy ? T_ : ok)(words); if (l) ok(SAYS[l]); if (!PACK && last) return; if (where !== 'table') go('table'); await wait(PACK && last ? 2.6 : 2.2); if (PACK && last) return closePack(); nextFile();
 }
 /* a file is finished: the next folder lands on the bench */
 async function nextFile() {
@@ -129,7 +151,7 @@ async function nextFile() {
     'Next is Curtis Bell. Same hall, six years after Jo. As far as I can tell nobody ever connected the two.',
     'This one\u2019s Claire Halloway. She\u2019s been missing nine days, and I think there\u2019s a good chance she\u2019s alive. So work fast, but be careful.',
     'Now we put it together. Same hall, same weekend every time, same kind of text. I need to know who did this and where Claire is.'][S.file]);
-  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt, her folder\u2019s on your bench. One more thing: all three phones were fully charged when we got them. Somebody was taking care of them.'); checkpoint(); }
+  checkpoint(); if (from === 0) { await wait(3); ok('Start with Jo Pruitt, her folder\u2019s on your bench. One more thing: her phone is eighteen years old and it turned right on. Somebody\u2019s been taking care of it.'); checkpoint(); }
 }
 function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me = 1; S.flags.askhelp = 0; S.solved.f0 = 1; save(); mine.lower(); nextFile(); }
 
@@ -137,7 +159,7 @@ function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me =
 const clock = () => { const c = $('.clock'); if (c) c.replaceChildren(h('b', null, now().time), ' ' + now().ap); };
 function ending() {
   mine.clearBanners(); mine.lower();
-  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
+  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
     ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
@@ -145,7 +167,7 @@ function ending() {
     'The restoration fund was short by $212,400. He had been taking it a thousand at a time.',
     S.solved.keeper ? 'Ruth Amberley was asked why she had charged two phones every Sunday for so many years, and then a third. She said somebody had to.' : 'Nobody ever said who had kept the phones charged.',
   ];
-  pages(P, () => [h('h1', null, 'Kept Charged'), h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
+  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
 }
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
@@ -160,7 +182,7 @@ function pages(P, last, note) {
 /* ------------------------------------------ cases from the cases/ folder --- */
 const talk = (l) => l.forEach((x) => (Array.isArray(x) && x[0] === 'T.' ? T_(x[1]) : ok(Array.isArray(x) ? x[1] : x)));
 function packTick() {
-  S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); S.at['folder:' + current().id] ||= 1; chat.tick(); for (const k in S.at) S.at[k]++;
+  if (S.redo) return; S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); S.at['folder:' + current().id] ||= 1; chat.tick(); for (const k in S.at) S.at[k]++;
   (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
 }
 on('talk', (l) => talk(l));
@@ -184,11 +206,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { snd
 document.body.classList.toggle('calm', !!OPT.calm); S.pumping = 0; S.flags.typing = 0; S.flags.ttype = 0;
 /* the real phone's back button: close what is on top, then one step back */
 function goBack() {
+  if (shut()) return;
   if ($('.sticky')) return $('.sticky .ok').click(); if ($('.chooser')) return $('.chooser').remove(); if ($('.cabinet') || $('.end')) return; if (mine.back()) return; if (where === 'table') return;
   if (PH[where]?.back?.()) return; if (where.startsWith('f:')) return go('table'); go('f:' + (where.startsWith('d:') ? fileOf : FILES.find((x) => x.phones.includes(where)).id));
 }
 async function start() {
-  snd.wake(); snd.lights(true); snd.music(); if (S.started && !S.cp && !S.ended) checkpoint(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (done(current()) && S.file < FILES.length - 1) nextFile(); else if (PACK && done(current())) closePack(); return; }
+  snd.wake(); snd.lights(true); snd.music(); if (S.started && !S.cp && !S.ended) checkpoint(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (S.redo) { if (done(current())) { unredo(1); where = ''; go('table'); } return; } if (done(current()) && S.file < FILES.length - 1) nextFile(); else if (PACK && done(current())) closePack(); else mine.welcome(); return; }
   S.started = 1; save(); if (PACK) { checkpoint(); await wait(0.9); talk(PACK.intro || []); return; }
   await wait(0.9); while (!S.flags.f_me) { snd.buzz(2); snd.hap([240, 160, 240]); await wait(4); }
 }
@@ -196,5 +219,13 @@ for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "
 if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table'); const back = sessionStorage.getItem('kc-back'); sessionStorage.removeItem('kc-back');
   if (back && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.lights(true); snd.music(); holdScreen(goBack); }, { once: true }); start(); setTimeout(() => T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + '. You\u2019re starting this folder over'), 700); }
   else stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack) })); askFull(stage); }
-window.__game = { quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES };
+/* a newer build is out: say so once, and never in the middle of something. Everything is already saved */
+let built = 0, told = 0; async function newer() {
+  if (told || document.hidden) return; try {
+    const t = Date.parse((await fetch('index.html?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).headers.get('last-modified') || ''); if (!t) return; built ||= t; if (t < built + 2000 || document.body.matches('.dark,.ringing') || $('.busy,.work')) return; told = 1;
+    const n = h('div.newv', { role: 'status' }, h('span', null, 'A new version is out. Your progress is saved.'), h('button', { onclick: () => location.reload() }, 'refresh'), h('button', { 'aria-label': 'Later', onclick: () => n.remove(), html: icon('x') })); stage.append(n);
+  } catch {}
+}
+newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
+window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

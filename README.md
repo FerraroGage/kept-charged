@@ -2,7 +2,7 @@
 
 A crime game you play inside other people's phones.
 
-Three phones turned up in one drawer in the lost and found of an old music hall: a flip phone from 2008, a cracked touchscreen from 2014 and a new phone from this month. Each owner went missing. Each one texted home to say they were fine. When the drawer was opened, all three phones were at 100%.
+Three phones turned up in one drawer in the lost and found of an old music hall: a flip phone from 2008, a cracked touchscreen from 2014 and a new phone from this month. Each owner went missing. Each one texted home to say they were fine. The oldest one should have died years ago, but somebody has been charging it.
 
 Every missing person has a folder. The front page says what happened and what you have to find out. Behind it are their phone and the police papers: reports, receipts, bank records and scene photos with the worst parts blacked out.
 
@@ -21,7 +21,7 @@ Open it on your phone. For full screen, add it to your home screen:
 - iPhone: Share, then Add to Home Screen
 - Android: browser menu, then Install app or Add to Home screen
 
-Use headphones. The first case takes an hour or two and saves as you go. The others are shorter.
+Use headphones. The first case takes an hour or two and saves as you go. Updates keep your progress. The others are shorter.
 
 It is scary in places. A few papers show or describe a little blood, and the rest is blacked out. Options has captions for sounds and a setting that removes flashing and gives you more time.
 
@@ -34,6 +34,12 @@ T. asks how much help you want. You can change it in options at any time. The fo
 - None: no hints at all, and wrong answers are not explained.
 
 Nobody gives you the answer until you have been stuck on it for a few minutes. Finishing on one setting without changing it is an achievement. They are in the Kudos app on your own phone.
+
+Okafor grades every report. You can send an answer with nothing to back it up, and she will take it if it is right, but proof is what gets you an A. Wrong answers and wrong evidence pull the grade down. If something is close but not quite it, she says why and it costs nothing. You can do a finished folder over to raise its grade, one letter at a time.
+
+T. can do more than give hints. Ask for a name, an address or a phone number to be looked up, for a list of what you have not opened yet, or for one look at your report before you send it.
+
+Pinch or double tap any picture to get closer. The magnifying glass shows the writing in a photo or a paper as plain text. On the touch phones you can hold an app to move it and change the wallpaper in Settings.
 
 The phones have things to poke at besides evidence: photo posts, profiles, saved web pages, a podcast and two small games. Some of it matters more than it looks.
 

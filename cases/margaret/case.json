@@ -250,7 +250,7 @@
       [
        "2026-04-11T10:02",
        "paul",
-       "Dear Margaret, your taxes are filed. No charge for a fellow alto. Kindly keep the blue folder somewhere safe"
+       "Dear Margaret, your taxes are filed. No charge for choir people. Kindly keep the blue folder somewhere safe"
       ],
       [
        "2026-04-11T10:40",
@@ -321,7 +321,7 @@
     [
      "us_margaret.webp",
      "2026-08-30T14:12",
-     "Sandhurst"
+     "Lake Harrow"
     ],
     [
      "garden.webp",
@@ -566,6 +566,38 @@
       ]
      ]
     }
+   },
+   "device": {
+    "batt": 66,
+    "health": 88,
+    "used": 19,
+    "ring": "Garden",
+    "mail": "margaret.dunn@mail.example",
+    "birth": "May 9",
+    "soft": "16.2",
+    "avg": "2h 41m",
+    "week": "Week of Feb 8 to Feb 14",
+    "screen": [
+     [
+      "Messages",
+      "11h 20m",
+      "Mostly with Daniel"
+     ],
+     [
+      "Glance",
+      "3h 05m"
+     ],
+     [
+      "Photos",
+      "1h 12m"
+     ]
+    ],
+    "bt": [
+     [
+      "Kitchen radio",
+      "Last connected Feb 11"
+     ]
+    ]
    }
   },
   {
@@ -869,7 +901,16 @@
      }
     ]
    },
-   "crack": "crack.webp"
+   "crack": "crack.webp",
+   "device": {
+    "batt": 58,
+    "health": 64,
+    "size": 16,
+    "used": 3.1,
+    "ring": "None",
+    "mail": "d.reed.captain@mail.example",
+    "lock": "1 minute"
+   }
   }
  ],
  "papers": [
@@ -1662,5 +1703,199 @@
    "Ticket, Dunmore, lighthouse, pier, last stop"
   ]
  },
- "who": "Margaret’s the one who’s missing"
+ "who": "Margaret’s the one who’s missing",
+ "fair": {
+  "slots": {
+   "m1": {
+    "near": {
+     "p.captain.webp": "I’d bet that one’s fake too, but I can’t show it yet. Is there one where we can prove where it’s really from?",
+     "md.post.mg2": "Could be anywhere. Is there one we can actually place?",
+     "md.daniel.13": "She noticed something was off too. I need the picture itself."
+    }
+   },
+   "m3": {
+    "also": [
+     "md.daniel.10"
+    ],
+    "near": {
+     "md.helen.0": "So the power went out on her side of town. How do we know he knew about it?",
+     "md.helen.1": "So nobody told him. Where does he let it slip?"
+    }
+   },
+   "m5": {
+    "near": {
+     "d.mg.box": "That’s which box it was. I need the times it got emptied."
+    }
+   },
+   "m4": {
+    "near": {
+     "d.mg.pick": "Those are the times. I need the page that says where everybody else was."
+    }
+   },
+   "m6": {
+    "near": {
+     "md.paul.3": "That’s Paul, but it doesn’t sound like Daniel yet. Look for “kindly” or “to-morrow”.",
+     "md.paul.5": "That’s Paul, but it doesn’t sound like Daniel yet. Look for “kindly” or “to-morrow”.",
+     "md.daniel.8": "That’s Daniel. I need the same habits from somebody using his real name.",
+     "md.daniel.16": "That’s Daniel. I need the same habits from somebody using his real name.",
+     "md.daniel.18": "That’s Daniel. I need the same habits from somebody using his real name.",
+     "md.daniel.12": "That’s Daniel. I need the same habits from somebody using his real name.",
+     "md.post.mg1": "That’s Daniel. I need the same habits from somebody using his real name."
+    }
+   },
+   "m7": {
+    "also": [
+     "pw.new.0",
+     "p.beach_day.webp"
+    ],
+    "near": {
+     "pw.new.3": "That just says there’s sand. All three have sand.",
+     "pw.new.4": "I know she’s cold. I need to know where.",
+     "pw.end": "He’s sending her somewhere far. I need to know which one."
+    }
+   },
+   "m9": {
+    "also": [
+     "pw.evelyn.1",
+     "pw.evelyn.3",
+     "pw.ros.0",
+     "pw.script"
+    ]
+   }
+  },
+  "more": {
+   "lies": [
+    "p.captain.webp",
+    "p.canal.webp",
+    "md.daniel.12",
+    "md.daniel.13",
+    "md.post.mg2",
+    "md.gl.3",
+    "md.gl.4",
+    "md.helen.5",
+    "md.helen.6",
+    "md.web.real"
+   ],
+   "daniel": [
+    "md.helen.0",
+    "md.helen.1",
+    "md.daniel.9",
+    "md.daniel.10",
+    "d.mg.power"
+   ],
+   "sum": [
+    "d.mg.bank",
+    "md.sums",
+    "md.m1",
+    "md.daniel.6",
+    "md.daniel.16"
+   ],
+   "thief": [
+    "d.mg.box",
+    "d.mg.pick",
+    "d.mg.where",
+    "md.paul.0",
+    "md.m1"
+   ],
+   "voice": [
+    "md.paul.0",
+    "md.paul.2",
+    "md.gl.1",
+    "md.post.mg3",
+    "md.daniel.8",
+    "md.daniel.16",
+    "md.daniel.18",
+    "md.post.mg1",
+    "md.daniel.12"
+   ],
+   "find": [
+    "pw.live.towers",
+    "pw.live.photo",
+    "pw.new.0",
+    "pw.new.2",
+    "pw.new.6",
+    "d.mg.coast",
+    "d.mg.bus",
+    "p.beach_towers.webp",
+    "p.beach_day.webp",
+    "pw.end"
+   ],
+   "others": [
+    "pw.list",
+    "pw.end",
+    "pw.script",
+    "pw.evelyn.0",
+    "pw.evelyn.1",
+    "pw.evelyn.2",
+    "pw.evelyn.3",
+    "pw.ros.0",
+    "md.gl.3",
+    "md.gl.4"
+   ]
+  },
+  "bare": {
+   "lies": "That isn’t Rotterdam, I can see that much. So he’s lying about where he is. He probably isn’t a captain either.",
+   "daniel": "Harrow Falls? I’ll go with it for now, but you didn’t tell me how you know.",
+   "thief": "Paul Whitcomb. It fits, but you haven’t shown me why it can’t be one of the others. I still need something that ties him to Daniel.",
+   "find": "Sandhurst. I hope you’re sure, because I’m sending everybody there. About eleven minutes. Keep her talking if you can."
+  }
+ },
+ "lookup": [
+  [
+   "Daniel Reed",
+   0,
+   "There’s a Captain Daniel Reed in the shipping register, but he retired in 1998 and he’s 91",
+   "So somebody picked a name that would check out"
+  ],
+  [
+   "The east side blackout",
+   0,
+   "Off at 8:51, back on at 9:14. It wasn’t on the news and it wasn’t on the radio"
+  ],
+  [
+   "Orchard Street",
+   0,
+   "It’s the east side. A tree took the line down in November"
+  ],
+  [
+   "Mail & More",
+   1,
+   "The owner won’t give us the ID without a warrant. Okafor’s working on it"
+  ],
+  [
+   "Joanne Fields",
+   1,
+   "She called the police about this in January. Nobody called her back"
+  ],
+  [
+   "Kyle Marsh",
+   1,
+   "No record. He works nights at the warehouse out by the depot"
+  ],
+  [
+   "Victor Lane",
+   1,
+   "He’s a licensed contractor. One complaint, and the customer took it back"
+  ],
+  [
+   "Paul Whitcomb",
+   1,
+   "Retired accountant, never married. He does taxes for half the choir"
+  ],
+  [
+   "Route 9 coast bus",
+   2,
+   "I got the driver on the phone. He remembers a green scarf. He says she rode all the way to the end"
+  ],
+  [
+   "Sandhurst",
+   2,
+   "It’s a summer place. They turn the street lights off in October"
+  ],
+  [
+   "Heron Point",
+   2,
+   "The lighthouse is automatic. You can see it from anywhere on that beach"
+  ]
+ ]
 }

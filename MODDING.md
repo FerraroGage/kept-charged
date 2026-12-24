@@ -137,6 +137,8 @@ A phone can also have a `live` conversation. `cases/margaret` has one.
 
 A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alarms` instead. The example has one.
 
+`"device"` fills in the Settings app: `batt`, `health`, `used`, `ring`, `mail`, `soft`, `avg`, `week`, `screen` and `bt`. See `cases/margaret/case.json`. Leave it out and Settings makes do with less.
+
 ### Papers
 
 ```json
@@ -199,6 +201,48 @@ Each entry is one block with a send button. Only one block shows at a time, unle
 `label` says what goes in the box. `look` says roughly where it is. Players who asked for no help do not see `look`.
 
 Ask for a name and for proof in the same block. Otherwise people guess.
+
+Jobs and picks have to be answered. Boxes for evidence are optional when there is a job or a pick in the same block. In a block with only evidence, the first box has to be filled. Add `"must": true` to a box that can not be left empty.
+
+### Other answers, near misses and extra evidence
+
+`"fair"` keeps people from being told no for a good answer. All of it is optional.
+
+```json
+"fair": {
+  "slots": { "said": {
+    "also": ["yellow.ana.5"],
+    "near": { "yellow.ana.1": "He's dodging the question there. Does he ever admit it?" } } },
+  "picks": { "who": { "ana": "I thought so too. Look at who had the knife." } },
+  "more": { "cake": ["yellow.ana.0", "p.crumbs.webp"] },
+  "bare": { "cake": "Leo. I'd have liked some proof, but fine." },
+  "same": [["d.receipt", "yellow.shop.2"]]
+}
+```
+
+- `also` counts as much as `ok`.
+- `near` is handed back with your line and costs nothing. Sent a second time it is accepted for half.
+- `more` lists what is worth something as extra evidence, by block.
+- `bare` is said instead of `right` when boxes were left empty. `right` often talks about the evidence, so write this one too.
+- `same` groups things that prove the same point, so two of them can not fill two boxes.
+
+The grade comes from `js/grade.js`. A job or pick is worth 4 and loses 2 for every wrong answer. A box is worth 3 and loses 1 for every wrong thing. Extra evidence adds 1, up to 2 a block, and takes 1 off if it has nothing to do with the question.
+
+### Things T. can look up
+
+```json
+"lookup": [["Ana Park", 0, "Lives next door. Reported a missing pie in 2019."]]
+```
+
+The number is the folder it turns up in, counting from 0. After that comes one text each.
+
+### Words in photos
+
+```json
+"read": { "note.webp": { "title": "Note on the fridge", "lines": ["DO NOT EAT", ["Signed", "Ana"], { "hand": "too late" }] } }
+```
+
+This gives the photo a magnifying glass that shows the words as plain text. Papers have one already.
 
 ### Jobs
 

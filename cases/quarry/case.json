@@ -356,6 +356,36 @@
       ]
      ]
     }
+   },
+   "device": {
+    "batt": 39,
+    "health": 77,
+    "size": 64,
+    "used": 41,
+    "ring": "Upright bass",
+    "mail": "marcus.hale@mail.example",
+    "birth": "Aug 19",
+    "soft": "9.0",
+    "bt": [
+     [
+      "andre’s speaker",
+      "Last connected May 2"
+     ],
+     [
+      "bike light",
+      "Last connected May 7, 11:04 PM"
+     ]
+    ],
+    "use": [
+     [
+      "Recorder",
+      "44%"
+     ],
+     [
+      "Messages",
+      "22%"
+     ]
+    ]
    }
   },
   {
@@ -571,7 +601,7 @@
      "6 min"
     ],
     [
-     "2027-05-07T13:30",
+     "2027-05-08T08:05",
      "out",
      "Harrow Tire",
      "4 min"
@@ -593,10 +623,10 @@
    "mail": [
     [
      "rc.m1",
-     "2027-05-07T10:15",
+     "2027-05-08T08:40",
      "mail",
      "Your order",
-     "Mr. Colvin,\n\nLeft headlight for the grey pickup is NOT in stock like you asked in March. Do you still want us to call around?\n\nHarrow Tire"
+     "Mr. Colvin,\n\nThe left headlight you called about for the grey pickup is in stock. We close at noon today, or we can hold it until Monday. You said you’d rather put it in yourself, so no labor charge.\n\nHarrow Tire"
     ]
    ],
    "cal": [
@@ -858,6 +888,31 @@
       ]
      ]
     }
+   },
+   "device": {
+    "batt": 77,
+    "health": 90,
+    "used": 54,
+    "ring": "Harbor",
+    "mail": "ray@colvingravel.example",
+    "soft": "17.1",
+    "avg": "4h 18m",
+    "week": "Week of May 3 to May 9",
+    "screen": [
+     [
+      "Phone",
+      "6h 10m"
+     ],
+     [
+      "Browser",
+      "5h 22m",
+      "Mostly Saturday and Sunday"
+     ],
+     [
+      "Messages",
+      "4h 01m"
+     ]
+    ]
    }
   },
   {
@@ -2039,5 +2094,264 @@
    "Bag the duty roster. 0177 is Colvin"
   ]
  },
- "who": "Marcus is the one who died. Everybody else is in the folder"
+ "who": "Marcus is the one who died. Everybody else is in the folder",
+ "fair": {
+  "same": [
+   [
+    "d.qr.tow",
+    "tb.in.3",
+    "tb.out.2"
+   ]
+  ],
+  "slots": {
+   "q1": {
+    "also": [
+     "rc.call.2"
+    ],
+    "near": {
+     "mh.andre.12": "That’s a minute or so before. What was he doing when it happened?",
+     "d.qr.report": "That gives me a one hour window. I need the exact time.",
+     "d.qr.card": "That’s when he left work. I need when he was hit."
+    }
+   },
+   "q2": {
+    "near": {
+     "d.qr.scene": "That’s what the road looked like. The lab worked out what hit him."
+    }
+   },
+   "q3": {
+    "also": [
+     "mh.ride"
+    ],
+    "near": {
+     "d.qr.report": "That’s what happened to Marcus. I’m asking about the driver."
+    }
+   },
+   "q4": {
+    "near": {
+     "d.qr.stolen": "He was quick to blame Troy, I agree. But I’m thinking of something he asked before anybody knew about Marcus.",
+     "rc.web.stolen": "He looked that up at 4:36 in the morning, before he called. That’s good, add it as extra. But I asked for something he said.",
+     "rc.denise.10": "By then everybody knew. What did he say before that?"
+    }
+   },
+   "q5": {
+    "near": {
+     "rc.denise.7": "So somebody was in the garage. How do we know the truck was?",
+     "rc.wifi.0": "That’s from the afternoon.",
+     "rc.denise.4": "That’s it leaving. I need it coming back."
+    }
+   },
+   "q6": {
+    "near": {
+     "p.shop_day.webp": "Right building, but that’s from April. Anything from Saturday morning?"
+    }
+   },
+   "q7": {
+    "also": [
+     "tb.in.1"
+    ],
+    "near": {
+     "d.qr.talk": "That’s him refusing to tell us. What was he doing at 11:17?",
+     "p.tb_bench.webp": "That looks like the same park, but it’s the wrong day.",
+     "tb.out.1": "That’s the night before."
+    }
+   },
+   "q8": {
+    "also": [
+     "tb.in.3",
+     "tb.out.2"
+    ],
+    "near": {
+     "d.qr.talk": "That’s his interview. I’m asking about his car."
+    }
+   },
+   "q9": {
+    "also": [
+     "tb.in.3",
+     "tb.out.2"
+    ],
+    "near": {
+     "d.qr.talk": "That’s his interview. I’m asking about his car."
+    }
+   },
+   "e3": {
+    "near": {
+     "rc.call.1": "Same number, but that’s the next morning. I need the call right after the crash.",
+     "rc.num.0": "Same number, but that’s the next morning. I need the call right after the crash.",
+     "rc.num.1": "Same number, but that’s the next morning. I need the call right after the crash.",
+     "rc.num.2": "Same number, but that’s the next morning. I need the call right after the crash.",
+     "rc.num.3": "Same number, but that’s the next morning. I need the call right after the crash."
+    }
+   },
+   "e4": {
+    "also": [
+     "rc.live.what"
+    ],
+    "near": {
+     "d.qr.who": "That tells me who everybody is. Whose number is 0177?",
+     "rc.neil.2": "He was off that night, but that doesn’t give me his number."
+    }
+   },
+   "e1": {
+    "near": {
+     "d.qr.search": "He lied in that one too, but that’s about Troy’s car. What did he write about the crash that gives him away?",
+     "rc.num.3": "By then the search was over. I want something from before anybody else could have known."
+    }
+   },
+   "e2": {
+    "near": {
+     "d.qr.first": "That’s when he wrote about it. When did we actually find it?"
+    }
+   }
+  },
+  "more": {
+   "ride": [
+    "d.qr.report",
+    "d.qr.card",
+    "mh.andre.8",
+    "mh.andre.12",
+    "rc.call.2"
+   ],
+   "hit": [
+    "mh.ride",
+    "d.qr.report",
+    "d.qr.scene",
+    "d.qr.glass"
+   ],
+   "lie": [
+    "rc.denise.5",
+    "rc.denise.7",
+    "rc.denise.11",
+    "rc.denise.4",
+    "rc.num.0",
+    "rc.num.1",
+    "rc.web.stolen",
+    "d.qr.stolen",
+    "rc.m1",
+    "rc.call.1",
+    "rc.call.3"
+   ],
+   "truck": [
+    "p.shop_night.webp",
+    "d.qr.gate",
+    "rc.bob.3",
+    "rc.bob.4",
+    "p.shop_day.webp",
+    "rc.m1",
+    "rc.call.3"
+   ],
+   "troy": [
+    "tb.in.1",
+    "p.tb_shelter.webp",
+    "tb.out.0",
+    "d.qr.talk",
+    "tb.in.2",
+    "tb.out.1",
+    "p.tb_bench.webp",
+    "tb.dr.0"
+   ],
+   "key": [
+    "tb.in.3",
+    "tb.out.2",
+    "d.qr.tow",
+    "rc.num.3",
+    "d.qr.stolen"
+   ],
+   "caller": [
+    "rc.num.0",
+    "rc.num.1",
+    "rc.num.2",
+    "rc.num.3",
+    "rc.call.1",
+    "mh.ride",
+    "rc.denise.7"
+   ],
+   "driver": [
+    "d.qr.roster",
+    "d.qr.who",
+    "d.qr.scene",
+    "rc.neil.0",
+    "rc.neil.2",
+    "rc.num.0",
+    "rc.num.3",
+    "rc.denise.2",
+    "rc.denise.4",
+    "rc.post.q2",
+    "rc.post.q3",
+    "d.qr.search",
+    "d.qr.stolen",
+    "rc.live.what",
+    "rc.live.del",
+    "rc.call.2",
+    "mh.ride"
+   ]
+  },
+  "bare": {
+   "ride": "So that’s the order it happened in. The driver got out, saw him, and called somebody named Ray instead of 911.",
+   "hit": "A grey full-size pickup. Ok. Let’s find that truck.",
+   "lie": "He asked if anybody was hurt fifteen minutes before Marcus was found. It was never stolen.",
+   "truck": "We found it. It’s in the machine shop under a tarp and the left headlight’s gone. Next time tell me how you knew. Ray was home, so I don’t think he was driving.",
+   "key": "His car was in the tow yard from Wednesday on. So nobody could’ve searched it on Miller Street on Saturday, and I know there’s a report that says somebody did.",
+   "caller": "So he called Ray right after it happened. I looked the number up myself. That’s one of our phones. That’s Neil Colvin.",
+   "driver": "Neil. I believe you, but you’re handing me a deputy with nothing to back it up. I’m calling the state police, and they’re going to ask me the same thing."
+  }
+ },
+ "lookup": [
+  [
+   "Marcus Hale",
+   0,
+   "No record. He got a ticket in 2024 for riding without a bell"
+  ],
+  [
+   "Quarry Road",
+   0,
+   "Two lanes, no lights and no houses. The only people who use it are the quarry and whoever’s avoiding Route 9"
+  ],
+  [
+   "Grey pickups",
+   0,
+   "There are four in the county that fit. One’s in a shop in Spokane, one’s been parked since winter and one belongs to a priest"
+  ],
+  [
+   "Ray Colvin",
+   1,
+   "Owns Colvin Gravel with his brother. He sponsors the little league"
+  ],
+  [
+   "555-0177",
+   1,
+   "That’s weird, it won’t come up. It says the number’s restricted",
+   "Only government phones do that"
+  ],
+  [
+   "Harrow Tire",
+   1,
+   "They do glass and headlights too. They open at eight on Saturdays"
+  ],
+  [
+   "Bob Sorensen",
+   1,
+   "Runs the day crew. He’s the one who found Marcus"
+  ],
+  [
+   "Troy Becker",
+   2,
+   "No record at all before this. He was evicted on May 3"
+  ],
+  [
+   "14 Miller Street",
+   2,
+   "The landlord had every car without a permit towed that Wednesday"
+  ],
+  [
+   "Harrow Towing",
+   2,
+   "They take a picture of every car they bring in. The hatchback’s in the one from Wednesday"
+  ],
+  [
+   "Neil Colvin",
+   3,
+   "Nineteen years, and there’s a commendation. I can’t open the rest of his file, I’d need Okafor for that"
+  ]
+ ]
 }

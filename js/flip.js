@@ -1,6 +1,7 @@
 // The flip phone. The screen is a real 240 x 320 canvas and it only listens to buttons.
 import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP } from './state.js';
 import * as snd from './sound.js';
+import { glass, canRead, readPhoto } from './look.js';
 
 // positions in millimetres, shared with the 3D model in tools/
 const L = {"w": 52, "h": 110, "screen": {"x": 9, "y": 5, "w": 34, "h": 45.333}, "nav": {"x": 26, "y": 63.6, "r": 8.2, "ok": 3.4}, "keys": [{"id": "softL", "x": 9.4, "y": 59.6, "w": 12.6, "h": 5.4}, {"id": "softR", "x": 42.6, "y": 59.6, "w": 12.6, "h": 5.4}, {"id": "send", "x": 9.4, "y": 67.2, "w": 12.6, "h": 6}, {"id": "end", "x": 42.6, "y": 67.2, "w": 12.6, "h": 6}, {"id": "clr", "x": 26, "y": 75.4, "w": 13.4, "h": 4.8}, {"id": "1", "x": 10.2, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "2", "x": 26, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "3", "x": 41.8, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "4", "x": 10.2, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "5", "x": 26, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "6", "x": 41.8, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "7", "x": 10.2, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "8", "x": 26, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "9", "x": 41.8, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "*", "x": 10.2, "y": 102.45, "w": 14.8, "h": 5.9}, {"id": "0", "x": 26, "y": 102.45, "w": 14.8, "h": 5.9}, {"id": "#", "x": 41.8, "y": 102.45, "w": 14.8, "h": 5.9}]};
@@ -8,7 +9,7 @@ const W = 240, H = 320;
 const JO = { inbox: [], sent: [], drafts: [], contacts: [], calls: [], pics: [], notes: [], cal: [], alarms: [], ...(BENCH[FLIP] || {}) };
 let cv, g, stack = [], ringing = null, raf = 0, imgs = {}, playing = null, root;
 
-const img = (n) => { if (!imgs[n]) { const i = new Image(); i.onload = draw; i.src = photo(n); imgs[n] = i; } return imgs[n]; };
+const img = (n) => { if (!imgs[n]) { const i = new Image(); i.onload = draw; if (n !== 'none') i.src = photo(n); imgs[n] = i; } return imgs[n]; };
 const F = (px, w = 600) => `${w} ${px}px "Source Sans 3", sans-serif`;
 const C = { bg: '#eef0f4', ink: '#15161a', dim: '#5a5d66', bar: '#7a1c2c', sel: '#c9536a', line: '#cfd2da' };
 
@@ -37,9 +38,10 @@ function idle() {
     const i = img(JO.wall || 'none'); box(0, 0, W, H, '#000'); if (i.complete && i.naturalWidth) g.drawImage(i, 74, 0, 180, 240, 0, 0, W, H);
     status(1); const n = now(); box(0, 36, W, 58, 'rgba(0,0,0,.42)'); T(n.time, W / 2, 58, F(36, 400), '#fff', 'center'); T(`${n.wd.slice(0, 3)}, ${n.mon} ${n.d}`, W / 2, 82, F(14), '#fff', 'center');
     T('No service', W / 2, 284, F(14), '#fff', 'center'); softs('Menu', 'Contacts');
-  }, key(k) { if (k === 'softL' || k === 'ok') push(menu()); if (k === 'softR') push(contacts()); if (k === 'send') push(calls()); if (k === 'down') push(contacts()); if (k === 'right') push(folder()); } };
+  }, key(k) { if (k === 'softL' || k === 'ok') push(menu()); if (k === 'softR') openApp('Contacts'); if (k === 'send') openApp('Calls'); if (k === 'down') openApp('Contacts'); if (k === 'right') openApp('Messages'); } };
 }
-const APPS = [['Messages', () => folder()], ['Contacts', () => contacts()], ['Calls', () => calls()], ['Pictures', () => pictures()], ['Voice notes', () => voices()], ['Calendar', () => cal()], ['Alarms', () => alarms()], ['Games', () => games()], ['Settings', () => page('Settings', 'KESTREL K-340\nSoftware 2.04\n\nPower on time\n4,391 days\n\nCharger connected\n938 times')]];
+const APPS = [['Messages', () => folder()], ['Contacts', () => contacts()], ['Calls', () => calls()], ['Pictures', () => pictures()], ['Voice notes', () => voices()], ['Calendar', () => cal()], ['Alarms', () => alarms()], ['Games', () => games()], ['Settings', () => page('Settings', 'KESTREL K-340\nSoftware 2.04\n\nMemory\n1.1 MB free\n\nLife timer\n41 h 12 min\n\nBattery\nReplaced')]].map(([n, f]) => [n, () => { const v = f(); v.app = n; return v; }]);
+const openApp = (n) => push(APPS.find((a) => a[0] === n)[1]());
 function glyph(i, x, y, c) {
   g.save(); g.translate(x, y); g.strokeStyle = g.fillStyle = c; g.lineWidth = 2.2; g.lineJoin = 'round'; g.beginPath();
   [() => { g.rect(-14, -9, 28, 19); g.moveTo(-14, -9); g.lineTo(0, 3); g.lineTo(14, -9); }, () => { g.arc(0, -5, 6, 0, 7); g.moveTo(-12, 12); g.arc(0, 13, 12, Math.PI, 0); }, () => { g.lineWidth = 6; g.arc(0, -8, 14, Math.PI * .2, Math.PI * .8); }, () => { g.rect(-14, -8, 28, 18); g.moveTo(6, 1); g.arc(0, 1, 6, 0, 7); g.rect(-5, -12, 10, 4); }, () => { [4, 9, 14, 7, 12, 5].forEach((v, j) => { g.moveTo(-13 + j * 5.2, -v); g.lineTo(-13 + j * 5.2, v); }); }, () => { g.rect(-12, -9, 24, 20); g.moveTo(-12, -3); g.lineTo(12, -3); g.moveTo(-6, -13); g.lineTo(-6, -6); g.moveTo(6, -13); g.lineTo(6, -6); }, () => { g.arc(0, 1, 11, 0, 7); g.moveTo(0, -5); g.lineTo(0, 1); g.lineTo(5, 4); g.moveTo(-12, -8); g.lineTo(-7, -13); g.moveTo(12, -8); g.lineTo(7, -13); }, () => { g.rect(-14, -8, 28, 17); g.moveTo(-9, 0); g.lineTo(-3, 0); g.moveTo(-6, -3); g.lineTo(-6, 3); g.moveTo(6, -2); g.lineTo(6.1, -2); g.moveTo(9, 3); g.lineTo(9.1, 3); }, () => { g.arc(0, 0, 5, 0, 7); for (let a = 0; a < 8; a++) { const q = a * Math.PI / 4; g.moveTo(Math.cos(q) * 9, Math.sin(q) * 9); g.lineTo(Math.cos(q) * 13, Math.sin(q) * 13); } }][i]();
@@ -80,7 +82,7 @@ const alarms = () => { const rows = () => JO.alarms.map(([id, t, x]) => ({ t: `$
 const pictures = () => list('Pictures', JO.pics.map(([p, t, n, x = {}], i) => ({ id: `p.${p}`, pic: p, dark: x.dark, t: n, r: when(t).short, s: x.cap || `${when(t).time} ${when(t).ap}`, go: () => push(picture(i)) })));
 function picture(i0) {
   let i = i0, b = 0; const px = document.createElement('canvas'); px.width = 240; px.height = 180; const q = px.getContext('2d', { willReadFrequently: true });
-  return { get item() { return `p.${JO.pics[i][0]}`; }, get bright() { return b; }, draw() {
+  return { get pic() { return JO.pics[i][0]; }, get item() { return `p.${JO.pics[i][0]}`; }, get bright() { return b; }, draw() {
     const [p, t, n, x = {}] = JO.pics[i], m = img(p); if (this.sn !== p) { this.sn = p; emit('seen', 'p.' + p); } box(0, 0, W, H, '#000'); status(1);
     if (m.naturalWidth) { q.drawImage(m, 0, 0, 240, 180); const gain = (x.dark ? 0.045 : 1) * 2 ** (b * (x.dark ? 0.9 : 0.35)); if (gain !== 1) { const d = q.getImageData(0, 0, 240, 180), a = d.data; for (let k = 0; k < a.length; k += 4) { const nz = x.dark ? (Math.random() - 0.5) * b * 5 : 0; a[k] = a[k] * gain + nz; a[k + 1] = a[k + 1] * gain + nz; a[k + 2] = a[k + 2] * gain + nz * 1.4; } q.putImageData(d, 0, 0); } g.drawImage(px, 0, 44); }
     T(n + '.JPG', 8, 238, F(14), '#fff'); T(stamp(t), 8, 256, F(13, 400), '#b9bcc6'); T('Bright', W - 96, 247, F(13), '#fff', 'right'); for (let k = 0; k < 6; k++) box(W - 88 + k * 14, 252 - k * 2.5, 10, 3 + k * 2.5, k < b ? '#e8b7c0' : '#3a3c44');
@@ -113,10 +115,10 @@ function ringScreen() { const a = JO.alarms.find((x) => x[0] === ringing); retur
 
 /* ---- machine ---- */
 const cur = () => (ringing ? ringScreen() : stack[stack.length - 1]);
-function push(s) { stack.push(s); draw(); }
+function push(s) { stack.push(s); if (s.app) emit('app', [FLIP, s.app, APPS.map((a) => a[0])]); draw(); }
 function back() { if (stack.length > 1) { stack.pop().leave?.(); draw(); } }
 function home() { while (stack.length > 1) stack.pop().leave?.(); draw(); }
-function draw() { if (!g || !cv.isConnected) return; if (!stack.length) stack.push(idle()); cur().draw(); }
+function draw() { if (!g || !cv.isConnected) return; if (!stack.length) stack.push(idle()); cur().draw(); const p = !ringing && cur().pic; gb.hidden = !p || !canRead(p); }
 function tick() { cancelAnimationFrame(raf); const f = () => { if (!cv?.isConnected) return; if (playing) playing(); if (playing || ringing) { draw(); raf = requestAnimationFrame(f); } }; f(); }
 export function press(k) { snd.key(); if (ringing) return cur().key(k); if (k === 'end') return home(); if (k === 'clr' || (k === 'softR' && stack.length > 1)) return back(); cur()?.key(k); }
 export function doBag() { const id = cur()?.item; if (id) { emit('dobag', id); draw(); } }
@@ -126,6 +128,7 @@ export { phoneBack as back };
 export const leave = () => { playing = null; snd.stopRec(); home(); };
 on('bag', () => draw()); on('minute', () => draw());
 
+const gb = glass(() => { const p = cur()?.pic; if (p) readPhoto(p); }); gb.hidden = true;
 const LABEL = { softL: 'Left soft key', softR: 'Right soft key', send: 'Call', end: 'End', clr: 'Clear', up: 'Up', down: 'Down', left: 'Left', right: 'Right', ok: 'OK' };
 export function build() {
   cv = h('canvas', { width: W, height: H, role: 'img', 'aria-label': 'Flip phone screen' }); g = cv.getContext('2d');
@@ -135,7 +138,7 @@ export function build() {
     const up = (e) => { if (!b.classList.contains('dn')) return; b.classList.remove('dn'); clearTimeout(tm); if (id === 'ok' && !ringing && !held && e.type === 'pointerup') press('ok'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('click', (e) => { if (e.detail === 0) press(id); }); return b; };
   const n = L.nav, scr = h('div.lcd', { style: `left:${pc(L.screen.x, L.w)};top:${pc(L.screen.y, L.h)};width:${pc(L.screen.w, L.w)};height:${pc(L.screen.h, L.h)}` }, cv);
   let tm; scr.addEventListener('pointerdown', () => { tm = setTimeout(() => { tm = 0; doBag(); }, 430); }); scr.addEventListener('pointerup', () => { if (tm) { clearTimeout(tm); emit('poke'); } });
-  root = h('div.flip', { style: `--ar:${L.w / L.h}` }, h('img', { src: 'phones/kestrel/open.webp', alt: '', draggable: 'false' }), scr,
+  root = h('div.flip', { style: `--ar:${L.w / L.h}` }, h('img', { src: 'phones/kestrel/open.webp', alt: '', draggable: 'false' }), scr, gb,
     mk('up', n.x, n.y - 6.6, 11, 6.2, '.r'), mk('down', n.x, n.y + 6.6, 11, 6.2, '.r'), mk('left', n.x - 6.6, n.y, 6, 9, '.r'), mk('right', n.x + 6.6, n.y, 6, 9, '.r'), mk('ok', n.x, n.y, 7.4, 7.4, '.r'), L.keys.map((k) => mk(k.id, k.x, k.y, k.w + 0.8, k.h + 0.8)));
   setTimeout(draw); Promise.all([400, 600].map((w) => document.fonts?.load(F(16, w)))).then(draw); return root;
 }

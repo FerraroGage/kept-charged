@@ -15,9 +15,15 @@ export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [] }, 
 export const FILES = real ? (PACK.folders || [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job, story: PACK.story, goal: PACK.goal, phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), report: PACK.report }]).map((f) => ({ job: '', story: '', goal: '', year: '', ...f, sections: f.report })) : V.FILES;
 for (const f of FILES) { f.phones ||= f.phone ? [f.phone] : []; f.papers ||= []; f.sections ||= [{ id: f.id, parts: f.parts, right: f.right }]; f.sections.forEach((q, i) => { q.id ||= `${f.id}.${i}`; }); }
 export const PAPERS = Object.fromEntries((real ? PACK.papers || [] : V.PAPERS).map((p) => [p.id, p]));
+/* what is written in a photo, for the magnifying glass */
+export const READ = real ? PACK.read || {} : V.READ;
+/* other answers that count, near misses, and what is worth adding as extra */
+export const FAIR = (real ? PACK.fair : V.FAIR) || {};
 export const HELP = real ? { ...Object.fromEntries(['open', 'back', 'fill', 'send'].map((k) => [k, V.HELP[k]])), ...PACK.help } : V.HELP;
-export const photo = (n) => (PACK ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
-export const thumb = (n) => (PACK ? (PACK.small ? `cases/${PACK.id}/s/${n}` : photo(n)) : `img/photos/s/${n}.webp`);
+/* a name with no ending is one of the built-in photos, such as the ones on your own phone */
+const own = (n) => PACK && /\.\w+$/.test(n);
+export const photo = (n) => (own(n) ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
+export const thumb = (n) => (own(n) ? (PACK.small ? `cases/${PACK.id}/s/${n}` : photo(n)) : `img/photos/s/${n}.webp`);
 export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin === 'kestrel');
 
 const KEY = PACK ? `kept-charged-case-${PACK.id}` : 'kept-charged-3';
@@ -38,8 +44,11 @@ const warm = new Set(); export const preload = (list) => { const go = () => { co
 export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt', JSON.stringify(OPT)); } catch {} };
 /* a checkpoint is the whole game as it was when this folder was opened. Changing the difficulty goes back to it */
 export const checkpoint = () => { const { cp, ...r } = S; S.cp = JSON.stringify(r); save(); };
-export const restore = () => { const hi = S.hi, c = { ...JSON.parse(S.cp || '{}'), mixed: 1, tally: S.tally }; off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
+export const restore = () => { const hi = S.hi, c = { ...JSON.parse(S.cp || '{}'), mixed: 1, tally: S.tally, gr: S.gr, lvl: S.lvl, best: S.best }; off = true; try { localStorage.setItem(KEY, JSON.stringify({ ...c, hi, cp: S.cp })); sessionStorage.setItem('kc-back', '1'); } catch {} location.reload(); };
 export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
+
+/* going back to one folder: the whole game is put aside, and comes back with nothing changed but the grade */
+export const swap = (o) => { for (const k in S) delete S[k]; Object.assign(S, o); save(); };
 
 /* tiny event bus */
 const subs = {};

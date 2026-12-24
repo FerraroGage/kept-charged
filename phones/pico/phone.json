@@ -10,7 +10,8 @@
     ["sounds", "Recorder", "microphone", "c7"],
     ["calendar", "Calendar", "calendar-dots", "c6"],
     ["weather", "Weather", "cloud-sun", "c5"],
-    ["maps", "Maps", "map-trifold", "c3"]
+    ["maps", "Maps", "map-trifold", "c3"],
+    ["settings", "Settings", "gear-six", "c4"]
   ],
   "dock": [
     ["calls", "Phone", "phone", "c3"],

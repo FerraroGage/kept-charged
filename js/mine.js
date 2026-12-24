@@ -1,11 +1,11 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
 import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
-import { RECAP, TALK, SHOW, SHRUG, WAIT, NONE } from '../cases/memorial/index.js';
+import { RECAP, TALK, SHOW, SHRUG, WAIT, NONE, LOOK } from '../cases/memorial/index.js';
 import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
 import { flick } from './flick.js';
-import { todo, current, found, okIds, helpLevel, done, pointers, card, use, filled, key } from './files.js';
+import { todo, current, found, okIds, helpLevel, done, pointers, card, use, filled, key, worth, unseen, proof } from './files.js';
 import * as snd from './sound.js';
 
 const fast = () => window.__fast || 1, T = 't', O = 'ok';
@@ -22,7 +22,7 @@ function lines() {
   if (PACK) { if (!C.said('who.' + f)) L.push({ t: 'Who are these people?', who: 1 }); return L; }
   const T1 = TALK.filter((x) => !C.said(x.id) && x.on(S, C)); return [...L, ...T1.filter((x) => !x.small).reverse().slice(0, 2), ...T1.filter((x) => x.small).slice(0, 1)].slice(0, 4).map((x) => (x.q ? { t: x.q, x } : x));
 }
-const quick = () => { const L = lines().map((x) => x.t); return S.bag.length && S.started && !S.ended && !S.flags.askhelp && !S.flags.sub ? [...L, '+ Show T. something'] : L; };
+const quick = () => { const L = lines().map((x) => x.t); return S.started && !S.ended && !S.flags.askhelp && !S.flags.sub ? [...L, ...(S.bag.length ? ['+ Show T. something'] : []), ...(current().easy ? [] : ['+ Ask T. to do something'])] : L; };
 BENCH.me.live = [
   { id: T, live: 1, stack: 1, name: 'T. (day shift)', msgs: () => S.tt, quick, pick: (i, s) => ask(i, s), typing: () => S.flags.ttype },
   { id: O, live: 1, name: 'Det. Okafor', msgs: () => S.ot },
@@ -93,7 +93,7 @@ function help() {
 function ask(i, s) {
   if (S.flags.ttype) return; const L = lines();
   if (S.flags.askhelp) { S.flags.askhelp = 0; OPT.help = 2 - i; saveOpt(); post(T, { text: quick0[i], me: 1 }); reply(['Ok. I won\u2019t just give you the answers, but I\u2019ll check in if you go quiet', 'Ok. Text me if you get stuck, I\u2019ll be up', 'Ok, good luck. Okafor won\u2019t tell you which part\u2019s wrong either, just so you know'][i]); setTimeout(() => emit('helpset'), 1800 * fast()); return; }
-  if (s?.[0] === '+') return showIt(); const c = L.find((x) => x.t === s) || L[i]; if (!c) return; post(T, { text: c.t, me: 1 }); const f = Math.min(S.file, RECAP.length - 1), F = current();
+  if (s?.[0] === '+') return s.includes('Show') ? showIt() : favors(); const c = L.find((x) => x.t === s) || L[i]; if (!c) return; post(T, { text: c.t, me: 1 }); const f = Math.min(S.file, RECAP.length - 1), F = current();
   if (c.now) return help();
   if (c.recap) { const t = todo(); say('recap.' + F.id + (t?.q.id || '')); const left = t ? t.parts.filter((x) => !(S.okd[key(x)] || filled(x) || x.slot && found(x))).map((x) => x.label.replace(/^(The|A|An|Some\w+|One|Wh\w+|How|Proof|Get|Every\w+|Her|His|Name|Place|Two)\b/, (w) => w.toLowerCase()).replace(/\?$/, '')) : []; return reply([PACK ? F.recap || F.story || 'It\u2019s all on the front page of the folder' : RECAP[f], left.length ? `You still need: ${left.join(', ')}` : 'You\u2019ve got everything, just fill in the boxes and send it']); }
   if (c.who) { say('who.' + F.id); return reply(F.who || PACK.who || 'Read through the texts, it\u2019ll make sense'); }
@@ -108,12 +108,36 @@ function showIt() {
 function give(it) {
   const id = ITEMS[it.id]?.id2 || it.id; post(T, it.img && it.kind === 'photo' ? { img: it.img, me: 1 } : { text: it.kind === 'paper' ? `[${PAPERS[it.paper].name}]` : it.kind === 'sound' ? `[recording: ${it.text}]` : `\u201c${it.text}\u201d`, me: 1 });
   const again = S.shown?.includes(id); (S.shown ||= []).push(id); const u = use(id)?.[0], line = SHOW[id] && !PACK ? SHOW[id] : pick1(SHRUG[it.kind] || SHRUG.other, 'shrug'); if (!PACK && new Set(S.shown).size >= 10) award('show');
-  const tail = again ? null : u === 'used' ? 'You already sent Okafor that one' : helpLevel() === 2 && u === 'now' ? 'I\u2019d hang on to that one' : null; reply(again ? 'You showed me that one already haha' : [line, tail].filter(Boolean));
+  const H = helpLevel(), [w, q] = worth(id), known = SHOW[id] && !PACK;
+  const tail = u === 'used' ? 'You already sent Okafor that one' : !H ? null : w === 'ok' ? (H > 1 ? `That\u2019d work for \u201c${q}\u201d` : 'That\u2019s one Okafor would want. Look at what she\u2019s asking for') : w === 'near' ? 'It\u2019s close to what she wants, but I don\u2019t think it\u2019s quite it' : w === 'more' ? (H > 1 ? `I\u2019d add it as extra on \u201c${q}\u201d` : 'It wouldn\u2019t hurt to add it as extra') : w === 'later' ? 'Hang on to it' : known ? null : 'I don\u2019t think it helps with this one';
+  reply(again && !tail ? 'You showed me that one already haha' : [again ? null : known || !tail || u === 'used' ? line : null, tail].filter(Boolean));
+}
+
+/* ---- things T. can do for you while you work ---- */
+const topics = () => (PACK ? (PACK.lookup || []).filter(([, f]) => (f || 0) <= S.file).map(([n, , ...a]) => [n, a]) : LOOK.filter(([, on]) => on(S, C)).map(([n, , a]) => [n, a]));
+function sheet1(title, rows) { const sh = h('div.showt', null, h('header', null, h('b', null, title), h('button', { onclick: () => sh.remove(), 'aria-label': 'Close', html: icon('x') })), h('div.cl', null, rows.map(([t, d, f]) => h('button.fav', { onclick: () => { sh.remove(); f(); } }, h('b', null, t), d && h('small', null, d))))); shown.querySelector('.screen').append(sh); }
+const COUNT = ['none', 'one', 'two', 'three', 'four', 'five'];
+function favors() {
+  const f = current(), T0 = topics(), rows = [];
+  if (T0.length) rows.push(['Look something up', 'A name, a place or a phone number', () => sheet1('Look up', T0.map(([n, a]) => [n, C.said('look.' + n) ? 'Asked already' : '', () => { say('look.' + n); post(T, { text: `Can you look something up for me? ${n}`, me: 1 }); reply(a); }]))]);
+  rows.push(['What haven\u2019t I looked at?', 'He goes through what you\u2019ve opened in this folder', () => { post(T, { text: 'What haven\u2019t I looked at yet?', me: 1 }); const L = unseen(); reply(!L.length ? ['You\u2019ve opened everything in this one', f === FILES[0] ? 'So it\u2019s in something you already read. Go through it slower' : 'So it\u2019s in something you already read, or in one of the older folders'] : [`You haven\u2019t opened ${L.length > 1 ? L.slice(0, Math.min(3, L.length) - 1).join(', ') + ' or ' + L[Math.min(3, L.length) - 1] : L[0]}`, ...(L.length > 3 ? [L.length === 4 ? 'There\u2019s one more after that, but start with those' : `There are ${COUNT[L.length - 3] || L.length - 3} more after that, but start with those`] : [])]); }]);
+  if (todo()) rows.push(['Check my report before I send it', helpLevel() ? (C.said('chk.' + f.id) ? 'He already did this one' : 'Once per folder') : 'Not with help turned off', () => {
+    post(T, { text: 'Can you look my report over before I send it?', me: 1 }); if (!helpLevel()) return reply(pick1(NONE, 'none')); if (C.said('chk.' + f.id)) return reply('I already did one for this folder. If I keep doing it, it\u2019s my report and not yours'); const r = proof();
+    if (!r.in1) return reply('There\u2019s nothing in the boxes yet'); say('chk.' + f.id);
+    reply(r.bad ? [`Don\u2019t send it yet. I\u2019d look at ${COUNT[r.bad] || 'some'} of those again`] : r.need ? ['What you\u2019ve got is right, but you haven\u2019t answered the main question yet'] : r.gaps ? ['It\u2019s right, but it\u2019s thin. Fill in the empty ones if you can'] : r.extra ? ['Looks good to me. Send it'] : ['It\u2019s all right. If you want a better grade, add something extra that backs it up']);
+  }]);
+  sheet1('Ask T. to\u2026', rows);
+}
+on('moved', () => { if (S.flags.moved || PACK || !S.flags.met) return; S.flags.moved = 1; save(); setTimeout(() => T_('Did you just rearrange somebody\u2019s apps? I mean, I do it too, but put them back after'), 1500 * fast()); });
+/* where you left off, if it has been a while */
+export function welcome() {
+  const t = todo(), gap = Date.now() - (S.seen || Date.now()); S.seen = Date.now(); save(); if (gap < 25 * 6e4 || !t || current().easy || S.live.some((m) => !m.seen)) return;
+  T_(`You\u2019re back. You were in the ${current().tab.split(',')[0][0] + current().tab.split(',')[0].slice(1).toLowerCase()} folder${t.q.title ? `, on \u201c${t.q.title}\u201d` : ''}`);
 }
 
 /* T. speaks up by himself when you go quiet: once on "some", now and then on "lots". Always a nudge, never the answer */
 export function tick(busy) {
-  audit(); if (!S.started || S.ended || busy || stage.querySelector('.cabinet')) return; const k = step(); if (!k) return; if (S.stuck?.k !== k) S.stuck = { k, n: 0 }; S.stuck.n++;
+  audit(); if (S.t && Math.random() < .1) S.seen = Date.now(); if (!S.started || S.ended || busy || stage.querySelector('.cabinet')) return; const k = step(); if (!k) return; if (S.stuck?.k !== k) S.stuck = { k, n: 0 }; S.stuck.n++;
   if (['choose', 'pickup', 'unlock'].includes(k)) return; const easy = current().easy, n = S.stuck.n;
   if (easy) { if ((n === 2 && !S.flags['h_' + k] && !['open', 'fill'].includes(k)) || (n > 40 && n % 40 === 0 && !up)) { S.flags['h_' + k] = 1; const l = S.lvl[k] || 0; if (l < 3) { S.lvl[k] = l + 1; pointers(); T_(hint(k, l)); } } return; }
   const at = helpLevel() === 2 ? 110 : helpLevel() === 1 ? 300 : 0; if (at && n === at && !up && !(S.lvl[k] > 0)) { S.lvl[k] = 1; T_(hint(k, 0)); }
