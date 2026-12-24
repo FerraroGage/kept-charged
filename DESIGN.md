@@ -148,9 +148,22 @@ Lorlie is seventeen. Her body is never shown or described.
 
 The crimes are made up. How they are solved is not.
 
-- "Somebody Home" comes from cases where a house gave evidence: a water meter that ran at the wrong hour, an alarm log, a tracker that kept walking after its owner said she was dead. Here every machine in the house is telling the truth, and people keep explaining it away.
+- "Somebody Home" comes from cases where a house gave evidence: a water meter that ran at the wrong hour, an alarm log, a fitness band that counted steps its owner's husband could not explain. Here every machine in the house is telling the truth, and people keep explaining it away.
 - "Four Dollars" starts from a real trick, where a clerk checks a ticket and lies about the prize. Players who know the trick will arrest the clerk. The signatures are a real test as well: nobody signs exactly the same way twice, so two that match perfectly are copies.
 - "Hard Fall" uses the way a forged text gives itself away: the wrong capitals, the wrong full stops.
+
+Nothing here is a real case with the names changed. Each one borrows how it was done, or how it was caught, and the people are invented. The "What's real?" page after an ending says which parts are true, and it never names anybody.
+
+Where the facts come from:
+
+- [Alarm technician sentenced](https://www.justice.gov/usao-ndtx/pr/adt-technician-sentenced-hacking-home-security-footage), US Department of Justice, 2021
+- [Continuous flow alerts](https://www.auroragov.org/wateralerts), Aurora Water
+- [A Game of Trust](https://www.ombudsman.on.ca/resources/reports,-cases-and-submissions/reports-on-investigations/2007/a-game-of-trust), Ombudsman of Ontario, 2007: lottery sellers and winning tickets
+- [Robinson v. Mandell](https://www.fjc.gov/history/exhibits/circuit-court-opinions/Robinson-v-Mandell), Federal Judicial Center: the traced signature
+- [Texts to reveal whodunnit](https://www.sciencedaily.com/releases/2006/08/060810082409.htm), University of Leicester, 2006
+- [Man lost food, woman in closet](https://www.nbcnews.com/news/amp/wbna24889337), AP, 2008
+- [Romance scam losses for 2025](https://www.cbsnews.com/amp/baltimore/news/fbi-sounds-alarm-over-record-high-romance-scams), from the FBI
+- [Broken headlight, solved online](https://www.newser.com/story/263413/redditors-help-solve-fatal-hit-and-run.html), 2018
 
 What other detective games taught us:
 

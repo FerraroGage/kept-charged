@@ -25,7 +25,7 @@
   "bank": "Valley Savings"
  },
  "intro": [
-  "Nobody’s dead tonight, for once. An old man won $218,400 and somebody else cashed the ticket.",
+  "Nobody’s dead tonight, for once. An old man won $218,400 and somebody else turned in the ticket.",
   "Hal Nyberg’s 81. His son says the clerk checked his ticket, told him he’d won four dollars, and kept it. It happens. We picked her up yesterday.",
   "Hal can’t tell us himself. He broke his hip on Friday and he hasn’t woken up properly since the surgery.",
   [
@@ -1059,7 +1059,7 @@
    "no": "CLAIM 28-0337",
    "title": "PRIZE CLAIM",
    "org": "State Lottery Office",
-   "stamp": "PAID",
+   "stamp": "HELD",
    "lines": [
     [
      "Ticket",
@@ -1081,7 +1081,7 @@
      "Name on the back",
      "RENEE CASTILLO, in block capitals"
     ],
-    "Claimant works at the store that sold the ticket. **Money held for 30 days. Sheriff told.**"
+    "Claimant works at the store that sold the ticket. That makes it an **insider claim**. The money is held for 30 days while we check it, and the sheriff has been told."
    ]
   },
   {
@@ -1411,7 +1411,7 @@
      "parts": [
       {
        "pick": "tq",
-       "label": "Who cashed it?",
+       "label": "Who turned it in?",
        "options": [
         "renee",
         "dennis",
@@ -1430,19 +1430,19 @@
        "ok": [
         "d.ti.claim"
        ],
-       "wrong": "That doesn’t show who cashed it. There’s a form for that."
+       "wrong": "That doesn’t show who turned it in. There’s a form for that."
       }
      ],
      "right": "Renee Castillo, on Thursday morning, on her day off. So he goes home with four dollars and she goes to the claim office. I’d arrest her too. I did, actually."
     }
    ],
-   "learned": "Hal’s numbers won $218,400. Renee Castillo, the clerk who served him, cashed the ticket three days later."
+   "learned": "Hal’s numbers won $218,400. Renee Castillo, the clerk who served him, claimed the prize three days later."
   },
   {
    "id": "f2",
    "tab": "CASTILLO, Renee",
    "year": "2028",
-   "job": "SUSPECT. She cashed it",
+   "job": "SUSPECT. She claimed the prize",
    "phones": [
     "rn"
    ],
@@ -1450,7 +1450,7 @@
    "after": [
     "f1"
    ],
-   "story": "Renee Castillo has worked at Halloran’s for six years. She’s behind on her rent. She was at the counter when Hal came in, and three days later she cashed his ticket. She won’t tell us how she got it.",
+   "story": "Renee Castillo has worked at Halloran’s for six years. She’s behind on her rent. She was at the counter when Hal came in, and three days later she turned in his ticket. She won’t tell us how she got it.",
    "goal": "Find out when she knew it was a winner, and how it got into her hands.",
    "papers": [
     "ti.term",
@@ -1897,12 +1897,19 @@
    "jn_wall.webp",
    "Dennis Nyberg pleaded guilty to forging three checks and lying to the police. He sold the boat to pay back the $7,050."
   ],
-  "The state paid Renee Castillo her $218,400 in May. The first thing she bought was a set of porch steps, with a railing.",
+  "The state finished checking and paid Renee Castillo in May. After taxes it came to about $166,000. The first thing she bought was a set of porch steps, with a railing.",
   [
    "milo_house.webp",
    "The house on Alder Street has a yard. It also has a shed, which has a bed in it, and a radio, and a sign on the door in crayon that says HAL."
   ],
   "He still plays the same six numbers. June’s phone is on the shelf by the window. He calls at eight, and these days there’s usually somebody in the room to say hi to her too."
+ ],
+ "real": [
+  "Nobody in this case is real. A lot of the rest is.",
+  "In 2001, clerks in a small town in Ontario kept an old man’s ticket. It was worth $250,000. He had to fight the lottery for years before anybody believed him.",
+  "That’s one reason lotteries take a longer look now when somebody who works at a store wins.",
+  "In the 1860s a court had to decide if a signature on a will was real. A math professor compared 30 strokes of it with another signature, and all 30 matched. He said nobody could do that by hand. It had been traced.",
+  "If somebody’s helping an older person in your family with money, it’s ok to ask to see the checks."
  ],
  "who": "Read the who’s who in the folder, it’s got everybody",
  "help": {
@@ -2058,8 +2065,8 @@
    },
    "t3": {
     "near": {
-     "d.ti.report": "That’s Dennis guessing. Who actually cashed it?",
-     "d.ti.who": "That’s who she is. Where does it say she cashed it?"
+     "d.ti.report": "That’s Dennis guessing. Who actually turned it in?",
+     "d.ti.who": "That’s who she is. Where does it say she turned it in?"
     }
    },
    "r1": {
@@ -2258,7 +2265,7 @@
   [
    "Traced signatures",
    2,
-   "A real one’s a little different every time. If two are exactly the same, one of them’s a copy. I looked it up for this"
+   "A real one’s a little different every time. If two are exactly the same, one of them’s a copy. There was a court case about it in the 1860s, with a math professor and everything"
   ]
  ],
  "read": {

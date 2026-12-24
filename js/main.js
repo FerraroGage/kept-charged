@@ -175,7 +175,7 @@ function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me =
 const clock = () => { const c = $('.clock'); if (c) c.replaceChildren(h('b', null, now().time), ' ' + now().ap); };
 function ending() {
   mine.clearBanners(); mine.lower();
-  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => board.open(stage, jump, 'back') }, 'See the board'), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
+  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), realBtn(PACK.real) || '', h('button', { onclick: () => board.open(stage, jump, 'back') }, 'See the board'), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
     ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
@@ -183,8 +183,12 @@ function ending() {
     'The restoration fund was short by $212,400. He had been taking it a thousand at a time.',
     S.solved.keeper ? 'Ruth Amberley was asked why she had charged two phones every Sunday for so many years, and then a third. She said somebody had to.' : 'Nobody ever said who had kept the phones charged.',
   ];
-  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
+  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), realBtn(REAL), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
 }
+const REAL = ['Nobody in this case is real. The way it was solved is.', 'In 2012 a man in England answered a text on the phone of a woman he had just killed, and pretended to be her. An expert noticed the spaces he left after a question mark. They helped convict him.', 'In another trial, ten years before that, the whole alibi was a row of texts. They were written the way the killer wrote, not the way she did.', 'So it is worth knowing how the people you love write. If a text from one of them sounds wrong, call.'];
+/* what the case borrowed from real ones. No real person is ever named here */
+const realPage = (L) => { const back = $('.end'), box = h('div.end.real', null, h('div.pp.endp', null, h('h2', null, 'What\u2019s real?'), L.map((t) => h('p', null, t))), h('button', { onclick: () => { snd.click(.7); box.replaceWith(back); } }, 'Go back')); snd.page(); back.replaceWith(box); };
+const realBtn = (L) => L && h('button', { onclick: () => realPage(L) }, 'What\u2019s real in this case?');
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
     if (i < P.length) box.replaceChildren(h('div.pp.endp', null, ...(Array.isArray(P[i]) ? [h('img', { src: photo(P[i][0]), alt: '' }), h('p', null, P[i][1])] : [h('p', null, P[i])])), h('button', { onclick: () => { i++; snd.click(0.7); show(); } }, 'Go on'));
@@ -254,5 +258,5 @@ let built = 0, told = 0; async function newer() {
   } catch {}
 }
 newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
-window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit };
+window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

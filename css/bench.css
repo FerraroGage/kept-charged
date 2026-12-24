@@ -77,7 +77,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offs
 
 /* title, options, ending */
 .end{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:flex-start;padding:calc(24px + var(--st)) 26px calc(26px + var(--sb))}
-.end h1{font:600 clamp(74px,27cqw,140px)/.8 "Barlow Condensed";letter-spacing:-.02em;color:#f3f2ea;margin-bottom:8px}
+.end h1{font:600 clamp(58px,22.5cqw,128px)/.8 "Barlow Condensed";letter-spacing:-.02em;color:#f3f2ea;margin-bottom:8px}
 .end button,.wide,.send{background:#e3b53a;color:#1f1804;font-weight:600;font-size:18px;padding:15px 22px;width:100%;text-align:center}
 .end{background:#080908;justify-content:center;gap:26px}.end p{font-size:22px;line-height:1.42;max-width:22em}.end p.sm{font-size:16px;color:#a9afa4}.end button+button{background:#2b2e2a;color:#eee;margin-top:-14px}
 .options{position:absolute;inset:0;z-index:70;background:rgba(4,5,4,.45);display:grid;place-items:center;padding:14px}

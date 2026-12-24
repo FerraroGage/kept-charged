@@ -1098,7 +1098,7 @@
      "2027-08-28T11:40",
      "Settings",
      "Water watch is on",
-     "If a tap runs every hour, day and night, we take it for a leak and a real person looks at it."
+     "If water runs every hour for a whole day, we take it for a leak and a real person looks at it."
     ]
    ]
   },
@@ -1302,9 +1302,14 @@
        "Yes. Long time ago."
       ],
       [
+       "2028-01-21T07:12",
+       "office",
+       "Did the sheriff call the night line? You were on call"
+      ],
+      [
        "2028-01-21T07:15",
        "me",
-       "Not coming in today. Stomach."
+       "Wrong house. Not coming in today, stomach."
       ],
       [
        "2028-01-22T14:30",
@@ -1425,6 +1430,20 @@
      "Alarm turned off by technician 2046. You asked for this address to be hidden"
     ],
     [
+     "av.p10",
+     "2028-01-22T04:06",
+     "Panels",
+     "Address hidden",
+     "Leak alert. Water used every hour for 24 hours. You marked it: checked, no leak"
+    ],
+    [
+     "av.p11",
+     "2028-01-21T02:24",
+     "Panels",
+     "On call",
+     "Harrow County Sheriff asked about 14 Larch Street. You answered: alarm on, no doors opened"
+    ],
+    [
      "av.p5",
      "2028-01-19T22:58",
      "Panels",
@@ -1537,7 +1556,7 @@
      "14 Larch Street"
     ],
     "911 call with somebody whispering. Rang the bell twice. No answer. Walked around the house. Every door and window locked, alarm on, no lights.",
-    "**No sign of a break-in.** Took it for a prank and left at 2:27 AM."
+    "**No sign of a break-in.** Called the alarm company to be sure. The technician on call said his screen showed the alarm on and **no doors opened all night**. Left at 2:27 AM."
    ]
   },
   {
@@ -2345,7 +2364,7 @@
     "f2",
     "f3"
    ],
-   "story": "We picked up Aaron Vick at 4:10 this afternoon. She isn’t at his place and she isn’t in the van. He won’t say one word. It was 11 degrees last night. If she’s somewhere without heat, she doesn’t have long.",
+   "story": "We picked up Aaron Vick at 4:10 this afternoon. She isn’t at his place and she isn’t in the van. He asked for a lawyer and he hasn’t said a word since. It was 11 degrees last night. If she’s somewhere without heat, she doesn’t have long.",
    "goal": "Prove he was watching her, and find out where he put her. Fast.",
    "papers": [
     "ho.wes",
@@ -2355,7 +2374,7 @@
    "recap": "We’ve got him, but not her, and he won’t talk. He looks after a list of empty houses. She’s got to be in one of them",
    "who": "Lockridge is the alarm company he works for. Rob’s the other guy there",
    "say": [
-    "We’ve got him and he won’t talk. Wesley picked him out of six photos in about a second. I need a place. Lockridge sent over the water meters for every house he looks after."
+    "We’ve got him and he’s asked for a lawyer. The FBI’s two hours out. Wesley picked him out of six photos in about a second. I need a place. Lockridge sent over the water meters for every house he looks after."
    ],
    "report": [
     {
@@ -2792,6 +2811,13 @@
    "He pays $200 a month for the spare room. The closet has been opened up, and the window’s been scraped clean. At 2:30 in the morning somebody still walks into the kitchen, and nobody minds."
   ]
  ],
+ "real": [
+  "Nobody in this case is real. A lot of the rest is.",
+  "In 2021 a home alarm technician in Texas got 52 months in federal prison. He had left his own email address on customers’ accounts, and he’d looked into about 200 homes more than 9,600 times.",
+  "In 2008 a man in Japan kept losing food from his kitchen. The police came and found the doors locked. There was a woman in his closet. She’d been living there for about a year.",
+  "Many cities now read water meters by the hour. If the water never stops for a whole day, they send you a warning, because that’s what a leak looks like.",
+  "If you have an alarm, ask it who has a code. Delete any you don’t know."
+ ],
  "who": "Read her texts with Nadia first, she tells her everything",
  "help": {
   "lock.tm": [
@@ -2999,11 +3025,12 @@
    "v2": {
     "near": {
      "av.office.3": "That’s them asking. What did he say?",
-     "av.office.5": "That’s a lie too, but it’s not about the code."
+     "av.office.6": "That’s a lie too, but it’s not about the code."
     }
    },
    "q1": {
     "near": {
+     "av.p10": "So the system caught it, and he switched it off. But how did she know it would?",
      "d.ho.list": "That tells me why the others use water. Why would she think of doing it?",
      "tm.web.alarm": "That’s about codes. What about water?"
     }
@@ -3080,6 +3107,10 @@
     "hp.in"
    ],
    "watch": [
+    "av.p11",
+    "d.ho.first",
+    "av.office.5",
+    "av.office.6",
     "av.p2",
     "av.p4",
     "av.p7",
@@ -3098,6 +3129,7 @@
     "tm.vick.5"
    ],
    "where": [
+    "av.p10",
     "av.p4",
     "d.ho.list",
     "vn1",

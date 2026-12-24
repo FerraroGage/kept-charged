@@ -332,3 +332,4 @@ body:has(.end) .kdb{pointer-events:none}body:has(.end) #lines{top:0!important;bo
 .psub{font:400 15.500px/1.3 Barlow;color:#4b4a44;margin:-7px 0 6px 33px}.pimg{display:block;width:100%;margin:2px 0 10px}.pbars{display:block;width:100%;touch-action:pan-y;cursor:ew-resize}.pbars .b{fill:#4c5a63}.pbars .b.at{fill:#b3202a}.pbars .ax{stroke:#23221f;stroke-width:1}.pbars text{font:500 11.500px "Barlow Condensed";fill:#55544c}.w-match .pbars{padding-bottom:3px}
 .spotb svg{cursor:crosshair}
 .mapb.spotb{height:min(108cqw,calc(100cqh - 226px - var(--st) - var(--sb)));margin-top:4px}
+.end.real{gap:20px}.end.real .endp{padding:24px 21px 22px!important}.end.real h2{font:600 29px/1 "Barlow Condensed";color:#22211e;margin-bottom:12px}.end.real .endp p{font:400 16.500px/1.46 Barlow,sans-serif;margin:0 0 11px}.end.real .endp p:first-of-type{font-weight:600}
