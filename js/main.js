@@ -254,7 +254,7 @@ export function leave(id) { save(); navigator.serviceWorker?.controller?.postMes
 const enter = (id) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id); };
 /* the cabinet again, without loading anything */
 let inside = false; const begin = () => { if (inside) { where = ''; go('table'); if (S.ended) return ending(); mine.badge(); return; } inside = true; start(); };
-function cabinet() { mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
+function cabinet() { const up = $('.cabinet'); if (up) return up; mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
 
 addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { snd.stopRec(); snd.stopAlarm(); } else if (night.ringNow()) snd.alarm(); });

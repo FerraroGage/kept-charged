@@ -5,7 +5,8 @@ let ac, out, room;
 const SR = 48000, spare = {}; const echo = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } return d; }, hissy = (n) => { const d = new Float32Array(n); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return d; };
 const idle = self.requestIdleCallback || ((f) => setTimeout(f, 60)); if (typeof document !== 'undefined') setTimeout(() => [['a', echo, 1.9], ['b', echo, 1.9], ['n', hissy, 2]].forEach(([k, f, t]) => idle(() => { spare[k] ||= f(Math.floor(SR * t)); })), 1200);
 const ready1 = (k, f, n) => (spare[k]?.length === n ? spare[k] : f(n));
-export function wake() {
+export function wake() { try { rouse(); } catch (e) { console.warn('No sound.', e); } }
+function rouse() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     out = ac.createGain(); const soft = ac.createDynamicsCompressor(); soft.threshold.value = -16; soft.ratio.value = 5; out.connect(soft); soft.connect(ac.destination);
