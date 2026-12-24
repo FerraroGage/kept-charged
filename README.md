@@ -41,7 +41,7 @@ T. can do more than give hints. Ask for a name, an address or a phone number to 
 
 Pinch or double tap any picture to get closer. The magnifying glass shows the writing in a photo or a paper as plain text. On the touch phones you can hold an app to move it and change the wallpaper in Settings.
 
-The phones have things to poke at besides evidence: photo posts, profiles, saved web pages, a podcast and two small games. Some of it matters more than it looks.
+The phones have things to poke at besides evidence: photo posts, profiles, saved web pages, a podcast and a different game on every phone. Some of it matters more than it looks.
 
 On a computer the flip phone uses the arrow keys, Enter, Backspace, Esc and the number keys. `B` bags what is on its screen.
 
@@ -69,11 +69,10 @@ More cases and more phones are coming, and you can add your own.
 
 ## Known problems
 
-- The voices are a work in progress. The driver on the Quarry Road recording has no voice yet, only captions.
 - Tested in Chrome at phone sizes, not yet on real iPhones or Androids.
 - iPhones do not let websites vibrate or go full screen. Add it to your home screen for that.
 - The game stops accidental back swipes, refreshes and rotation. It can not stop the swipe up that leaves the app. To lock that too, use Guided Access on iPhone or app pinning on Android.
-- Sound effects are made in the browser. Real recordings would be better.
+- Most small sounds are made in the browser. The voices, footsteps, knocks and doors are recordings.
 
 ## Credits
 

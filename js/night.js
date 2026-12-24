@@ -55,7 +55,7 @@ async function finale() {
   if (S.alarms.a2) { clearBanners(); ring('a2'); const r = await Promise.race([hushed(), wait(secs).then(() => 'late')]); if (r === 'late') { S.flags.heard = 1; hush(); } } else A.cap('[the red phone stays dark. You switched that one off]');
   const heard = S.flags.heard; await wait(2); snd.steps(heard ? 9 : 5, heard ? 0.9 : 0.6); A.cap(heard ? '[footsteps, quicker, toward your door]' : '[footsteps. They stop]'); await wait(heard ? 6.5 : 5.5);
   snd.knock(3); snd.hap([60, 360, 60, 360, 60]); A.cap('[three knocks]'); await wait(2.5); they(LIVE.end2); await wait(7);
-  if (heard) { snd.knock(6); snd.hap([90, 90, 90, 90, 90]); A.cap('[the door handle]'); await wait(4); }
+  if (heard) { snd.handle(); snd.hap([90, 90, 90, 90, 90]); A.cap('[the door handle]'); await wait(4); }
   snd.steps(5, 0.3); await wait(3.5); document.body.classList.remove('dark'); snd.lights(true); snd.thud(); quiet.on = false;
   ok(heard ? 'He ran when he heard them in the lobby. They got him on the stairs. You can open the door now, that\u2019s a deputy outside.' : 'We\u2019ve got him. He was standing right outside your door. You can open it now, that\u2019s a deputy.'); await wait(7);
   ok('Alder Court just called. Claire\u2019s alive. She was in the upstairs bedroom. She\u2019s dehydrated but she\u2019s talking.'); await wait(5); T_('Oh thank god. You ok? Go home and sleep, I\u2019ll cover for you tomorrow'); await wait(5);

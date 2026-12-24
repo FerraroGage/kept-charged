@@ -9,7 +9,7 @@ export function wake() {
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) { const q = 1 - i / n; d[i] = (Math.random() * 2 - 1) * q * q * q; } }
     room.buffer = b; const w = ac.createGain(); w.gain.value = 0.5; room.connect(w); w.connect(out);
   }
-  if (ac.state !== 'running') ac.resume();
+  foley(); if (ac.state !== 'running') ac.resume();
   level();
 }
 export const level = () => { if (out) out.gain.value = OPT.sound; };
@@ -29,9 +29,17 @@ export const flip = safe(() => { const t = ac.currentTime; for (const d of [0, 0
 export const bagged = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.1], [0.06, 0.03], [0.09, 0.13], [0.2, 0]]); noise(g, t, t + 0.22, 5200, 'highpass', 0.5); });
 export const buzz = safe((n = 2) => { const t = ac.currentTime; for (let i = 0; i < n; i++) { const g = G(0); env(g, t + i * 0.42, [[0.015, 0.19], [0.24, 0.19], [0.28, 0]]); const l = ac.createBiquadFilter(); l.frequency.value = 520; l.connect(g); osc(152, 'square', l, t + i * 0.42, t + i * 0.42 + 0.3); } });
 export const bad = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.12], [0.18, 0.1], [0.24, 0]]); osc(180, 'square', g, t, t + 0.25); });
-export const steps = safe((n = 6, near = 0.5) => { const t = ac.currentTime; for (let i = 0; i < n; i++) step(t + i * 0.72, near * (0.6 + i / n), room); });
+/* recorded footsteps, knocks, a door handle, the stamp and the drawer, in one-second slots. Until the file is there, or if it never comes, the made-up ones below are used */
+let fol = null, folT = 0; const foley = () => { if (folT || !ac) return; folT = 1; fetch('audio/foley.mp3').then((r) => r.arrayBuffer()).then((d) => ac.decodeAudioData(d)).then((d) => { fol = d; }).catch(() => { folT = 0; }); };
+function hit(slot, t, v, { len = 1, rate = 1, wet = .25, cut = 0, skip = 0 } = {}) { const q = ac.createBufferSource(); q.buffer = fol; q.playbackRate.value = rate; let to = G(v); if (wet) to.connect(G(wet, room)); if (cut) { const l = ac.createBiquadFilter(); l.frequency.value = cut; l.connect(to); to = l; } q.connect(to); q.start(t, slot + skip, len - .03); }
+/* near runs from 0, the far end of the corridor, to 1, right outside */
+export const steps = safe((n = 6, near = 0.5) => { let t = ac.currentTime + .02; const gap = near > .8 ? .46 : .68; for (let i = 0; i < n; i++) { const k = near * (.6 + i / n); if (fol) { hit((i * 3 + 1) % 8, t, Math.min(1.5, k * 1.5), { rate: .97 + Math.random() * .06, wet: .5 - near * .3, cut: 700 + 2600 * Math.min(1, k) }); t += gap * (.95 + Math.random() * .1); } else step(t + i * 0.72, k, room); } });
 function step(t, v, to = room) { const g = G(0, to); env(g, t, [[0.004, v], [0.05, v * 0.25], [0.16, 0]]); noise(g, t, t + 0.18, 210, 'lowpass', 1); const c = G(0, to); env(c, t + 0.09, [[0.004, v * 0.35], [0.05, 0]]); noise(c, t + 0.09, t + 0.16, 900, 'bandpass', 1.5); }
-export const knock = safe((n = 3) => { const t = ac.currentTime; for (let i = 0; i < n; i++) { const s = t + i * 0.42, g = G(0, room), d = G(0); env(g, s, [[0.003, 0.9], [0.12, 0]]); env(d, s, [[0.003, 0.7], [0.09, 0]]); noise(g, s, s + 0.14, 260); osc(94, 'sine', d, s, s + 0.1); } });
+export const knock = safe((n = 3) => { const t = ac.currentTime; if (fol) { for (let i = 0; i < n; i++) hit(8 + (i === n - 1 ? 3 : i % 3), t + i * (n > 3 ? .24 : .5), n > 3 ? 1.3 : 1.05, { wet: .16 }); return; } for (let i = 0; i < n; i++) { const s = t + i * 0.42, g = G(0, room), d = G(0); env(g, s, [[0.003, 0.9], [0.12, 0]]); env(d, s, [[0.003, 0.7], [0.09, 0]]); noise(g, s, s + 0.14, 260); osc(94, 'sine', d, s, s + 0.1); } });
+/* somebody trying the door */
+export const handle = safe(() => { const t = ac.currentTime; if (!fol) return knock(6); [[12, 0, 1], [13, .75, 1.1], [14, 1.5, 1.35], [13, 2.3, 1]].forEach(([k, d, v]) => hit(k, t + d, v, { wet: .14 })); });
+/* the filing cabinet, pulled open */
+export const drawer = safe(() => { if (!fol) return thump(); hit(16, ac.currentTime, .9, { skip: 1.25, len: 1.75, wet: .1 }); });
 export const thud = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.004, 0.8], [0.5, 0]]); osc(48, 'sine', g, t, t + 0.6); const n = G(0, room); env(n, t, [[0.004, 0.6], [0.2, 0]]); noise(n, t, t + 0.25, 300); });
 
 export const roll = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.02, 0.09], [0.1, 0.05], [0.16, 0]]); noise(g, t, t + 0.18, 420, 'bandpass', 1.2); });
@@ -80,13 +88,15 @@ let rec, recT;
 export const stopRec = () => { if (rec) { rec.gain.cancelScheduledValues(0); rec.gain.value = 0; rec.disconnect(); rec = null; if (air) dim(1, 2); } };
 export const play = safe((name, secs) => {
   stopRec(); const t = ac.currentTime + 0.05, end = t + secs; rec = G(1); dim(0, 0.2); clearTimeout(recT); recT = setTimeout(() => { if (air) dim(1, 2); }, secs * 1000 + 600);
-  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = name === 'organ3' || name === 'room' ? 110 : 190; const lp = ac.createBiquadFilter(); lp.frequency.value = name === 'organ3' ? 5200 : 2900; hp.connect(lp); lp.connect(rec);
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = name === 'organ3' || name === 'room' ? 110 : 190; const lp = ac.createBiquadFilter(); lp.frequency.value = name === 'organ3' ? 5200 : 2900; hp.connect(lp);
+  /* a cheap recorder: few steps of loudness, and anything very quiet is thrown away. The recorded voices already went through that */
+  if (name === 'ride' || name === 'vm') lp.connect(rec); else { const ws = ac.createWaveShaper(), old = /^organ2?$|^last$/.test(name), n = old ? 22 : 40, dead = old ? .024 : .012, c = new Float32Array(4097); for (let i = 0; i < 4097; i++) { const x = i / 2048 - 1, m = Math.abs(x); c[i] = m < dead ? 0 : Math.sign(x) * Math.round(Math.sqrt(m) * n) ** 2 / n / n; } ws.curve = c; const l2 = ac.createBiquadFilter(); l2.frequency.value = old ? 3100 : 4600; lp.connect(ws); ws.connect(l2); l2.connect(rec); }
   const verb = ac.createConvolver(); verb.buffer = room.buffer; const vg = G(0.55, hp); verb.connect(vg);
   const hiss = G(0.02, hp); noise(hiss, t, end, 3000);
   const motor = (a) => { const g = G(0, hp); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 1); noise(g, t, end, 320, 'bandpass', 3); const o = G(a * 0.35, hp); osc(116, 'sawtooth', o, t, end); };
   const pipe = (f, a, b, v) => { const g = G(0, verb), d = G(0, hp); for (const x of [g, d]) { x.gain.setValueAtTime(0, t + a); x.gain.linearRampToValueAtTime(v, t + a + 0.25); x.gain.setValueAtTime(v, t + b); x.gain.linearRampToValueAtTime(0, t + b + 0.12); } [[1, 0.5], [2, 0.34], [3, 0.2], [4, 0.13], [6, 0.07]].forEach(([m, k]) => { const q = G(k); q.disconnect(); q.connect(g); q.connect(d); osc(f * m * (1 + (Math.random() - 0.5) * 0.002), 'sine', q, t + a, t + b + 0.2); }); };
   const walk = (a, n, gap, v) => { for (let i = 0; i < n; i++) { step(t + a + i * gap, v * (0.4 + 0.6 * i / n), verb); step(t + a + i * gap, v * 0.7 * (0.4 + 0.6 * i / n), hp); } };
-  const breath = (a, n) => { for (let i = 0; i < n; i++) { const g = G(0, hp); env(g, t + a + i * 1.6, [[0.5, 0.1], [0.8, 0.02], [1.3, 0]]); noise(g, t + a + i * 1.6, t + a + i * 1.6 + 1.4, 1500, 'bandpass', 0.9); } };
+  const breath = (a, n) => { for (let i = 0; i < n; i++) { const g = G(0, hp); env(g, t + a + i * 1.6, [[0.5, 0.2], [0.8, 0.05], [1.3, 0]]); noise(g, t + a + i * 1.6, t + a + i * 1.6 + 1.4, 1500, 'bandpass', 0.9); } };
   if (name === 'organ') { motor(0.12); pipe(65.4, 5, 27, 0.28); pipe(98, 5.1, 27, 0.13); walk(17, 11, 0.86, 0.8); breath(30, 4); const g = G(0, verb); env(g, t + 37.4, [[0.004, 1], [0.3, 0]]); noise(g, t + 37.4, t + 37.8, 180); }
   if (name === 'organ2') { motor(0.16); pipe(65.4, 6, 21, 0.26); pipe(98, 6.1, 21, 0.13); walk(14, 9, 0.84, 0.9); }
   if (name === 'organ3') { [[261.6, 329.6, 392], [246.9, 329.6, 392], [220, 329.6, 440], [220, 261.6, 349.2], [196, 261.6, 329.6], [196, 246.9, 293.7]].forEach((c, i) => c.forEach((f) => pipe(f, 4 + i * 2, 5.9 + i * 2, 0.06))); pipe(130.8, 4, 16, 0.07); walk(20, 16, 0.8, 1); }
@@ -114,7 +124,7 @@ export function dial(url) {
   return { set(c) { const k = ac.currentTime; n.gain.setTargetAtTime(.2 * (1 - c) ** 1.3 + .006, k, .05); hum.gain.setTargetAtTime(.1 * (1 - c) ** 1.5, k, .05); v.gain.setTargetAtTime(.1 + 1.1 * c, k, .05); lp.frequency.setTargetAtTime(380 + 2600 * c * c, k, .05); l.frequency.setTargetAtTime(700 + 1500 * (1 - c), k, .05); }, stop() { all.dead = 1; all.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => { try { src?.stop(); o.stop(); } catch {} all.disconnect(); }, 400); if (air) dim(1, 2); } };
 }
 /* the rubber stamp */
-export const stamp = safe(() => { const t = ac.currentTime; for (const [f, v, d] of [[150, 1, .16], [70, .9, .3]]) { const g = G(0); env(g, t, [[.002, v], [d, 0]]); osc(f, 'sine', g, t, t + d + .05).frequency.exponentialRampToValueAtTime(f * .45, t + d); } const n = G(0), r = G(0, room); env(n, t, [[.002, .8], [.06, .1], [.14, 0]]); env(r, t, [[.002, .7], [.12, 0]]); noise(n, t, t + .16, 900); noise(r, t, t + .16, 500); });
+export const stamp = safe(() => { const t = ac.currentTime; if (fol) hit(15, t, 1.1, { wet: .35 }); for (const [f, v, d] of [[150, 1, .16], [70, .9, .3]]) { const g = G(0); env(g, t, [[.002, v], [d, 0]]); osc(f, 'sine', g, t, t + d + .05).frequency.exponentialRampToValueAtTime(f * .45, t + d); } const n = G(0), r = G(0, room); env(n, t, [[.002, .8], [.06, .1], [.14, 0]]); env(r, t, [[.002, .7], [.12, 0]]); noise(n, t, t + .16, 900); noise(r, t, t + .16, 500); });
 export const inkup = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[.03, .1], [.12, .03], [.2, 0]]); noise(g, t, t + .22, 1400, 'bandpass', 1.2); });
 export const kudos = safe(() => { const t = ac.currentTime; for (const [d, f] of [[0, 784], [.09, 988], [.18, 1175], [.27, 1568]]) { const g = G(0); env(g, t + d, [[.006, .09], [.3, 0]]); osc(f, 'triangle', g, t + d, t + d + .32); } });
 export function hap(p) { if (OPT.buzz && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate(p); } catch {} }

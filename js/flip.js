@@ -2,6 +2,7 @@
 import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP } from './state.js';
 import * as snd from './sound.js';
 import { glass, canRead, readPhoto } from './look.js';
+import { played } from './games.js';
 
 // positions in millimetres, shared with the 3D model in tools/
 const L = {"w": 52, "h": 110, "screen": {"x": 9, "y": 5, "w": 34, "h": 45.333}, "nav": {"x": 26, "y": 63.6, "r": 8.2, "ok": 3.4}, "keys": [{"id": "softL", "x": 9.4, "y": 59.6, "w": 12.6, "h": 5.4}, {"id": "softR", "x": 42.6, "y": 59.6, "w": 12.6, "h": 5.4}, {"id": "send", "x": 9.4, "y": 67.2, "w": 12.6, "h": 6}, {"id": "end", "x": 42.6, "y": 67.2, "w": 12.6, "h": 6}, {"id": "clr", "x": 26, "y": 75.4, "w": 13.4, "h": 4.8}, {"id": "1", "x": 10.2, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "2", "x": 26, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "3", "x": 41.8, "y": 82.2, "w": 14.8, "h": 5.9}, {"id": "4", "x": 10.2, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "5", "x": 26, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "6", "x": 41.8, "y": 88.95, "w": 14.8, "h": 5.9}, {"id": "7", "x": 10.2, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "8", "x": 26, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "9", "x": 41.8, "y": 95.7, "w": 14.8, "h": 5.9}, {"id": "*", "x": 10.2, "y": 102.45, "w": 14.8, "h": 5.9}, {"id": "0", "x": 26, "y": 102.45, "w": 14.8, "h": 5.9}, {"id": "#", "x": 41.8, "y": 102.45, "w": 14.8, "h": 5.9}]};
@@ -102,7 +103,8 @@ function voice(i) {
 }
 /* Worm, the game every phone had */
 const scores = () => [...(JO.game || []), ...(S.hi?.[FLIP] ? [['GUEST', S.hi[FLIP]]] : [])].sort((a, b) => b[1] - a[1]);
-const games = () => list('Games', [{ t: 'Worm', s: 'Play', go: () => push(worm()) }, { t: 'High scores', s: 'Worm', go: () => push(page('High scores', scores().map(([n, s], i) => `${i + 1}.  ${n}   ${s}`).join('\n') || 'Nobody yet.')) }], { left: 'OK' });
+const GN = JO.play === 'paddle' ? 'Paddle' : 'Worm';
+const games = () => list('Games', [{ t: GN, s: 'Play', go: () => { played(GN.toLowerCase()); push(GN === 'Worm' ? worm() : paddle()); } }, { t: 'High scores', s: GN, go: () => push(page('High scores', scores().map(([n, s], i) => `${i + 1}.  ${n}   ${s}`).join('\n') || 'Nobody yet.')) }], { left: 'OK' });
 function worm() {
   const N = 20, M = 20, C1 = 12, oy = 50; let w, d, nx, f, sc, dead, id; const put = () => { do f = [Math.floor(Math.random() * N), Math.floor(Math.random() * M)]; while (w.some((p) => p[0] === f[0] && p[1] === f[1])); };
   const reset = () => { w = [[6, 10], [5, 10], [4, 10], [3, 10]]; d = nx = [1, 0]; sc = 0; dead = 0; put(); clearInterval(id); id = setInterval(step, 150); };
@@ -110,6 +112,25 @@ function worm() {
   const me = { leave: () => clearInterval(id), draw() { box(0, 0, W, H, '#a9b98a'); status(); T(`Worm   ${sc}`, 8, 36, F(14), '#26301a'); T(`Best ${scores()[0]?.[1] || 0}`, W - 8, 36, F(14), '#26301a', 'right'); g.strokeStyle = '#26301a'; g.lineWidth = 2; g.strokeRect(1, oy - 2, 238, M * C1 + 4); w.forEach(([x, y]) => box(x * C1 + 1, oy + y * C1 + 1, C1 - 2, C1 - 2, '#26301a')); box(f[0] * C1 + 3, oy + f[1] * C1 + 3, C1 - 6, C1 - 6, '#26301a'); if (dead) { box(36, 130, 168, 62, '#26301a'); T('GAME OVER', W / 2, 150, F(17), '#cfdcb4', 'center'); T('OK to play again', W / 2, 174, F(14, 400), '#cfdcb4', 'center'); } softs(dead ? 'Again' : '', 'Back'); },
     key(k) { const m = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], 2: [0, -1], 8: [0, 1], 4: [-1, 0], 6: [1, 0] }[k]; if (dead) { if (k === 'ok' || k === 'softL') { reset(); draw(); } return; } if (m && m[0] + d[0] + m[1] + d[1] !== 0) nx = m; } };
   reset(); return me;
+}
+/* Paddle: a ball, a bat and a wall. Hold left or right */
+function paddle() {
+  const X0 = 4, X1 = W - 4, Y0 = 46, YB = 284, BW = 44; let x, d, b, L, sc, st, lives, id, lvl; const wall = () => { L = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) L.push([X0 + 2 + c * 28.6, Y0 + 14 + r * 12, r]); };
+  const serve = () => { b = [x + BW / 2, YB - 8, 1.7 + Math.random() * .7, -2.5 - lvl * .25]; st = 'hold'; };
+  const reset = () => { x = W / 2 - BW / 2; d = 0; sc = 0; lives = 3; lvl = 0; wall(); serve(); };
+  const over = () => { st = 'dead'; snd.bad(); const b0 = S.hi?.[FLIP] || 0; if (sc > b0) { (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b0]); } };
+  const step = () => {
+    if (!cv?.isConnected || cur() !== me) return; x = Math.max(X0, Math.min(X1 - BW, x + d * 4.4)); if (st === 'hold') { b[0] = x + BW / 2; if (d) draw(); return; } if (st !== 'on') return;
+    b[0] += b[2]; b[1] += b[3]; if (b[0] < X0 + 3 || b[0] > X1 - 3) { b[2] *= -1; b[0] = Math.max(X0 + 3, Math.min(X1 - 3, b[0])); snd.click(1.4); } if (b[1] < Y0 + 3) { b[3] = Math.abs(b[3]); snd.click(1.4); }
+    if (b[3] > 0 && b[1] > YB - 5 && b[1] < YB + 5 && b[0] > x - 3 && b[0] < x + BW + 3) { b[3] = -Math.abs(b[3]); b[2] = (b[0] - x - BW / 2) / (BW / 2) * 3 + .15; snd.click(1.1); }
+    const i = L.findIndex(([a, c]) => b[0] > a - 2 && b[0] < a + 27 && b[1] > c - 2 && b[1] < c + 11); if (i >= 0) { L.splice(i, 1); b[3] *= -1; sc += 5; snd.click(2); if (!L.length) { lvl++; wall(); serve(); } }
+    if (b[1] > YB + 12) { snd.bad(); if (--lives) serve(); else over(); } draw();
+  };
+  const me = { leave: () => clearInterval(id), up: () => { d = 0; }, draw() {
+    box(0, 0, W, H, '#11152b'); status(1); T(`Paddle  ${sc}`, 8, 36, F(14), '#dfe5ff'); T('\u25CF'.repeat(Math.max(0, lives)), W - 8, 36, F(12), '#ffb347', 'right'); g.strokeStyle = '#3b4575'; g.lineWidth = 1; g.strokeRect(X0 - .5, Y0 - .5, X1 - X0 + 1, YB + 10 - Y0); for (const [a, c, r] of L) box(a, c, 26, 9, ['#e4576b', '#f0964a', '#e8cf57', '#63b76c', '#5790d8'][r]); box(x, YB, BW, 5, '#dfe5ff'); g.fillStyle = '#fff'; g.beginPath(); g.arc(b[0], b[1], 3.4, 0, 7); g.fill();
+    if (st === 'hold') T('OK to serve', W / 2, 190, F(15), '#dfe5ff', 'center'); if (st === 'dead') { box(36, 150, 168, 62, '#dfe5ff'); T('GAME OVER', W / 2, 170, F(17), '#11152b', 'center'); T('OK to play again', W / 2, 194, F(14, 400), '#11152b', 'center'); } softs(st === 'dead' ? 'Again' : st === 'hold' ? 'Serve' : '', 'Back'); },
+    key(k) { if (k === 'left' || k === '4') d = -1; else if (k === 'right' || k === '6') d = 1; else if (k === 'ok' || k === 'softL' || k === 'up') { if (st === 'dead') reset(); else if (st === 'hold') st = 'on'; } draw(); } };
+  reset(); id = setInterval(step, 24); return me;
 }
 function ringScreen() { const a = JO.alarms.find((x) => x[0] === ringing); return { draw() { const fl = Math.floor(performance.now() / 350) % 2; box(0, 0, W, H, fl && !OPT.calm ? '#c9536a' : '#7a1c2c'); status(); T(a[1], W / 2, 120, F(44, 400), '#fff', 'center'); T(a[2], W / 2, 168, F(24), '#fff', 'center'); T('\u2665', W / 2, 206, F(26), '#fff', 'center'); softs('Off', 'Snooze'); }, key(k) { if (['softL', 'softR', 'end', 'ok', 'clr'].includes(k)) emit('hush'); } }; }
 
@@ -135,12 +156,13 @@ export function build() {
   const pc = (v, t) => `${(v / t) * 100}%`; const at = (x, y, w, hh) => `left:${pc(x - w / 2, L.w)};top:${pc(y - hh / 2, L.h)};width:${pc(w, L.w)};height:${pc(hh, L.h)}`;
   const mk = (id, x, y, w, hh, cls = '') => { const b = h('button.k' + cls, { style: at(x, y, w, hh), 'aria-label': LABEL[id] || id, 'data-k': id }); let tm = 0, held = 0;
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add('dn'); snd.hap(8); if (id === 'ok' && !ringing) { held = 0; tm = setTimeout(() => { held = 1; doBag(); }, 430); } else { press(id); if (id === 'up' || id === 'down') { tm = setTimeout(function rep() { press(id); tm = setTimeout(rep, 110); }, 420); } } });
-    const up = (e) => { if (!b.classList.contains('dn')) return; b.classList.remove('dn'); clearTimeout(tm); if (id === 'ok' && !ringing && !held && e.type === 'pointerup') press('ok'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('click', (e) => { if (e.detail === 0) press(id); }); return b; };
+    const up = (e) => { if (!b.classList.contains('dn')) return; b.classList.remove('dn'); clearTimeout(tm); if (!ringing) cur()?.up?.(id); if (id === 'ok' && !ringing && !held && e.type === 'pointerup') press('ok'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('click', (e) => { if (e.detail === 0) press(id); }); return b; };
   const n = L.nav, scr = h('div.lcd', { style: `left:${pc(L.screen.x, L.w)};top:${pc(L.screen.y, L.h)};width:${pc(L.screen.w, L.w)};height:${pc(L.screen.h, L.h)}` }, cv);
   let tm; scr.addEventListener('pointerdown', () => { tm = setTimeout(() => { tm = 0; doBag(); }, 430); }); scr.addEventListener('pointerup', () => { if (tm) { clearTimeout(tm); emit('poke'); } });
   root = h('div.flip', { style: `--ar:${L.w / L.h}` }, h('img', { src: 'phones/kestrel/open.webp', alt: '', draggable: 'false' }), scr, gb,
     mk('up', n.x, n.y - 6.6, 11, 6.2, '.r'), mk('down', n.x, n.y + 6.6, 11, 6.2, '.r'), mk('left', n.x - 6.6, n.y, 6, 9, '.r'), mk('right', n.x + 6.6, n.y, 6, 9, '.r'), mk('ok', n.x, n.y, 7.4, 7.4, '.r'), L.keys.map((k) => mk(k.id, k.x, k.y, k.w + 0.8, k.h + 0.8)));
   setTimeout(draw); Promise.all([400, 600].map((w) => document.fonts?.load(F(16, w)))).then(draw); return root;
 }
+addEventListener('keyup', () => { if (!ringing) stack.at(-1)?.up?.(); });
 const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Backspace: 'clr', Escape: 'end', '[': 'softL', ']': 'softR' };
 export function keyboard(e) { if (e.key === 'b') return doBag(); const k = KEYS[e.key] || (/^[0-9*#]$/.test(e.key) ? e.key : null); if (!k) return; e.preventDefault(); const b = root.querySelector(`[data-k="${k}"]`); b?.classList.add('dn'); setTimeout(() => b?.classList.remove('dn'), 90); press(k); }

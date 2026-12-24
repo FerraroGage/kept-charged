@@ -1,4 +1,4 @@
-// The apps people kill time in: VidTube (videos) and Moth (a game).
+// The apps people kill time in: VidTube (videos) and Moth (a game). The other games are in games.js.
 import { S, OPT, save, h, emit, when, photo, thumb, nameOf } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';

@@ -32,6 +32,7 @@ export const LIST = {
   hoard: ['Evidence Room', 'Had thirty things in the bag at once.', 'Bag a lot of things.'],
   moth: ['Paid Break', 'Beat Dev\u2019s score at Moth. On the clock.', 'Beat Dev at Moth on your own phone.'],
   worm: ['Cousin of the Moth', 'Scored 90 at Worm.', 'Score 90 at Worm on the red phone.'],
+  arcade: ['Productivity Report', 'Played five different games on other people\u2019s phones.', 'Everybody\u2019s phone has a different game on it.'],
   late: ['Night Shift', 'Worked between midnight and four, in real life.', ''],
   air: ['Gone Dark', 'Put Claire\u2019s phone in airplane mode before he found you.', ''],
   keeper: ['Every Sunday', 'Worked out who kept the phones charged.', 'There is one more question in the last folder.'],
@@ -65,6 +66,7 @@ on('badcode', () => { if (C('bad') >= 5) award('locked'); });
 on('heart', () => award('tamper'));
 on('score', ([dev, n]) => { if (dev === 'me' && n > 31) award('moth'); if (dev === 'jo' && n >= 90) award('worm'); });
 on('bag', () => { if (S.bag.length >= 30) award('hoard'); });
+on('played', (n) => { if (n >= 5) award('arcade'); });
 on('seen', (id) => { if (id === 'p.jo_seat' || id === 'p.wr_seats') { (S.tally ||= {})[id] = 1; if (S.tally['p.jo_seat'] && S.tally['p.wr_seats']) award('seat'); } });
 on('app', ([dev, id, all]) => { if (dev !== 'wh') return; ((S.tally ||= {}).apps ||= {})[id] = 1; if (all.every((k) => S.tally.apps[k])) award('nosy'); });
 on('unlock', (k) => { if (k === 'wh.attic') award('goldfish'); });

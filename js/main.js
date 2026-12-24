@@ -101,7 +101,7 @@ function options() {
 
 
 /* who and what the game is made of. The long version is CREDITS.md */
-const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices', 'elevenlabs.io. still a work in progress'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
+const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices, footsteps and doors', 'elevenlabs.io'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
 function credits(m) {
   const note = m.querySelector('.sticky'), was = [...note.childNodes]; snd.page(); m.setAttribute('aria-label', 'Credits');
   note.replaceChildren(h('h2', null, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
@@ -195,7 +195,7 @@ if (PACK && !PACK.broken) chat.setup({ go, where: () => where, phone: (k) => PH[
 on('mine', (up) => { stage.classList.toggle('minedup', up); mine.stubFor(where); if (!up && where === 'table') { where = ''; go('table'); } });
 on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1; save(); await wait(0.5); S.flags.askhelp = 1; T_('Hey, you got it open. I\u2019m T., I work days. Welcome to the evidence lab'); await wait(1.6); T_('So basically detectives send us phones and we figure out what happened. How much help do you want tonight?'); });
 /* T. minds a lot about his score */
-on('score', ([dev, n, b0]) => { if (PACK) return; if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 3 && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
+on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
 on('helpset', async () => { pointers(); checkpoint(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
 setInterval(() => { if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);

@@ -137,6 +137,8 @@ A phone can also have a `live` conversation. `cases/margaret` has one.
 
 A flip phone uses `inbox`, `sent`, `drafts`, `contacts`, `pics`, `cal` and `alarms` instead. The example has one.
 
+`"play"` picks the game on the phone, and `"game"` is the scores already on it, such as `[["ana", 40], ["leo", 12]]`. The games are `moth`, `blackout` (turn off the lights), `hunch` (guess the word), `patience`, `orders` (stack burgers) and `jacks` (draw poker). A flip phone has `worm` or `paddle`. `none` leaves it out. Give everybody a different one.
+
 `"device"` fills in the Settings app: `batt`, `health`, `used`, `ring`, `mail`, `soft`, `avg`, `week`, `screen` and `bt`. See `cases/margaret/case.json`. Leave it out and Settings makes do with less.
 
 ### Papers

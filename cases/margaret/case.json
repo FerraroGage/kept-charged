@@ -428,12 +428,16 @@
    ],
    "game": [
     [
+     "walterd",
+     52
+    ],
+    [
      "helenm",
-     19
+     52
     ],
     [
      "margaretd",
-     3
+     47
     ]
    ],
    "people": {
@@ -598,7 +602,8 @@
       "Last connected Feb 11"
      ]
     ]
-   }
+   },
+   "play": "patience"
   },
   {
    "id": "pw",
@@ -910,7 +915,8 @@
     "ring": "None",
     "mail": "d.reed.captain@mail.example",
     "lock": "1 minute"
-   }
+   },
+   "play": "none"
   }
  ],
  "papers": [

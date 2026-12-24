@@ -1,7 +1,8 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
 import { S, OPT, save, h, on, emit, when, now, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, want } from './state.js';
 import { icon } from './icons.js';
-import { vidtube, moth } from './apps.js';
+import { vidtube } from './apps.js';
+import { GAMES, played } from './games.js';
 import { glance, browser as web, attic, voicemail } from './web.js';
 import { kudosApp } from './kudos.js';
 import { settings as setApp, wallOf, wallCss, arrange, orderOf } from './setup.js';
@@ -45,9 +46,11 @@ export function make(dev) {
   /* home screen */
   const offline = (t) => () => { const v = app('off', t, h('div.offl', null, h('b', null, 'No connection'), h('p', null, 'This phone is on HCSO-EVIDENCE, a restricted network.'))); return v; };
   function homeScreen() {
-    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), game: () => moth({ D, dev, app }) };
+    const F = { messages, photos, calls, notes, sounds, settings, mail, calendar, maps, browser, camera: offline('Camera'), weather: offline('Weather'), social: () => glance({ D, dev, app, push, tagd }), attic: () => attic({ D, dev, app, push, cell: (a) => a.map((p, i) => cell(a, p, i)), doc, tagd, swap }), kudos: () => kudosApp({ app }), video: () => vidtube({ D, app, push, bar }), game: () => { const id = GAMES[D.play] ? D.play : 'moth'; played(id); return GAMES[id][3]({ D, dev, app }); } };
     const has = { messages: 'threads', photos: 'photos', calls: 'calls', notes: 'notes', sounds: 'memos', mail: 'mail', calendar: 'cal', maps: 'places', browser: 'history', social: 'feed', video: 'videos', attic: 'attic' };
-    const A = [M.apps, M.dock || []].map((a) => a.filter((x) => x[0] !== 'attic' || D.attic).map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
+    const A = [M.apps, M.dock || []].map((a) => a.filter((x) => (x[0] !== 'attic' || D.attic) && (x[0] !== 'game' || D.play !== 'none')).map(([id, label, ic, c]) => [label, ic, has[id] && !D[has[id]] ? offline(label) : F[id] || offline(label), c, id]));
+    /* whoever owned the phone picked the game */
+    const G1 = GAMES[D.play]; if (G1) { const at = A.flat().find((x) => x[4] === 'game'); const row = [G1[0], G1[1], F.game, G1[2] || at?.[3] || 'gb1', 'game']; if (at) at.splice(0, 5, ...row); else A[0].push(row); }
     const v = h('section.home'), L = { grid: A[0], dock: A[1] }; let ar = null;
     v.refresh = () => {
       const ed = v.classList.contains('edit');

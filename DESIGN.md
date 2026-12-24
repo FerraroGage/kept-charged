@@ -127,7 +127,7 @@ A passcode is something a friend would guess. The clue is put in front of the pl
 
 ## Killing time
 
-Glance, VidTube, Moth and Worm are there because phones have them. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
+Glance, VidTube and the games are there because phones have them. Nobody has the same game: Jo has Worm, Curtis has Blackout because he did lights, Claire has a daily word, Margaret has Patience, Marcus stacks burgers, Ray plays cards and Troy has Paddle. Nothing in them is needed. Claire's podcast tells the story so far in her own words, one of the comments on Glance is as good as a clue, and T. minds if you beat his score.
 
 ## Sound
 
@@ -150,7 +150,7 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 - `js/files.js` runs the folders and the form, `js/papers.js` draws the papers, `js/mine.js` is the player's phone.
 - `js/look.js` has pinch to zoom and the magnifying glass. `js/setup.js` has Settings, wallpapers and moving apps around.
 - `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
-- `js/apps.js` has the video app and Moth. Worm is in `js/flip.js`. `js/moves.js` opens and closes folders.
+- `js/apps.js` has the video app and Moth. Worm and Paddle are in `js/flip.js`, the rest of the games in `js/games.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
 - `js/menu.js` is the cabinet. The lower drawer shows whatever is in `cases/index.json`.

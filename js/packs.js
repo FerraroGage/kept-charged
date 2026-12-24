@@ -2,6 +2,7 @@
 const json = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u} is missing`); try { return await r.json(); } catch (e) { throw new Error(`${u} is not valid JSON: ${e.message}`); } };
 export const SKINS = ['kestrel', 'orrin', 'pico', 'vela'];
 export const TOOLS = ['num', 'order', 'rings', 'scrub', 'torn', 'tune', 'state'];
+export const PLAY = ['moth', 'blackout', 'hunch', 'patience', 'orders', 'jacks', 'worm', 'paddle', 'none'];
 export const APPS = ['messages', 'photos', 'calls', 'notes', 'sounds', 'mail', 'calendar', 'maps', 'browser', 'settings', 'camera', 'weather', 'social', 'video', 'game', 'attic', 'kudos'];
 
 export async function loadPhones() {
@@ -51,7 +52,7 @@ export function problems(c, phones) {
   for (const p of c.phones || []) {
     const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (p.id === 'me') say('"me" is the player\'s own phone. Call it something else.'); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);
     if (!phones[p.model]) say(`${n}: there is no phone model called "${p.model}". Known: ${Object.keys(phones).join(', ')}.`);
-    if (!p.called) say(`${n} needs "called", such as "green phone".`); if (!P[p.owner_id]) say(`${n}: "owner_id" must be a key in "people".`);
+    if (!p.called) say(`${n} needs "called", such as "green phone".`); if (p.play && !PLAY.includes(p.play)) say(`${n}: "play" must be one of ${PLAY.join(', ')}.`); if (!P[p.owner_id]) say(`${n}: "owner_id" must be a key in "people".`);
     if (p.live && (!P[p.live.from] || !p.live.name || !p.live.steps?.length)) say(`${n}: "live" needs "name", "from" (a key in "people") and "steps".`); if (p.code && !/^\d{4,8}$/.test(p.code)) say(`${n}: "code" must be 4 to 8 digits.`);
     for (const t of p.threads || []) t.msgs.forEach((m, i) => { if (!time.test(m[0])) say(`${n}, thread "${t.id}", message ${i}: time "${m[0]}" should look like 2026-11-16T15:52.`); if (m[1] !== 'me' && !P[m[1]]) say(`${n}, thread "${t.id}", message ${i}: "${m[1]}" is not in "people".`); });
   }

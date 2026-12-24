@@ -285,10 +285,7 @@
        34,
        "[a phone, dialing] \"Ray. Ray, pick up.\""
       ]
-     ],
-     {
-      "wip": "Audio is a work in progress"
-     }
+     ]
     ]
    ],
    "calls": [
@@ -386,7 +383,22 @@
       "22%"
      ]
     ]
-   }
+   },
+   "play": "orders",
+   "game": [
+    [
+     "marcush",
+     34
+    ],
+    [
+     "dana.r",
+     29
+    ],
+    [
+     "lou",
+     3
+    ]
+   ]
   },
   {
    "id": "rc",
@@ -913,7 +925,18 @@
       "4h 01m"
      ]
     ]
-   }
+   },
+   "play": "jacks",
+   "game": [
+    [
+     "neilc",
+     615
+    ],
+    [
+     "rayc",
+     385
+    ]
+   ]
   },
   {
    "id": "tb",
@@ -1052,7 +1075,8 @@
      "BOB S",
      22
     ]
-   ]
+   ],
+   "play": "paddle"
   }
  ],
  "papers": [
