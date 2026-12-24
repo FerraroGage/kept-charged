@@ -90,10 +90,11 @@ export function shelf(go) {
   }));
 }
 
-/* ---- one folder, open ---- */
-let root = null, F = null, G = null;
+/* ---- one folder, open. Coming back from a phone or a paper puts you where you were. Coming from the bench starts at the top ---- */
+export const forget = (id) => { delete spot[id]; };
+let root = null, F = null, G = null; const spot = {};
 export function open(id, go) {
-  F = FILES.find((x) => x.id === id); G = go; root = h('div.filev', null); draw(); for (const k of F.phones) { const d = BENCH[k]; preload([k === FLIP && PHONES[d.model].dir + (PHONES[d.model].open || 'open.webp'), d.wall && photo(d.wall), ...(d.pics || []).map((x) => photo(x[0])), ...(d.photos || []).map((x) => thumb(x[0]))]); } return root;
+  F = FILES.find((x) => x.id === id); G = go; root = h('div.filev', null); draw(); const back = spot[id], me = root; if (back) requestAnimationFrame(() => { const b = me.querySelector('.fbody'); if (b && me.isConnected) b.scrollTop = back; }); for (const k of F.phones) { const d = BENCH[k]; preload([k === FLIP && PHONES[d.model].dir + (PHONES[d.model].open || 'open.webp'), d.wall && photo(d.wall), ...(d.pics || []).map((x) => photo(x[0])), ...(d.photos || []).map((x) => thumb(x[0]))]); } return root;
 }
 /* a small copy of a paper is drawn once and kept */
 const minis = {}; const mini = (k) => (minis[k] ||= paper(k, 1));
@@ -116,7 +117,7 @@ function draw() {
       h('h3', null, 'In this folder'), h('div.things', null, phones, papers),
       sections(f),
       mine.length ? evidence(mine) : ''));
-  root.querySelector('.fbody').scrollTop = y;
+  const body = root.querySelector('.fbody'); body.scrollTop = y; const id = f.id; body.addEventListener('scroll', () => { if (body.isConnected) spot[id] = body.scrollTop; }, { passive: true });
 }
 /* everything saved so far: what still matters first, then what has been used, by the place it came from */
 let shutBag = false, sift = '';

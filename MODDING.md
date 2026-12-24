@@ -115,7 +115,6 @@ Start from `cases/example`. The parts:
 | `who` | The answer to "who are these people?" |
 | `events` | Things that happen while playing |
 | `ending` | One page per line |
-| `real` | Optional. A list of lines for the “What’s real in this case?” page after the ending. Say what is true and check it first. Never name a real victim or suspect |
 
 ### What goes on a phone
 

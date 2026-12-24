@@ -10,7 +10,7 @@ MODELS = {m: json.load(open(f'{ROOT}/phones/{m}/phone.json')) for m in json.load
 F = C.get('folders') or [dict(id='case', phones=[p['id'] for p in C['phones']], papers=[p['id'] for p in C.get('papers', [])], report=C['report'])]; PH = {p['id']: p for p in C['phones']}
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport=dict(width=390, height=int(os.environ.get('H', 844))), device_scale_factor=2, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(9000)
-    g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else 0); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(f'http://127.0.0.1:{srv.server_port}/#case-{ID}'); W = g.wait_for_timeout; J = g.evaluate; W(1300); n = [0]
+    g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else 0); g.on('pageerror', lambda e: errs.append(str(e))); g.on('response', lambda r: errs.append(r.url.split('/', 3)[-1] + ' is missing') if r.status == 404 else 0); g.goto(f'http://127.0.0.1:{srv.server_port}/#case-{ID}'); W = g.wait_for_timeout; J = g.evaluate; W(2600); n = [0]
     def shot(x): n[0] += 1; SHOT and g.screenshot(path=f'{SHOT}/{n[0]:02d}-{x}.png')
     def clear():
         for _ in range(8):
@@ -93,4 +93,4 @@ with sync_playwright() as p:
         W(300); shot('end'); 
         if J("!!document.querySelector('.end h1')"): break
         g.locator('.end button').first.tap()
-    print(f'finished: {ID} help {HELP} | reachable {len(seen)} | errors: {errs}')
+    print(f'finished: {ID} help {HELP} | reachable {len(seen)} | errors: {[f'{e} x{errs.count(e)}' if errs.count(e) > 1 else e for e in dict.fromkeys(errs)]}')

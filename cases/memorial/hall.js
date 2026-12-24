@@ -16,7 +16,7 @@ export const papers = [
     { hand: 'A lot of people do one of these. Who does both?' } ] },
   { id: 'hall.drawer', look: 'form', name: 'The drawer', no: 'ITEM 1', title: 'PROPERTY REPORT', org: 'Harrow County Evidence Lab', lines: [
     ['Found', 'Bottom drawer, lost and found, Memorial Hall'], ['By', 'R. Amberley, who called us'],
-    'Three phones, each wrapped in a clean tea towel with its own charger. The red phone\u2019s battery is not the original. It was made in **2017**.',
+    'Three phones, each wrapped in a clean dish towel with its own charger. The red phone\u2019s battery is not the original. It was made in **2017**.',
     'Taped inside the drawer: a page of tally marks in pencil, one for every **Sunday** since January 2009.',
     'There are six messages on the red phone that were typed and never sent. They are **not** from the person we want.' ] },
 ];

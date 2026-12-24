@@ -152,7 +152,7 @@ The crimes are made up. How they are solved is not.
 - "Four Dollars" starts from a real trick, where a clerk checks a ticket and lies about the prize. Players who know the trick will arrest the clerk. The signatures are a real test as well: nobody signs exactly the same way twice, so two that match perfectly are copies.
 - "Hard Fall" uses the way a forged text gives itself away: the wrong capitals, the wrong full stops.
 
-Nothing here is a real case with the names changed. Each one borrows how it was done, or how it was caught, and the people are invented. The "What's real?" page after an ending says which parts are true, and it never names anybody.
+Nothing here is a real case with the names changed. Each one borrows how it was done, or how it was caught, and the people are invented.
 
 Where the facts come from:
 

@@ -30,7 +30,12 @@ export const bagged = safe(() => { const t = ac.currentTime, g = G(0); env(g, t,
 export const buzz = safe((n = 2) => { const t = ac.currentTime; for (let i = 0; i < n; i++) { const g = G(0); env(g, t + i * 0.42, [[0.015, 0.19], [0.24, 0.19], [0.28, 0]]); const l = ac.createBiquadFilter(); l.frequency.value = 520; l.connect(g); osc(152, 'square', l, t + i * 0.42, t + i * 0.42 + 0.3); } });
 export const bad = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.12], [0.18, 0.1], [0.24, 0]]); osc(180, 'square', g, t, t + 0.25); });
 /* recorded footsteps, knocks, a door handle, the stamp and the drawer, in one-second slots. Until the file is there, or if it never comes, the made-up ones below are used */
-let fol = null, folT = 0; const foley = () => { if (folT || !ac) return; folT = 1; fetch('audio/foley.mp3').then((r) => r.arrayBuffer()).then((d) => ac.decodeAudioData(d)).then((d) => { fol = d; }).catch(() => { folT = 0; }); };
+let fol = null, folT = 0, railB = null; const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+/* fetched and unpacked before the first tap, so the first drawer you pull already sounds right */
+const foley = () => { if (folT || !Off) return; folT = 1; fetch('audio/foley.mp3').then((r) => r.arrayBuffer()).then((d) => new Promise((ok, no) => { const c = new Off(1, 1, 44100); c.decodeAudioData(d, (f) => { railB = rolling(c, f); ok(f); }, no); })).then((d) => { fol = d; }).catch(() => { folT = 0; }); };
+setTimeout(foley, 300);
+/* the drawer between its two ends, made into a loop with no seam */
+function rolling(c, f) { const R = f.sampleRate, s = f.getChannelData(0), a = Math.floor(16.72 * R), n = Math.floor(1.38 * R), x = Math.floor(.2 * R), b = c.createBuffer(1, n - x, R), d = b.getChannelData(0); for (let i = 0; i < n - x; i++) { const k = i / x; d[i] = i < x ? s[a + i] * Math.sqrt(k) + s[a + n - x + i] * Math.sqrt(1 - k) : s[a + i]; } return b; }
 function hit(slot, t, v, { len = 1, rate = 1, wet = .25, cut = 0, skip = 0 } = {}) { const q = ac.createBufferSource(); q.buffer = fol; q.playbackRate.value = rate; let to = G(v); if (wet) to.connect(G(wet, room)); if (cut) { const l = ac.createBiquadFilter(); l.frequency.value = cut; l.connect(to); to = l; } q.connect(to); q.start(t, slot + skip, len - .03); }
 /* near runs from 0, the far end of the corridor, to 1, right outside */
 export const steps = safe((n = 6, near = 0.5) => { let t = ac.currentTime + .02; const gap = near > .8 ? .46 : .68; for (let i = 0; i < n; i++) { const k = near * (.6 + i / n); if (fol) { hit((i * 3 + 1) % 8, t, Math.min(1.5, k * 1.5), { rate: .97 + Math.random() * .06, wet: .5 - near * .3, cut: 700 + 2600 * Math.min(1, k) }); t += gap * (.95 + Math.random() * .1); } else step(t + i * 0.72, k, room); } });
@@ -38,8 +43,22 @@ function step(t, v, to = room) { const g = G(0, to); env(g, t, [[0.004, v], [0.0
 export const knock = safe((n = 3) => { const t = ac.currentTime; if (fol) { for (let i = 0; i < n; i++) hit(8 + (i === n - 1 ? 3 : i % 3), t + i * (n > 3 ? .24 : .5), n > 3 ? 1.3 : 1.05, { wet: .16 }); return; } for (let i = 0; i < n; i++) { const s = t + i * 0.42, g = G(0, room), d = G(0); env(g, s, [[0.003, 0.9], [0.12, 0]]); env(d, s, [[0.003, 0.7], [0.09, 0]]); noise(g, s, s + 0.14, 260); osc(94, 'sine', d, s, s + 0.1); } });
 /* somebody trying the door */
 export const handle = safe(() => { const t = ac.currentTime; if (!fol) return knock(6); [[12, 0, 1], [13, .75, 1.1], [14, 1.5, 1.35], [13, 2.3, 1]].forEach(([k, d, v]) => hit(k, t + d, v, { wet: .14 })); });
-/* the filing cabinet, pulled open */
-export const drawer = safe(() => { if (!fol) return thump(); hit(16, ac.currentTime, .9, { skip: 1.25, len: 1.75, wet: .1 }); });
+/* how late the speaker is. Bluetooth can be a fifth of a second behind */
+export const lag = () => (ac && OPT.sound > 0 ? Math.min(.24, ac.outputLatency || ac.baseLatency || 0) : 0);
+/* the first tap on a page also has to wake the speaker up. Wait for it, but not for long */
+export const ready = () => { wake(); return !ac || ac.state === 'running' ? Promise.resolve() : Promise.race([ac.resume(), new Promise((r) => setTimeout(r, 260))]).catch(() => {}); };
+/* a drawer on its rails. at() takes how fast it is going right now, stop() is the end of the rail. Nothing here has a length of its own, so it can not run past the drawer */
+export function rail() {
+  const none = { at() {}, stop() {}, end() {} }; if (!ac || !(OPT.sound > 0)) return none;
+  try {
+    const g = G(0), t = ac.currentTime; g.connect(G(.1, room)); let q, l = null; if (railB) { q = ac.createBufferSource(); q.buffer = railB; q.loop = true; l = ac.createBiquadFilter(); l.frequency.value = 2400; q.connect(l); l.connect(g); q.start(t, Math.random() * .8); } else { q = noise(g, t, t + 20, 420, 'bandpass', 1.2); q = null; }
+    return {
+      at(v) { const k = ac.currentTime; g.gain.setTargetAtTime(v < .02 ? 0 : (railB ? 1.25 : .16) * Math.min(1.15, (v / 2) ** .7), k, v < .02 ? .025 : .018); if (l) { q.playbackRate.setTargetAtTime(.72 + .22 * Math.min(2.4, v), k, .03); l.frequency.setTargetAtTime(1100 + 2300 * Math.min(1.6, v / 1.6), k, .03); } },
+      stop(v = 1) { const k = ac.currentTime; g.gain.cancelScheduledValues(k); g.gain.setTargetAtTime(0, k, .012); if (fol) hit(18, k, 1.05 * v, { skip: .165, len: .8, wet: .16 }); const o = G(0); env(o, k, [[.003, .42 * v], [.13, 0]]); osc(74, 'sine', o, k, k + .15); if (!fol) thump(); },
+      end() { const k = ac.currentTime; g.gain.setTargetAtTime(0, k, .02); setTimeout(() => { try { q?.stop(); } catch {} g.disconnect(); }, 200); },
+    };
+  } catch { return none; }
+}
 export const thud = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.004, 0.8], [0.5, 0]]); osc(48, 'sine', g, t, t + 0.6); const n = G(0, room); env(n, t, [[0.004, 0.6], [0.2, 0]]); noise(n, t, t + 0.25, 300); });
 
 export const roll = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.02, 0.09], [0.1, 0.05], [0.16, 0]]); noise(g, t, t + 0.18, 420, 'bandpass', 1.2); });

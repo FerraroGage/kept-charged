@@ -132,7 +132,7 @@
       [
        "2027-10-02T19:20",
        "me",
-       "we broke up two weeks ago mase"
+       "we broke up 2 weeks ago mase"
       ],
       [
        "2027-10-02T19:21",
@@ -157,7 +157,7 @@
       [
        "2027-10-08T23:10",
        "mason",
-       "sorry. that was a dumb thing to say"
+       "sorry. that was dumb"
       ],
       [
        "2027-10-08T23:14",
@@ -173,7 +173,7 @@
       [
        "2027-10-07T20:02",
        "me",
-       "can i talk to you saturday after practice"
+       "can i talk to u saturday after practice"
       ],
       [
        "2027-10-07T20:09",
@@ -915,7 +915,7 @@
       [
        "2027-10-02T19:20",
        "lorlie",
-       "we broke up two weeks ago mase"
+       "we broke up 2 weeks ago mase"
       ],
       [
        "2027-10-07T16:48",
@@ -930,7 +930,7 @@
       [
        "2027-10-08T23:10",
        "me",
-       "sorry. that was a dumb thing to say"
+       "sorry. that was dumb"
       ],
       [
        "2027-10-08T23:14",
@@ -1164,7 +1164,7 @@
       [
        "2027-10-10T17:53",
        "me",
-       "so they can see i was asleep. dont be weird about it"
+       "so they can see i was asleep. dont be weird abt it"
       ],
       [
        "2027-10-11T16:20",
@@ -2647,7 +2647,7 @@
        "label": "Which nights was somebody else wearing it?",
        "look": "Six nights off her watch. Compare how low they go.",
        "go": "Compare the nights",
-       "note": "Slide your finger along each night to read it. Tick every night that isn’t Brooklie.",
+       "note": "Slide your finger along each night to read it. Mark every night that isn’t Brooklie.",
        "wrong": "That’s not it. Read the lowest part of each night, and check it against her health check."
       },
       {
@@ -3200,12 +3200,5 @@
     "Two different running shoes, side by side, both going up the trail"
    ]
   }
- },
- "real": [
-  "Nobody in this case is real. A lot of the rest is.",
-  "Watches and fitness bands have been used in real murder trials. In one from Connecticut, a man said his wife had gone straight to the basement, about 125 feet. Her fitness band had counted 1,217.",
-  "Some runners really do pay a faster person to wear their watch, so the app thinks they ran it. People call them mules.",
-  "Experts have proved in court that a text was sent by somebody else holding the phone, just from the spelling and the way it was written.",
-  "If a watch ever asks somebody near you if they’re OK, answer it for them the right way."
- ]
+ }
 }

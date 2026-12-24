@@ -1,5 +1,5 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
+import { string, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
 import { graph, low, bars } from './pulse.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
@@ -7,7 +7,7 @@ import { make } from './smart.js';
 import { menu } from './menu.js';
 import { holdScreen, askFull, canFull, toggleFull } from './hold.js';
 import * as moves from './moves.js';
-import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, isOpen, working, ready, wanted, short } from './files.js';
+import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, isOpen, forget, working, ready, wanted, short } from './files.js';
 import { award } from './kudos.js';
 import * as mine from './mine.js';
 import { LETTERS, SAYS, letter, best, sheet, card as reportCard } from './grade.js';
@@ -35,7 +35,8 @@ function table() {
   return h('div.table', null,
     h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
     shelf(go),
-    h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? 'your work phone' : 'stuck?'), h('span', null, S.open.me || PACK ? 'text T.' : 'code 0417'))));
+    h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? 'your work phone' : 'stuck?'), h('span', null, S.open.me || PACK ? 'text T.' : 'code 0417')),
+      /* tied right round the phone */ h('span.tied', { html: string('0 0 100 204', 'M-10 151 C-6 142 -3 141 1 141 C35 145 66 143 98 137 C100 136 100 138 100 140', 'M-10 151 C-7 158 -4 157 1 156') })));
 }
 const held = {};
 export function go(w) {
@@ -45,7 +46,7 @@ export function go(w) {
   const mini = kind === 'd' && last?.querySelector(`[data-go="${w}"] .mini`), mr = mini && moves.where(mini, stage); const keep = last && ((was === 'table' && kind === 'f') || (was.startsWith('f:') && w === 'table')) ? last : null; old.forEach((c) => { if (c !== keep) c.remove(); });
   stage.dataset.at = kind === 'f' ? 'file' : kind === 'd' ? 'paper' : PH[w] ? (w === FLIP ? 'jo' : { orrin: 'cb', pico: 'mt', vela: 'wh' }[PHONES[BENCH[w].model].skin] || 'mt') : 'table';
   if (w === 'table') { const t = table(); here.append(t); if (keep) { snd.put(); moves.shut(here, keep, t, was.slice(2)); } }
-  else if (kind === 'f') { const F0 = FILES.find((x) => x.id === id), first = !S.flags['s_' + id]; S.flags['s_' + id] = 1; if (isOpen(F0) && !done(F0)) take(F0); save(); if (first && !S.redo) introduce(F0); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
+  else if (kind === 'f') { const F0 = FILES.find((x) => x.id === id), first = !S.flags['s_' + id]; S.flags['s_' + id] = 1; if (isOpen(F0) && !done(F0)) take(F0); save(); if (first && !S.redo) introduce(F0); if (was === 'table') forget(id); const f = openFile(id, go); here.append(f); if (keep) { snd.page(); moves.open(here, keep, f, id); } }
   else if (kind === 'd') { fileOf = was.startsWith('f:') ? was.slice(2) : fileOf; const v = openPaper(id, go, fileOf); here.append(v); if (mr) { snd.page(); moves.lift(stage, mr, v); } }
   else {
     const f = FILES.find((x) => x.phones.includes(w)); S.read[w] = 1; save(); pointers();
@@ -72,7 +73,8 @@ function aim() {
 function paintBag() { const s1 = surface(), id = s1 && aim(), k = !s1 ? 'x' : !id ? '-' : (isBagged(id) ? 'out' : 'in'); if (k === aimed) return; aimed = k; bagB.hidden = k === 'x'; bagB.classList.toggle('ready', k === 'in'); bagB.classList.toggle('out', k === 'out'); bagB.textContent = k === 'out' ? 'take out' : 'bag it'; }
 function aimAt(el) { sel?.classList.remove('picked'); sel = el; el?.classList.add('picked'); paintBag(); }
 setInterval(() => { if (!document.hidden) paintBag(); }, 180);
-const hint = (t) => { const b = h('div.bagnote', null, t); document.getElementById('lines').append(b); setTimeout(() => b.remove(), 1500); };
+const note1 = (b, ms) => { document.querySelectorAll('#lines .bagnote').forEach((x) => x.remove()); document.getElementById('lines').append(b); setTimeout(() => b.remove(), ms); };
+const hint = (t) => note1(h('div.bagnote', null, t), 1500);
 stage.addEventListener('pointerdown', (e) => {
   if (!e.isPrimary) return drop(); if (e.target.closest('.bagit')) return; const el = e.target.closest('[data-id]'); if (sel && el !== sel && !e.target.closest('.glassb')) aimAt(null); if (!el || !ITEMS[el.dataset.id]) return;
   const x = e.clientX, y = e.clientY; el.classList.add('hold');
@@ -84,7 +86,7 @@ stage.addEventListener('pointermove', (e) => { if (hold && Math.hypot(e.clientX 
 /* bagging something says whether it was worth it, unless you asked for no help */
 function doBag(id) {
   pointers(); const real = ITEMS[id]?.id2 || id, t = helpLevel() > 1 && wanted(real), inb = bag(id); snd.bagged(); snd.hap(inb ? [18, 40, 28] : 12);
-  const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? (t === current() ? 'Bagged. That\u2019s one we need' : `Bagged. That\u2019s for the ${short(t)} folder`) : 'Bagged') : 'Taken out'); document.getElementById('lines').append(b); setTimeout(() => b.remove(), t ? 2100 : 1200); emit('redraw'); mine.poke(); paintBag();
+  const b = h('div.bagnote' + (inb && t ? '.good' : ''), null, inb ? (t ? (t === current() ? 'Bagged. That\u2019s one we need' : `Bagged. That\u2019s for the ${short(t)} folder`) : 'Bagged') : 'Taken out'); note1(b, t ? 2100 : 1200); emit('redraw'); mine.poke(); paintBag();
 }
 on('dobag', doBag);
 on('poke', () => { if (S.flags.poked) return; S.flags.poked = 1; save(); setTimeout(() => T_('Did you just try to tap the screen? It\u2019s from 2008, you have to use the buttons haha'), 900 * (window.__fast || 1)); });
@@ -105,7 +107,7 @@ function options() {
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
     canFull() && act('full screen', toggleFull),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
-    !!S.started && CASES.length > 1 && act('other cases', () => location.reload()),
+    !!S.started && !$('.cabinet') && act('back to the cabinet', () => { off(); cabinet(); }),
     !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
   stage.append(m);
 }
@@ -175,7 +177,7 @@ function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me =
 const clock = () => { const c = $('.clock'); if (c) c.replaceChildren(h('b', null, now().time), ' ' + now().ap); };
 function ending() {
   mine.clearBanners(); mine.lower();
-  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), realBtn(PACK.real) || '', h('button', { onclick: () => board.open(stage, jump, 'back') }, 'See the board'), h('button', { onclick: () => leave('') }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
+  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => board.open(stage, jump, 'back') }, 'See the board'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
     ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
@@ -183,12 +185,8 @@ function ending() {
     'The restoration fund was short by $212,400. He had been taking it a thousand at a time.',
     S.solved.keeper ? 'Ruth Amberley was asked why she had charged two phones every Sunday for so many years, and then a third. She said somebody had to.' : 'Nobody ever said who had kept the phones charged.',
   ];
-  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), realBtn(REAL), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
+  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
 }
-const REAL = ['Nobody in this case is real. The way it was solved is.', 'In 2012 a man in England answered a text on the phone of a woman he had just killed, and pretended to be her. An expert noticed the spaces he left after a question mark. They helped convict him.', 'In another trial, ten years before that, the whole alibi was a row of texts. They were written the way the killer wrote, not the way she did.', 'So it is worth knowing how the people you love write. If a text from one of them sounds wrong, call.'];
-/* what the case borrowed from real ones. No real person is ever named here */
-const realPage = (L) => { const back = $('.end'), box = h('div.end.real', null, h('div.pp.endp', null, h('h2', null, 'What\u2019s real?'), L.map((t) => h('p', null, t))), h('button', { onclick: () => { snd.click(.7); box.replaceWith(back); } }, 'Go back')); snd.page(); back.replaceWith(box); };
-const realBtn = (L) => L && h('button', { onclick: () => realPage(L) }, 'What\u2019s real in this case?');
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
     if (i < P.length) box.replaceChildren(h('div.pp.endp', null, ...(Array.isArray(P[i]) ? [h('img', { src: photo(P[i][0]), alt: '' }), h('p', null, P[i][1])] : [h('p', null, P[i])])), h('button', { onclick: () => { i++; snd.click(0.7); show(); } }, 'Go on'));
@@ -220,16 +218,23 @@ on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1
 on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
 on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
-setInterval(() => { if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
+setInterval(() => { if ($('.cabinet')) return; if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 /* the corkboard, and going from it to a folder or a phone. One in another case means loading that case first */
 const jumped = () => { try { const t = sessionStorage.getItem('kc-go'); sessionStorage.removeItem('kc-go'); return t; } catch { return null; } };
 function jump(id, to) {
   if (id !== (PACK?.id || '')) { try { if (to) sessionStorage.setItem('kc-go', to); if (S.started && !S.ended) sessionStorage.setItem('kc-from', PACK?.title || 'Memorial Hall'); } catch {} return leave(id); }
-  board.close(); const c = $('.cabinet'); if (c) { if (!S.started || !to) return; c.remove(); holdScreen(goBack); return arrive(to); } $('.end')?.remove(); if (mine.isUp()) mine.lower(); if (to) land(to); else go('table');
+  board.close(); const c = $('.cabinet'); if (c) { if (!S.started || !to) return; c.remove(); holdScreen(goBack); inside = true; return arrive(to); } $('.end')?.remove(); if (mine.isUp()) mine.lower(); if (to) land(to); else go('table');
 }
 function land(to) { const k = to.startsWith('f:') ? to.slice(2) : to, f = FILES.find((x) => x.id === k || x.phones.includes(k)); if (!f || !isOpen(f) || (S.redo && S.redo.f !== f.id)) return go('table'); if (PH[k] && where !== 'f:' + f.id) { S.flags['s_' + f.id] = 1; if (!done(f)) take(f); save(); } go(to); }
 async function arrive(to) { snd.lights(true); crossing(); mine.badge(); if (S.queue?.length) night.pump(); if (!S.ended && !S.redo && ready().length) await nextFile(); where = ''; go('table'); await wait(.25); land(to); }
-export function leave(id) { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }
+try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Kept Charged'); } catch {}
+const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Kept Charged');
+/* another case is another page. The loading screen covers the join */
+export function leave(id) { save(); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }); }
+const enter = (id) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id); };
+/* the cabinet again, without loading anything */
+let inside = false; const begin = () => { if (inside) { where = ''; go('table'); if (S.ended) return ending(); mine.badge(); return; } inside = true; start(); };
+function cabinet() { mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
 
 addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { snd.stopRec(); snd.stopAlarm(); } else if (night.ringNow()) snd.alarm(); });
@@ -248,8 +253,7 @@ async function start() {
   await wait(0.9); while (!S.flags.f_me) { snd.buzz(2); snd.hap([240, 160, 240]); await wait(4); }
 }
 for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "Reenie Beanie"', '600 16px "Barlow Condensed"', '400 16px "Courier Prime"', '700 16px "Courier Prime"']) document.fonts?.load(f);
-if (PACK?.broken) { stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else { go('table');   stage.append(menu({ start, options, leave, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }));
-  const to = jumped(); if (to != null && S.started) { addEventListener('pointerdown', () => { snd.wake(); snd.music(); holdScreen(goBack); }, { once: true, capture: true }); $('.cabinet').remove(); arrive(to); } else askFull(stage); }
+if (PACK?.broken) { window.__load.done(); stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else go('table');
 /* a newer build is out: say so once, and never in the middle of something. Everything is already saved */
 let built = 0, told = 0; async function newer() {
   if (told || document.hidden) return; try {
@@ -259,4 +263,12 @@ let built = 0, told = 0; async function newer() {
 }
 newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
 window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending };
+/* the loading screen goes when what is behind it can really be seen, and not before */
+if (!PACK?.broken) (async () => {
+  const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);
+  const see = (u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }, face = (f) => document.fonts?.load(f).catch(() => {});
+  await Promise.race([Promise.all([face('16px "Reenie Beanie"'), face('600 16px "Barlow Condensed"'), face('500 16px "Barlow Condensed"'), ...['bench', ...(c ? ['drawer', 'drawer2', 'cables', 'tag_v'] : ['folder', 'manila', 'sheet', 'tag_h'])].map((n) => see(`img/bodies/${n}.webp`))]), wait(12)]);
+  await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }
+  snd.wake(); snd.music(); holdScreen(goBack); inside = true; if (to === '*') start(); else arrive(to);
+})();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,5 +1,5 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
-import { S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
+import { string, S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
 import { RECAP, TALK, LEAVE, SHOW, SHRUG, WAIT, NONE, LOOK } from '../cases/memorial/index.js';
 import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
@@ -55,7 +55,7 @@ export function badge() { const n = [...S.tt, ...S.ot].filter((m) => !m.me && !m
 export function stubFor(w) { if (!stub.isConnected) stage.append(stub); stub.hidden = w === 'table' || !S.open.me && !PACK || up || !!stage.querySelector('.cabinet'); }
 export function raise(th) {
   if (up) return; up = true; snd.click(0.8); S.flags.f_me = 1; save(); clearBanners();
-  if (!shown) shown = h('div.mine', null, h('div.shade0', { onclick: lower }), h('div.body0', { style: `--case:${PHONES[BENCH.me.model].case}` }, h('div.glass', null, phone.build())), h('span.tag.mytag', null, h('span', null, 'your phone'), h('span', null, 'code 0417')), h('button.strip.edge2', { onclick: lower }, 'put away'));
+  if (!shown) shown = h('div.mine', null, h('div.shade0', { onclick: lower }), h('div.body0', { style: `--case:${PHONES[BENCH.me.model].case}` }, h('div.glass', null, phone.build())), h('span.tag.mytag', null, h('span', null, 'your phone'), h('span', null, 'code 0417'), h('span.tied.t2', { html: string('0 0 40 60', 'M19 46 C15 38 14 29 16 19', 'M21 46 C24 38 21 29 18 19') })), h('button.strip.edge2', { onclick: lower }, 'put away'));
   if (!shown.isConnected) stage.append(shown); shown.getBoundingClientRect(); shown.classList.add('in'); pointers(); phone.fresh(); if (th && phone.unlocked()) phone.openLive(th); stub.hidden = true; emit('mine', true);
 }
 export function lower() { if (!up) return; up = false; shown.classList.remove('in'); phone.leave(); emit('mine', false); badge(); }

@@ -19,6 +19,8 @@ const from = (b, id) => { const n = id.slice(2); return Object.entries(b.phones)
 const nice = (t) => { const [a, b] = t.split(', '); const c = (x) => (x === x.toUpperCase() ? x.toLowerCase().replace(/(^|\s)\S/g, (l) => l.toUpperCase()) : x); return b ? `${b} ${c(a)}` : c(a); };
 const tilt = (n) => ((Math.sin(n * 12.9898) * 43758.5453) % 1) * 5 - 0; const COLS = ['red', 'yellow', 'blue', 'white', 'green'];
 
+/* one line for the front of a drawer */
+export function progress(id) { const b = book().find((x) => x.id === id); if (!b) return { done: 0, of: 0 }; const st = saved(id), L = b.files.filter((f) => !f.easy), g = L.map((f) => LETTERS.indexOf(st.best?.[f.id] || '')).filter((i) => i >= 0); return { started: !!st.started, ended: !!st.ended, done: L.filter((f) => shut(b, st, f)).length, of: L.length, grade: g.length ? LETTERS[Math.round(g.reduce((a, x) => a + x, 0) / g.length)] : '' }; }
 let root = null; export const isUp = () => !!root?.isConnected;
 export function close() { if (!isUp()) return false; const r = root; root = null; snd.put(); r.classList.remove('in'); setTimeout(() => r.remove(), 260); return true; }
 /* jump(case, place): '' is just the case, 'f:<folder>' a folder, anything else a phone */

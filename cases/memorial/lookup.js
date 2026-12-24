@@ -2,7 +2,7 @@
 //   f is the folder number, c.sol(id) is a question already answered, c.said('look.<name>') is something already looked up
 export const LOOK = [
   ['Lorraine Pruitt', (S, c) => c.file === 1, ['Same address and same phone number since 1994', 'Okafor put a note on her file. It says call her first, whatever we find']],
-  ['The 7:40 bus', (S, c) => c.file === 1, ['Northline still had their old timetables. The last bus out of Harrow Falls that winter left at 5:05']],
+  ['The 7:40 bus', (S, c) => c.file === 1, ['Northline still had their old schedules. The last bus out of Harrow Falls that winter left at 5:05']],
   ['The restoration fund', (S, c) => c.file >= 1 && c.file < 4, ['It was set up in 2006 to fix the roof. Nothing leaves that account without two signatures', 'They still haven\u2019t fixed the roof']],
   ['Martin Sayle', (S, c) => c.file >= 1, ['Director of the hall since 2003. Two parking tickets and that\u2019s it']],
   ['Ruth Amberley', (S, c) => c.file >= 1, ['House manager since 1989, no record', 'She\u2019s the one who called us about the drawer']],

@@ -9,19 +9,19 @@ document.addEventListener('visibilitychange', awake);
 /* ---- full screen: ask when the game is not in it. "Not now" is remembered until the tab is closed ---- */
 const alone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
 const iphone = /iPhone|iPod/.test(navigator.userAgent);
-let no = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); } catch {}
+let no = false, yes = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); yes = !!sessionStorage.getItem('kc-full'); } catch {}
 export const canFull = () => !!document.fullscreenEnabled;
 const full = () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { screen.orientation?.lock?.('portrait').catch(() => {}); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); }).catch(() => {});
 const never = () => { no = true; try { sessionStorage.setItem('kc-nofull', '1'); } catch {} };
 export const toggleFull = () => { if (document.fullscreenElement) { never(); document.exitFullscreen(); } else { no = false; full(); } };
 export function askFull(stage) {
-  host = stage || host; if (no || card || alone() || document.fullscreenElement || !host || !(canFull() || iphone)) return;
+  host = stage || host; if (yes && stage) return; /* already said yes once: the next tap that starts something does it */ if (no || card || alone() || document.fullscreenElement || !host || !(canFull() || iphone)) return;
   const shut = () => { card?.remove(); card = null; };
   card = h('div.options.full', { role: 'dialog', 'aria-label': 'Play full screen' }, h('div.sticky', null, h('h2', null, 'full screen?'), h('p', null, iphone ? 'tap Share, then \u201cAdd to Home Screen\u201d. open it from there and nothing gets in the way.' : 'it\u2019s better with nothing else on the screen.'),
     h('div.two', null, h('button.pen', { onclick: () => { never(); shut(); } }, iphone ? 'just play' : 'not now'), !iphone && h('button.pen.ok', { onclick: () => { full(); shut(); } }, 'yes'))));
   host.append(card);
 }
-document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) { card?.remove(); card = null; } else setTimeout(() => { if (!document.hidden) askFull(); }, 500); });
+document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) { try { sessionStorage.setItem('kc-full', '1'); } catch {} card?.remove(); card = null; } else setTimeout(() => { if (!document.hidden) askFull(); }, 500); });
 
 /* call from a tap, or the browser says no */
 export function holdScreen(onBack) {

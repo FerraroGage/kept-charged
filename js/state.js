@@ -3,8 +3,7 @@ import * as V from '../cases/memorial/index.js';
 import { loadPhones, loadCase, listCases } from './packs.js';
 
 /* Every phone model, from phones/, and the case folder being played, if it is not the built-in one. */
-export const PHONES = await loadPhones();
-export const CASES = await listCases();
+export const [PHONES, CASES] = await Promise.all([loadPhones(), listCases()]);
 const wanted = (location.hash.match(/^#case-([a-z0-9-]+)$/) || [])[1];
 export const PACK = wanted ? await loadCase(wanted, PHONES) : null;
 const real = PACK && !PACK.broken;
@@ -57,7 +56,7 @@ export const emit = (e, x) => { (subs[e] || []).forEach((f) => f(x)); };
 /* dom */
 export function h(tag, attrs, ...kids) {
   const [t, ...cls] = tag.split('.');
-  const el = document.createElement(t || 'div'); if (t === 'img') el.decoding = 'async';
+  const el = document.createElement(t || 'div'); if (t === 'img') { el.decoding = 'async'; /* a picture that is still on its way fades in when it gets here */ setTimeout(() => { if (el.complete || !el.isConnected) return; el.classList.add('ld'); const go = () => { el.classList.remove('ld'); el.classList.add('lded'); }; el.addEventListener('load', go, { once: true }); el.addEventListener('error', go, { once: true }); if (el.complete) go(); }, 70); }
   if (cls.length) el.className = cls.join(' ');
   for (const k in attrs || {}) {
     const v = attrs[k];
@@ -138,3 +137,5 @@ export function bag(id) {
   S.bag.push(real); save(); emit('bag', real); return true;
 }
 export const nameOf = (k) => PEOPLE[k] || '';
+/* a piece of string: three strokes over each other, a shadow, a dark edge and the string itself */
+export const string = (box, ...d) => `<svg class="tie" viewBox="${box}">${['s', 'u', 'o'].map((c) => d.map((p) => `<path class="${c}" d="${p}"${c === 's' ? ' transform="translate(1.500 2.500)"' : ''}/>`).join('')).join('')}</svg>`;

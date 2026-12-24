@@ -50,7 +50,7 @@ export async function beat() {
 async function finale() {
   lower(); A.go('table'); ok('Units are on the way to Alder Court. About nine minutes.'); await wait(6); ok('I\u2019m trying your front desk and nobody\u2019s picking up. Is your door locked?'); await wait(6);
   snd.thud(); snd.lights(false); document.body.classList.add('dark'); snd.hap(200); await wait(3); quiet.on = true; ok('Building power just went out. Are you ok?'); await wait(5); ok('Stay where you are and stay quiet. Don\u2019t open that door for anybody.'); await wait(5.5);
-  they(LIVE.end); snd.steps(8, 0.35); A.cap('[footsteps in the corridor, slow]'); await wait(7); S.t = 153; emit('minute'); A.clock();
+  they(LIVE.end); snd.steps(8, 0.35); A.cap('[footsteps in the hallway, slow]'); await wait(7); S.t = 153; emit('minute'); A.clock();
   const secs = OPT.help === 2 || OPT.calm ? 60 : OPT.help ? 24 : 13;
   if (S.alarms.a2) { clearBanners(); ring('a2'); const r = await Promise.race([hushed(), wait(secs).then(() => 'late')]); if (r === 'late') { S.flags.heard = 1; hush(); } } else A.cap('[the red phone stays dark. You switched that one off]');
   const heard = S.flags.heard; await wait(2); snd.steps(heard ? 9 : 5, heard ? 0.9 : 0.6); A.cap(heard ? '[footsteps, quicker, toward your door]' : '[footsteps. They stop]'); await wait(heard ? 6.5 : 5.5);

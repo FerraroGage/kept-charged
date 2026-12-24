@@ -11,7 +11,7 @@ errs = []; SHOT = os.environ.get('SHOTS')
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport=dict(width=390, height=int(os.environ.get('H', 844))), device_scale_factor=2, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(9000)
     g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else 0); g.on('pageerror', lambda e: errs.append(str(e)))
-    g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_timeout(1300); J = g.evaluate; W = g.wait_for_timeout; F = dict(force=True)
+    g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_timeout(2600); J = g.evaluate; W = g.wait_for_timeout; F = dict(force=True)
     def shot(n): SHOT and g.screenshot(path=f'{SHOT}/{n}.png')
     def tap(sel, n=None): el = g.locator(sel); el = el.last if n is None else el.nth(n); el.scroll_into_view_if_needed(); el.tap(force=True); W(330)
     def clear(): 
