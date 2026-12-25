@@ -1,5 +1,7 @@
 /* ---- 2026: uses the player's own system font, so it matches the phone in their hand ---- */
 .vela{background:#000;font:400 17px/1.32 var(--face,-apple-system),system-ui,Roboto,"Segoe UI",sans-serif;color:#f4f4f5;letter-spacing:-.01em}.vela .screen{inset:0}
+/* full screen, the clock and the battery sit either side of the real camera, level with it, and everything else follows them up */
+:where(.fullon) .vela{--st:max(0px,env(safe-area-inset-top,0px)/2 - 25px)}.fullon .held .pull{height:calc(40px + env(safe-area-inset-top,0px))}
 .vela .sb{height:calc(46px + var(--st));padding:calc(var(--st) + 4px) 27px 0;font-weight:600;font-size:16px}
 .pull{position:absolute;z-index:21;left:0;right:0;top:0;height:calc(40px + var(--st));touch-action:none}.eb{position:absolute;z-index:19;left:0;top:90px;bottom:60px;width:13px;touch-action:none}
 .gest{position:absolute;z-index:42;left:18%;right:18%;bottom:var(--sb);height:34px;touch-action:none}.gest i{position:absolute;left:50%;width:96px;margin-left:-48px;bottom:8px;height:5px;border-radius:3px;background:#f4f4f5;mix-blend-mode:difference}

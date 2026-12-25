@@ -10,6 +10,8 @@ document.addEventListener('visibilitychange', awake);
 const D = document, E = D.documentElement, alone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
 /* iPads call themselves Macs. Older ones only know the names that start with webkit */
 const apple = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), now1 = () => D.fullscreenElement || D.webkitFullscreenElement;
+/* on Android nothing else is drawn beside the camera in full screen, so the phones in the game can use that strip. Apple keeps its own clock there */
+const strip = () => E.classList.toggle('fullon', !apple && (!!now1() || matchMedia('(display-mode: fullscreen)').matches)); strip(); for (const t of ['fullscreenchange', 'webkitfullscreenchange', 'resize']) addEventListener(t, strip, true);
 export const canFull = () => !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
 /* no website can fill the screen of an iPhone. A game on the Home Screen can */
 const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull() || byHand();
