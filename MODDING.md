@@ -197,8 +197,8 @@ Things to dig in:
 "people": { "ana.r": { "who": "ana", "name": "Ana", "bio": "sister of @leo.p", "fans": 40 } },
 "more": [{ "id": "g2", "who": "ana", "at": "ana.r", "t": "2025-06-01T10:00", "text": "a post only on her own page", "likes": 2 }],
 "shots": [["screenshot.webp", "2026-11-30T12:00", "Glance"]],
-"history": [["2026-11-30T09:00", "How to say sorry", "plainanswers.example", "sorry"]],
-"pages": { "sorry": { "site": "plainanswers.example/sorry", "title": "How to say sorry", "body": [["p", "Mean it."], ["h", "Then"], ["p", "Bring cake."]] } },
+"history": [["2026-11-30T09:00", "How to say sorry", "plainanswers.web", "sorry"]],
+"pages": { "sorry": { "site": "plainanswers.web/sorry", "title": "How to say sorry", "body": [["p", "Mean it."], ["h", "Then"], ["p", "Bring cake."]] } },
 "voicemail": { "pin": "0102", "msgs": [["vm1", "2026-11-30T14:00", "Bakery", 12, "vm", [[0, "[a voice]"]]]] },
 "attic": { "name": "Attic", "user": "leo.p", "hint": "first pet", "code": ["biscuit"], "photos": [["gone.webp", "2026-11-30T12:41", "No location"]], "files": [] }
 ```

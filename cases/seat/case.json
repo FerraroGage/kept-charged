@@ -1197,7 +1197,7 @@
     [
      "2028-06-14T23:41",
      "how do you prove you werent somewhere",
-     "findit.example",
+     "findit.web",
      "prove"
     ]
    ],
@@ -1207,7 +1207,7 @@
     "health": 90,
     "used": 44,
     "ring": "Marimba 1",
-    "mail": "cole.baird@inboxly.example",
+    "mail": "cole.baird@gee.mail",
     "avg": "2h 10m"
    }
   },
@@ -1471,7 +1471,7 @@
     "health": 81,
     "used": 12,
     "ring": "Chapel",
-    "mail": "rosalind.pell@inboxly.example",
+    "mail": "rosalind.pell@yoohoo.mail",
     "avg": "0h 44m"
    }
   },
@@ -1814,7 +1814,7 @@
     [
      "2028-05-30T21:39",
      "1918 tamarack street harrow falls",
-     "findit.example",
+     "findit.web",
      "tam"
     ]
    ],
@@ -1832,7 +1832,7 @@
     "health": 96,
     "used": 31,
     "ring": "Office",
-    "mail": "lab.nights@harrowcounty.example",
+    "mail": "lab.nights@harrowcounty.mail",
     "avg": "4h 05m"
    }
   },

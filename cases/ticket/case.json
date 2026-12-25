@@ -434,25 +434,25 @@
     "health": 79,
     "used": 90,
     "ring": "Bloom",
-    "mail": "renee.c@inboxly.example",
+    "mail": "renee.c@gee.mail",
     "avg": "4h 11m"
    },
    "history": [
     [
      "2028-04-03T22:58",
      "can someone just give you a lottery ticket",
-     "findit.example",
+     "findit.web",
      "gift"
     ],
     [
      "2028-04-03T23:20",
      "houses for rent with yard harrow falls",
-     "findit.example"
+     "findit.web"
     ]
    ],
    "pages": {
     "gift": {
-     "site": "findit.example/lottery-ticket-gift",
+     "site": "findit.web/lottery-ticket-gift",
      "title": "Can somebody give you a winning ticket?",
      "body": [
       [
@@ -781,7 +781,7 @@
     "health": 95,
     "used": 52,
     "ring": "Harbor",
-    "mail": "d.nyberg@inboxly.example",
+    "mail": "d.nyberg@outluck.mail",
     "avg": "4h 50m"
    },
    "feed": [
@@ -1076,7 +1076,7 @@
     "health": 61,
     "used": 12,
     "ring": "Marimba",
-    "mail": "june.nyberg@inboxly.example"
+    "mail": "june.nyberg@awol.mail"
    }
   },
   {

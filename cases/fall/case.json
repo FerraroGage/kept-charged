@@ -378,7 +378,7 @@
     "health": 97,
     "used": 71,
     "ring": "Pebble",
-    "mail": "lorlie.a@harrowfallshs.example",
+    "mail": "lorlie.a@harrowfallshs.k12",
     "avg": "3h 02m",
     "week": "Week of October 3 to October 9",
     "screen": [
@@ -1161,7 +1161,7 @@
     "health": 74,
     "used": 88,
     "ring": "Marimba 2",
-    "mail": "mpike@harrowfallshs.example",
+    "mail": "mpike@harrowfallshs.k12",
     "avg": "2h 10m"
    },
    "feed": [
@@ -1438,7 +1438,7 @@
     "health": 93,
     "used": 64,
     "ring": "Bloom",
-    "mail": "b.vance@harrowfallshs.example",
+    "mail": "b.vance@harrowfallshs.k12",
     "avg": "6h 41m",
     "week": "Week of October 3 to October 9",
     "screen": [
@@ -1467,25 +1467,25 @@
     [
      "2027-10-09T07:52",
      "can you delete a run from a finch watch",
-     "findit.example",
+     "findit.web",
      "del"
     ],
     [
      "2027-10-09T14:31",
      "harrow falls news",
-     "harrowledger.example",
+     "harrowledger.web",
      "news"
     ],
     [
      "2027-10-09T15:10",
      "do watches save texts",
-     "findit.example",
+     "findit.web",
      "save"
     ]
    ],
    "pages": {
     "del": {
-     "site": "findit.example/finch-delete",
+     "site": "findit.web/finch-delete",
      "title": "Can you delete a run from a Finch?",
      "body": [
       [
@@ -1495,7 +1495,7 @@
      ]
     },
     "news": {
-     "site": "harrowledger.example",
+     "site": "harrowledger.web",
      "title": "Runner, 17, found dead below Tamarack Overlook",
      "body": [
       [
@@ -1505,7 +1505,7 @@
      ]
     },
     "save": {
-     "site": "findit.example/finch-texts",
+     "site": "findit.web/finch-texts",
      "title": "Does a Finch keep my texts?",
      "body": [
       [

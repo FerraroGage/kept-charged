@@ -329,7 +329,7 @@
     [
      "2027-05-06T23:55",
      "How to end a song",
-     "plainanswers.example",
+     "plainanswers.web",
      "song"
     ],
     [
@@ -352,7 +352,7 @@
     "song": {
      "t": "2027-05-06T23:55",
      "look": "plain",
-     "site": "plainanswers.example/how-to-end-a-song",
+     "site": "plainanswers.web/how-to-end-a-song",
      "brand": "Plain Answers",
      "title": "How to end a song",
      "body": [
@@ -377,7 +377,7 @@
     "size": 64,
     "used": 41,
     "ring": "Upright bass",
-    "mail": "marcus.hale@mail.example",
+    "mail": "marcus.hale@gee.mail",
     "birth": "Aug 19",
     "soft": "9.0",
     "bt": [
@@ -1031,7 +1031,7 @@
     [
      "2027-05-08T04:36",
      "Reporting a stolen vehicle",
-     "plainanswers.example",
+     "plainanswers.web",
      "stolen"
     ],
     [
@@ -1054,7 +1054,7 @@
     "stolen": {
      "t": "2027-05-08T04:36",
      "look": "plain",
-     "site": "plainanswers.example/reporting-a-stolen-vehicle",
+     "site": "plainanswers.web/reporting-a-stolen-vehicle",
      "brand": "Plain Answers",
      "title": "Reporting a stolen vehicle",
      "body": [
@@ -1082,7 +1082,7 @@
     "health": 90,
     "used": 54,
     "ring": "Harbor",
-    "mail": "ray@colvingravel.example",
+    "mail": "ray@colvingravel.mail",
     "soft": "17.1",
     "avg": "4h 18m",
     "week": "Week of May 3 to May 9",

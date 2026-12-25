@@ -391,7 +391,7 @@
     "health": 91,
     "used": 58,
     "ring": "Drift",
-    "mail": "tess.marlow@inboxly.example",
+    "mail": "tess.marlow@gee.mail",
     "avg": "3h 40m",
     "week": "Week of January 16 to January 22",
     "screen": [
@@ -414,19 +414,19 @@
     [
      "2028-01-13T03:02",
      "house makes noise at same time every night",
-     "findit.example",
+     "findit.web",
      "noise"
     ],
     [
      "2028-01-17T21:50",
      "can alarm company see inside my house",
-     "findit.example",
+     "findit.web",
      "alarm"
     ]
    ],
    "pages": {
     "noise": {
-     "site": "findit.example/old-house-noises",
+     "site": "findit.web/old-house-noises",
      "title": "Why does my house make noise at the same time every night?",
      "body": [
       [
@@ -444,7 +444,7 @@
      ]
     },
     "alarm": {
-     "site": "findit.example/alarm-company-access",
+     "site": "findit.web/alarm-company-access",
      "title": "What can my alarm company see?",
      "body": [
       [
@@ -1305,7 +1305,7 @@
     "health": 68,
     "used": 81,
     "ring": "Marimba 2",
-    "mail": "d.sloan@inboxly.example",
+    "mail": "d.sloan@outluck.mail",
     "avg": "6h 02m"
    },
    "people": {
@@ -1617,20 +1617,20 @@
     "health": 88,
     "used": 35,
     "ring": "Office",
-    "mail": "a.vick@lockridge.example",
+    "mail": "a.vick@lockridge.mail",
     "avg": "5h 15m"
    },
    "history": [
     [
      "2028-01-21T03:20",
      "can a customer see who looked at their panel",
-     "findit.example",
+     "findit.web",
      "who"
     ]
    ],
    "pages": {
     "who": {
-     "site": "findit.example/lockridge-panel-history",
+     "site": "findit.web/lockridge-panel-history",
      "title": "Can a customer see when a technician looks?",
      "body": [
       [
