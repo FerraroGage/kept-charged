@@ -54,3 +54,7 @@ def mix(a, b, layers):
     l = a.unsqueeze(1).repeat(1, 16, 1)
     for i in layers: l[:, i] = b
     return l
+AGE = torch.from_numpy(np.load(D + 'age.npy')) if os.path.exists(D + 'age.npy') else None
+def aged(seed, psi, k=0):
+    """the same person, k steps older (or younger). One step is roughly five years in a grown-up and a lot more in a teenager"""
+    return w(seed, psi) + k * AGE if k else w(seed, psi)

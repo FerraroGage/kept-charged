@@ -16,5 +16,5 @@ def print_of(im, x, y, w, **k): h = int(w * 1.16); return camera.camera(tone(fit
 save("id_claire", print_of(claire, 352, 428, 392, sat=.8), 80); save("id_curtis", print_of(curtis, 48, 478, 420, sat=.72, lift=6), 80); save("id_jo", print_of(jo, 512, 96, 330, sat=.7, lift=8, warm=4), 80)
 save("bench", cv2.imread(G + "desk.png"), 80, BOD)
 if "hall" in sys.argv[1:]:
-    from faces import w, img
-    for n, z, s in (("pryce", w(293, .78), 4), ("ruth", w(207, .78), 5), ("frank", w(299, .78), 6), ("martin", w(215, .78), 7)): im = fit(img(z, s), 464, 464)[:, 32:432]; save("id_" + n, camera.camera(tone(im, .7), (400, 464), big=False, noise=4, chroma=2, vign=.12), 80)
+    from faces import aged, img
+    for n, z, s in (("pryce", aged(293, .78, 1.2), 4), ("ruth", aged(207, .78, 2.7), 5), ("frank", aged(299, .78, 1.8), 6), ("martin", aged(215, .78, 2.0), 7)): im = fit(img(z, s), 464, 464)[:, 32:432]; save("id_" + n, camera.camera(tone(im, .7), (400, 464), big=False, noise=4, chroma=2, vign=.12), 80)
