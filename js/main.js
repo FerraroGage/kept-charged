@@ -22,6 +22,7 @@ import * as lab from './lab.js';
 import * as cut from './cut.js';
 import * as stubs from './stubs.js';
 import * as rust from './rust.js';
+import * as store from './save.js';
 import { home } from './home.js';
 import './swipe.js';
 
@@ -127,7 +128,8 @@ function options() {
     offerFull() && act('full screen', () => { off(); toggleFull(stage); }),
     canAdd() && act('add to home screen', () => { off(); setTimeout(() => addNote(stage), 260); }),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
-    !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
+    !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok'),
+    store.part !== null && h('p.kept', null, store.part < 1 ? `saving the game to this phone. ${Math.floor(store.part * 100)}%` : 'saved on this phone. it works with no signal')));
   stage.append(m);
 }
 
@@ -302,11 +304,17 @@ if (PACK?.broken) { window.__load.done(); stage.append(h('div.broken', null, h('
 /* a newer build is out: say so once, and never in the middle of something. Everything is already saved */
 let built = 0, told = 0; async function newer() {
   if (told || document.hidden) return; try {
-    const t = Date.parse((await fetch('index.html?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).headers.get('last-modified') || ''); if (!t) return; built ||= t; if (t < built + 2000 || document.body.matches('.dark,.ringing') || $('.busy,.work')) return; told = 1;
-    const n = h('div.newv', { role: 'status' }, h('span', null, 'A new version is out. Your progress is saved.'), h('button', { onclick: () => location.reload() }, 'refresh'), h('button', { 'aria-label': 'Later', onclick: () => n.remove(), html: icon('x') })); stage.append(n);
+    const t = Date.parse((await fetch('index.html?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })).headers.get('last-modified') || ''); if (!t) return; built ||= t; if (t < built + 2000 || document.body.matches('.dark,.ringing') || $('.busy,.work')) return;
+    fresh1();
   } catch {}
 }
-newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
+function fresh1() {
+  told = 1; const n = h('div.newv', { role: 'status' }, h('span', null, 'A new version is out. Your progress is saved.'), h('button', { onclick: () => location.reload() }, 'refresh'), h('button', { 'aria-label': 'Later', onclick: () => n.remove(), html: icon('x') })); stage.append(n);
+}
+/* with a copy on the device, the note waits until all of the new one has arrived */
+const late1 = () => { if (told) return; if (document.hidden || document.body.matches('.dark,.ringing') || $('.busy,.work')) return void setTimeout(late1, 20000); fresh1(); };
+const news = () => { if (navigator.serviceWorker?.controller) store.keep(late1); else newer(); };
+setTimeout(news, 6000); setInterval(news, 4 * 6e4); document.addEventListener('visibilitychange', () => setTimeout(news, 1500));
 window.__game = { addNote: () => addNote(stage), offerAdd: () => offerAdd(stage, quiet0), newer, goHome, cut, stubs, wrong: (v) => wrongName(v, FILES.at(-1).sections.at(-1)), quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
 lab.wake(stage);
 /* the loading screen goes when what is behind it can really be seen, and not before */
@@ -317,4 +325,4 @@ if (!PACK?.broken && !shutOut) (async () => {
   const got = await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }
   snd.wake(); snd.music(); holdScreen(goBack); inside = true; if (to === '*') start(); else arrive(to); if (got) { stage.append(got.el); got.off(); lay(got.el); }
 })();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || window.__sw)) navigator.serviceWorker.register('sw.js').catch(() => {});

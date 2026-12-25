@@ -2,6 +2,8 @@
 
 Everything here is a folder and a text file. Run `node tools/check.mjs` after a change. It lists what is missing or misspelled. The game does the same: a broken case shows its problems on screen.
 
+On a website the game keeps a whole copy of itself on the player's device. `files.json` tells it what changed, so run `node tools/files.mjs` last, before you publish.
+
 If you use an AI to help, give it this file and `cases/example/case.json`.
 
 ## Add a phone

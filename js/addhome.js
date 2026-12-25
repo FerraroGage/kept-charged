@@ -1,8 +1,8 @@
 // "Put it on your home screen." Asked once, after the warm-up, with the steps for the phone and the browser it is being played in.
-import { h, OPT, saveOpt } from './state.js';
+import { APP, h, OPT, saveOpt } from './state.js';
 import * as snd from './sound.js';
 const UA = navigator.userAgent, D = document, mq = (q) => matchMedia(q).matches;
-export const installed = () => mq('(display-mode: fullscreen)') && !D.fullscreenElement || mq('(display-mode: standalone)') || !!navigator.standalone;
+export const installed = () => APP || mq('(display-mode: fullscreen)') && !D.fullscreenElement || mq('(display-mode: standalone)') || !!navigator.standalone;
 /* Chrome, Edge and Samsung can do it with one button, if they say so in time. This has to listen from the start */
 let ask = window.__inst || null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; }); addEventListener('appinstalled', () => { ask = null; OPT.added = 1; saveOpt(); });
 

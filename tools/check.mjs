@@ -31,4 +31,5 @@ function social(name, phones, blinks, files, people) {
 for (const id of listed) { const c = read(`cases/${id}/case.json`); social(id, Object.fromEntries(c.phones.map((p) => [p.id, p])), c.blinks || [], (v) => existsSync(`cases/${id}/${v}.mp4`), c.people); }
 { const V = await import('../cases/memorial/index.js'); social('memorial', { ...V.PHONES_IN }, V.BLINKS, (v) => existsSync(`img/video/${v}.mp4`), V.PEOPLE); }
 for (const id of listed) if (!existsSync(`cases/${id}/case.json`)) no(`cases/index.json lists "${id}", which does not exist`);
+const { execFileSync } = await import('node:child_process'); try { execFileSync('node', ['tools/files.mjs', 'check']); } catch { no('files.json is out of date. Run: node tools/files.mjs'); }
 console.log(bad ? `${bad} problem(s)` : 'All good.'); process.exit(bad ? 1 : 0);

@@ -4,6 +4,8 @@ import { share } from './social.js';
 import { loadPhones, loadCase, listCases } from './packs.js';
 
 /* Every phone model, from phones/, and the case folder being played, if it is not the built-in one. */
+/* inside the Android app there is no browser round the game */
+export const APP = /UnlockedApp/.test(globalThis.navigator?.userAgent || '');
 export const [PHONES, CASES] = await Promise.all([loadPhones(), listCases()]);
 const wanted = (location.hash.match(/^#case-([a-z0-9-]+)$/) || [])[1];
 export const PACK = wanted ? await loadCase(wanted, PHONES) : null;

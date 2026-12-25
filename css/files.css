@@ -380,3 +380,4 @@ body:has(.end) .kdb{pointer-events:none}body:has(.end) #lines{top:0!important;bo
 
 
 .labc{font:16px/1.2 "Courier Prime",monospace;padding:9px 10px;margin:8px 0 2px;border:0;border-bottom:2px solid #23305f;background:rgba(255,255,255,.4);color:#23305f;width:100%;box-sizing:border-box;border-radius:0;outline-offset:3px}
+.sticky .kept{font-size:21px;line-height:1.1;margin:10px 0 0;opacity:.72}

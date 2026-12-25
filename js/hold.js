@@ -1,18 +1,18 @@
 // Keeps the player in the game: no swiping back, no pull to refresh, no turning, no screen going dark.
 // A website can not stop the swipe up that leaves the app. The phone keeps that one for itself.
-import { h } from './state.js';
+import { APP, h } from './state.js';
 const touch = matchMedia('(pointer: coarse)').matches;
 let wl = null, on = false;
 const awake = async () => { try { if (on && document.visibilityState === 'visible') wl = await navigator.wakeLock?.request('screen'); } catch {} };
 document.addEventListener('visibilitychange', awake);
 
 /* ---- full screen: ask when the game is not in it. "Not now" is remembered until the tab is closed ---- */
-const D = document, E = D.documentElement, alone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+const D = document, E = D.documentElement, alone = () => APP || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
 /* iPads call themselves Macs. Older ones only know the names that start with webkit */
 const apple = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), now1 = () => D.fullscreenElement || D.webkitFullscreenElement;
 /* on Android nothing else is drawn beside the camera in full screen, so the phones in the game can use that strip. Apple keeps its own clock there */
-const strip = () => E.classList.toggle('fullon', !apple && (!!now1() || matchMedia('(display-mode: fullscreen)').matches)); strip(); for (const t of ['fullscreenchange', 'webkitfullscreenchange', 'resize']) addEventListener(t, strip, true);
-export const canFull = () => !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
+const strip = () => E.classList.toggle('fullon', !apple && (APP || !!now1() || matchMedia('(display-mode: fullscreen)').matches)); strip(); for (const t of ['fullscreenchange', 'webkitfullscreenchange', 'resize']) addEventListener(t, strip, true);
+export const canFull = () => !APP && !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
 /* no website can fill the screen of an iPhone. A game on the Home Screen can */
 const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull();
 let no = false, yes = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); yes = !!sessionStorage.getItem('kc-full'); } catch {}
