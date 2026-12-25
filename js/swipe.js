@@ -20,7 +20,7 @@ const RULES = [
   ['.paperv', { move: (v) => v.querySelector('.pscroll'), off: press('.edge2'), way: 'fling', turn: (v, d) => { const b = v.querySelector(d < 0 ? '.nx.r' : '.nx:not(.r)'); return b && !b.disabled ? b : null; } }],
   ['.filev', { off: press('.fh .x'), way: 'melt', far: 130 }],
 ];
-const NO = 'input,select,textarea,canvas,.jogs,.ord,.mapb,.tornt,.knob,.quick,.lev';
+const NO = '.pull,input,select,textarea,canvas,.jogs,.ord,.mapb,.tornt,.knob,.quick,.lev';
 const find = (t) => { for (let n = t; n && n.id !== 'stage'; n = n.parentElement) for (const [q, r] of RULES) if (n.matches?.(q)) return [n, r]; return null; };
 /* is everything between the finger and the thing scrolled right up? */
 const atTop = (t, end) => { for (let n = t; n; n = n.parentElement) { if (n.scrollTop > 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return false; if (n === end) break; } return true; };
