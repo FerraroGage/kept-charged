@@ -1,5 +1,5 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
-import { string, S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
+import { nameOf, string, S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
 import { RECAP, TALK, LEAVE, SHOW, SHRUG, NONE, LOOK } from '../cases/memorial/index.js';
 import { award, tally, audit } from './kudos.js';
 import { make } from './smart.js';
@@ -30,9 +30,10 @@ function mainLine() {
 }
 function sideLine() {
   const f = current(), w = inHand(); if (!PACK) { const u = TALK.find((x) => urgent.includes(x.id) && !C.said(x.id) && x.on(S, C)); if (u) return { t: u.q, x: u }; }
-  if (PACK && !f.easy && !C.said('who.' + f.id)) return { t: 'Who are these people?', who: 1 };
+  if (PACK && !f.easy && !away && !C.said('who.' + f.id)) return { t: 'Who are these people?', who: 1 };
+  const lost = !f.easy && !C.said('recap.' + f.id + (todo()?.q.id || '')) && { t: 'Can you catch me up?', recap: 1 }; if (away && lost) return lost;
   if (w.paper) return S.asked === 'd.' + w.paper ? null : { t: 'Is this paper important?', worth: 'd.' + w.paper }; if (w.phone && (S.open[w.phone] || !BENCH[w.phone].code)) return S.asked === 'on.' + w.phone ? null : { t: `Is there anything on the ${calledIt(w.phone)}?`, on: w.phone };
-  if (!f.easy && !C.said('recap.' + f.id + (todo()?.q.id || '')) && (S.stuck?.n || 0) > 40) return { t: 'Can you catch me up?', recap: 1 };
+  if (lost && (S.stuck?.n || 0) > 40) return lost;
   if (!PACK) { const x = TALK.filter((x) => !x.small && !urgent.includes(x.id) && !C.said(x.id) && x.on(S, C)).at(-1); if (x) return { t: x.q, x }; } return null;
 }
 function lines() {
@@ -191,11 +192,13 @@ export function switched(a, b) {
   setTimeout(() => T_(!PACK && LEAVE[a.id] ? pick1(LEAVE[a.id], 'lv' + a.id) : a.leave ? pick1([].concat(a.leave), 'lv' + a.id) : pick1(OUT, 'out')(nm || called(a))), 900 * fast());
 }
 /* the same, coming over from another case */
-export function crossed(from) { if (S.ended || !S.started) return; const t = todo(); setTimeout(() => T_(`Switching over from ${from}? Ok, everything over there is saved.${t?.q.title && !t.f.easy ? ` On this one you were in the ${short(t.f)} folder, on \u201c${t.q.title}\u201d` : ''}`), 1200 * fast()); }
-/* where you left off, if it has been a while */
+export function crossed(from) { if (S.ended || !S.started || long()) return; const t = todo(); setTimeout(() => T_(`Switching over from ${from}? Ok, everything over there is saved.${t?.q.title && !t.f.easy ? ` On this one you were in the ${short(t.f)} folder, on \u201c${t.q.title}\u201d` : ''}`), 1200 * fast()); }
+/* where you left off, if it has been a while: the folder, the question, and the last thing you did. "Can you catch me up?" is there to tap for the rest */
+let away = 0; const thing = (it) => { const n = nameOf(it.author).split(' ')[0]; return it.kind === 'text' && n ? `a text from ${n}` : it.kind === 'photo' && BENCH[it.dev]?.called ? `a photo off the ${calledIt(it.dev)}` : it.kind === 'paper' && it.text ? `the ${it.text.replace(/^(The|A) /i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : ''; };
+on('bag', (id) => { const it = ITEMS[id], w = it && S.bag.includes(id) && it.dev !== 'me' && thing(it); if (w) S.did = ['b', w]; }); const long = () => Date.now() - (S.seen || Date.now()) >= 25 * 6e4;
 export function welcome() {
-  const t = todo(), gap = Date.now() - (S.seen || Date.now()); S.seen = Date.now(); save(); if (gap < 25 * 6e4 || !t || current().easy || S.live.some((m) => !m.seen)) return;
-  T_(`You\u2019re back. You were in the ${current().tab.split(',')[0][0] + current().tab.split(',')[0].slice(1).toLowerCase()} folder${t.q.title ? `, on \u201c${t.q.title}\u201d` : ''}`);
+  const t = todo(), gap = long(); S.seen = Date.now(); save(); if (!gap || !t || current().easy || S.live.some((m) => !m.seen)) return; away = 1; const d = S.did, last = !d ? '' : d[0] === 'q' ? `. You\u2019d just answered \u201c${d[1]}\u201d` : `. The last thing you bagged was ${d[1]}`;
+  T_(`You\u2019re back. You were in the ${current().tab.split(',')[0][0] + current().tab.split(',')[0].slice(1).toLowerCase()} folder${t.q.title ? `, on \u201c${t.q.title}\u201d` : ''}${last}`);
 }
 
 /* T. speaks up by himself when you go quiet: once on "some", now and then on "lots". Always a nudge, never the answer */

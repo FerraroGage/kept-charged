@@ -211,7 +211,7 @@ export function judge(qid) {
     if (w === 'ok' || (w === 'near' && had)) { if (H) S.okd[k] = 1; if (w !== 'ok') g.half[k] = 1; } else if (w === 'near') { ((g.again ||= {})[k] ||= []).push(v); close.push([x, G_.why(x, v)]); } else { ((S.tried ||= {})[k] ||= []).push(v); g.off[k] = (g.off[k] || 0) + 1; bad.push([x]); }
   }
   const off = [...bad, ...close], many = q.parts.filter(filled).length;
-  if (!off.length) { const thin = q.parts.some((x) => !filled(x)); S.solved[q.id] = 1; if (!f.easy) G_.mark(q); return [1, (thin && FAIR.bare?.[q.id]) || q.right]; }
+  if (!off.length) { const thin = q.parts.some((x) => !filled(x)); S.solved[q.id] = 1; if (q.title) S.did = ['q', q.title]; if (!f.easy) G_.mark(q); return [1, (thin && FAIR.bare?.[q.id]) || q.right]; }
   if (bad.length) { S.miss = (S.miss || 0) + 1; if (bad.some(([x]) => !x.slot)) g.miss++; for (const [x] of bad) if (x.cost && H < 2) S.wrong++; }
   if (!H) return [0, !bad.length ? 'You\u2019re very close. One of those is almost right, but it isn\u2019t the one I need.' : off.length === many && many > 1 ? 'None of that holds up. Look again.' : off.length === 1 && many > 1 ? 'You\u2019re close. One of those is wrong.' : many > 1 ? `${off.length} of those are wrong.` : 'That\u2019s wrong. Look again.'];
   const [x, say] = close[0] || bad[0], w = say || (x.do ? [x.wrong, tools.near(x)].filter(Boolean).join(' ') : typeof x.wrong === 'string' ? x.wrong : x.wrong?.[S.lastPick?.[x.pick]] || x.wrong?.['*'] || 'Not that one.');
