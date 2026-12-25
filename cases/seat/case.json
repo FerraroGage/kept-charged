@@ -1838,7 +1838,7 @@
   },
   {
    "id": "cx",
-   "model": "orrin",
+   "model": "orrin-bare",
    "called": "phone with no label",
    "owner_id": "c14",
    "code": "60141908",

@@ -703,7 +703,7 @@
   },
   {
    "id": "pw",
-   "model": "orrin",
+   "model": "blackbird",
    "called": "black phone",
    "owner_id": "paul",
    "code": "0118",
@@ -1020,7 +1020,7 @@
      }
     ]
    },
-   "crack": "crack.webp",
+   "crack": "crack_kb",
    "device": {
     "batt": 58,
     "health": 64,

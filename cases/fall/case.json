@@ -570,7 +570,8 @@
      "mason_p",
      1
     ]
-   ]
+   ],
+   "crack": "crack_nick"
   },
   {
    "id": "lw",
@@ -947,7 +948,7 @@
   },
   {
    "id": "mp",
-   "model": "orrin",
+   "model": "wren-black",
    "called": "old black phone",
    "tag": [
     "Mason Pike"

@@ -1,0 +1,9 @@
+{
+ "name": "Warbler",
+ "year": 2004,
+ "skin": "warbler",
+ "body": "body.webp",
+ "css": "phone.css",
+ "module": "player.js",
+ "battery": 1500
+}

@@ -167,14 +167,14 @@ body{background:#0b0806 var(--bench) center/cover}#stage{background:var(--bench)
 .gat{font:inherit;font-weight:600;padding:3px 0}.gp header .gat{flex:1;text-align:left;min-height:40px}.gt .gat:not(.b){color:#8fb4ff}.gav.big{width:78px;height:78px;font-size:31px}.ghd{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:10px 16px 20px;align-items:center}.ghd b{font-size:19px}.ghd small{display:block;opacity:.65;font-size:13.5px;margin:2px 0 6px}.ghd p{font-size:15px;line-height:1.35}.ghd .gat{color:#8fb4ff}
 
 /* ---- glass: cracks, scratches and smudges ---- */
-.crack{position:absolute;inset:0;z-index:40;pointer-events:none;background:center/100% 100% no-repeat}.wear{position:absolute;inset:0;z-index:39;pointer-events:none;background:url(../img/bodies/wear.webp) center/100% 100% no-repeat;opacity:.8}.orrin .wear{scale:-1 1;opacity:1}.pico .wear{scale:-1 -1}.mine .wear{scale:1 -1;opacity:.45}
+.crack{position:absolute;inset:0;z-index:40;pointer-events:none;background:center/100% 100% no-repeat}.wear{position:absolute;inset:0;z-index:39;pointer-events:none;background:url(../img/bodies/wear.webp) center/100% 100% no-repeat;opacity:.8}.orrin .wear{opacity:1}.mine .wear{opacity:.45}
 
 /* ---- a wall calendar ---- */
 .pp.cal{background-color:#f4f1e6}.calg{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #8d8874;border-width:1px 0 0 1px;margin-top:8px}.calg>*{border:1px solid #8d8874;border-width:0 1px 1px 0}.calg b{font:600 14px/1.9 "Barlow Condensed";text-align:center;background:#d9d2bd}.calg span{position:relative;height:clamp(42px,7cqh,58px);font:600 17px "Barlow Condensed";padding:3px 5px;color:#38352b}.calg span i{position:absolute;left:2px;right:0;bottom:2px;font:18px/.75 "Reenie Beanie";color:#26356b}.calg u{text-decoration:none;position:absolute;left:-7px;top:-9px;width:44px;height:40px}.calg u svg{width:100%;height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.work,.kdb,.showt{animation:none}}
 .pp .below{margin:18px -4px 0;padding-top:12px;border-top:1.500px solid rgba(0,0,0,.35);font:15px/1.45 Barlow,sans-serif;opacity:.8}
 .brief.fin{padding-bottom:138px}
-.mine .chat{padding-bottom:52px!important}.crack{opacity:.86}
+.mine .chat{padding-bottom:52px!important}.crack{opacity:.6}
 .mapb{height:min(116cqw,calc(100cqh - 352px - var(--st) - var(--sb)));max-height:none}.kbd{position:sticky;bottom:0;background:#23262d}
 @media(max-height:720px){.sgi,.signin .gnote{display:none}.sg{padding-top:2px}.pw{margin-top:4px;min-height:46px;padding:10px 14px}.kbd{padding-bottom:7px;gap:5px}.kr2 button{height:36px}}
 #stage,#here,.filev,.held,.work,.phone,.screen{overflow:clip}

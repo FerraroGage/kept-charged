@@ -1,0 +1,11 @@
+{
+ "name": "Orrin, no tape",
+ "year": 2014,
+ "skin": "orrin",
+ "body": "body.webp",
+ "look": {},
+ "emoji": "b",
+ "walls": [
+  "w_orrin"
+ ]
+}

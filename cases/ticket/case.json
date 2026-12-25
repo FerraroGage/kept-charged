@@ -877,7 +877,7 @@
   },
   {
    "id": "jn",
-   "model": "orrin",
+   "model": "magpie",
    "called": "old black phone",
    "tag": [
     "June Nyberg"
@@ -1078,6 +1078,87 @@
     "ring": "Marimba",
     "mail": "june.nyberg@inboxly.example"
    }
+  },
+  {
+   "id": "jw",
+   "model": "warbler",
+   "called": "music player",
+   "tag": [
+    "June Nyberg"
+   ],
+   "owner_id": "june",
+   "code": "0614",
+   "bagnote": "Same drawer as her phone. There’s something engraved on the back. Locked: 4 numbers.",
+   "engraved": "June & Hal. June 14, every year",
+   "songs": [
+    [
+     "jw.s1",
+     "Slow Dance at the Grange",
+     "The Miller Creek Boys",
+     221,
+     "audio/warbler/grange.mp3",
+     743,
+     "2028-04-06T20:14"
+    ],
+    [
+     "jw.s2",
+     "Porch Light",
+     "Nell Ferris",
+     246,
+     "audio/warbler/porch.mp3",
+     88,
+     "2028-04-02T20:31"
+    ],
+    [
+     "jw.s3",
+     "Sunday Shoes",
+     "The Valley Tones",
+     158,
+     "audio/warbler/shoes.mp3",
+     61,
+     "2027-06-14T19:02"
+    ],
+    [
+     "jw.s4",
+     "Twenty Mile Road",
+     "The Miller Creek Boys",
+     169,
+     "audio/warbler/road.mp3",
+     12,
+     "2026-01-17T10:40"
+    ]
+   ],
+   "lists": [
+    [
+     "Ours",
+     [
+      "jw.s1",
+      "jw.s2",
+      "jw.s3"
+     ]
+    ],
+    [
+     "Driving",
+     [
+      "jw.s4",
+      "jw.s3"
+     ]
+    ]
+   ],
+   "notes": [
+    [
+     "jwn1",
+     "2025-06-14T19:20",
+     "if we win",
+     "if we win\n\n1. new porch steps\n2. the girl at the store, for her little boy. they need a yard\n3. give the rest away and watch their faces\n\nHal says all of it. He says who needs steps"
+    ],
+    [
+     "jwn2",
+     "2024-02-03T11:05",
+     "how to work this",
+     "how to work this\n\nFor Hal. Turn the wheel with your thumb. Press the middle. If you get lost press MENU until you’re not\n\nOurs is the first list"
+    ]
+   ]
   }
  ],
  "papers": [
@@ -1864,7 +1945,8 @@
    "year": "died 2026",
    "job": "WITNESS. He called her every night",
    "phones": [
-    "jn"
+    "jn",
+    "jw"
    ],
    "photo": "jn_garden.webp",
    "after": [
@@ -2065,6 +2147,11 @@
    "What’s today?",
    "It’s on her lock screen, and it’s the first two of Hal’s numbers",
    "0411, April 11"
+  ],
+  "lock.jw": [
+   "Turn it over. Hal had something put on the back",
+   "It’s a date, month and then day",
+   "0614"
   ],
   "t1": [
    "He never throws anything away",
@@ -2274,7 +2361,8 @@
     "near": {
      "jn.hal.11": "That’s him winning. What’s he going to do with it?",
      "jn.hal.14": "That’s after. I want to know what he planned.",
-     "rn.hal.3": "That’s Tuesday. A lawyer would say she talked him into it by then."
+     "rn.hal.3": "That’s Tuesday. A lawyer would say she talked him into it by then.",
+     "jwn1": "That’s June’s list, from 2025. It was her idea too. But what did Hal decide, that Sunday?"
     }
    }
   },
@@ -2345,7 +2433,9 @@
     "d.ti.wallet",
     "rn.hal.3",
     "dnn1",
-    "jn.hal.11"
+    "jn.hal.11",
+    "jwn1",
+    "jw.s1"
    ]
   },
   "bare": {

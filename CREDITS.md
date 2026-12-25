@@ -31,7 +31,7 @@ The morning run in "Are You OK?" and the bike ride in "Keep Driving" were made w
 
 Lorlie and Brooklie in "Are You OK?" were named by FerraroGage.
 
-The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`. The wall panel is from `tools/panel.py` and the room behind the closet from `tools/room.py`.
+The keyboard phone, the tile phone, the ones with a round home button and the music player were built in Blender by `tools/slabs.py`, and `tools/slabs_ink.py` prints the letters on. The four songs on the player were written for the game and are played by `tools/songs.py`. The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`. The wall panel is from `tools/panel.py` and the room behind the closet from `tools/room.py`.
 
 Hal's signatures and Milo's drawing are made by `tools/signs.py`. The signatures start from the font Mr De Haviland by Sudtipos (SIL Open Font License).
 

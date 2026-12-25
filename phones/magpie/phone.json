@@ -1,0 +1,66 @@
+{
+ "name": "Magpie",
+ "year": 2014,
+ "skin": "orrin",
+ "os": "magpie",
+ "body": "body.webp",
+ "css": "phone.css",
+ "look": {
+  "accent": "#a8324a"
+ },
+ "apps": [
+  [
+   "messages",
+   "Messages",
+   "chat-text",
+   "a1"
+  ],
+  [
+   "photos",
+   "Photos",
+   "image-square",
+   "a2"
+  ],
+  [
+   "calls",
+   "Phone",
+   "phone",
+   "a3"
+  ],
+  [
+   "notes",
+   "Notes",
+   "notepad",
+   "a4"
+  ],
+  [
+   "sounds",
+   "Recorder",
+   "microphone",
+   "a5"
+  ],
+  [
+   "social",
+   "Glance",
+   "aperture",
+   "a7"
+  ],
+  [
+   "game",
+   "Moth",
+   "butterfly",
+   "a8"
+  ],
+  [
+   "settings",
+   "Settings",
+   "gear",
+   "a6"
+  ]
+ ],
+ "dock": [],
+ "emoji": "b",
+ "walls": [
+  "w_orrin"
+ ]
+}

@@ -10,8 +10,13 @@ const hard = () => Math.max(0, Math.min(2, OPT.help ?? 2));
 const skin = (k) => PHONES[BENCH[k]?.model]?.skin, life = (k) => PHONES[BENCH[k].model].battery || LIFE[skin(k)];
 export const has = (k) => k !== 'me' && !!BENCH[k] && !!life(k);
 const cell = (k) => ((S.batt ||= {})[k] ||= { v: Math.max(84, BENCH[k].device?.batt || 0), low: 0 });
-/* yours never leaves the desk charger for long */
-export const level = (k) => (has(k) ? Math.max(cell(k).v > 0 ? 1 : 0, Math.floor(cell(k).v)) : Math.max(40, (BENCH[k]?.device?.batt ?? 71) - Math.floor(S.t / 40)));
+/* your own phone shows the real battery of the phone in your hand, where the browser will say. Where it will not, it goes down while you
+   are on it and up again when you put it away, and it never dies on you */
+let real = 0, meUp = false; const FLOOR = 11; on('mine', (x) => { meUp = !!x; });
+try { navigator.getBattery?.().then((b) => { const go = () => { real = b.level > 0 ? b.level * 100 : 0; emit('power', 'me'); }; go(); b.addEventListener('levelchange', go); }).catch(() => {}); } catch {}
+const mineNow = () => ((S.batt ||= {}).me ||= { v: BENCH.me?.device?.batt ?? 71, low: 0 });
+function mineTick(dt) { if (real) return; const c = mineNow(), was = Math.floor(c.v); c.v = meUp ? Math.max(FLOOR, c.v - dt * 100 / 560 * DRAIN[hard()]) : Math.min(100, c.v + dt * 100 / FULL[hard()]); if (Math.floor(c.v) !== was) emit('power', 'me'); }
+export const level = (k) => (has(k) ? Math.max(cell(k).v > 0 ? 1 : 0, Math.floor(cell(k).v)) : Math.max(1, Math.round(k !== 'me' ? BENCH[k]?.device?.batt ?? 71 : real || Math.floor(mineNow().v))));
 export const dead = (k) => has(k) && !!cell(k).dead;
 let held = '', last = 0, load = 1, seen = {};
 export const charging = (k) => has(k) && (held !== k || dead(k)) && cell(k).v < 100;
@@ -25,7 +30,7 @@ function fill(el, k) { const n = level(k); el.style.setProperty('--b', `${Math.m
 
 /* busy is true while something is happening on that phone that must not be cut off */
 export function tick(k, { busy = false, idle = false } = {}) {
-  const n = performance.now(), dt = Math.min(3, (n - last) / 1000 || 0); last = n; held = has(k) ? k : ''; if (!S.started) return;
+  const n = performance.now(), dt = Math.min(3, (n - last) / 1000 || 0); last = n; held = has(k) ? k : ''; if (!S.started) return; mineTick(dt);
   for (const d in BENCH) {
     if (!has(d) || (!S.batt?.[d] && d !== held)) continue; const c = cell(d), was = level(d);
     if (d === held && !c.dead) { c.v = Math.max(busy ? 4 : 0, c.v - dt * 100 / life(d) * DRAIN[hard()] * saver(d) * (idle ? .3 : load)); warn(d, c, was); if (c.v <= 0 && !window.__fast) die(d, c); }

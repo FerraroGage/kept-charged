@@ -25,12 +25,12 @@ If you use an AI to help, give it this file and `cases/example/case.json`.
 | `case` | Colour of the body, if you have no picture |
 | `body` | Optional picture of the phone lying on the bench, front side up, clear background |
 | `look` | `accent` main colour, `soft` lighter one for links, `font` a font name |
-| `os` | For a `vela` phone, whose home screen it copies: `vela`, `dune` (round icons in the wallpaper’s colour, search bar), `tern` (big, bright, light, three buttons) or `work` (one colour, run by the county) |
+| `os` | For a `vela` phone, whose home screen it copies: `vela`, `dune` (round icons in the wallpaper’s colour, search bar), `tern` (big, bright, light, three buttons), `work` (one colour, run by the county) or `wren` (a round home button and wide edges; needs `front`, a picture of the whole front). For an `orrin` phone: `blackbird` (a real keyboard, the passcode is typed on it; needs `deck.webp`) or `magpie` (tiles) |
 | `emoji` | Which emoji it draws: `a` glossy, `g` Android, `b` the old Android blobs |
 | `walls` | The wallpaper it came with: `w_vela`, `w_dune`, `w_tern`, `w_orrin`, `w_kestrel`, `w_county`, or one of your own |
 | `apps`, `dock` | Optional. Lists of `[app, label, icon, colour class]`. Left out, it uses the ones from its skin |
 | `css` | Optional file in the same folder for changes to the screens |
-| `crack` | Optional picture of broken glass for an `orrin` phone. A phone in a case can have its own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one |
+| `crack` | Goes on a phone in a case, not here. Broken glass: one of `crack`, `crack_kb`, `crack_blue`, `crack_nick`, or a picture of your own. `python3 tools/glass.py crack <seed> <x> <y> <file>` draws one. Give each phone a different one. Scratches and fingerprints are picked by themselves |
 | `battery` | Optional. Seconds of use from full to flat. Left out, it goes by the `skin`, between about five and eleven minutes |
 | `module` | Optional script, for a device that is not a phone |
 
@@ -56,6 +56,16 @@ Give two people the same phone and they will still look different if one never c
 A phone can have a `log` too. Give the phone an app called `log:Watch` and it lists every entry whose third part is `Watch`. It works for anything that keeps a list by itself, such as a door lock or lights.
 
 `bagnote` on any device is the small line beside it in the folder.
+
+### A music player
+
+`warbler` is a player from 2004 with a click wheel. It takes `code`, `notes` and `bagnote` like a phone, and:
+
+| Key | What it is |
+|---|---|
+| `engraved` | What the back says, for people who can not see it. The back itself is `back.webp`, made by `tools/slabs_ink.py` |
+| `songs` | `["jw.s1", "Title", "Artist", 221, "audio/warbler/grange.mp3", 743, "2028-04-06T20:14"]`: seconds, file, times played, last played. A song can be bagged |
+| `lists` | `["Ours", ["jw.s1", "jw.s2"]]` |
 
 ### A wall panel
 

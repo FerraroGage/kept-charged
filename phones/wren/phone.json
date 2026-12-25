@@ -1,0 +1,87 @@
+{
+ "name": "Wren",
+ "year": 2020,
+ "skin": "vela",
+ "os": "wren",
+ "body": "body.webp",
+ "front": "front.webp",
+ "css": "phone.css",
+ "look": {
+  "accent": "#4a6fa5",
+  "soft": "#9dbbe6"
+ },
+ "apps": [
+  [
+   "photos",
+   "Photos",
+   "images-square",
+   "b1"
+  ],
+  [
+   "notes",
+   "Notes",
+   "note",
+   "b2"
+  ],
+  [
+   "log:Panels",
+   "Panels",
+   "house-line",
+   "b13"
+  ],
+  [
+   "weather",
+   "Weather",
+   "cloud-sun",
+   "b6"
+  ],
+  [
+   "camera",
+   "Camera",
+   "camera",
+   "b7"
+  ],
+  [
+   "settings",
+   "Settings",
+   "gear-six",
+   "b8"
+  ],
+  [
+   "game",
+   "Moth",
+   "butterfly",
+   "b12"
+  ]
+ ],
+ "dock": [
+  [
+   "calls",
+   "Phone",
+   "phone",
+   "b5"
+  ],
+  [
+   "messages",
+   "Messages",
+   "chat-circle-dots",
+   "b9"
+  ],
+  [
+   "mail",
+   "Mail",
+   "envelope-simple",
+   "b6"
+  ],
+  [
+   "browser",
+   "Browser",
+   "compass",
+   "b1"
+  ]
+ ],
+ "emoji": "a",
+ "walls": [
+  "w_vela"
+ ]
+}

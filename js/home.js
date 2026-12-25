@@ -29,7 +29,7 @@ export async function home(stage, play) {
     { phones: body('pico', 'kestrel-gray'), secs: 7.5, text: 'Andre Hale knows the whole song now. Troy Becker put his in his shirt pocket and buttoned it.' },
     { phones: body('vela-lilac', 'finch'), secs: 7, text: 'Lorlie\u2019s mom had the watch on before she got to the elevator.' },
     { phones: body('dune-mint'), secs: 7, text: 'Tess Marlow doesn\u2019t like the third floor, so somebody brought it down to her. The cat was in the car.' },
-    { phones: body('kestrel-gray', 'orrin'), secs: 8, text: 'Hal Nyberg asked if June\u2019s had been turned off at all. It hadn\u2019t. Not once.' },
+    { phones: body('kestrel-gray', 'magpie', 'warbler'), secs: 8, text: 'Hal Nyberg asked if June\u2019s had been turned off at all. It hadn\u2019t. Not once.' },
     { black: 3.4, sound: 'latch', text: 'That\u2019s all of them.' },
     { chat: ['yo i just walked by the evidence room', 'its EMPTY', 'ive never seen it empty', 'go home. seriously. we got it'], from: 'Dev' },
     { black: 3.4, sound: 'lights', text: 'Nobody else is missing.' }, { black: 3, text: 'You can go home.' },

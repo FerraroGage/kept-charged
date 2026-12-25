@@ -1,0 +1,99 @@
+{
+ "name": "Wren in black",
+ "year": 2020,
+ "skin": "vela",
+ "os": "wren",
+ "body": "body.webp",
+ "front": "front.webp",
+ "look": {
+  "accent": "#1f7a5a",
+  "soft": "#7fd6b4",
+  "shell": "#0c0c0d"
+ },
+ "apps": [
+  [
+   "photos",
+   "Photos",
+   "images-square",
+   "b1"
+  ],
+  [
+   "notes",
+   "Notes",
+   "note",
+   "b2"
+  ],
+  [
+   "sounds",
+   "Reel",
+   "waveform",
+   "b3"
+  ],
+  [
+   "weather",
+   "Weather",
+   "cloud-sun",
+   "b6"
+  ],
+  [
+   "camera",
+   "Camera",
+   "camera",
+   "b7"
+  ],
+  [
+   "settings",
+   "Settings",
+   "gear-six",
+   "b8"
+  ],
+  [
+   "social",
+   "Glance",
+   "aperture",
+   "b10"
+  ],
+  [
+   "blink",
+   "Blink",
+   "eye",
+   "b14"
+  ],
+  [
+   "game",
+   "Moth",
+   "butterfly",
+   "b12"
+  ]
+ ],
+ "dock": [
+  [
+   "calls",
+   "Phone",
+   "phone",
+   "b5"
+  ],
+  [
+   "messages",
+   "Messages",
+   "chat-circle-dots",
+   "b9"
+  ],
+  [
+   "mail",
+   "Mail",
+   "envelope-simple",
+   "b6"
+  ],
+  [
+   "browser",
+   "Browser",
+   "compass",
+   "b1"
+  ]
+ ],
+ "emoji": "a",
+ "walls": [
+  "w_vela"
+ ]
+}

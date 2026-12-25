@@ -48,10 +48,26 @@ with sync_playwright() as p:
                         shot(f'{k}-{a}-{i}'); back()
                     back()
                 J(f"__game.go('f:{f['id']}')"); W(100); continue
+            if m['skin'] == 'warbler':
+                w = '.held:not(.off) .warbler'; box = g.locator(w + ' .wheel').bounding_box(); cx, cy, r = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2, box['width'] * .36; mid = lambda: (g.locator(w + ' .wmid').tap(force=True), W(280)); up = lambda: (g.touchscreen.tap(cx, cy - r), W(280))
+                g.locator(w + ' .jturn').tap(force=True); W(800); shot(k + '-back'); g.locator(w + ' .jturn').tap(force=True); W(800)
+                for x in d.get('code') or '':
+                    for _ in range(int(x)): g.touchscreen.tap(cx + r, cy); W(40)
+                    mid()
+                W(300); assert J(f"__game.phoneOf('{k}').unlocked()"), 'code ' + k
+                shot(k + '-menu'); rows = lambda: J(f"[...document.querySelectorAll('{w} .jv.in .jr')].map(e=>e.textContent)"); tap1 = lambda i: (J(f"document.querySelectorAll('{w} .jv.in .jr')[{i}].click()"), W(300))
+                def inside(name, deep=0):
+                    seen.update(J(f"[...document.querySelectorAll('{w} .jv.in [data-id]')].map(e=>e.dataset.id)")); shot(f'{k}-{name}')
+                    if deep < 3 and J(f"!!document.querySelector('{w} .jv.in .jr')"):
+                        for i, t in enumerate(rows()):
+                            n = J(f"document.querySelectorAll('{w} .jv').length"); tap1(i)
+                            if J(f"document.querySelectorAll('{w} .jv').length") > n or J(f"!document.querySelector('{w} .jv.in .jr')"): inside(t, deep + 1); up()
+                for i, t in enumerate(rows()): tap1(i); inside(t, 1); up()
+                J(f"__game.go('f:{f['id']}')"); W(100); continue
             root = f'.held:not(.off) .{m["skin"]}'
             if d.get('code'):
                 g.locator(root + ' .unlock').tap(force=True); W(300)
-                for x in d['code']: g.locator(f'{root} .pad button:text-is("{x}")').tap(force=True)
+                for x in d['code']: g.locator(f'{root} [data-n="{x}"]' if m.get('os') == 'blackbird' else f'{root} .pad button:text-is("{x}")').first.tap(force=True)
                 W(500); assert J(f"!!__game.S.open.{k}"), 'code ' + k
             clear(); shot(k + '-home')
             # look in every app, and in everything inside it, and note what can be bagged there

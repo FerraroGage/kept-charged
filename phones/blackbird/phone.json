@@ -1,0 +1,66 @@
+{
+ "name": "Blackbird",
+ "year": 2013,
+ "skin": "orrin",
+ "os": "blackbird",
+ "body": "body.webp",
+ "css": "phone.css",
+ "look": {
+  "accent": "#2d7fd6"
+ },
+ "apps": [
+  [
+   "messages",
+   "Messages",
+   "chat-text",
+   "a1"
+  ],
+  [
+   "calls",
+   "Phone",
+   "phone",
+   "a3"
+  ],
+  [
+   "photos",
+   "Pictures",
+   "image-square",
+   "a2"
+  ],
+  [
+   "notes",
+   "Memos",
+   "notepad",
+   "a4"
+  ],
+  [
+   "sounds",
+   "Recorder",
+   "microphone",
+   "a5"
+  ],
+  [
+   "social",
+   "Glance",
+   "aperture",
+   "a7"
+  ],
+  [
+   "game",
+   "Moth",
+   "butterfly",
+   "a8"
+  ],
+  [
+   "settings",
+   "Options",
+   "gear",
+   "a6"
+  ]
+ ],
+ "dock": [],
+ "emoji": "b",
+ "walls": [
+  "w_orrin"
+ ]
+}
