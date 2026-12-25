@@ -62,14 +62,29 @@ function spot(x, { finish, val }) {
   return { el: h('div.wk.wk2', null, h('p.wn', null, x.note), box), foot: btn };
 }
 
+/* one finger moving one thing. It listens to the whole window, so a finger that slides off the edge, a second finger, or a text coming in
+   can not leave something hanging in the air */
+let held = 0;
+function drag(on, e, move, end, start) {
+  if (held || (e.button || 0) > 0) return; held = 1; const id = e.pointerId; try { on.setPointerCapture(id); } catch {} start?.();
+  const go = (ev) => { if (ev.pointerId !== id) return; if (ev.pointerType === 'mouse' && !ev.buttons) return stop(); move(ev); }, stop = (ev) => { if (ev?.pointerId != null && ev.pointerId !== id) return; if (!held) return; held = 0; removeEventListener('pointermove', go); for (const t of OFF) removeEventListener(t, stop); document.removeEventListener('visibilitychange', stop); end(); };
+  addEventListener('pointermove', go); for (const t of OFF) addEventListener(t, stop); document.addEventListener('visibilitychange', stop);
+}
+const OFF = ['pointerup', 'pointercancel', 'blur'];
+
 /* ---- cards on a line of string ---- */
 function order(x, { finish, set, val }) {
   let L = val?.length === x.items.length ? [...val] : x.items.map((q) => q.id); const box = h('ol.ord'), get = (id) => x.items.find((q) => q.id === id);
   const cards = Object.fromEntries(x.items.map((q) => [q.id, h('li', { 'data-o': q.id }, h('i.pin'), q.img && h('img', { src: thumb(q.img), alt: '', class: q.dark ? 'dk' : null, draggable: 'false' }), h('span', null, q.t), h('i.grip'))])); box.append(...L.map((i) => cards[i]));
   box.addEventListener('pointerdown', (e) => {
-    const li = e.target.closest('li'); if (!li) return; e.preventDefault(); let y0 = e.clientY, id = li.dataset.o; li.classList.add('up'); li.setPointerCapture(e.pointerId); snd.hap(10); snd.peel();
-    const move = (ev) => { const dy = ev.clientY - y0, i = L.indexOf(id), H = li.offsetHeight + 10; li.style.transform = `translateY(${dy}px) rotate(-1.2deg) scale(1.03)`; const to = dy > H * .55 ? i + 1 : dy < -H * .55 ? i - 1 : i; if (to !== i && L[to]) { const o = cards[L[to]], a = o.offsetTop; L.splice(i, 1); L.splice(to, 0, id); to > i ? o.after(li) : o.before(li); const d = a - o.offsetTop; o.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); y0 += (to > i ? 1 : -1) * (Math.abs(d) || H); li.style.transform = `translateY(${ev.clientY - y0}px) rotate(-1.2deg) scale(1.03)`; snd.click(.9); snd.hap(6); } };
-    const end = () => { li.classList.remove('up'); li.style.transform = ''; li.removeEventListener('pointermove', move); li.removeEventListener('pointerup', end); li.removeEventListener('pointercancel', end); snd.put(); set([...L]); }; li.addEventListener('pointermove', move); li.addEventListener('pointerup', end); li.addEventListener('pointercancel', end);
+    const li = e.target.closest('li'); if (!li) return; e.preventDefault(); const id = li.dataset.o; let y0 = e.clientY;
+    /* the card under the finger is never moved in the list itself, the others go round it. It also stays inside the list */
+    const at = (y) => { const top = -li.offsetTop - 14, low = box.offsetHeight - li.offsetTop - li.offsetHeight + 14; return clamp(y, top, low); };
+    drag(box, e, (ev) => {
+      const dy = ev.clientY - y0, i = L.indexOf(id), up1 = cards[L[i - 1]], dn = cards[L[i + 1]], o = dn && dy > (dn.offsetHeight + 10) * .55 ? dn : up1 && dy < -(up1.offsetHeight + 10) * .55 ? up1 : null;
+      if (o) { const to = L.indexOf(o.dataset.o), a = o.offsetTop, m = li.offsetTop; L.splice(i, 1); L.splice(to, 0, id); to > i ? li.before(o) : li.after(o); y0 += li.offsetTop - m; o.animate([{ transform: `translateY(${a - o.offsetTop}px)` }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); snd.click(.9); snd.hap(6); }
+      li.style.transform = `translateY(${at(ev.clientY - y0)}px) rotate(-1.2deg) scale(1.03)`;
+    }, () => { li.classList.remove('up'); li.style.transform = ''; snd.put(); set([...L]); }, () => { li.classList.add('up'); snd.hap(10); snd.peel(); });
   });
   return { el: h('div.wk', null, h('p.wn', null, x.note || 'First at the top. Drag the cards.'), box), foot: use('That\u2019s the order', () => finish([...L])) };
 }
@@ -111,7 +126,12 @@ function torn(x, { finish }) {
       const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cy = p.reduce((a, q) => a + q[1], 0) / p.length; const pg = paper(x.paper, 0, 1); pg.style.cssText = `width:${W}px;height:${Hh}px;clip-path:${poly(p)}`; const b = h('div.bit', { style: `width:${W}px;height:${Hh}px;transform-origin:0 0` }, h('span', { style: `clip-path:${poly(grow(p, .035))}` }), pg);
       const s = order[i], pc = L.length > 8 ? 3 : 2, tx = bw * (pc === 2 ? .26 + .5 * (s % 2) : .2 + .3 * (s % 3)) + (R() - .5) * 22, ty = bh * (.11 + .72 * Math.floor(s / pc) / Math.max(1, Math.ceil(L.length / pc) - 1)) + (R() - .5) * 18; const o = { x: tx - cx / 100 * W * k, y: ty - cy / 100 * Hh * k, a: (R() - .5) * 44, on: 0, b, cx, cy }; bits.push(o);
       o.put = () => { b.style.transform = `translate(${o.x}px,${o.y}px) scale(${k})`; b.style.setProperty('--a', `${o.a}deg`); b.firstChild.style.transformOrigin = pg.style.transformOrigin = `${cx}% ${cy}%`; }; o.put(); table.append(b);
-      const grab = (e) => { if (o.on) return; e.preventDefault(); e.stopPropagation(); let px = e.clientX, py = e.clientY; table.setPointerCapture(e.pointerId); top++; b.style.zIndex = top; b.classList.add('up'); snd.peel(); snd.hap(8); const move = (ev) => { o.x += ev.clientX - px; o.y += ev.clientY - py; px = ev.clientX; py = ev.clientY; o.a *= .93; o.put(); }; const end = () => { table.removeEventListener('pointermove', move); table.removeEventListener('pointerup', end); table.removeEventListener('pointercancel', end); b.classList.remove('up'); if (Math.hypot(o.x - ox, o.y - oy) < 24) { o.on = 1; o.a = 0; o.x = ox; o.y = oy; b.classList.add('set'); b.style.zIndex = 0; snd.put(); snd.scratch(); snd.hap([14, 30, 14]); if (!--left) fin(); } else snd.click(.7); o.put(); }; table.addEventListener('pointermove', move); table.addEventListener('pointerup', end); table.addEventListener('pointercancel', end); }; pg.addEventListener('pointerdown', grab);
+      const grab = (e) => {
+        if (o.on) return; e.preventDefault(); e.stopPropagation(); let px = e.clientX, py = e.clientY;
+        drag(table, e, (ev) => { const mx = cx / 100 * W * k, my = cy / 100 * Hh * k; o.x = clamp(o.x + ev.clientX - px, 12 - mx, bw - 12 - mx); o.y = clamp(o.y + ev.clientY - py, 12 - my, bh - 12 - my); px = ev.clientX; py = ev.clientY; o.a *= .93; o.put(); },
+          () => { b.classList.remove('up'); if (Math.hypot(o.x - ox, o.y - oy) < 24) { o.on = 1; o.a = 0; o.x = ox; o.y = oy; b.classList.add('set'); b.style.zIndex = 0; snd.put(); snd.scratch(); snd.hap([14, 30, 14]); if (!--left) fin(); } else snd.click(.7); o.put(); },
+          () => { top++; b.style.zIndex = top; b.classList.add('up'); snd.peel(); snd.hap(8); });
+      }; pg.addEventListener('pointerdown', grab);
     });
     const fin = () => { snd.thud(); snd.hap(40); table.classList.add('whole'); for (const [a, b, c] of [[-14, .24, -9], [62, .5, 6], [8, .76, -4]]) table.append(h('i.mend', { style: `left:${ox + W * k * a / 100}px;top:${oy + Hh * k * b}px;rotate:${c}deg;width:${W * k * .5}px` })); emit('flag', 'torn'); finish(1, 1700); };
     window.__bits = { bits, ox, oy };
