@@ -1,6 +1,6 @@
 {
-  "name": "Kept Charged",
-  "short_name": "Kept Charged",
+  "name": "Unlocked",
+  "short_name": "Unlocked",
   "description": "A crime game played inside other people's phones.",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-"""The four feet nobody had counted, for "Somebody Home": a narrow room behind a closet, lit by the flash of the camera.
+"""The four feet nobody had counted, for "Only the Cat": a narrow room behind a closet, lit by the flash of the camera.
 pip install bpy, then: PROPS=/tmp/props python3 room.py"""
 import os, sys, math; sys.argv = ["x", "none"]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from props import *

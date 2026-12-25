@@ -1,7 +1,7 @@
 {
- "title": "Dear Margaret",
+ "title": "Last Stop",
  "label": "MISSING TONIGHT",
- "note": "find her first",
+ "note": "the 11:40 bus",
  "date": "Feb 2027",
  "now": "2027-02-18T19:40",
  "small": true,
@@ -1373,7 +1373,7 @@
    "id": "f1",
    "tab": "DUNN, Margaret",
    "year": "2027",
-   "job": "MISSING PERSON. Who did she go to meet?",
+   "job": "MISSING. She went to meet Daniel",
    "phones": [
     "md"
    ],
@@ -1466,7 +1466,7 @@
    "id": "f2",
    "tab": "THE MONEY",
    "year": "five months",
-   "job": "THEFT. Who took it?",
+   "job": "THEFT. Somebody had to pick it up",
    "phones": [],
    "photo": "hall.webp",
    "story": "Margaret sent Daniel almost everything she had. The cash went to a rented mailbox on Route 9. A man in gloves picked it up four times, and a camera saw his back.",
@@ -1574,7 +1574,7 @@
    "id": "f3",
    "tab": "FIND HER",
    "year": "tonight",
-   "job": "FIND HER. Where did he send her?",
+   "job": "TONIGHT. Which beach is she on?",
    "phones": [
     "pw"
    ],

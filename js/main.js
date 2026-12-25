@@ -210,7 +210,7 @@ function ending() {
     'The restoration fund was short by $212,400. He had been taking it a thousand at a time.',
     S.solved.keeper ? 'Ruth Amberley was asked why she had charged two phones every Sunday for so many years, and then a third. She said somebody had to.' : 'Nobody ever said who had kept the phones charged.',
   ];
-  pages(P, () => [h('h1', null, 'Kept Charged'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
+  pages(P, () => [h('h1', null, 'Don\u2019t Wait Up'), reportCard() || '', h('p.sm', null, 'There is another drawer under this one. More cases and more phones are on the way.'), h('p.sm', null, 'Places: Poly Haven, CC0. Music: cynicmusic. Everyone in this story is made up, and so are their faces.'), h('button', { onclick: wipe }, 'Start a new shift'), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet')], 'There is a new voice note on the red phone. It was recorded at 1:26 this morning. It is four seconds long.');
 }
 function pages(P, last, note) {
   let i = 0; const box = h('div.end'); const show = () => {
@@ -256,13 +256,13 @@ setInterval(() => { if ($('.cabinet')) return; if (PACK) { if (S.started && !S.e
 /* the corkboard, and going from it to a folder or a phone. One in another case means loading that case first */
 const jumped = () => { try { const t = sessionStorage.getItem('kc-go'); sessionStorage.removeItem('kc-go'); return t; } catch { return null; } };
 function jump(id, to) {
-  if (id !== (PACK?.id || '')) { try { if (to) sessionStorage.setItem('kc-go', to); if (S.started && !S.ended) sessionStorage.setItem('kc-from', PACK?.title || 'Memorial Hall'); } catch {} return leave(id); }
+  if (id !== (PACK?.id || '')) { try { if (to) sessionStorage.setItem('kc-go', to); if (S.started && !S.ended) sessionStorage.setItem('kc-from', PACK?.title || 'Don\u2019t Wait Up'); } catch {} return leave(id); }
   board.close(); const c = $('.cabinet'); if (c) { if (!S.started || !to) return; c.remove(); holdScreen(goBack); inside = true; return arrive(to); } $('.end')?.remove(); if (mine.isUp()) mine.lower(); if (to) land(to); else go('table');
 }
 function land(to) { const k = to.startsWith('f:') ? to.slice(2) : to, f = FILES.find((x) => x.id === k || x.phones.includes(k)); if (!f || !isOpen(f) || (S.redo && S.redo.f !== f.id)) return go('table'); if (PH[k] && where !== 'f:' + f.id) { S.flags['s_' + f.id] = 1; if (!done(f)) take(f); save(); } go(to); }
 async function arrive(to) { snd.lights(true); crossing(); mine.badge(); if (S.queue?.length) night.pump(); if (!S.ended && !S.redo && ready().length) await nextFile(); where = ''; go('table'); await wait(.25); land(to); }
-try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Kept Charged'); } catch {}
-const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Kept Charged');
+try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Unlocked'); } catch {}
+const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Don\u2019t Wait Up');
 /* another case is another page. The loading screen covers the join */
 export function leave(id, cov) { save(); navigator.serviceWorker?.controller?.postMessage('again'); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }, cov); }
 const enter = (id, name, cov) => { try { sessionStorage.setItem('kc-go', '*'); } catch {} leave(id, cov); };

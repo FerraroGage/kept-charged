@@ -1,4 +1,4 @@
-# Kept Charged
+# Unlocked
 
 A crime game you play inside other people's phones.
 
@@ -8,7 +8,7 @@ Every missing person has a folder. The front page says what happened and what yo
 
 ![The folders, a missing person, a photo on a flip phone, a map with three phone towers, a security camera and a text from an unknown number](docs-img/screens.webp)
 
-The drawer underneath holds five more cases. **Dear Margaret** is a missing person and a theft. **Quarry Road** is a hit and run. **Hard Fall** is a girl who went running, and a watch that asked her if she was OK. **Somebody Home** is a woman who vanished from a locked house, and a phone call that came from inside it. **Four Dollars** is an old man's lottery ticket.
+The first case is **Don’t Wait Up**. There are five more drawers under it. **Last Stop** is a missing person and a theft. **Keep Driving** is a hit and run. **Are You OK?** is a girl who went running, and a watch that asked her if she was OK. **Only the Cat** is a woman who vanished from a locked house, and a phone call that came from inside it. **Same Six Numbers** is an old man's lottery ticket.
 
 The top drawer has eight padlocks on it. Somebody called 404 has the best score at every game on every phone. Beat him at one and you get an old ticket stub, and a lock comes off. Behind the locks is the last case. The game has more than one ending.
 

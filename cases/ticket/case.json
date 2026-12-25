@@ -1,7 +1,7 @@
 {
- "title": "Four Dollars",
+ "title": "Same Six Numbers",
  "label": "HALLORAN’S CORNER",
- "note": "he’s played the same numbers for 31 years",
+ "note": "he won four dollars",
  "date": "2028",
  "now": "2028-04-11T18:05",
  "small": true,
@@ -1467,7 +1467,7 @@
    "id": "f1",
    "tab": "NYBERG, Harold",
    "year": "2028",
-   "job": "THEFT. Where’s the winning ticket?",
+   "job": "THEFT. He says he won four dollars",
    "phones": [
     "hn"
    ],
@@ -1575,7 +1575,7 @@
    "id": "f2",
    "tab": "CASTILLO, Renee",
    "year": "2028",
-   "job": "SUSPECT. She claimed the prize",
+   "job": "SUSPECT. She cashed it in",
    "phones": [
     "rn"
    ],
@@ -1729,7 +1729,7 @@
    "id": "f3",
    "tab": "NYBERG, Dennis",
    "year": "2028",
-   "job": "WITNESS. He reported it",
+   "job": "WITNESS. He wants to know about the money",
    "phones": [
     "dn"
    ],
@@ -1862,7 +1862,7 @@
    "id": "f4",
    "tab": "NYBERG, June",
    "year": "died 2026",
-   "job": "WITNESS. Hal told her everything",
+   "job": "WITNESS. He called her every night",
    "phones": [
     "jn"
    ],

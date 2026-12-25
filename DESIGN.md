@@ -152,7 +152,7 @@ Every phone runs down while it is in the player's hand and fills up on the desk.
 
 ## Watches
 
-A watch belongs to somebody's phone. It lies in the same folder and keeps the things a phone does not: steps, sleep, pulse, runs, falls. The phone has an app for it that shows less. In "Hard Fall" the phones have been tidied up and the watches have not, because nobody thinks of clearing a watch.
+A watch belongs to somebody's phone. It lies in the same folder and keeps the things a phone does not: steps, sleep, pulse, runs, falls. The phone has an app for it that shows less. In "Are You OK?" the phones have been tidied up and the watches have not, because nobody thinks of clearing a watch.
 
 A number on a watch should mean something before the player is asked about it. T. does not explain a pulse. There is a health check in the folder with everybody's on it.
 
@@ -162,9 +162,9 @@ Lorlie is seventeen. Her body is never shown or described.
 
 The crimes are made up. How they are solved is not.
 
-- "Somebody Home" comes from cases where a house gave evidence: a water meter that ran at the wrong hour, an alarm log, a fitness band that counted steps its owner's husband could not explain. Here every machine in the house is telling the truth, and people keep explaining it away.
-- "Four Dollars" starts from a real trick, where a clerk checks a ticket and lies about the prize. Players who know the trick will arrest the clerk. The signatures are a real test as well: nobody signs exactly the same way twice, so two that match perfectly are copies.
-- "Hard Fall" uses the way a forged text gives itself away: the wrong capitals, the wrong full stops.
+- "Only the Cat" comes from cases where a house gave evidence: a water meter that ran at the wrong hour, an alarm log, a fitness band that counted steps its owner's husband could not explain. Here every machine in the house is telling the truth, and people keep explaining it away.
+- "Same Six Numbers" starts from a real trick, where a clerk checks a ticket and lies about the prize. Players who know the trick will arrest the clerk. The signatures are a real test as well: nobody signs exactly the same way twice, so two that match perfectly are copies.
+- "Are You OK?" uses the way a forged text gives itself away: the wrong capitals, the wrong full stops.
 
 Nothing here is a real case with the names changed. Each one borrows how it was done, or how it was caught, and the people are invented.
 
@@ -253,7 +253,7 @@ This part gives away the ending.
 
 T. is 404. He has been your friend and your hint button for the whole game, so he is the last person you look at. He kills people who live alone, and he finds them by reading the phones in the evidence room. He texts them 404 first.
 
-Seven people: Carla Dunmore (Sept 2026), June Abbott (March 2027, from Paul Whitcomb's list), Bob Sorensen (May 2027, Quarry Road), Walt Jensen (Oct 2027, the witness in Hard Fall), Walter Gant (Jan 2028, sold Tess her house), Vic Halloran (April 2028, Halloran's Corner) and Rosalind Pell (June 2028, also on Paul's list). Each case mentions the ones before it, with the dates the case is set in.
+Seven people: Carla Dunmore (Sept 2026), June Abbott (March 2027, from Paul Whitcomb's list), Bob Sorensen (May 2027, Quarry Road), Walt Jensen (Oct 2027, the witness in Are You OK?), Walter Gant (Jan 2028, sold Tess her house), Vic Halloran (April 2028, Halloran's Corner) and Rosalind Pell (June 2028, also on Paul's list). Each case mentions the ones before it, with the dates the case is set in.
 
 What gives him away, from smallest to biggest:
 

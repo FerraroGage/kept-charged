@@ -1,6 +1,6 @@
 {
- "title": "Hard Fall",
- "label": "ARE YOU OK?",
+ "title": "Are You OK?",
+ "label": "HARROW FALLS TRAIL",
  "note": "somebody said yes",
  "date": "2027",
  "now": "2027-10-12T20:35",
@@ -2526,7 +2526,7 @@
    "id": "f1",
    "tab": "AMES, Lorlie",
    "year": "2027",
-   "job": "DEATH. Was it an accident?",
+   "job": "DEATH. They’re calling it an accident",
    "phones": [
     "lp",
     "lw"
@@ -2875,7 +2875,7 @@
    "id": "f4",
    "tab": "TAMARACK",
    "year": "Oct 9",
-   "job": "HOMICIDE. Who left her there?",
+   "job": "HOMICIDE. Somebody left her there",
    "phones": [],
    "photo": "sc_trail.webp",
    "after": [

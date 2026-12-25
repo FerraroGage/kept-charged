@@ -1,7 +1,7 @@
 {
- "title": "Quarry Road",
+ "title": "Keep Driving",
  "label": "HIT AND RUN",
- "note": "who was driving",
+ "note": "nobody stopped",
  "date": "May 2027",
  "now": "2027-05-12T21:20",
  "small": true,
@@ -1731,7 +1731,7 @@
    "id": "f1",
    "tab": "HALE, Marcus",
    "year": "2027",
-   "job": "HIT AND RUN. What happened to him?",
+   "job": "HIT AND RUN. Nobody stopped",
    "phones": [
     "mh"
    ],
@@ -1846,7 +1846,7 @@
    "id": "f2",
    "tab": "COLVIN, Raymond",
    "year": "2027",
-   "job": "STOLEN TRUCK. Or was it?",
+   "job": "STOLEN TRUCK. That’s his story",
    "phones": [
     "rc"
    ],
@@ -1952,7 +1952,7 @@
    "id": "f3",
    "tab": "BECKER, Troy",
    "year": "2027",
-   "job": "WRONG MAN? Clear him, or charge him.",
+   "job": "LOCKED UP. Did they get the wrong man?",
    "phones": [
     "tb"
    ],
@@ -2040,7 +2040,7 @@
    "id": "f4",
    "tab": "QUARRY ROAD",
    "year": "May 7",
-   "job": "WHO DID IT? Who was driving?",
+   "job": "HOMICIDE. Who was driving?",
    "phones": [],
    "photo": "tracks.webp",
    "story": "The truck was never stolen, and Troy was never near it. Somebody left Ray’s card game at eleven o’clock and drove home by Quarry Road.",

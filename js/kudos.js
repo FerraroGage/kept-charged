@@ -53,12 +53,12 @@ export const LIST = {
   keeper: ['Every Sunday', 'Worked out who kept the phones charged.', 'There is one more question in the last folder.'],
   quiet: ['Indoor Voice', 'Turned the alarm off in time.', ''],
   heard: ['Heard From Down the Hall', 'Did not turn the alarm off in time.', ''],
-  margaret: ['Dear Margaret', 'Closed the Dunn case.', 'Finish \u201cDear Margaret\u201d.'],
-  fall: ['Hard Fall', 'Closed the Ames case. Your resting pulse was 94.', 'Finish \u201cHard Fall\u201d.'],
-  home: ['Somebody Home', 'Found Tess Marlow alive. You counted the feet twice.', 'Finish \u201cSomebody Home\u201d.'],
-  ticket: ['Four Dollars', 'Closed the Nyberg case. Nobody stole the ticket.', 'Finish \u201cFour Dollars\u201d.'],
+  margaret: ['Last Stop', 'Closed the Dunn case.', 'Finish \u201cLast Stop\u201d.'],
+  fall: ['Are You OK?', 'Closed the Ames case. Your resting pulse was 94.', 'Finish \u201cAre You OK?\u201d.'],
+  home: ['Only the Cat', 'Found Tess Marlow alive. You counted the feet twice.', 'Finish \u201cOnly the Cat\u201d.'],
+  ticket: ['Same Six Numbers', 'Closed the Nyberg case. Nobody stole the ticket.', 'Finish \u201cSame Six Numbers\u201d.'],
   okay: ['I\u2019m OK', 'Answered a question that was not meant for you.', ''],
-  quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
+  quarry: ['Keep Driving', 'Closed the Quarry Road case.', 'Finish \u201cKeep Driving\u201d.'],
 };
 const KEY = 'kept-charged-kudos' + LAB; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
 /* one of them had to change its name to make room */

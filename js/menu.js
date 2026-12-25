@@ -8,7 +8,7 @@ import * as snd from './sound.js';
 import { settled } from './hold.js';
 
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000)), calm = () => OPT.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
-const MAIN = { id: '', title: 'Kept Charged', label: 'MEMORIAL HALL. LOST AND FOUND', note: 'do not unplug', phones: [['kestrel', 'img/photos/us_jo.webp'], ['orrin', 'img/photos/us_curtis.webp'], ['vela', 'img/photos/us_three.webp']] };
+const MAIN = { id: '', title: 'Don\u2019t Wait Up', label: 'MEMORIAL HALL. LOST AND FOUND', note: 'do not unplug', phones: [['kestrel', 'img/photos/us_jo.webp'], ['orrin', 'img/photos/us_curtis.webp'], ['vela', 'img/photos/us_three.webp']] };
 const asDrawer = (id, c) => ({ id, title: c.title, label: c.label || 'ANOTHER CASE', note: c.note || 'new', phones: c.phones.slice(0, 3).map((p) => [p.model, p.wall && (/\.\w+$/.test(p.wall) ? `cases/${id}/${p.wall}` : `img/photos/${p.wall}.webp`)]) });
 
 /* a drawer rolls from a to b and is stopped dead by the end of its rail. The sound is made from the same movement, a little ahead if the phone's speaker runs late */

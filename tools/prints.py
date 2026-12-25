@@ -1,4 +1,4 @@
-"""Shoe prints pressed into a dirt trail, for the scene photo in "Hard Fall". The ground is a height map drawn here, then lit in Blender with a torch held low, the way prints are photographed.
+"""Shoe prints pressed into a dirt trail, for the scene photo in "Are You OK?". The ground is a height map drawn here, then lit in Blender with a torch held low, the way prints are photographed.
 pip install bpy opencv-python, then: PROPS=/tmp/props python3 prints.py"""
 import os, sys, numpy as np, cv2
 sys.argv = sys.argv[:1] + ["none"]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

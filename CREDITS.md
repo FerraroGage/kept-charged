@@ -27,9 +27,9 @@ Every location photo was framed inside a 360 degree photograph from [Poly Haven]
 
 The desk, and the pictures of Jo and Kelsey, Claire and Kate, Claire and Kate with a friend, Curtis and Deb, Marcus and Andre, Margaret and Helen, the captain, Margaret's roses, and the scene photos of the blower room, the stairs and Quarry Road, were made with Google Gemini. Everyone else was made with a StyleGAN2 model from [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0). None of these people are real. `tools/desk.py` cleared the desk.
 
-The morning run in "Hard Fall" and the bike ride in "Quarry Road" were made with Google Flow. `tools/handheld.py` gave them the shaking, blur and noise of a real phone.
+The morning run in "Are You OK?" and the bike ride in "Keep Driving" were made with Google Flow. `tools/handheld.py` gave them the shaking, blur and noise of a real phone.
 
-Lorlie and Brooklie in "Hard Fall" were named by FerraroGage.
+Lorlie and Brooklie in "Are You OK?" were named by FerraroGage.
 
 The watches were built in Blender by `tools/watch.py`, and the shoe prints on the trail by `tools/prints.py`. The wall panel is from `tools/panel.py` and the room behind the closet from `tools/room.py`.
 

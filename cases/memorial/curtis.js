@@ -119,7 +119,7 @@ export const papers = [
 ];
 
 export const file = {
-  id: 'f2', after: ['f0'], job: 'MISSING PERSON. Where did he really go?', tab: 'BELL, Curtis', year: '2014', phone: 'cb', phoneNote: 'Cracked and taped. Locked: 4 numbers.', photo: 'id_curtis',
+  id: 'f2', after: ['f0'], job: 'MISSING. They said he moved to Alaska', tab: 'BELL, Curtis', year: '2014', phone: 'cb', phoneNote: 'Cracked and taped. Locked: 4 numbers.', photo: 'id_curtis',
   story: 'Curtis ran the lights at the same hall. On November 9, 2014 he stayed late to fix a noise in the blower room, and texted his sister that he had found something. By morning he had \u201cmoved to Alaska\u201d. He left his truck, his lunch and his dog.',
   goal: 'Find out what he found, who was there with him, and what happened to that room afterward.',
   papers: ['cb.report', 'cb.cal', 'cb.receipt', 'cb.lab'],

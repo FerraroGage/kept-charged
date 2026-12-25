@@ -1,4 +1,4 @@
-"""Hal's signatures for "Four Dollars". A real one is a little different every time. A traced one is not.
+"""Hal's signatures for "Same Six Numbers". A real one is a little different every time. A traced one is not.
 Needs Mr De Haviland (SIL OFL) as a .ttf: python3 signs.py mr-de-haviland.ttf. Also draws Milo's picture of a house."""
 import os, sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont

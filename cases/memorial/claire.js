@@ -152,7 +152,7 @@ export const papers = [
 ];
 
 export const file = {
-  id: 'f3', after: ['f0'], job: 'MISSING PERSON. Is she alive?', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers.', photo: 'id_claire',
+  id: 'f3', after: ['f0'], job: 'MISSING. Nine days, and her phone\u2019s still on', tab: 'HALLOWAY, Claire', year: '2026', phone: 'wh', phoneNote: 'Orange case. Still online. Locked: 4 numbers.', photo: 'id_claire',
   story: 'Claire was making a podcast about Jo and Curtis. Nine days ago she heard the organ playing in an empty hall and went in to say hi. In the morning her roommate got a text: Claire had gone to stay with her parents. Her parents are dead.',
   goal: 'Find out if she was alive the next morning, and where that phone was.',
   papers: ['wh.report', 'wh.scene', 'wh.towers', 'wh.rota'],
