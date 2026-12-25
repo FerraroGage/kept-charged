@@ -51,7 +51,7 @@ export const save = () => { due ||= setTimeout(flush, 400); };
 addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 /* photos are decoded away from the main work, before they are needed */
 const warm = new Set(); export const preload = (list) => { const go = () => { const u = list.find((x) => x && !warm.has(x)); if (!u) return; warm.add(u); const i = new Image(); i.src = u; (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => (self.requestIdleCallback || setTimeout)(go)); }; (self.requestIdleCallback || setTimeout)(go); };
-export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt' + LAB, JSON.stringify(OPT)); } catch {} };
+export const saveOpt = () => { try { localStorage.setItem('kept-charged-opt' + LAB, JSON.stringify(OPT)); } catch {} helped(); };
 export const wipe = () => { off = true; try { localStorage.removeItem(KEY); } catch {} location.reload(); };
 
 /* going back to one folder: the whole game is put aside, and comes back with nothing changed but the grade */
@@ -154,3 +154,7 @@ export function bag(id) {
 export const nameOf = (k) => PEOPLE[k] || '';
 /* a piece of string: three strokes over each other, a shadow, a dark edge and the string itself */
 export const string = (box, ...d) => `<svg class="tie" viewBox="${box}">${['s', 'u', 'o'].map((c) => d.map((p) => `<path class="${c}" d="${p}"${c === 's' ? ' transform="translate(1.500 2.500)"' : ''}/>`).join('')).join('')}</svg>`;
+
+/* what the owner wrote to remember a code by. With lots of help it is there from the start, with some it comes after one wrong try, and with none it never does. css/phones.css does the showing */
+export function clue(t) { if (!t) return null; const e = h('p.clue', { 'aria-live': 'polite' }, h('span', null, 'Hint: '), t); e.miss = () => e.classList.add('due'); return e; }
+function helped() { if (globalThis.document?.body) document.body.dataset.help = OPT.help; } helped();

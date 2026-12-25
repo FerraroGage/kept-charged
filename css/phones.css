@@ -23,3 +23,5 @@ article h2{overflow-wrap:anywhere}
 .breathe{animation:br 1.5s .35s backwards cubic-bezier(.3,0,.2,1)}@keyframes br{0%{scale:1}42%{scale:1.42}62%{scale:1.42}100%{scale:1}}
 /* a phone body drawn in one colour, for phones that ship no picture */
 .plain{display:block;width:100%;aspect-ratio:.49;border-radius:13%/6.4%;background:var(--case,#3b6ea5);padding:4%;filter:drop-shadow(5px 11px 7px rgba(0,0,0,.6))}.plain::before{content:"";display:block;height:100%;border-radius:11%/5.6%;background:#050608}
+.clue{margin:-6px 0 14px;font-size:15px;line-height:1.2;text-align:center;opacity:.88;visibility:hidden}.clue span{opacity:.62}body[data-help="0"] .clue{display:none}body[data-help="2"] .clue,.clue.due{visibility:visible}body[data-help="2"] .hintp{display:block}
+.wlock .clue{margin:0;font-size:12.500px}.jo .clue{margin:2px 0 0;font-size:14px}.phone.os-wren .clue{margin:-10px 0 8px}@media(max-height:700px){.phone.os-wren .code{padding-top:5cqh}.phone.os-wren .dots{margin:12px 0 18px}}

@@ -37,6 +37,7 @@
    "called": "white phone",
    "owner_id": "margaret",
    "code": "0614",
+   "hint": "our day",
    "wall": "garden.webp",
    "tag": [
     "Margaret Dunn"
@@ -707,6 +708,7 @@
    "called": "black phone",
    "owner_id": "paul",
    "code": "0118",
+   "hint": "same as the box",
    "wall": "pw_wall.webp",
    "tag": [
     "Paul Whitcomb"

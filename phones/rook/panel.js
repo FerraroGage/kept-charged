@@ -1,7 +1,7 @@
 // The panel on somebody's hallway wall. It arms the alarm, and it writes down every door, every tap and every room that moved.
 import { icon } from '../../js/icons.js';
 
-export default function ({ id, data: D, h, snd, on, emit, isBagged, S, save, want, when, now, bars }) {
+export default function ({ id, data: D, h, snd, clue, on, emit, isBagged, S, save, want, when, now, bars }) {
   let root = null, views = null, stack = [];
   const TILES = [['Rooms', 'footprints'], ['Locks', 'lock-key'], ['Door', 'video-camera'], ['Water', 'drop'], ['Heat', 'sun-horizon'], ['Settings', 'gear-six']];
   const I = (n) => h('i.ri', { html: icon('f:' + n) }), tag = (el, k) => { el.dataset.id = k; if (isBagged(k)) el.classList.add('bagd'); return el; };
@@ -32,8 +32,8 @@ export default function ({ id, data: D, h, snd, on, emit, isBagged, S, save, wan
     at(p.at ? M(p.at) : a, 1); return h('section.rpage.rnight', null, head(p.name), h('div.rsc', null, tag(h('article', null, plan, h('div.rnow', null, clock, what)), p.id), h('div.rjog', null, h('button', { onclick: () => step(-1), 'aria-label': 'Movement before this', html: icon('caret-left') }), strip, h('button', { onclick: () => step(1), 'aria-label': 'Next movement', html: icon('caret-right') })), h('p.rends', null, h('span', null, short(a)), h('span', null, short(b))), p.note && h('p.rt', null, p.note)));
   }
   function lock() {
-    let code = ''; const dots = h('div.rdots'), paint = () => dots.replaceChildren(...[0, 1, 2, 3].map((i) => h('i' + (i < code.length ? '.on' : '')))); const tap = (n) => { snd.click(1.2); snd.hap(6); code = n === '<' ? code.slice(0, -1) : (code + n).slice(0, 4); paint(); if (code.length === 4) setTimeout(() => { if (code === D.code) { S.open[id] = 1; save(); emit('open', id); stack = []; views.replaceChildren(); push(home()); } else { emit('badcode', id, code); code = ''; paint(); snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); } }, 140); };
-    paint(); const v = h('section.rlock.view.in', null, h('p', null, D.home?.ask || 'Enter your code'), dots, h('div.rpad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => (n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? '\u2190' : n) : h('span'))))); v.digit = tap; return v;
+    let code = ''; const tip = clue(D.hint), dots = h('div.rdots'), paint = () => dots.replaceChildren(...[0, 1, 2, 3].map((i) => h('i' + (i < code.length ? '.on' : '')))); const tap = (n) => { snd.click(1.2); snd.hap(6); code = n === '<' ? code.slice(0, -1) : (code + n).slice(0, 4); paint(); if (code.length === 4) setTimeout(() => { if (code === D.code) { S.open[id] = 1; save(); emit('open', id); stack = []; views.replaceChildren(); push(home()); } else { emit('badcode', id, code); tip?.miss(); code = ''; paint(); snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); } }, 140); };
+    paint(); const v = h('section.rlock.view.in', null, h('p', null, D.home?.ask || 'Enter your code'), dots, tip, h('div.rpad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => (n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? '\u2190' : n) : h('span'))))); v.digit = tap; return v;
   }
   /* the sensors are still in the house, and they still report to the panel */
   on('ping', ([k, text]) => { if (k !== id) return; ((S.pings ||= {})[id] ||= []).push([now().iso, text]); save(); snd.buzz(1); snd.hap([120, 60, 120]); if (alive()) { if (stack.length === 1) stack[0].again?.(); return; } const t = h('button.toast.wring', { onclick: () => { t.remove(); emit('goto', id); } }, h('b', null, `On the ${D.called}`), h('span', null, text)); document.getElementById('lines').append(t); setTimeout(() => t.remove(), 9000); });

@@ -198,6 +198,7 @@
    ],
    "owner_id": "renee",
    "code": "0315",
+   "hint": "don’t be late",
    "wall": "milo_wall.webp",
    "bagnote": "Taken when she was arrested. Locked: 4 numbers.",
    "lock": [
@@ -885,6 +886,7 @@
    "owner_id": "june",
    "clean": 1,
    "code": "0411",
+   "hint": "my day",
    "wall": "jn_wall.webp",
    "bagnote": "It was in the drawer by his bed, on a charger. Locked: 4 numbers.",
    "lock": [
@@ -1088,6 +1090,7 @@
    ],
    "owner_id": "june",
    "code": "0614",
+   "hint": "hal put it on there",
    "bagnote": "Same drawer as her phone. There’s something engraved on the back. Locked: 4 numbers.",
    "engraved": "June & Hal. June 14, every year",
    "songs": [

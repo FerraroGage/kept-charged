@@ -18,6 +18,8 @@ It is made for a phone held upright. It also runs on a computer.
 
 **https://ferrarogage.github.io/kept-charged/**
 
+On Android there is also an app: [download Unlocked.apk](https://github.com/FerraroGage/kept-charged/releases/latest/download/Unlocked.apk). The whole game is inside it, so it opens with no signal, and it picks up new versions by itself.
+
 Open it on your phone. For full screen, add it to your home screen:
 
 - iPhone: Share, then Add to Home Screen

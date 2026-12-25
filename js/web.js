@@ -1,5 +1,5 @@
 // The parts of a phone you have to dig in: saved web pages, profiles, accounts behind a password, and voicemail.
-import { clip, S, OPT, save, h, emit, when, START, photo, thumb, nameOf, isBagged } from './state.js';
+import { clip, S, OPT, save, h, emit, when, START, photo, thumb, nameOf, isBagged, clue } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
 
@@ -17,9 +17,9 @@ function signin(dev, id, L, { app, open }) {
 }
 /* four numbers, for voicemail */
 function pin(dev, L, { app, open }) {
-  let t = ''; const d = h('div.dots'), m = h('p.pwm'), paint = () => d.replaceChildren(...Array.from({ length: L.pin.length }, (_, i) => h('i' + (i < t.length ? '.on' : '')))); paint();
-  const tap = (n) => { snd.key(); snd.hap(6); m.textContent = ''; t = n === '<' ? t.slice(0, -1) : t + n; paint(); if (t.length < L.pin.length) return; setTimeout(() => { if (t === L.pin) { S.open[`${dev}.vm`] = 1; save(); emit('unlock', `${dev}.vm`); emit('redraw'); snd.hap([20, 40, 30]); return open(); } t = ''; paint(); emit('badcode'); snd.bad(); snd.hap([40, 40, 40]); m.textContent = 'Not that one'; }, 160); };
-  return app('vmpin', 'Voicemail', h('div.vp', null, h('p', null, 'Enter your voicemail PIN'), d, m, h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => (n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? 'Delete' : n) : h('span'))))));
+  let t = ''; const tip = clue(L.hint), d = h('div.dots'), m = h('p.pwm'), paint = () => d.replaceChildren(...Array.from({ length: L.pin.length }, (_, i) => h('i' + (i < t.length ? '.on' : '')))); paint();
+  const tap = (n) => { snd.key(); snd.hap(6); m.textContent = ''; t = n === '<' ? t.slice(0, -1) : t + n; paint(); if (t.length < L.pin.length) return; setTimeout(() => { if (t === L.pin) { S.open[`${dev}.vm`] = 1; save(); emit('unlock', `${dev}.vm`); emit('redraw'); snd.hap([20, 40, 30]); return open(); } t = ''; paint(); emit('badcode'); snd.bad(); snd.hap([40, 40, 40]); m.textContent = 'Not that one'; tip?.miss(); }, 160); };
+  return app('vmpin', 'Voicemail', h('div.vp', null, h('p', null, 'Enter your voicemail PIN'), d, m, tip, h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => (n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? 'Delete' : n) : h('span'))))));
 }
 export function voicemail({ D, dev, app, player, swap }) {
   const L = D.voicemail; if (!S.open[`${dev}.vm`]) return pin(dev, L, { app, open: () => swap(voicemail({ D, dev, app, player, swap })) });

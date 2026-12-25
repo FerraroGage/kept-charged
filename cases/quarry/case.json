@@ -40,6 +40,7 @@
    "called": "blue phone",
    "owner_id": "marcus",
    "code": "1180",
+   "hint": "over my bed",
    "wall": "us_marcus.webp",
    "tag": [
     "Marcus Hale"
@@ -537,6 +538,7 @@
    "called": "yellow phone",
    "owner_id": "ray",
    "code": "1968",
+   "hint": "when we broke ground",
    "wall": "w_dune",
    "tag": [
     "Raymond Colvin"

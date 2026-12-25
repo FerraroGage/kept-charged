@@ -27,7 +27,7 @@ const LATE = {
 const STEPS = [.9, 1.5, 2.12, 2.74, 3.38, 4.03, 4.66, 5.31, 5.94, 6.6, 7.21, 7.93, 8.57, 9.19, 9.82, 10.47, 11.05, 11.7, 12.36, 12.97, 13.57, 14.18];
 const RAW = [[.4, 'ok. second floor, the far end'], [3, '...hello?'], [3.7, 'paige? is that you'], [4.6, '249. 250.'], [7, '251'], [8.7, 'theres somebody in th']];
 const D = BENCH[ID] = {
-  id: ID, own: 1, model: 'low', called: 'broken phone', owner_id: 'nora', code: '4173', wall: 'low_a', at: NIGHT, play: 'none', pct: () => Math.max(0, 4 - G.miss - (G.drain || 0)), signal: () => G.st >= 3,
+  id: ID, own: 1, model: 'low', called: 'broken phone', owner_id: 'nora', code: '4173', hint: 'look behind me', wall: 'low_a', at: NIGHT, play: 'none', pct: () => Math.max(0, 4 - G.miss - (G.drain || 0)), signal: () => G.st >= 3,
   lock: [['nk_paige', 'NORA. dont be mad about WHAT', T0 + '22:02'], ['missed', 'Mom', T0 + '22:31']],
   threads: [{ id: 'mom', name: 'Mom', msgs: [...MOM], draft: () => (G.st === 2 ? draft() : null) }, { id: 'paige', name: 'Paige', msgs: [...PAIGE] }, { id: 'frank', name: 'Frank (hall)', msgs: [...FRANK] }],
   photos: [], calls: [[T0 + '22:31', 'in', 'Mom', 'Missed'], [T0 + '17:40', 'out', 'Paige', '4 min'], ['2020-10-29T20:12', 'in', 'Mom', '11 min'], ['2020-10-27T12:01', 'out', 'County records office', '3 min'], ['2020-10-25T16:44', 'in', 'Mom', '26 min']],

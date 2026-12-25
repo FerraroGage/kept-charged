@@ -1,5 +1,5 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
-import { S, OPT, save, h, on, emit, when, now as clock1, MONTH, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, PACK, want } from './state.js';
+import { S, OPT, save, h, on, emit, when, now as clock1, MONTH, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, PACK, want, clue } from './state.js';
 import { icon } from './icons.js';
 import { vidtube } from './apps.js';
 import { GAMES, played } from './games.js';
@@ -40,16 +40,16 @@ export function make(dev) {
   /* lock screen */
   function lock() {
     const v = h('section.view.lock.in'); let code = '', bad = 0, wait = 0;
-    const dots = h('div.dots'), need = (D.code || '').length; const msg = h('p.pm', null, old ? 'Enter Passcode' : 'Enter passcode');
+    const tip = clue(D.hint), dots = h('div.dots'), need = (D.code || '').length; const msg = h('p.pm', null, old ? 'Enter Passcode' : 'Enter passcode');
     const paint = () => dots.replaceChildren(...Array.from({ length: need }, (_, i) => h('i' + (i < code.length ? '.on' : ''))));
     const tap = (n) => { if (wait) return; snd.click(1.2); snd.hap(6); if (n === '<') code = code.slice(0, -1); else if (code.length < need) code += n; paint(); if (code.length === need) setTimeout(check, 130); };
     const check = () => { if (code === D.code) { S.open[dev] = 1; save(); v.classList.add('gone'); setTimeout(() => { v.remove(); }, 320); stack = []; push(homeScreen(), 'zoom'); emit('open', dev); return; }
-      emit('badcode', dev, code); code = ''; paint(); bad++; snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); if (bad % 5 === 0) { wait = 15; const t = setInterval(() => { wait--; msg.textContent = wait ? `Try again in ${wait}` : 'Enter passcode'; if (!wait) clearInterval(t); }, 1000); } };
+      emit('badcode', dev, code); code = ''; paint(); bad++; tip?.miss(); snd.hap([40, 40, 40]); dots.classList.remove('shake'); dots.getBoundingClientRect(); dots.classList.add('shake'); if (bad % 5 === 0) { wait = 15; const t = setInterval(() => { wait--; msg.textContent = wait ? `Try again in ${wait}` : 'Enter passcode'; if (!wait) clearInterval(t); }, 1000); } };
     v.digit = tap; paint();
     const pad = h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].map((n) => n ? h('button', { onclick: () => tap(n), 'aria-label': n === '<' ? 'Delete' : n }, n === '<' ? 'Delete' : n) : h('span')));
     const face = h('div.face', null, ...(old ? [h('time.big', null, now().time), h('p.date', null, `${now().wd}, ${now().month} ${now().d}`)] : [h('p.date', null, `${now().wd}, ${now().month} ${now().d}`), h('time.big', null, now().time)]), h('div.notes', null, (D.lock || []).map(([k, t, d]) => h('div.nt', null, h('span.ni', { html: icon(w8 + (k === 'missed' ? 'phone' : old ? 'chat-text' : 'chat-circle-dots')) }), h('div', null, h('b', null, k === 'missed' ? 'Missed call' : nameOf(k).split(' ')[0]), h('p', null, t)), h('small', null, isToday(d) ? when(d).time : isYesterday(d) ? 'Yesterday' : `${when(d).mon} ${when(d).d}`)))), h('button.unlock', { onclick: () => v.classList.add('ask') }, old ? 'slide up to unlock' : M.os === 'wren' ? 'Press home to open' : neu ? 'Swipe up to open' : ''), neu && h('div.corner', null, h('span', { html: icon('f:flashlight') }), h('span', { html: icon('f:camera') })));
     let y0 = null; face.addEventListener('pointerdown', (e) => { y0 = e.clientY; }); face.addEventListener('pointerup', (e) => { if (y0 != null && y0 - e.clientY > 40) v.classList.add('ask'); y0 = null; });
-    v.append(h('div.wall'), face, h('div.code', null, msg, dots, M.os === 'blackbird' && h('p.kbh', null, 'Type it on the keys'), pad, h('button.cancel', { onclick: () => { v.classList.remove('ask'); code = ''; paint(); } }, 'Cancel')));
+    v.append(h('div.wall'), face, h('div.code', null, msg, dots, tip, M.os === 'blackbird' && h('p.kbh', null, 'Type it on the keys'), pad, h('button.cancel', { onclick: () => { v.classList.remove('ask'); code = ''; paint(); } }, 'Cancel')));
     v.tickClock = () => { face.querySelector('time.big').textContent = now().time; }; return v;
   }
 

@@ -1,6 +1,6 @@
 // Your own phone, and the practice file.
 export const phone = {
-  code: '0417',
+  code: '0417', hint: 'read the tag',
   device: { batt: 84, health: 98, used: 22, soft: '19.4', ring: 'Office', mail: 'lab.nights@harrowcounty.mail', bt: [['Break room speaker', 'Last connected Nov 16, 12:05 PM'], ['Lab headset 2', 'Never connected']], use: [['Messages', '61%'], ['Moth', '28%'], ['Kudos', '4%']] },
   lock: [['t', 'Hey, you there? The code for that phone\u2019s on the tag', '2026-11-17T22:50']],
   threads: [

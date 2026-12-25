@@ -42,6 +42,7 @@
    ],
    "owner_id": "tess",
    "code": "0119",
+   "hint": "his big day",
    "wall": "walk_eve.webp",
    "bagnote": "It was on her nightstand, charging. Locked: 4 numbers.",
    "lock": [
@@ -596,6 +597,7 @@
    ],
    "owner_id": "tess",
    "code": "1989",
+   "hint": "mom and dad",
    "codeOn": "tm",
    "bagnote": "T. took it off the hallway wall. Locked: 4 numbers.",
    "home": {
@@ -1394,6 +1396,7 @@
    ],
    "owner_id": "vick",
    "code": "2046",
+   "hint": "what they call me",
    "wall": "w_vela",
    "bagnote": "It’s the company’s phone. Locked: 4 numbers.",
    "lock": [

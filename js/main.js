@@ -1,5 +1,5 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { string, thumb, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, nameOf, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
+import { string, thumb, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, nameOf, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want, clue } from './state.js';
 import { graph, low, bars } from './pulse.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
@@ -29,7 +29,7 @@ import './swipe.js';
 /* the stage itself never scrolls, whatever is inside it */
 for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
 const stage = document.getElementById('stage'), here = document.getElementById('here'), $ = (q) => stage.querySelector(q);
-const kit = { power: (k) => power.level(k), S, h, on, emit, snd, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low, bars };
+const kit = { power: (k) => power.level(k), S, h, on, emit, snd, clue, bag: (id) => doBag(id), isBagged, ITEMS, save, when, now, want, graph, low, bars };
 // One of these per phone in the folders. A phone with its own module builds itself.
 const PH = Object.fromEntries(Object.entries(BENCH).filter(([k]) => k !== 'me').map(([k, d]) => [k, k === FLIP ? flip : PHONES[d.model]?.make ? PHONES[d.model].make({ ...kit, id: k, data: d }) : make(k)]));
 const { wait } = night, { ok, T_ } = mine;

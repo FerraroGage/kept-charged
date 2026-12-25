@@ -1,7 +1,7 @@
 // The Warbler, 2004. White in front, steel behind, no buttons except a wheel. Turn it with a thumb, press the middle to choose, MENU to go back.
 import { icon } from '../../js/icons.js';
 
-export default function ({ power, id, data: D, h, snd, on, emit, isBagged, S, save, want, when, now }) {
+export default function ({ power, id, data: D, h, snd, clue, on, emit, isBagged, S, save, want, when, now }) {
   let root = null, views = null, stack = [], turned = false, song = null, el = null, at = 0, tm = 0;
   const SONGS = D.songs || [], by = Object.fromEntries(SONGS.map((s) => [s[0], s])), I = (n) => h('i.ji', { html: icon('f:' + n) });
   const tag = (e, k) => { e.dataset.id = k; if (isBagged(k)) e.classList.add('bagd'); return e; };
@@ -52,9 +52,9 @@ export default function ({ power, id, data: D, h, snd, on, emit, isBagged, S, sa
   const clock = () => { const v = h('section.jk'); v.t0 = 'Clock'; v.again = () => { const n = now(); v.replaceChildren(h('b', null, n.time, h('small', null, ' ' + n.ap)), h('p', null, `${n.wd}, ${n.month} ${n.d}`)); }; v.again(); v.turn = () => false; v.pick = () => {}; return v; };
   /* ---- the lock: four wheels, one thumb ---- */
   function lock() {
-    let i = 0, c = [0, 0, 0, 0]; const v = h('section.jo', null, I('lock-simple'), h('p', null, 'Enter the combination'), h('div.jw')), row = v.lastChild; v.t0 = 'Locked';
+    let i = 0, c = [0, 0, 0, 0]; const v = h('section.jo', null, I('lock-simple'), h('p', null, 'Enter the combination'), h('div.jw')), row = v.lastChild, tip = clue(D.hint); if (tip) v.append(tip); v.t0 = 'Locked';
     const paint = () => row.replaceChildren(...c.map((n, k) => h('button' + (k === i ? '.on' : ''), { 'aria-label': `Number ${k + 1}: ${n}`, onclick: () => { i = k; paint(); snd.click(1.6); } }, h('i', null, String((n + 9) % 10)), h('b', null, String(n)), h('i', null, String((n + 1) % 10)))));
-    const check = () => { const s = c.join(''); if (s === D.code) { S.open[id] = 1; save(); snd.click(.8); snd.hap([15, 40, 25]); emit('open', id); stack = []; views.replaceChildren(); push(main()); } else { emit('badcode', id, s); snd.hap([40, 40, 40]); row.classList.remove('shake'); row.getBoundingClientRect(); row.classList.add('shake'); i = 0; setTimeout(paint, 320); } };
+    const check = () => { const s = c.join(''); if (s === D.code) { S.open[id] = 1; save(); snd.click(.8); snd.hap([15, 40, 25]); emit('open', id); stack = []; views.replaceChildren(); push(main()); } else { emit('badcode', id, s); tip?.miss(); snd.hap([40, 40, 40]); row.classList.remove('shake'); row.getBoundingClientRect(); row.classList.add('shake'); i = 0; setTimeout(paint, 320); } };
     v.turn = (d) => { c[i] = (c[i] + d + 100) % 10; paint(); return true; }; v.pick = () => { snd.click(1.5); snd.hap(8); if (i < 3) { i++; paint(); } else check(); }; v.digit = (n) => { if (n === '<') { i = Math.max(0, i - 1); c[i] = 0; return paint(); } c[i] = +n; if (i < 3) { i++; paint(); } else { paint(); setTimeout(check, 120); } }; v.back = () => { if (i) { i--; paint(); } }; paint(); return v;
   }
   const head = () => { if (!root) return; const t = root.querySelector('.jhd'); t.replaceChildren(h('i.jq', null, song ? I(song.on ? 'play' : 'pause') : ''), h('b', null, stack.at(-1)?.t0 || 'Warbler'), h('i.jbat', { style: `--b:${power(id)}%` })); };

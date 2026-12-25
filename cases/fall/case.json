@@ -42,6 +42,7 @@
    ],
    "owner_id": "lorlie",
    "code": "1806",
+   "hint": "best one yet",
    "wall": "home_dawn.webp",
    "lock": [
     [
@@ -583,6 +584,7 @@
    ],
    "owner_id": "lorlie",
    "code": "2208",
+   "hint": "pinned to my shirt",
    "codeOn": "lp",
    "cracked": 1,
    "look": {
@@ -1240,6 +1242,7 @@
    ],
    "owner_id": "brook",
    "code": "1741",
+   "hint": "ask colt",
    "wall": "home_beach.webp",
    "lock": [
     [

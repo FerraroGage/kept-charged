@@ -841,6 +841,7 @@
    ],
    "owner_id": "cole",
    "code": "0612",
+   "hint": "ava",
    "wall": "t_wall.webp",
    "bagnote": "Cole’s own phone. Locked: 4 numbers.",
    "lock": [
@@ -1220,6 +1221,7 @@
    ],
    "owner_id": "ros",
    "code": "1918",
+   "hint": "same as always",
    "wall": "roses_r.webp",
    "bagnote": "It was on her nightstand. Locked: 4 numbers.",
    "lock": [
@@ -1484,6 +1486,7 @@
    ],
    "owner_id": "you",
    "code": "0417",
+   "hint": "first night",
    "wall": "w_county",
    "bagnote": "It’s yours. You know the code.",
    "apps": [
@@ -1842,6 +1845,7 @@
    "called": "phone with no label",
    "owner_id": "c14",
    "code": "60141908",
+   "hint": "you have all eight",
    "wall": "w_orrin",
    "bagnote": "It isn’t in any log. Locked: 8 numbers.",
    "apps": [
