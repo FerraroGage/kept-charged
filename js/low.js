@@ -3,6 +3,7 @@ import { LAB, OPT, S, BENCH, PEOPLE, PHONES, h, on, emit, save, preload } from '
 import { make } from './smart.js';
 import { award } from './kudos.js';
 import * as cut from './cut.js';
+import { cleared } from './home.js';
 import * as snd from './sound.js';
 
 const ID = 'nk', NIGHT = '2020-10-30T22:40', KEY = 'kept-charged-low' + LAB, pic = (n) => new URL(`../img/photos/${n}.webp`, import.meta.url).href, art = (n) => `img/bodies/${n}.webp`;
@@ -87,7 +88,7 @@ async function they(L) { G.q.push(...L); keep(); if (!pumping) pump(); }
 async function pump() {
   if (pumping || !alive) return; const me = alive; pumping = 1;
   while (G.q.length && alive === me) {
-    const x = G.q[0];
+    while (tense && alive === me) await wait(.4); if (alive !== me) break; const x = G.q[0];
     if (x.ask) G.ask = x.ask; else if (x.go) { G.q.shift(); keep(); pumping = 0; await GO[x.go](); if (alive !== me) return; pumping = 1; continue; } else {
       typing = 1; emit('live'); await wait(1.1 + (x.length || 26) * .045); if (alive !== me) break; typing = 0; push1(G.m, typeof x === 'string' ? { text: x } : x); if (!api.reading()) { snd.buzz(1); snd.hap([120, 80, 120]); toast('Nora', typeof x === 'string' ? x : 'Photo', 'self'); } else snd.hap(20);
     }
@@ -103,7 +104,7 @@ function pick(s) {
 }
 /* every mistake costs one percent, and there are only four */
 async function wrong(then) {
-  G.miss++; G.ask = ''; keep(); blood(); api.bars(); scare(G.miss > 1); if (G.miss >= 3) return die(then); they([...(G.miss === 1 ? then : [...then.filter((x) => !x.ask), ...SAY['miss' + G.miss], ...then.filter((x) => x.ask)])]);
+  G.miss++; G.ask = ''; keep(); blood(); api.bars(); jolt(); if (G.miss >= 3) return die(then); they([...(G.miss === 1 ? then : [...then.filter((x) => !x.ask), ...SAY['miss' + G.miss], ...then.filter((x) => x.ask)])]);
 }
 async function die(then) {
   const me = alive; G.q = []; await wait(1); if (alive !== me) return; box?.classList.add('dead'); snd.died?.(); snd.hap([80, 40, 160]); amb?.(0); G.miss = 0; G.code = 0; keep(); await wait(6.5); if (alive !== me) return;
@@ -137,7 +138,7 @@ const GO = {
     for (const c of s) { if (alive !== me) return; t.textContent += c; if (c !== ' ') snd.key(); await wait(c === '.' ? .5 : any(.045, .11)); } await wait(.9); bar.remove(); push1(G.mom, { text: s, me: 1, seen: 1 }); snd.click(1.2); await wait(2.4); if (alive !== me) return; typing = 2; emit('live'); await wait(3.2); typing = 0; push1(G.mom, { text: 'Nora?', seen: 1 }); snd.hap([60, 50, 60]); snd.ping(); await wait(1.4); typing = 2; emit('live'); await wait(2.8); typing = 0; push1(G.mom, { text: 'I\u2019m getting my coat', seen: 1 }); snd.ping(); snd.hap([60, 50, 60]); await wait(3); if (alive !== me) return; api.openLive('self'); await wait(.8); they(SAY.bye);
   },
   end: async () => {
-    const me = alive; await wait(2.6); if (alive !== me) return; api.home(); await wait(1); for (let i = 1; i <= 4; i++) { G.drain = i; api.bars(); snd.hap(10); await wait(1.1); } if (alive !== me) return; box?.classList.add('dead'); snd.died?.(); amb?.(0); G.out = 1; G.drain = 0; keep(); await wait(2.4);
+    const me = alive; await wait(2.6); if (alive !== me) return; api.home(); await wait(1); for (let i = 1; i <= 4; i++) { G.drain = i; api.bars(); snd.hap(10); await wait(1.1); } if (alive !== me) return; box?.classList.add('dead'); snd.died?.(); amb?.(0); G.out = 1; G.drain = 0; keep(); await wait(2.6); if (box) { snd.blast('burst'); snd.hap([260, 40, 60]); root.append(h('i.lburst', { style: `background-image:url("${art('low_burst')}")` })); if (!calm()) box.classList.add('went'); await wait(3.4); }
     await cut.play(document.getElementById('stage'), [{ black: 6, text: 'They found Nora Kessler in room 151 of the old county hospital, under a hole in the ceiling. She was 24.' }, { black: 5.4, text: 'She\u2019d been there since the night of October 30, 2020.' }, { black: 6, text: 'She was supposed to sit in 14C the next night. That\u2019s where her phone turned up.' }, { black: 5, sound: 'thud', text: 'There was never a battery in it.' }]);
     award('low'); close();
   },
@@ -157,34 +158,90 @@ function resume() {
 const after = (s, f) => { const me = alive; timers.push(setTimeout(() => { if (alive === me) f(); }, s * 1000 * (window.__fast || 1))); };
 const wall = (k) => root?.style.setProperty('--wall', `url("${pic('low_' + k)}")`);
 function toast(n, t, to) { const b = h('div.ltoast', { onclick: () => { b.remove(); api.openLive(to); } }, h('b', null, n), h('span', null, t)); root.querySelectorAll('.ltoast').forEach((x) => x.remove()); root.querySelector('.screen').append(b); setTimeout(() => b.remove(), 4600 * (window.__fast || 1)); }
-/* the picture is always the same picture. Never more than three changes in a second, and none at all with "go easier on me", where it only stays wrong for a while */
+/* it is a nice picture nearly all of the time. Then a piece of it is the other one: an eye, a strip of the hall, what is written on the wall */
+const B1 = `url("${pic('low_b')}")`, A1 = `url("${pic('low_a')}")`;
+function piece([x, y, w, k], secs, { dx = 0, soft = 0, of = B1 } = {}) {
+  const on1 = root?.querySelector('.views>.view:last-child .wall'); if (!on1) return; const e = h('i.lgs' + (soft ? '.soft' : ''), { style: `background-image:${of};clip-path:inset(${y}% ${100 - x - w}% ${100 - y - k}% ${x}%);translate:${dx}px 0` }); on1.append(e); if (soft) { e.getBoundingClientRect(); e.classList.add('in'); } setTimeout(() => { e.classList.remove('in'); setTimeout(() => e.remove(), soft ? 700 : 0); }, secs * 1000);
+}
+const FACE = [[34, 34, 17, 14], [49, 34, 20, 14], [30, 36, 42, 4], [30, 43, 42, 5]], SCRAPS = () => [any(0, 60), any(8, 88), any(20, 60), any(1, 5)], MARKS = [[0, 9, 24, 12], [0, 19, 24, 13], [0, 9, 24, 23]];
+let turn = 0, tense = 0; const hush = (s) => new Promise((r) => setTimeout(r, s * 1000));
 async function twitch() {
   const me = alive; while (alive === me) {
-    await wait(S.open[ID] ? any(4, 9) : any(2.6, 4.6)); if (alive !== me) return; if (G.st >= 5 || document.hidden) { wall('a'); continue; }
-    if (calm()) { wall('b'); await wait(2.4); wall('a'); continue; } wall('b'); box?.classList.add('off1'); await wait(.09); wall('a'); await wait(.26); wall('b'); await wait(S.open[ID] ? any(.3, .8) : any(.9, 1.4)); wall('a'); box?.classList.remove('off1');
+    const lock = !S.open[ID]; await wait(lock ? any(2.4, 4.2) : any(5, 11)); if (alive !== me) return; if (G.st >= 5 || document.hidden || tense) continue;
+    if (calm()) { piece(lock ? MARKS[turn++ % 3] : FACE[turn++ % 4], 2.2, { soft: 1 }); continue; }
+    for (let i = 0; i < 2; i++) { piece(SCRAPS(), .08, { dx: any(-9, 9) }); piece(SCRAPS(), .08, { dx: any(-14, 14), of: A1 }); await hush(.11); } if (Math.random() < .5) snd.tick();
+    if (lock) { piece(MARKS[turn++ % 3], any(.8, 1.15), { dx: any(-1, 1) }); await hush(.3); piece(FACE[turn % 4], .1); } else { await hush(.16); piece(FACE[turn++ % 4], any(.16, .42), { dx: any(-3, 3) }); piece(SCRAPS(), .2, { dx: any(-8, 8) }); }
   }
 }
+/* twice at the most, minutes apart, and never when somebody has just sat down with it. First everything stops moving and the sound goes away. Then a few seconds of nothing. */
+const MAX = 2, busy1 = () => bad || frozen || !root || box?.classList.contains('dead') || document.hidden || !!document.querySelector('.cut,.options') || !!root.querySelector('.vbox.on,.ltoast,.lpile,.ltyp,.dft,.shade') || (G.st < 1 || G.st > 4), atHome = () => api.top()?.classList.contains('home');
+async function dread() {
+  const me = alive; let late = 0; while (alive === me) {
+    await wait(1); if (alive !== me) return; if (!document.hidden && S.open[ID]) G.up = (G.up || 0) + 1; if (G.up % 10 === 0) keep(); if ((G.sc || 0) >= MAX) return; if (G.st < 1) continue; if (!G.nx) { G.nx = G.up + Math.round(any(80, 135)); keep(); } /* the second one is the big one, and it has to come before she has said everything */
+    if (G.st > 3 && G.nx > G.up) G.nx = Math.min(G.nx, Math.max(G.up + 12, (G.sa || 0) + 110)); if (G.up < G.nx || (G.sc && G.st < 2)) continue;
+    late++; if (busy1() || (!atHome() && late < 80)) continue; tense = 1; amb?.(0); await wait(any(3.6, 6.8)); if (alive !== me) return; if (busy1() || (!atHome() && late < 80)) { tense = 0; amb?.(1); continue; }
+    G.sc = (G.sc || 0) + 1; G.nx = G.up + Math.round(any(170, 280)); G.sa = G.up; keep(); late = 0; await (G.sc < MAX ? fit() : boo()); if (alive !== me) return; await wait(4.5); if (alive !== me) return; amb?.(1); await wait(5); tense = 0;
+  }
+}
+/* the first: no face, or not enough of one to be sure. The phone goes to pieces in your hand, loudly, and then it is a phone again */
+export async function fit() {
+  if (!box || !root) return; const me = alive; if (calm()) { snd.thud(); garble(1.2, 9); piece(FACE[0], 1.4, { soft: 1 }); await hush(2); return; }
+  const m = strips(6), S3 = [0, 1, 2].map(() => h('i.lgs.lbig', { style: `background-image:${B1}` })); if (!m) return; m.append(...S3); m.classList.add('bad'); snd.blast('bad'); snd.hap([300, 30, 90, 30, 90, 30, 380]); garble(1.5, 30);
+  for (let i = 0; i < 17; i++) { if (alive !== me) break; m.cut(1.6); m.classList.toggle('dk', i === 6 || i === 7 || i > 14); S3.forEach((e, q) => { const on1 = i > 14 ? q < 2 : Math.random() < (q ? .5 : .8), y = [any(33, 44), any(50, 57), any(5, 80)][i > 14 ? q : q], a = [any(4, 9), any(5, 10), any(1, 6)][q]; e.style.clipPath = on1 ? `inset(${y}% 0 ${100 - y - a}% 0)` : 'inset(50%)'; e.style.transform = `translate(${any(-34, 34)}px,0) scale(${1.5 + i * .05})`; }); root?.querySelector('.views')?.style.setProperty('transform', i % 3 ? `translate(${any(-9, 9)}px,${any(-14, 14)}px)` : 'none'); await hush(.095); }
+  m.replaceChildren(); m.classList.add('dk'); root?.querySelector('.views')?.style.removeProperty('transform'); await hush(.8); m.remove(); if (alive === me && !document.hidden) snd.tick();
+}
+/* the second. Her, all the way */
+const LUNGE = [0, 1, 2].map((i) => art('low_l' + i)); let ims = null; const ready3 = () => { ims ||= LUNGE.map((u) => h('img', { src: u, alt: '' })); return Promise.all(ims.map((m) => m.decode?.().catch(() => {}))); };
+export async function boo() {
+  if (!box || !root) return; if (calm()) { snd.thud(); wall('b'); await hush(1.8); wall('a'); return; }
+  await ready3(); if (!box) return; const e = h('div.lboo', null, ims[0]); box.append(e); snd.blast('scream'); snd.hap([420, 40, 260, 40, 120]); await hush(.075); e.replaceChildren(ims[1]); await hush(.1); e.replaceChildren(ims[2]); e.classList.add('now'); await hush(.62);
+  /* and it comes apart */
+  wall('b'); e.remove(); if (!root) return; root.querySelector('.views')?.classList.add('ltear'); for (let i = 0; i < 7; i++) { if (!root) return; piece(SCRAPS(), .09, { dx: any(-22, 22), of: A1 }); piece([any(0, 50), any(5, 80), any(30, 60), any(4, 14)], .1, { dx: any(-12, 12), of: A1 }); if (i === 3) wall('a'); if (i > 3) piece(FACE[i % 4], .08, { dx: any(-9, 9) }); await hush(.085); } root?.querySelector('.views')?.classList.remove('ltear'); wall('a');
+}
 const tearUp = (s = .42) => { if (calm()) return; const v = root?.querySelector('.views'); if (!v) return; v.classList.remove('ltear'); v.getBoundingClientRect(); v.classList.add('ltear'); snd.tear(.5); snd.hap([12, 20, 12]); setTimeout(() => v.classList.remove('ltear'), s * 1000); };
-async function drift() { const me = alive; while (alive === me) { await wait(any(9, 20)); if (alive !== me || G.st >= 5 || document.hidden || root.querySelector('.vbox.on')) continue; if (Math.random() < .7) tearUp(); else { frozen = 1; box?.classList.add('stuck'); await wait(any(.5, 1.3)); frozen = 0; box?.classList.remove('stuck'); } } }
+/* copies of what is on the screen, cut in strips and put back wrong */
+const JUNK = '\u2588\u2593\u2592\u2591#%&\u00a7\u00a4\u00d8\u00de\u00b6|/\\_', junk = (s) => [...s].map((c) => (c === ' ' || Math.random() < .35 ? c : JUNK[Math.random() * JUNK.length | 0])).join('');
+const FILT = ['none', 'none', 'hue-rotate(150deg) saturate(2)', 'invert(1) saturate(.5)', 'contrast(2.2) saturate(0)', 'brightness(.35)'];
+function strips(n) {
+  const v = root?.querySelector('.views>.view:last-child'), scr = root?.querySelector('.screen'); if (!v || !scr) return null; const m = h('div.lmess', { 'aria-hidden': 'true' });
+  for (let i = 0; i < n; i++) { const c = v.cloneNode(true); c.querySelectorAll('video,audio,.lgs').forEach((x) => x.remove()); c.inert = true; m.append(h('div.lst', null, c)); } scr.append(m);
+  m.cut = (k = 1) => { for (const s of m.querySelectorAll('.lst')) { const y = any(0, 92), a = any(1.2, 4 + 11 * k); s.style.cssText = `clip-path:inset(${y}% 0 ${Math.max(0, 100 - y - a)}% 0);transform:translate(${any(-26, 26) * k}px,${any(-30, 30) * k}px) scaleX(${1 + any(0, .3) * k});filter:${FILT[Math.random() * FILT.length | 0]}`; } }; m.cut(.5); return m;
+}
+/* words that are not words for a moment. Nothing you have to press or type is touched */
+function garble(secs, n = 5) {
+  const v = root?.querySelector('.views>.view:last-child'); if (!v) return; const w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT, (x) => (x.data.trim().length > 2 && !x.parentElement.closest('.dft,.dkp,.dgo,.ltyp,.vbox,select,input,textarea') ? 1 : 2)), L = []; while (w.nextNode()) L.push(w.currentNode); const was = L.sort(() => Math.random() - .5).slice(0, n).map((x) => [x, x.data]); let k = 0;
+  const go = () => { if (k++ < secs / .09) { was.forEach(([x, s]) => { x.data = junk(s); }); setTimeout(go, 90); } else was.forEach(([x, s]) => { x.data = s; }); }; go();
+}
+async function slip(n = 3) { const m = strips(2); if (!m) return; snd.tick(); for (let i = 0; i < n; i++) { m.cut(.5); await hush(.09); } m.remove(); }
+/* it gets worse the longer it is on, and worse again once it has had a go at you */
+async function drift() {
+  const me = alive; while (alive === me) {
+    const k = Math.max(.38, 1 - (G.up || 0) / 700 - (G.sc ? .22 : 0)); await wait(any(6, 13) * k); if (alive !== me || G.st >= 5 || tense || bad || document.hidden || root.querySelector('.vbox.on')) continue; const x = Math.random(); if (calm()) { if (x < .4) tearUp(); continue; }
+    if (x < .28) tearUp(); else if (x < .52) slip(1 + any(1, 4) | 0); else if (x < .76) { garble(any(.25, .6), 2 + any(0, 5) | 0); snd.tick(); if (x > .68) slip(2); } else { frozen = 1; box?.classList.add('stuck'); if (x > .9) slip(4); await wait(any(.4, 1.2)); frozen = 0; box?.classList.remove('stuck'); }
+  }
+}
 /* some taps take their time */
-function slow(e) { if (!e.isTrusted || !S.open[ID] || G.st >= 5) return; const b = e.target.closest('button,[data-app]'); if (!b || b.closest('.vbox,.dkp')) return; if (frozen) { e.stopPropagation(); e.preventDefault(); return; } if (Math.random() > .3) return; e.stopPropagation(); e.preventDefault(); frozen = 1; box?.classList.add('stuck'); setTimeout(() => { frozen = 0; box?.classList.remove('stuck'); if (b.isConnected) b.click(); }, any(180, 760)); }
+function slow(e) { if (!e.isTrusted || !S.open[ID] || G.st >= 5) return; const b = e.target.closest('button,[data-app]'); if (!b || b.closest('.vbox,.dkp')) return; if (frozen) { e.stopPropagation(); e.preventDefault(); return; } if (tense || Math.random() > .3) return; e.stopPropagation(); e.preventDefault(); frozen = 1; box?.classList.add('stuck'); setTimeout(() => { frozen = 0; box?.classList.remove('stuck'); if (b.isConnected) b.click(); }, any(180, 760)); }
 const blood = () => box?.style.setProperty('--run', `${[0, 34, 58, 100][Math.min(3, G.miss)]}%`);
-function scare(hard) { tearUp(); snd.thud(); snd.hap([200, 60, 260]); if (calm()) return; const f = h('div.lface' + (hard ? '.hard' : ''), { style: `background-image:url("${pic('low_b')}")` }); root.append(f); snd.fizz(.7); setTimeout(() => f.remove(), hard ? 760 : 420); }
+/* a wrong answer makes the glass act up. Her face is kept for something else */
+function jolt() { tearUp(); snd.thud(); snd.hap([200, 60, 260]); if (calm()) return; for (let i = 0; i < 4; i++) setTimeout(() => piece(i % 2 ? FACE[i] : SCRAPS(), .12, { dx: any(-10, 10) }), i * 90); }
 function quietDown() { box?.classList.add('still'); wall('a'); amb?.(.35); }
 
 /* ---- picking it up and putting it back ---- */
 function put() { const old = root; root = api.build(); root.classList.add('os-low'); root.append(h('i.lsmear', { style: `background-image:url("${art('low_smear')}")` }), h('i.lruns', { style: `background-image:url("${art('low_runs')}")` }), h('i.lcorner', { style: `background-image:url("${art('low_corner')}")` })); root.addEventListener('click', slow, true); if (old?.isConnected) old.replaceWith(root); return root; }
 on('lowback', () => back());
 export const back = () => { if (!box) return false; if (!alive) { close(); return true; } if (!api.back()) close(); return true; };
-export function close() { if (!box) return; alive = 0; timers.forEach(clearTimeout); timers = []; amb?.(-1); amb = null; api?.leave(); snd.stopRec(); delete S.open[ID]; if (S.apps) delete S.apps[ID]; save(); typing = pumping = frozen = bad = 0; const b = box; box = null; b.classList.remove('in'); setTimeout(() => b.remove(), 420); shut?.(); shut = null; }
-export const art1 = art('low_body');
-export const warm = () => preload([art('low_in'), art('low_corner'), art('low_smear'), art('low_runs'), pic('low_a'), pic('low_b')]);
+export function close() { if (!box) return; alive = 0; timers.forEach(clearTimeout); timers = []; amb?.(-1); amb = null; api?.leave(); snd.stopRec(); delete S.open[ID]; if (S.apps) delete S.apps[ID]; save(); typing = pumping = frozen = bad = tense = 0; const b = box; box = null; b.classList.remove('in'); setTimeout(() => b.remove(), 420); shut?.(); shut = null; }
+/* once she has gone there is no phone left, only what it was in. It stays that way until the rest of it is over: the top drawer, or all the others */
+const dark = () => !!G.out && !cleared();
+export const art1 = () => art(dark() ? 'low_body2' : 'low_body');
+export const warm = () => preload(dark() ? [art('low_in2'), art('low_body2')] : [art('low_in'), art('low_corner'), art('low_smear'), art('low_runs'), art('low_burst'), art('low_in2'), pic('low_a'), pic('low_b')]);
 /* it lies at the bottom of the drawer. The first tap is on the phone itself */
 export function open(stage, done) {
-  if (box) return; shut = done; warm(); const dark = !!G.out, say = h('p.lsay', { role: 'status' });
-  const up = async () => { if (dark) { snd.click(.5); say.textContent = 'It doesn\u2019t turn on.'; say.classList.add('on'); again.hidden = false; return; } if (alive) return; alive = performance.now(); snd.wake(); snd.hap(18); say.remove(); (S.open ||= {})[ID] = G.code ? 1 : 0; shelve(); api ||= make(ID); const held = h('div.held', null, h('div.inhand', null, put()), h('button.edge.strip', { onclick: () => { snd.put(); close(); }, 'aria-label': 'Put it back in the drawer' }, 'put back')); blood(); box.append(held); box?.classList.add('up'); setTimeout(() => { snd.woke?.(); }, 500); amb = snd.tape('audio/low_room.mp3', .20); wall('a'); twitch(); drift(); if (G.st === 5) quietDown(); after(G.st >= 5 ? 1.5 : 3, resume); };
-  const again = h('button.strip.lagain', { hidden: true, onclick: (e) => { e.stopPropagation(); G = fresh(); keep(); close(); } }, 'start it over');
-  box = h('div.lowv', { role: 'dialog', 'aria-label': 'A broken phone. The tag says found 14C, not in any log, turn it off' }, h('img.lin', { src: art('low_in'), alt: '', draggable: 'false', onclick: up }), say, again, dark && h('button.edge.strip.lx', { onclick: () => { snd.put(); close(); } }, 'put back'), !dark && h('button.edge.strip.lx', { onclick: () => { snd.put(); close(); } }, 'close'));
+  if (box) return; shut = done; warm(); const off = dark(), say = h('p.lsay', { role: 'status' }), tell = (s) => { say.textContent = s; say.classList.add('on'); }; let n = 0;
+  if (G.out && !off) { G = fresh(); keep(); setTimeout(() => { if (!alive) tell('This was in pieces.'); }, 1100 * (window.__fast || 1)); }
+  const up = async () => { if (off) { snd.click(.5); snd.hap(8); tell(['There\u2019s nothing left of it.', 'It\u2019s burnt right through.', 'It won\u2019t come on again.'][Math.min(2, n++)]); return; } if (alive) return; alive = performance.now(); snd.wake(); snd.hap(18); say.remove(); (S.open ||= {})[ID] = G.code ? 1 : 0; shelve(); api ||= make(ID); const held = h('div.held', null, h('div.inhand', null, put()), h('button.edge.strip', { onclick: () => { snd.put(); close(); }, 'aria-label': 'Put it back in the drawer' }, 'put back')); blood(); box.append(held); box?.classList.add('up'); setTimeout(() => { snd.woke?.(); }, 500); amb = snd.tape('audio/low_room.mp3', .20); ['scream', 'bad', 'burst'].forEach((x) => snd.fetch1(`audio/low_${x}.mp3`)); ready3(); wall('a'); twitch(); drift(); dread(); if (G.st === 5) quietDown(); after(G.st >= 5 ? 1.5 : 3, resume); };
+  box = h('div.lowv' + (off ? '.burnt' : ''), { role: 'dialog', 'aria-label': off ? 'What is left of the phone. The glass has burst and the board is burnt' : 'A broken phone. The tag says found 14C, not in any log, turn it off' }, h('img.lin', { src: art(off ? 'low_in2' : 'low_in'), alt: '', draggable: 'false', onclick: up }), say, h('button.edge.strip.lx', { onclick: () => { snd.put(); close(); } }, off ? 'put back' : 'close'));
   stage.append(box); box.getBoundingClientRect(); box.classList.add('in'); snd.put();
 }
 /* for testing */

@@ -21,6 +21,7 @@ import * as board from './board.js';
 import * as lab from './lab.js';
 import * as cut from './cut.js';
 import * as stubs from './stubs.js';
+import * as rust from './rust.js';
 import { home } from './home.js';
 import './swipe.js';
 
@@ -126,7 +127,6 @@ function options() {
     offerFull() && act('full screen', () => { off(); toggleFull(stage); }),
     canAdd() && act('add to home screen', () => { off(); setTimeout(() => addNote(stage), 260); }),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
-    !!S.started && !$('.cabinet') && act('back to the cabinet', () => { off(); cabinet(); }),
     !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
   stage.append(m);
 }
@@ -257,7 +257,7 @@ on('wake', (k) => { const e = held[k]; if (!e) return; const f = e.querySelector
 on('lowbatt', ([, n]) => { if (n !== 20 || S.flags.lowb) return; S.flags.lowb = 1; save(); setTimeout(() => T_('That battery\u2019s getting low. Put it back in the folder for a couple minutes and it\u2019ll charge up. You can read the papers while you wait'), 1500 * (window.__fast || 1)); });
 const inUse = () => { const k = PH[where] && !$('.end') ? where : ''; if (!k) return power.tick(''); const c = S.chats?.[k]; power.tick(k, { busy: night.isBusy() || !!night.ringNow() || !!(c?.on && !c.end) || (k === 'wh' && S.live.length > 0 && !S.ended), idle: mine.isUp() }); };
 setInterval(() => { if ($('.cabinet') || document.hidden) return power.tick(''); inUse(); }, 1000);
-setInterval(() => { if ($('.cabinet')) return; if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
+setInterval(() => { if (!document.hidden && S.started) rust.tick(); if ($('.cabinet')) return; if (PACK) { if (S.started && !S.ended && !document.hidden) packTick(); } else night.beat(); mine.tick(night.isBusy() || document.hidden); }, 1000);
 /* the corkboard, and going from it to a folder or a phone. One in another case means loading that case first */
 const jumped = () => { try { const t = sessionStorage.getItem('kc-go'); sessionStorage.removeItem('kc-go'); return t; } catch { return null; } };
 function jump(id, to) {

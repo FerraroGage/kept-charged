@@ -181,6 +181,9 @@ export const play = safe((name, secs) => {
 const files = {}; const file = async (u) => (files[u] ||= await ac.decodeAudioData(await (await fetch(u)).arrayBuffer()));
 /* something going on underneath. Call what it gives back with a loudness, or -1 to end it */
 export function tape(url, v) { if (!ac || !(OPT.sound > 0)) return null; dim(0, 1); hush = 1; const g = G(0, bed); let q = null, end = 0; file(url).then((b) => { if (end) return; q = ac.createBufferSource(); q.buffer = b; q.loop = true; q.connect(g); q.start(); g.gain.setTargetAtTime(v, ac.currentTime, 1.5); }).catch(() => {}); return (k) => { const t = ac.currentTime; g.gain.setTargetAtTime(k < 0 ? 0 : v * k, t, .3); if (k < 0) { end = 1; hush = 0; dim(1, 3); setTimeout(() => { try { q?.stop(); } catch {} g.disconnect(); }, 1500); } }; }
+/* loud, and at once. It does not go through the quieter lines */
+export const fetch1 = (u) => { if (ac) file(u).catch(() => {}); };
+export const blast = safe((n) => { file(`audio/low_${n}.mp3`).then((b) => { const q = ac.createBufferSource(); q.buffer = b; q.connect(G(1.5, all)); q.start(); }).catch(() => {}); });
 export function dial(url) {
   if (!ac || !(OPT.sound > 0)) return null; dim(0, .2); const t = ac.currentTime, all = G(1), n = G(.2, all), v = G(0, all), end = t + 900, l = noise(n, t, end, 1100, 'bandpass', .5), hum = G(.1, all), o = osc(116, 'sawtooth', hum, t, end), lp = ac.createBiquadFilter(); lp.frequency.value = 500; lp.connect(v); let src;
   file(url).then((b) => { if (all.dead) return; src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.connect(lp); src.start(); }).catch(() => {});

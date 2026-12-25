@@ -72,7 +72,7 @@ The padlock, the falling metal, the tape, paper, pens, buttons, keys, wings, gla
 
 Wind, water, breathing, creaking wood and people on stairs come from Freesound, all CC0: Adam_N, alienistcog, eliasheuninck, harleto, heifara, hybu, klangfabrik, kyles, morosopher, Mydo1, nickrave, RutgerMuller, Ryding, stijnjobse, tec studios and toiletrolltube, from the CC0 part of [ESC-50](https://github.com/karolpiczak/ESC-50), which is where these copies are from.
 
-They came by way of the [CC0 collection](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds) kept by lavender.pet and the [free-sfx-library](https://github.com/Robj1925/free-sfx-library). `tools/real.py` cuts and packs them. Beeps, buzzes and ringtones are still made in the browser.
+The glitches and some of the static are from the plinkfx and soundkit packs. They came by way of the [CC0 collection](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds) kept by lavender.pet and the [free-sfx-library](https://github.com/Robj1925/free-sfx-library). `tools/real.py` cuts and packs them. Beeps, buzzes and ringtones are still made in the browser.
 
 ## Fonts and icons
 

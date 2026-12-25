@@ -2,6 +2,8 @@
 // The phone does the scrolling itself, which is as smooth as that phone gets. Nothing in here runs while nobody is touching it.
 import { OPT, saveOpt, h, PACK, CASES, PHONES } from './state.js';
 import { progress } from './board.js';
+import { still } from './home.js';
+import * as rust from './rust.js';
 import { ebb, rise } from './moves.js';
 import * as stubs from './stubs.js';
 import * as snd from './sound.js';
@@ -39,7 +41,8 @@ export function menu({ start, options, enter, hold, board, early }) {
   const D = LIST.map((c, i) => { const p = done[i]; if (shutUp(i)) return h('div.drawer.dmain.dtop', { role: 'button', tabindex: 0, 'aria-label': `Ticket stubs, 1991 to 2007. Locked, ${8 - stubs.count()} locks left`, onclick: () => tap(i) }, h('span.cave'), front('drawer', 'dmain', [h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007'), h('i', null, stubs.all() ? 'it\u2019s open' : stubs.count() ? `${stubs.count()} of 8` : 'locked')], stubs.all() ? hang('pull') : stubs.locks(stubs.count())));
     return h('div.drawer.dmain', { role: 'button', tabindex: 0, 'aria-label': `${c.title}. ${p.started ? 'Open to go on' : 'Open to begin'}`, onclick: () => tap(i) }, h('span.cave'), front('drawer', 'dmain', [h('small', null, c.label), h('h1' + (c.title.length > 12 ? '.long' : ''), null, c.title), h('i', null, status(c, p))], i === T0 && h('img.cables', { src: 'img/bodies/cables.webp', alt: '', draggable: 'false' }), hang(p.started && !p.ended ? 'keep going' : 'pull'))); });
   const half = () => h('div.half', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '', draggable: 'false' })), cap = (...t) => h('div.drawer.dcap', { 'aria-hidden': 'true' }, front('drawer2', 'dcap', t));
-  const LOW = h('div.drawer.dmain.dlow', { role: 'button', tabindex: -1, 'aria-label': 'A rusted drawer', onclick: () => under() }, h('span.cave'), front('low_drawer', 'dmain', null)); let deep = 0;
+  const LOW = h('div.drawer.dmain.dlow', { role: 'button', tabindex: -1, 'aria-label': 'A drawer with nothing on the card', onclick: () => under() }, h('span.cave'), front('drawer', 'dmain', null)); let deep = 0, bleed = null;
+  rust.wear(LOW.querySelector('.front'), rust.age(done.reduce((n, p) => n + (p.done || 0), 0), done.reduce((n, p) => n + (p.of || 0), 0))).then((f) => { bleed = f; if (deep) f?.(1); }, () => {});
   const roll = h('div.roll', null, h('div.fill.up', null, half(), half(), T0 ? half() : cap(h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007'))), D, cap(h('small', null, 'NEXT CASE'), h('i.nextcard', null, 'not in yet')), LOW, h('div.fill', null, half(), half(), half())), rack = h('div.rack', null, roll);
   /* the numbers down the side: how many there are, which one this is, and which are closed */
   const nums = LIST.map((c, i) => h('button.cn' + (done[i].ended ? '.fin' : '') + (shutUp(i) ? '.lkd' : ''), { 'aria-label': shutUp(i) ? 'The locked drawer' : `Case ${no(i)}, ${c.title}${done[i].ended ? ', closed' : ''}`, onclick: () => look(i) }, h('span', done[i].ended ? { html: tick } : null, done[i].ended ? null : shutUp(i) ? '' : c.top ? '!' : String(no(i))))), arrow = (d) => h('button.ca', { 'aria-label': d < 0 ? 'Case above' : 'Case below', html: chev(d), onclick: () => look(at + d) }), up = arrow(-1), dn = arrow(1);
@@ -57,7 +60,7 @@ export function menu({ start, options, enter, hold, board, early }) {
   const tall = () => D[0].getBoundingClientRect().height || D[0].offsetHeight || 1, place = () => { rack.scrollTop = at * tall(); };
   /* past the last one. Nothing on this screen says that it is there */
   const lowY = () => (N - .5) * tall() + D[N - 1].nextSibling.offsetHeight + LOW.offsetHeight / 2, isLow = () => rack.scrollTop > ((N - 1) * tall() + lowY()) / 2;
-  const sink = (v) => { if (deep === v) return; deep = v; root.classList.toggle('sunk', !!v); LOW.classList.toggle('mid', !!v); D[at].classList.toggle('mid', !v); nums[at].classList.toggle('on', !v); snd.click(.4); snd.hap(8); if (v) low1().then((m) => m.warm(), () => {}); };
+  const sink = (v) => { if (deep === v) return; deep = v; bleed?.(v); root.classList.toggle('sunk', !!v); LOW.classList.toggle('mid', !!v); D[at].classList.toggle('mid', !v); nums[at].classList.toggle('on', !v); snd.click(.4); snd.hap(8); if (v) low1().then((m) => m.warm(), () => {}); };
   const low1 = () => import('./low.js');
   /* which drawer is really in the middle of the screen, going by where the drawers are and not by any counting */
   const seenAt = () => { const b = rack.getBoundingClientRect(), y = b.top + b.height / 2; let k = at, m = 1e9; D.forEach((d, i) => { const q = d.getBoundingClientRect(), e = Math.abs(q.top + q.height / 2 - y); if (e < m) { m = e; k = i; } }); return k; };
@@ -92,9 +95,9 @@ export function menu({ start, options, enter, hold, board, early }) {
   /* it does not want to open */
   async function under() {
     if (dragged || busy) return; if (!deep) return rack.scrollTo({ top: lowY(), behavior: calm() ? 'auto' : 'smooth' }); busy = true; try { snd.wake(); hold(); } catch {} const set = (v) => LOW.style.setProperty('--p', v), cave = LOW.firstChild; let m;
-    try { [m] = await Promise.all([low1(), settled()]); } catch { busy = false; return snd.latch(); } if (!cave.firstChild) cave.append(h('span.gut.one.lowg', null, h('img', { src: m.art1, alt: '' }))); rack.style.overflow = 'hidden'; rack.scrollTop = lowY(); root.classList.add('going'); await snd.ready(); snd.latch(); snd.hap([20, 40, 20]);
+    try { [m] = await Promise.all([low1(), settled()]); } catch { busy = false; return snd.latch(); } const inside = () => { let g = cave.querySelector('img'); if (!g) cave.append(h('span.gut.one.lowg', null, g = h('img', { alt: '' }))); g.src = m.art1(); }; inside(); rack.style.overflow = 'hidden'; rack.scrollTop = lowY(); root.classList.add('going'); await snd.ready(); snd.latch(); snd.hap([20, 40, 20]);
     const r = snd.rail(); if (!calm()) { await glide(set, 0, .16, .24, r); snd.tug(); await sleep(.34); } await glide(set, calm() ? 0 : .16, 1, .95, r); snd.hap(26); setTimeout(() => r.end(), 60); await sleep(.25); if (!root.isConnected) return;
-    m.open(root.parentElement, async () => { const q = snd.rail(); await glide(set, 1, 0, .6, q); q.end(); root.classList.remove('going'); rack.style.overflow = ''; busy = false; });
+    m.open(root.parentElement, async () => { inside(); const q = snd.rail(); await glide(set, 1, 0, .6, q); q.end(); root.classList.remove('going'); rack.style.overflow = ''; busy = false; });
   }
   async function open(give, gone) {
     busy = true; clearInterval(iv); clearInterval(peek); clearTimeout(first); tip?.classList.add('off'); fill(at); const main = D[at], face = main.querySelector('.front'), cave = main.firstChild, set = (v) => main.style.setProperty('--p', v), soft = calm();
@@ -115,7 +118,7 @@ export function menu({ start, options, enter, hold, board, early }) {
   const size = () => { if (!root.isConnected) return removeEventListener('resize', size); if (deep) rack.scrollTop = lowY(); else if (!busy) place(); }; addEventListener('resize', size); if (self.ResizeObserver) new ResizeObserver(size).observe(rack);
   /* the light wanders a little on its own */
   const wander = () => { if (calm()) return; ebb(lamp, 'lampx', (u) => `translate:${(9 * Math.sin(u * 2 * Math.PI)).toFixed(3)}cqw 0`, 14.4); ebb(lamp.firstChild, 'lampy', (u) => `translate:0 ${(5 * Math.sin(u * 2 * Math.PI)).toFixed(3)}cqh`, 19.2); };
-  let heard = 0; const rattle = () => { if (document.hidden || busy || !root.isConnected) return; if (deep) return; if (at === N - 1 && ++heard === 2) { snd.knock(3, .3); return; } root.classList.remove('bz'); root.getBoundingClientRect(); root.classList.add('bz'); snd.buzzFar(); snd.hap([120, 90, 120]); };
+  let heard = 0; const rattle = () => { if (document.hidden || busy || !root.isConnected) return; if (deep) return; if (at === N - 1 && !still() && ++heard === 2) { snd.knock(3, .3); return; } root.classList.remove('bz'); root.getBoundingClientRect(); root.classList.add('bz'); snd.buzzFar(); snd.hap([120, 90, 120]); };
   /* the desk is not drawn at all while the cabinet stands in front of it */
   const seen = () => document.body.classList.remove('cab'); document.body.classList.add('cab'); root.remove = () => { seen(); clearInterval(iv); clearInterval(peek); clearTimeout(first); Element.prototype.remove.call(root); };
   /* nothing happens in here until the loading screen is gone */

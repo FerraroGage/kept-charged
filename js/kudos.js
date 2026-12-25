@@ -61,6 +61,8 @@ export const LIST = {
   low: ['No Longer in Service', 'Went back for the one nobody counted.', ''],
   quarry: ['Keep Driving', 'Closed the Quarry Road case.', 'Finish \u201cKeep Driving\u201d.'],
 };
+/* one pin each, all on one sheet, nine across, in the order they are listed */
+const ORDER = Object.keys(LIST); export const pin = (id) => { const i = ORDER.indexOf(id); return h('i.kpin', { style: `--x:${i % 9};--y:${Math.floor(i / 9)}` }); };
 const KEY = 'kept-charged-kudos' + LAB; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
 /* one of them had to change its name to make room */
 if (got.seat && !got.v2) { got.seat2 = got.seat; delete got.seat; } got.v2 = 1;
@@ -70,14 +72,14 @@ export function award(id) {
   if (!LIST[id] || got[id]) return; got[id] = new Date().toISOString().slice(0, 10); try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} q.push(id); emit('kudos', id); if (!showing) next();
 }
 function next() {
-  const id = q.shift(); if (!id) { showing = 0; return; } showing = 1; const b = h('button.kdb', { 'aria-live': 'polite' }, h('span.kdi', { html: icon('f:medal') }), h('span', null, h('small', null, 'Kudos'), h('b', null, LIST[id][0]), h('i', null, LIST[id][1]))); flick(b, { tap: () => { b.remove(); emit('openkudos'); }, gone: () => {} });
+  const id = q.shift(); if (!id) { showing = 0; return; } showing = 1; const b = h('button.kdb', { 'aria-live': 'polite' }, h('span.kdi', null, pin(id)), h('span', null, h('small', null, 'Kudos'), h('b', null, LIST[id][0]), h('i', null, LIST[id][1]))); flick(b, { tap: () => { b.remove(); emit('openkudos'); }, gone: () => {} });
   const free = () => { if (document.querySelector('.busy')) return setTimeout(free, 300); document.getElementById('lines').append(b); snd.kudos(); snd.hap([20, 50, 20, 50, 40]); setTimeout(() => { b.classList.add('off'); setTimeout(() => { b.remove(); next(); }, 300); }, 4600 * (window.__fast || 1)); }; setTimeout(free, 500 * (window.__fast || 1));
 }
 /* the app itself */
 export function kudosApp({ app }) {
   const all = Object.entries(LIST).filter(([k]) => k !== 'low' || got.low), n = count();
   return app('kud', 'Kudos', h('div.kh', null, h('small', null, 'Harrow County Employee Recognition'), h('b', null, `${n} of ${all.length}`), h('div.kbar', null, h('i', { style: `width:${n / all.length * 100}%` })), h('p', null, n < 5 ? 'Your supervisor believes in you.' : n < 15 ? 'You are trending toward a mug.' : n < all.length ? 'You have qualified for a mug. Mugs are out of stock.' : 'There is nothing left to recognize.')),
-    h('div.kl', null, all.sort((a, b) => !!got[b[0]] - !!got[a[0]]).map(([id, [t, d, hint]]) => h('div.kr' + (got[id] ? '.on' : ''), null, h('span.kdi', { html: icon(got[id] ? 'f:medal' : 'f:lock-simple') }), h('span', null, h('b', null, got[id] || hint ? t : '???'), h('small', null, got[id] ? d : hint || 'Ask around.')))))) ;
+    h('div.kl', null, all.sort((a, b) => !!got[b[0]] - !!got[a[0]]).map(([id, [t, d, hint]]) => h('div.kr' + (got[id] ? '.on' : ''), null, got[id] || hint ? h('span.kdi', null, pin(id)) : h('span.kdi.shut', { html: icon('f:lock-simple') }), h('span', null, h('b', null, got[id] || hint ? t : '???'), h('small', null, got[id] ? d : hint || 'Ask around.')))))) ;
 }
 
 /* ---- what counts ---- */

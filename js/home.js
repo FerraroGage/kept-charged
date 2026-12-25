@@ -11,6 +11,10 @@ const KEY = (id) => (id ? `kept-charged-case-${id}` : 'kept-charged-3') + LAB, S
 function note(id, st) { const r = (R[id || 'main'] ||= { best: {} }); if (st.ended) r.ended = 1; for (const f in st.best || {}) if (LETTERS.indexOf(st.best[f]) > LETTERS.indexOf(r.best[f] || '')) r.best[f] = st.best[f]; }
 const put = () => { try { localStorage.setItem(SAVE, JSON.stringify(R)); } catch {} };
 export function record() { note(PACK?.id || '', S); for (const id of ['', ...CASES.map((c) => c.id)]) if (id !== (PACK?.id || '')) try { note(id, JSON.parse(localStorage.getItem(KEY(id)) || '{}')); } catch {} put(); }
+/* the top drawer closed, or every one of the others, however well it went */
+export const cleared = () => { record(); const ok = (id) => !!R[id || 'main']?.ended, top = CASES.filter((c) => c.c.top); return top.some((c) => ok(c.id)) || ['', ...CASES.filter((c) => !c.c.top).map((c) => c.id)].every(ok); };
+/* what is under the last drawer makes no noise once it has burnt out */
+export const still = () => { try { return !!JSON.parse(localStorage.getItem('kept-charged-low' + LAB) || '{}').out && !cleared(); } catch { return false; } };
 on('graded', () => record()); on('ended', () => record());
 
 /* what is left to do: [what, how many, out of how many]. books is every case and its folders, from the board */
