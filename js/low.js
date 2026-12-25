@@ -163,14 +163,20 @@ const B1 = `url("${pic('low_b')}")`, A1 = `url("${pic('low_a')}")`;
 function piece([x, y, w, k], secs, { dx = 0, soft = 0, of = B1 } = {}) {
   const on1 = root?.querySelector('.views>.view:last-child .wall'); if (!on1) return; const e = h('i.lgs' + (soft ? '.soft' : ''), { style: `background-image:${of};clip-path:inset(${y}% ${100 - x - w}% ${100 - y - k}% ${x}%);translate:${dx}px 0` }); on1.append(e); if (soft) { e.getBoundingClientRect(); e.classList.add('in'); } setTimeout(() => { e.classList.remove('in'); setTimeout(() => e.remove(), soft ? 700 : 0); }, secs * 1000);
 }
-const FACE = [[34, 34, 17, 14], [49, 34, 20, 14], [30, 36, 42, 4], [30, 43, 42, 5]], SCRAPS = () => [any(0, 60), any(8, 88), any(20, 60), any(1, 5)], MARKS = [[0, 9, 24, 12], [0, 19, 24, 13], [0, 9, 24, 23]];
+const FACE = [[34, 34, 17, 14], [49, 34, 20, 14], [30, 36, 42, 4], [30, 43, 42, 5]], BIT = [[36, 38, 13, 6], [51, 38, 13, 6], [34, 39, 34, 2.5], [38, 46, 24, 3]], SCRAPS = () => [any(0, 60), Math.random() < .5 ? any(6, 27) : any(54, 90), any(20, 60), any(1, 5)];
+/* what is scratched on the wall, all four rows of it. It is put where it can be read, whatever shape the screen is: the photo is cut off at the sides on a tall one */
+function marks(secs, soft) {
+  const on1 = root?.querySelector('.views>.view:last-child .wall'); if (!on1) return; const n = root.querySelector('.view:last-child .nt'), T = on1.getBoundingClientRect().top + 60, room = n ? n.getBoundingClientRect().top - T : 999, s = Math.min(on1.clientWidth * .31 / 128, on1.clientHeight * .46 / 270, Math.max(100, room) / 262), e = h('i.lgs.lmk' + (soft ? '.soft' : ''), { style: `background-image:${B1};background-size:${768 * s}px auto;background-position:0 ${-130 * s}px;width:${128 * s}px;height:${270 * s}px` }); on1.append(e);
+  if (soft) { e.getBoundingClientRect(); e.classList.add('in'); } else [60, 130, 200].forEach((t, i) => setTimeout(() => { e.style.translate = `${[7, -4, 0][i]}px 0`; }, t)); setTimeout(() => { e.classList.remove('in'); setTimeout(() => e.remove(), soft ? 700 : 0); }, secs * 1000);
+}
 let turn = 0, tense = 0; const hush = (s) => new Promise((r) => setTimeout(r, s * 1000));
 async function twitch() {
   const me = alive; while (alive === me) {
     const lock = !S.open[ID]; await wait(lock ? any(2.4, 4.2) : any(5, 11)); if (alive !== me) return; if (G.st >= 5 || document.hidden || tense) continue;
-    if (calm()) { piece(lock ? MARKS[turn++ % 3] : FACE[turn++ % 4], 2.2, { soft: 1 }); continue; }
+    if (calm()) { if (lock) marks(3, 1); else piece(BIT[turn++ % 4], 2.2, { soft: 1 }); continue; }
     for (let i = 0; i < 2; i++) { piece(SCRAPS(), .08, { dx: any(-9, 9) }); piece(SCRAPS(), .08, { dx: any(-14, 14), of: A1 }); await hush(.11); } if (Math.random() < .5) snd.tick();
-    if (lock) { piece(MARKS[turn++ % 3], any(.8, 1.15), { dx: any(-1, 1) }); await hush(.3); piece(FACE[turn % 4], .1); } else { await hush(.16); piece(FACE[turn++ % 4], any(.16, .42), { dx: any(-3, 3) }); piece(SCRAPS(), .2, { dx: any(-8, 8) }); }
+    /* her face only now and then, and only a scrap of it */
+    turn++; if (lock) { marks(any(1.8, 2.2)); if (turn % 5 === 0) { await hush(.3); piece(BIT[turn % 4], .1); } } else { await hush(.16); if (turn % 3 === 0) piece(BIT[turn % 4], any(.12, .26), { dx: any(-3, 3) }); piece(SCRAPS(), .2, { dx: any(-8, 8) }); piece(SCRAPS(), .3, { dx: any(-5, 5) }); }
   }
 }
 /* twice at the most, minutes apart, and never when somebody has just sat down with it. First everything stops moving and the sound goes away. Then a few seconds of nothing. */
@@ -224,7 +230,7 @@ async function drift() {
 function slow(e) { if (!e.isTrusted || !S.open[ID] || G.st >= 5) return; const b = e.target.closest('button,[data-app]'); if (!b || b.closest('.vbox,.dkp')) return; if (frozen) { e.stopPropagation(); e.preventDefault(); return; } if (tense || Math.random() > .3) return; e.stopPropagation(); e.preventDefault(); frozen = 1; box?.classList.add('stuck'); setTimeout(() => { frozen = 0; box?.classList.remove('stuck'); if (b.isConnected) b.click(); }, any(180, 760)); }
 const blood = () => box?.style.setProperty('--run', `${[0, 34, 58, 100][Math.min(3, G.miss)]}%`);
 /* a wrong answer makes the glass act up. Her face is kept for something else */
-function jolt() { tearUp(); snd.thud(); snd.hap([200, 60, 260]); if (calm()) return; for (let i = 0; i < 4; i++) setTimeout(() => piece(i % 2 ? FACE[i] : SCRAPS(), .12, { dx: any(-10, 10) }), i * 90); }
+function jolt() { tearUp(); snd.thud(); snd.hap([200, 60, 260]); if (calm()) return; for (let i = 0; i < 4; i++) setTimeout(() => piece(i === 1 ? BIT[2] : SCRAPS(), .12, { dx: any(-10, 10) }), i * 90); }
 function quietDown() { box?.classList.add('still'); wall('a'); amb?.(.35); }
 
 /* ---- picking it up and putting it back ---- */
