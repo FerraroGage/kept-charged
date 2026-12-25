@@ -64,7 +64,7 @@ html{background:#050605}
   /* how full the battery is: how much has really arrived, next to how much there was last time */
   try { need = +localStorage.getItem('kc-files') || need; } catch (e) {}
   try { new PerformanceObserver(function (l) { seen += l.getEntries().length; p = Math.max(p, Math.min(.94, seen / need)); }).observe({ type: 'resource', buffered: true }); } catch (e) { p = .5; }
-  try { title = mem('kc-title') || localStorage.getItem('kc-t' + location.hash) || title; } catch (e) {} mem('kc-title', null);
+  try { title = mem('kc-title') || localStorage.getItem('kc-n' + location.hash) || title; } catch (e) {} mem('kc-title', null);
   try { cov = JSON.parse(mem('kc-cov') || 'null'); } catch (e) {} mem('kc-cov', null); if (cov) { cover(cov); setTimeout(function () { if (cov && !reached) { box.remove(); build(); } }, 1700); } else build();
   window.__load = {
     /* leaving for another case: the same screen, with the new name on it, is up before the page goes */

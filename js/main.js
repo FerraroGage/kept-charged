@@ -261,7 +261,7 @@ function jump(id, to) {
 }
 function land(to) { const k = to.startsWith('f:') ? to.slice(2) : to, f = FILES.find((x) => x.id === k || x.phones.includes(k)); if (!f || !isOpen(f) || (S.redo && S.redo.f !== f.id)) return go('table'); if (PH[k] && where !== 'f:' + f.id) { S.flags['s_' + f.id] = 1; if (!done(f)) take(f); save(); } go(to); }
 async function arrive(to) { snd.lights(true); crossing(); mine.badge(); if (S.queue?.length) night.pump(); if (!S.ended && !S.redo && ready().length) await nextFile(); where = ''; go('table'); await wait(.25); land(to); }
-try { localStorage.setItem('kc-t' + location.hash, PACK?.title || 'Unlocked'); } catch {}
+try { localStorage.setItem('kc-n' + location.hash, PACK?.title || 'Unlocked'); } catch {}
 const nameOfCase = (id) => (id ? CASES.find((c) => c.id === id)?.title || 'Case file' : 'Don\u2019t Wait Up');
 /* another case is another page. The loading screen covers the join */
 export function leave(id, cov) { save(); navigator.serviceWorker?.controller?.postMessage('again'); window.__load.leave(nameOfCase(id), () => { history.replaceState(null, '', id ? '#case-' + id : location.pathname + location.search); location.reload(); }, cov); }
