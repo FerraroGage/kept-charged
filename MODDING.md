@@ -47,6 +47,7 @@ Give two people the same phone and they will still look different if one never c
 | Key | What it is |
 |---|---|
 | `code` | Four numbers, or leave it out |
+| `codeOn` | Only if the code is written down on another locked phone: that phone's `id`. T. then helps with that one first |
 | `log` | `["w.fall", "2027-10-09T06:52", "Alerts", "Hard fall", "Two lines\nof text"]`. The third part is the app: `Alerts`, `Sleep`, `Messages` or `Watch` |
 | `pulse` | `{ "id", "day", "from", "to", "name", "sub", "pts": [["23:00", 62], ["03:00", 55]], "mv": [["06:10", "06:40"]], "wob": 3 }`. `pts` are times and heartbeats a minute, and the line is drawn between them. `mv` is when they were moving |
 | `runs` | `{ "id", "t", "name", "route", "end", "stats", "splits", "note" }`. `route` is an SVG path in a 200 by 120 box |

@@ -17,11 +17,11 @@ export const quiet = { on: false };
 const C = { get file() { return PACK ? -1 : FILES.indexOf(current()); }, get done() { return S.file; }, has: (id) => S.bag.includes(ITEMS[id]?.id2 || id), sol: (id) => !!S.solved[id] || FILES.some((f) => f.id === id && done(f)), open: (id) => !!S.open[id], said: (id) => (S.said?.[id] || 0) };
 /* what you could say right now. One question about the thing you are stuck on, and at most one about what is in your hands. Everything else is behind the plus */
 const inHand = () => { const w = place(); return w.startsWith('d:') ? { paper: w.slice(2) } : BENCH[w] ? { phone: w } : w.startsWith('f:') ? { folder: w.slice(2) } : {}; };
-const urgent = ['garage', 'live'], calledIt = (k) => BENCH[k]?.called || 'phone';
+const urgent = ['garage', 'live'], calledIt = (k) => BENCH[k]?.called || 'phone', theOne = (k) => (/^(your|the) |[\u2019']s /i.test(calledIt(k)) ? '' : 'the ') + calledIt(k);
 /* the thing you would ask, in your own words */
 function asking(k) {
   if (!k) return 'Is there anything left to do?'; if (k === 'open') return 'Where do I start?'; if (k === 'back') return 'Which folder am I on?'; if (k === 'hold') return 'What am I missing for this one?'; if (k === 'send') return 'Is this ready to send?'; if (k === 'fill') return 'I think I have it all. Now what?'; if (k === 'unlock' || k === 'pickup') return 'What do I do?';
-  if (k.startsWith('lock.')) { const [, d, app] = k.split('.'); return app === 'vm' ? 'What\u2019s his voicemail PIN?' : app ? `How do I get into ${BENCH[d]?.[app]?.name || 'that account'}?` : `How do I unlock the ${calledIt(d)}?`; }
+  if (k.startsWith('lock.')) { const [, d, app] = k.split('.'); return app === 'vm' ? 'What\u2019s his voicemail PIN?' : app ? `How do I get into ${BENCH[d]?.[app]?.name || 'that account'}?` : `How do I unlock ${theOne(d)}?`; }
   const p = part(k); if (!p) return 'What do I do next?'; const l = p.label || ''; if (/\?$/.test(l)) return l; if (p.do) return `How do I do \u201c${l}\u201d?`; return `Where do I find \u201c${l[0].toLowerCase() === l[0] || /^(The|A|An|What|Some|One|Proof|Something|Where|Who)\b/.test(l) ? l[0].toLowerCase() + l.slice(1) : l}\u201d?`;
 }
 const ownOf = (k) => HELP[k]?.length || 1;
@@ -33,7 +33,7 @@ function sideLine() {
   const f = current(), w = inHand(); if (!PACK) { const u = TALK.find((x) => urgent.includes(x.id) && !C.said(x.id) && x.on(S, C)); if (u) return { t: u.q, x: u }; }
   if (PACK && !f.easy && !away && !C.said('who.' + f.id)) return { t: 'Who are these people?', who: 1 };
   const lost = !f.easy && !C.said('recap.' + f.id + (todo()?.q.id || '')) && { t: 'Can you catch me up?', recap: 1 }; if (away && lost) return lost;
-  if (w.paper) return S.asked === 'd.' + w.paper ? null : { t: 'Is this paper important?', worth: 'd.' + w.paper }; if (w.phone && (S.open[w.phone] || !BENCH[w.phone].code)) return S.asked === 'on.' + w.phone ? null : { t: `Is there anything on the ${calledIt(w.phone)}?`, on: w.phone };
+  if (w.paper) return S.asked === 'd.' + w.paper ? null : { t: 'Is this paper important?', worth: 'd.' + w.paper }; if (w.phone && (S.open[w.phone] || !BENCH[w.phone].code)) return S.asked === 'on.' + w.phone ? null : { t: `Is there anything on ${theOne(w.phone)}?`, on: w.phone };
   if (lost && (S.stuck?.n || 0) > 40) return lost;
   if (!PACK) { const x = TALK.filter((x) => !x.small && !urgent.includes(x.id) && !C.said(x.id) && x.on(S, C)).at(-1); if (x) return { t: x.q, x }; } return null;
 }
@@ -53,13 +53,16 @@ const WHO = { t: ['T', PACK?.t?.name || 'T. (day shift)'], ok: ['O', 'Det. Okafo
 stubs.msgs().forEach(addC); on('c14', (m) => { addC(m); emit('live'); badge(); if (up && phone.reading() === 'c') { snd.ping(); return; } q.push(['c', m.text, m, 1, performance.now()]); if (!banner) next(); });
 export const phone = make('me');
 
-/* nothing shows up under your thumb. A text waits until you have stopped tapping for a few seconds, and if you start again it gets
-   out of the way and stays unread on your phone. Only an emergency (now1) comes sooner, and even that lets the tap finish */
-let touched = 0; const hands = (e) => { touched = performance.now(); if (e.type !== 'wheel' && banner && !banner.now1 && !e.target.closest?.('.tban') && touched - banner.t0 > 500 * fast()) shoo(); };
+/* nothing shows up under your thumb, but everything does show up. A text waits for a short gap after your last tap (or a few seconds at
+   most if you never pause), taps go straight through it for its first moment, and it stays up long enough to read whatever else you are
+   doing. After that the next tap clears it. An emergency (now1) comes sooner */
+let touched = 0, fingers = 0; const readT = (b) => (1300 + b.textContent.length * 40) * fast();
+const hands = (e) => { touched = performance.now(); if (e.type === 'pointerdown') fingers = 1; if (e.type !== 'wheel' && banner && !banner.now1 && !e.target.closest?.('.tban') && touched - banner.t0 > readT(banner)) shoo(); };
+for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, () => { fingers = 0; touched = performance.now(); }, { capture: true, passive: true });
 for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, hands, { capture: true, passive: true });
 /* arriving somewhere counts as doing something */
 export const stir = () => { touched = performance.now(); };
-const still = (n, t0) => { const k = performance.now(), idle = (k - touched) / fast(), late = (k - t0) / fast(); return n ? idle > 900 || late > 3500 : idle > 4200 || (late > 25000 && idle > 1600); };
+const still = (n, t0) => { const k = performance.now(), idle = (k - touched) / fast(), late = (k - t0) / fast(); if (fingers && k - touched < 4000) return false; return n ? idle > 700 || late > 2500 : idle > 1500 || (late > 5000 && idle > 250); };
 export const whenStill = (fn, n = 1) => { const t0 = performance.now(), go = () => (still(n, t0) ? fn() : setTimeout(go, 200 * fast())); go(); };
 const q = []; let banner = null, bt = 0;
 function post(to, m) { const list = to === T ? S.tt : S.ot; list.push({ id: `me.${to}.${(S.mn = (S.mn || 0) + 1)}`, t: now().iso, seen: 0, ...m }); if (to === T) addT(list.at(-1)); if (list.length > 60 && !PACK?.top) list.splice(0, 20); save(); emit('live'); badge(); return list.at(-1); }
@@ -79,8 +82,8 @@ function next() {
   flick(banner, { tap: () => openThread(from), gone: () => { if (banner === mine1) next(); } });
   const off = () => { if (mine1.held) bt = setTimeout(off, 400); else next(); }; bt = setTimeout(off, (3200 + t.length * 62) * fast());
 }
-/* you have gone back to what you were doing, so it goes too. Read in the time it was up, or it still counts as new */
-function shoo() { const b = banner; clearTimeout(bt); banner = null; if (performance.now() - b.t0 < (1200 + b.textContent.length * 34) * fast()) { b.m.seen = 0; save(); badge(); } b.style.pointerEvents = 'none'; b.animate([{ translate: '0 0', opacity: 1 }, { translate: '0 -70%', opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}).then(() => b.remove()); if (q.length) bt = setTimeout(next, 250 * fast()); }
+/* it has been up long enough to read and you are busy again, so it goes */
+function shoo() { const b = banner; clearTimeout(bt); banner = null; b.style.pointerEvents = 'none'; b.animate([{ translate: '0 0', opacity: 1 }, { translate: '0 -70%', opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}).then(() => b.remove()); if (q.length) bt = setTimeout(next, 250 * fast()); }
 /* tapping a text opens the conversation it came from */
 function openThread(from) { if (stage.querySelector('.end, .cabinet')) return next(); if (!up) return raise(from); clearBanners(); if (phone.unlocked()) phone.openLive(from); }
 export const clearBanners = () => { q.length = 0; next(); };
@@ -104,31 +107,37 @@ export const back = () => { if (!up) return false; if (!phone.back()) lower(); r
 
 /* ---- T.'s help ---- */
 const fill = (t) => t.replace('{tab}', current().tab);
+/* a locked phone. When its code is written down on another phone you have not opened either, that one comes first */
+const shutOn = (d) => BENCH[d]?.code && !S.open[d], lockOf = (d) => 'lock.' + (shutOn(BENCH[d].codeOn) ? BENCH[d].codeOn : d);
 /* the one thing to do next, as a key into the help */
 export function step() {
   if (!S.open.me && !PACK) return S.flags.f_me ? 'unlock' : 'pickup';
   if (S.flags.askhelp) return 'choose';
   const t = todo(); if (!t || t.q.extra && done(t.f)) return t?.q.extra && S.ended === '' && !done(t.f) ? 'keeper' : null;
   if (place() === 'table' && !S.flags['s_' + t.f.id]) return 'open'; if (waits(t.q)) return 'hold';
+  /* standing at a lock, that lock is the question */
+  const w = inHand().phone; if (w && w !== 'me' && shutOn(w) && t.f.phones?.includes(w) && HELP['lock.' + w]) return lockOf(w);
   for (const x of t.parts) {
     const k = key(x); if (S.okd[k] || filled(x) || x.slot && found(x)) continue;
-    if (x.slot) { const on = okIds(x), here = on.map((i) => ITEMS[i]).filter(Boolean), gate = here.length && here.every((i) => i.gate && !S.open[i.gate]) && here[0].gate, dev = here.length && here.every((i) => i.dev !== 'paper') && here[0].dev; if (dev && BENCH[dev]?.code && !S.open[dev]) return 'lock.' + dev; if (gate) return 'lock.' + gate; }
-    if (x.tool === 'state') { const dev = x.open.split('.')[0]; return BENCH[dev]?.code && !S.open[dev] ? 'lock.' + dev : 'lock.' + x.open; }
+    if (x.slot) { const on = okIds(x), here = on.map((i) => ITEMS[i]).filter(Boolean), gate = here.length && here.every((i) => i.gate && !S.open[i.gate]) && here[0].gate, dev = here.length && here.every((i) => i.dev !== 'paper') && here[0].dev; if (dev && shutOn(dev)) return lockOf(dev); if (gate) return 'lock.' + gate; }
+    if (x.tool === 'state') { const dev = x.open.split('.')[0]; return shutOn(dev) ? lockOf(dev) : 'lock.' + x.open; }
     return HELP[k] || !x.pick ? k : 'fill';
   }
   return t.parts.every(filled) ? 'send' : 'fill';
 }
 function part(k) { return FILES.flatMap((f) => f.sections).flatMap((s) => s.parts).find((x) => key(x) === k); }
-export function hint(k, n) { const own = HELP[k]; if (own) return fill(own[Math.min(n, own.length - 1)]); const p = part(k); return p?.look || 'I\u2019m not sure on this one. Go back through everything in the folder'; }
+export function hint(k, n) { const own = HELP[k]; if (own) { const t = fill(own[Math.min(n, own.length - 1)]), d = n >= own.length - 1 && k.startsWith('lock.') && k.split('.').length === 2 && k.slice(5); return d ? `${t.replace(/\.$/, '')}. That\u2019s for ${theOne(d)}${t.endsWith('.') ? '.' : ''}` : t; } const p = part(k); return p?.look || 'I\u2019m not sure on this one. Go back through everything in the folder'; }
 /* there is one phone he does not want to talk about. Whatever you ask him then, he gets out of it */
 function reply(t, then) { if (PACK?.mutes && current().mute) t = pick1(PACK.mutes, 'mute'); const L = [].concat(t); S.flags.ttype = 1; emit('live'); const go = () => { const x = L.shift(); setTimeout(() => { S.flags.ttype = L.length ? 1 : 0; T_(x); if (L.length) go(); else { then?.(); emit('live'); } }, (700 + x.length * 13) * fast()); }; go(); }
+/* the right number on the wrong phone. He says so once, rather than let you think the number is no good */
+on('badcode', (d, c) => { if (!d || !helpLevel() || current().mute || S.ended) return; const o = Object.keys(BENCH).find((k) => k !== d && k !== 'me' && BENCH[k].code === c); if (!o || S.said?.[`mix.${d}.${o}`]) return; say(`mix.${d}.${o}`); T_(`${c} is for ${theOne(o)}. ${theOne(d)[0].toUpperCase() + theOne(d).slice(1)} has a different code`); });
 const say = (id) => { (S.said ||= {})[id] = Math.max(1, S.file); save(); };
 const pick1 = (list, k) => { const n = (S.turn ||= {})[k] = ((S.turn?.[k] ?? -1) + 1) % list.length; return list[n]; };
 /* where the thing you need is, next to where you are looking for it */
 function bearing(k) {
   const p = part(k); if (!p?.slot) return ''; const w = inHand(), L = okIds(p).map((i) => ITEMS[i]).filter(Boolean); if (!L.length) return ''; const devs = [...new Set(L.map((i) => i.dev))], onPaper = devs.every((d) => d === 'paper');
-  if (w.phone) { if (devs.includes(w.phone)) return `You\u2019ve got the right phone.`; if (onPaper) return `It\u2019s not on a phone. It\u2019s one of the papers.`; return devs.length === 1 && BENCH[devs[0]] ? `It\u2019s not on the ${calledIt(w.phone)}. Try the ${calledIt(devs[0])}.` : `It\u2019s not on the ${calledIt(w.phone)}.`; }
-  if (w.paper) { if (L.some((i) => i.id === 'd.' + w.paper)) return 'You\u2019re looking right at it.'; return onPaper ? 'It\u2019s not that paper.' : devs.length === 1 && BENCH[devs[0]] ? `It\u2019s not in the papers. Look on the ${calledIt(devs[0])}.` : 'It\u2019s not in the papers.'; } return '';
+  if (w.phone) { if (devs.includes(w.phone)) return `You\u2019ve got the right phone.`; if (onPaper) return `It\u2019s not on a phone. It\u2019s one of the papers.`; return devs.length === 1 && BENCH[devs[0]] ? `It\u2019s not on ${theOne(w.phone)}. Try ${theOne(devs[0])}.` : `It\u2019s not on ${theOne(w.phone)}.`; }
+  if (w.paper) { if (L.some((i) => i.id === 'd.' + w.paper)) return 'You\u2019re looking right at it.'; return onPaper ? 'It\u2019s not that paper.' : devs.length === 1 && BENCH[devs[0]] ? `It\u2019s not in the papers. Look on ${theOne(devs[0])}.` : 'It\u2019s not in the papers.'; } return '';
 }
 /* every time you ask about the same thing he says more: a nudge, a pointer, then the answer. You decide when. On "some" the answer itself takes a while */
 function help() {
@@ -202,7 +211,7 @@ export function switched(a, b) {
 /* the same, coming over from another case */
 export function crossed(from) { if (S.ended || !S.started || long()) return; const t = todo(); setTimeout(() => T_(`Switching over from ${from}? Ok, everything over there is saved.${t?.q.title && !t.f.easy ? ` On this one you were in the ${short(t.f)} folder, on \u201c${t.q.title}\u201d` : ''}`), 1200 * fast()); }
 /* where you left off, if it has been a while: the folder, the question, and the last thing you did. "Can you catch me up?" is there to tap for the rest */
-let away = 0; const thing = (it) => { const n = nameOf(it.author).split(' ')[0]; return it.kind === 'text' && n ? `a text from ${n}` : it.kind === 'photo' && BENCH[it.dev]?.called ? `a photo off the ${calledIt(it.dev)}` : it.kind === 'paper' && it.text ? `the ${it.text.replace(/^(The|A) /i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : ''; };
+let away = 0; const thing = (it) => { const n = nameOf(it.author).split(' ')[0]; return it.kind === 'text' && n ? `a text from ${n}` : it.kind === 'photo' && BENCH[it.dev]?.called ? `a photo off ${theOne(it.dev)}` : it.kind === 'paper' && it.text ? `the ${it.text.replace(/^(The|A) /i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}` : ''; };
 on('bag', (id) => { const it = ITEMS[id], w = it && S.bag.includes(id) && it.dev !== 'me' && thing(it); if (w) S.did = ['b', w]; }); const long = () => Date.now() - (S.seen || Date.now()) >= 25 * 6e4;
 export function welcome() {
   const t = todo(), gap = long(); S.seen = Date.now(); save(); if (!gap || !t || current().easy || S.live.some((m) => !m.seen)) return; away = 1; const d = S.did, last = !d ? '' : d[0] === 'q' ? `. You\u2019d just answered \u201c${d[1]}\u201d` : `. The last thing you bagged was ${d[1]}`;

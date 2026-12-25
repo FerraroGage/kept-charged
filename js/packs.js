@@ -51,7 +51,7 @@ export function problems(c, phones) {
     const n = `Phone "${p.id}"`; if (!/^[a-z0-9]+$/.test(p.id || '')) say(`${n}: "id" must be lower-case letters and numbers.`); if (p.id === 'me') say('"me" is the player\'s own phone. Call it something else.'); if (seen.has(p.id)) say(`${n} is listed twice.`); seen.add(p.id);
     if (!phones[p.model]) say(`${n}: there is no phone model called "${p.model}". Known: ${Object.keys(phones).join(', ')}.`);
     if (!p.called) say(`${n} needs "called", such as "green phone".`); if (p.play && !PLAY.includes(p.play)) say(`${n}: "play" must be one of ${PLAY.join(', ')}.`); if (!P[p.owner_id]) say(`${n}: "owner_id" must be a key in "people".`);
-    if (p.live && (!P[p.live.from] || !p.live.name || !p.live.steps?.length)) say(`${n}: "live" needs "name", "from" (a key in "people") and "steps".`); if (p.code && !/^\d{4,8}$/.test(p.code)) say(`${n}: "code" must be 4 to 8 digits.`);
+    if (p.live && (!P[p.live.from] || !p.live.name || !p.live.steps?.length)) say(`${n}: "live" needs "name", "from" (a key in "people") and "steps".`); if (p.code && !/^\d{4,8}$/.test(p.code)) say(`${n}: "code" must be 4 to 8 digits.`); if (p.codeOn && !c.phones.some((x) => x.id === p.codeOn)) say(`${n}: "codeOn" is "${p.codeOn}", which is not a phone in this case.`);
     for (const t of p.threads || []) t.msgs.forEach((m, i) => { if (!time.test(m[0])) say(`${n}, thread "${t.id}", message ${i}: time "${m[0]}" should look like 2026-11-16T15:52.`); if (m[1] !== 'me' && !P[m[1]]) say(`${n}, thread "${t.id}", message ${i}: "${m[1]}" is not in "people".`); });
   }
   if ((c.phones || []).filter((p) => phones[p.model]?.skin === 'kestrel').length > 1) say('A case can hold one flip phone at most.');

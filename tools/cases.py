@@ -15,6 +15,10 @@ def shot(save, n, *a, size=(1200, 900), cam={}, after=None, **k):
     im = view(*a, aspect=size[0] / size[1], **k); im = camera(im, size, **{**dict(noise=4, chroma=3, q=82), **cam}); save(n, after(im) if after else im)
 def flip(save, n, *a, cam={}, **k): save(n, camera(view(*a, native=320, **k), (320, 240), **{**dict(noise=7, chroma=7, contrast=1.12, sat=.8, vign=.35, q=38, sharpen=.9, big=False), **cam}), 82)
 def print_of(im, x, y, w, **k): h = int(w * 1.16); return camera(tone(fit(im[y:y + h, x:x + w], 400, 464), **k), (400, 464), big=False, noise=4, chroma=2, vign=.1)
+def school(save, name, base, colours, hair):
+    """a school photo. The face comes from one person and the colouring from another"""
+    from faces import img, aged, mix; from portrait import studio
+    im = studio(img(mix(aged(*base), aged(*colours), range(8, 16)), 4), hair=hair); im = tone(fit(im, 464, 464)[:, 32:432], .86); save("id_" + name, camera(im, (400, 464), big=False, noise=3, chroma=2, vign=.12, sharpen=.25, contrast=1.0), 82)
 def staff(save, **who):
     """name=(face, how far from average, steps older or younger)"""
     from faces import img, aged
@@ -47,7 +51,7 @@ if "fall" in only:
     shot(s, "field_meet", "meadow", 70, 4, 0, 78, ev=-.7); shot(s, "field_meet2", "meadow", 8, 6, -2, 70, ev=-.6); shot(s, "road_long", "road", -120, -4, 0, 70, size=P, ev=-1.7, wb=(1.12, .98, .82), cam=dict(noise=5, chroma=3))
     shot(s, "overpass_set", "overpass", 74, -2, 0, 70, ev=-1.4, cam=dawn); shot(s, "home_overpass", "overpass", 60, 2, 0, 54, size=(780, 1560), ev=-1.5, cam=dawn)
     s("sc_trail", camera(tone(cv2.imread(PROPS + "sc_trail.png"), .95, 1.35), (1200, 900), big=False, noise=6, chroma=4, vign=.28))
-    staff(s, lorlie=(503, .71, -.15), brooklie=(668, .71, -.2), mason=(532, .71, -.35), colt=(683, .71, -.9), coach=(571, .71), walt=(675, .71, 1.5))
+    staff(s, brooklie=(668, .71, -.2), mason=(532, .71, -.35), colt=(683, .71, -.9), coach=(571, .71), walt=(675, .71, 1.5)); school(s, "lorlie", (705, .6, -.9), (714, .75, 0), 1.32)
 if "home" in only:
     s = out("home"); dim = dict(noise=9, chroma=7, smooth=18)
     shot(s, "hall_night", "house", -42, -3, 3, 66, size=P, ev=-3.3, wb=(1.18, .98, .74), cam=dict(noise=11, chroma=8, smooth=20, motion=(5, 80))); shot(s, "moved_in", "house", 92, -2, 0, 78, ev=-.7, cam=dict(noise=3, chroma=2))

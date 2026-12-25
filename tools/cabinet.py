@@ -18,9 +18,9 @@ with sync_playwright() as p:
             g.on('pageerror', lambda e: err.append(str(e))); g.on('console', lambda m: err.append(m.text) if m.type in ('warning', 'error') else None)
             g.add_init_script(f"try{{sessionStorage.setItem('kc-nofull','1');if(!localStorage.getItem('kept-charged-opt'))localStorage.setItem('kept-charged-opt','{opt}')}}catch{{}}")
             g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_selector('.cabinet.lit'); g.wait_for_timeout(1000)
-            g.evaluate("k=>document.querySelector('.rack').scrollTo(0,k*document.querySelector('.dmain').offsetHeight)", k); g.wait_for_timeout(800); g.evaluate(WATCH)
-            g.touchscreen.tap(*g.evaluate("()=>{const b=document.querySelector('.mid .card').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]}")); g.wait_for_timeout(3800)
-            if not k: ok = not err and g.query_selector('.alb.in') is not None and g.query_selector('.cabinet') is not None; bad += not ok; print('ok ' if ok else 'BAD', who, 'locked drawer', err); c.close(); continue
+            g.evaluate("k=>document.querySelectorAll('.cidx .cn')[k].click()", k); g.wait_for_timeout(800); g.evaluate(WATCH)
+            g.touchscreen.tap(*g.evaluate("()=>{const b=document.querySelector('KNOB').getBoundingClientRect();return [b.x+b.width/2,WHERE]}".replace('KNOB', '.mid .card' if k else '.dtop').replace('WHERE', 'b.y+b.height/2' if k else 'b.bottom-30'))); g.wait_for_timeout(3800)
+            if not k: ok = not err and g.evaluate("document.querySelector('.cwhich').textContent.startsWith('1')") and g.query_selector('.alb.in') is not None and g.query_selector('.cabinet') is not None; bad += not ok; print('ok ' if ok else 'BAD', who, 'locked drawer', err); c.close(); continue
             seen = g.evaluate("sessionStorage.getItem('seen')"); ok = seen.startswith('shut sliding open folder') and 'charger' not in seen and not err and not g.query_selector('.cabinet'); bad += not ok
             print('ok ' if ok else 'BAD', who, 'case', k, seen, err); c.close()
     b.close()

@@ -596,6 +596,7 @@
    ],
    "owner_id": "tess",
    "code": "1989",
+   "codeOn": "tm",
    "bagnote": "T. took it off the hallway wall. Locked: 4 numbers.",
    "home": {
     "state": "Disarmed by the police",
