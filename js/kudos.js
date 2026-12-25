@@ -58,6 +58,7 @@ export const LIST = {
   home: ['Only the Cat', 'Found Tess Marlow alive. You counted the feet twice.', 'Finish \u201cOnly the Cat\u201d.'],
   ticket: ['Same Six Numbers', 'Closed the Nyberg case. Nobody stole the ticket.', 'Finish \u201cSame Six Numbers\u201d.'],
   okay: ['I\u2019m OK', 'Answered a question that was not meant for you.', ''],
+  low: ['No Longer in Service', 'Went back for the one nobody counted.', ''],
   quarry: ['Keep Driving', 'Closed the Quarry Road case.', 'Finish \u201cKeep Driving\u201d.'],
 };
 const KEY = 'kept-charged-kudos' + LAB; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
@@ -74,7 +75,7 @@ function next() {
 }
 /* the app itself */
 export function kudosApp({ app }) {
-  const all = Object.entries(LIST), n = count();
+  const all = Object.entries(LIST).filter(([k]) => k !== 'low' || got.low), n = count();
   return app('kud', 'Kudos', h('div.kh', null, h('small', null, 'Harrow County Employee Recognition'), h('b', null, `${n} of ${all.length}`), h('div.kbar', null, h('i', { style: `width:${n / all.length * 100}%` })), h('p', null, n < 5 ? 'Your supervisor believes in you.' : n < 15 ? 'You are trending toward a mug.' : n < all.length ? 'You have qualified for a mug. Mugs are out of stock.' : 'There is nothing left to recognize.')),
     h('div.kl', null, all.sort((a, b) => !!got[b[0]] - !!got[a[0]]).map(([id, [t, d, hint]]) => h('div.kr' + (got[id] ? '.on' : ''), null, h('span.kdi', { html: icon(got[id] ? 'f:medal' : 'f:lock-simple') }), h('span', null, h('b', null, got[id] || hint ? t : '???'), h('small', null, got[id] ? d : hint || 'Ask around.')))))) ;
 }

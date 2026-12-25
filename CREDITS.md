@@ -43,15 +43,36 @@ The security camera figures are drawn by `tools/cctv.py`. The broken and scratch
 
 The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The corkboard, its pins and its stars were made by `tools/cork.py`. The badge, the coat, the papers on tables and the evidence markers were built in Blender by `tools/props.py`. `tools/scenes.py` added the drips. They are not from real scenes.
 
-The two clips in the last case, of the evidence room and the door, were made with [Canva](https://www.canva.com)'s AI video maker. The room and the person in it do not exist. `tools/cuts.py` turns them into camera footage. The stapler was built in three.js by `tools/stapler.py`.
+The two clips in the last case, of the evidence room and the door, were made with [Canva](https://www.canva.com)'s AI video maker. The room and the person in it do not exist. `tools/cuts.py` turns them into camera footage. The stapler was built in three.js by `tools/stapler.py`, and the padlocks in Blender by `tools/padlock.py`.
 
 Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
+
+Some of the photos on people's phones are real ones from [Wikimedia Commons](https://commons.wikimedia.org), all public domain or CC0, cropped and given the look of the phone they are on. Thank you to Andy Li, BLM Alaska, Lights and freedom, Guywelch2000, Carol M. Highsmith, Mschel, Aaron Burden, the U.S. Forest Service, Alexander Scholten, Z3lvs, Tomwsulcer, Gerda Arendt, Willthacheerleader18, Nathan Anderson, Leon Brooks, Boyd Norton and the U.S. National Archives. The circuit board is by Slick, CC0.
+
+The old buildings are real, and so is the footage of them. It is used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It was cut, slowed down, darkened and added to for the game, and nobody who filmed it had anything to do with that:
+
+- [Urbex - Exploration d'un hopital](https://commons.wikimedia.org/wiki/File:Urbex_-_Exploration_d%27un_hopital.webm) by Charlotte Floderer
+- [Exploration Urbaine - Hopital à Dreux](https://commons.wikimedia.org/wiki/File:Exploration_Urbaine_-_Hopital_%C3%A0_Dreux.webm) by memoires de villes
+- [Abandoned Goodyear Factory (Urban Exploring) - Bowmanville, Ontario, Canada (01)](https://commons.wikimedia.org/wiki/File:Abandoned_Goodyear_Factory_(Urban_Exploring)_-_Bowmanville,_Ontario,_Canada_(01).webm) by Drozwik Drones
 
 ## Music
 
 "Mysterious Ambience" by [cynicmusic](https://opengameart.org/content/mysterious-ambience-song21) (The Cynic Project, pixelsphere.org), listed on OpenGameArt under CC0 among other licences. This copy came from [FreeBlocks](https://github.com/dorkster/freeblocks), which joined two of his pieces together. `tools/music.py` slows it down and makes it sound like it is in another room.
 
 The voices are not real people. They, and the footsteps, knocks, door, stamp and drawer, were made with [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) on its free plan, so they can be used here for free but not sold. If you use this game in anything commercial, replace `audio/voicemail.mp3`, `audio/ride.mp3` and `audio/foley.mp3`. The phone line and wind effects are added by `tools/calls.py`.
+
+## Sound effects
+
+The padlock, the falling metal, the tape, paper, pens, buttons, keys, wings, glass and static in `audio/real.mp3` are real recordings, all CC0. Thank you to:
+
+- [Ben Burnes](https://www.abstractionmusic.com), for the toolbox, small mechanisms, paper cutter, books and writing, keyboard, whoosh and shop recordings. The phone interference is by NazdyNate and the sticker by CaptSubtle, from his Micro Packs
+- [rubberduck](https://opengameart.org/users/rubberduck) on OpenGameArt, for the lock, falling metal and glass
+- [Kenney](https://kenney.nl), for the latch, cards and books
+- [lucaslima](https://freesound.org/people/lucaslima/sounds/339521/) on Freesound, for the VHS deck
+
+Wind, water, breathing, creaking wood and people on stairs come from Freesound, all CC0: Adam_N, alienistcog, eliasheuninck, harleto, heifara, hybu, klangfabrik, kyles, morosopher, Mydo1, nickrave, RutgerMuller, Ryding, stijnjobse, tec studios and toiletrolltube, from the CC0 part of [ESC-50](https://github.com/karolpiczak/ESC-50), which is where these copies are from.
+
+They came by way of the [CC0 collection](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds) kept by lavender.pet and the [free-sfx-library](https://github.com/Robj1925/free-sfx-library). `tools/real.py` cuts and packs them. Beeps, buzzes and ringtones are still made in the browser.
 
 ## Fonts and icons
 

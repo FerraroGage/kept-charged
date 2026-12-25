@@ -133,7 +133,7 @@ function options() {
 
 
 /* who and what the game is made of. The long version is CREDITS.md */
-const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven, CC0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices, footsteps and doors', 'elevenlabs.io'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
+const CREDITS = [['made by', 'FerraroGage'], ['places', 'photos from Poly Haven and Wikimedia Commons'], ['old buildings', 'filmed by Charlotte Floderer, memoires de villes and Drozwik Drones, CC BY 3.0'], ['faces', 'made with Google Gemini and StyleGAN. nobody here is real'], ['music', '\u201cMysterious Ambience\u201d by cynicmusic'], ['voices, footsteps and doors', 'elevenlabs.io'], ['fonts and icons', 'Barlow, Courier Prime, Reenie Beanie, Rubik, Source Sans 3, Phosphor'], ['phones and cabinet', 'built in three.js']];
 function credits(m) {
   const note = m.querySelector('.sticky'), was = [...note.childNodes]; snd.page(); m.setAttribute('aria-label', 'Credits');
   note.replaceChildren(h('h2', { onclick: () => lab.tap(stage) }, 'credits'), h('dl.crd', null, [...(PACK?.credit ? [['this case', PACK.credit]] : []), ...CREDITS].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
@@ -283,6 +283,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { snd
 document.body.classList.toggle('calm', !!OPT.calm); S.pumping = 0; S.flags.typing = 0; S.flags.ttype = 0;
 /* the real phone's back button: close what is on top, then one step back */
 function goBack() {
+  if ($('.lowv')) return emit('lowback');
   if (shut() || board.close()) return;
   if ($('.sticky')) return $('.sticky .ok').click(); if ($('.chooser')) return $('.chooser').remove(); if ($('.cabinet') || $('.end')) return; if (mine.back()) return; if (where === 'table') return cabinet();
   if (PH[where]?.back?.()) return; if (where.startsWith('f:')) return go('table'); go('f:' + (where.startsWith('d:') ? fileOf : FILES.find((x) => x.phones.includes(where)).id));

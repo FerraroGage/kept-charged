@@ -209,7 +209,7 @@ There is one quiet piano piece, then about a minute of nothing, then the piece a
 - `js/look.js` has pinch to zoom and the magnifying glass. `js/setup.js` has Settings, wallpapers and moving apps around.
 - `js/tools.js` has the hands-on puzzles, `js/web.js` the browser, profiles, accounts and voicemail, `js/kudos.js` the achievements.
 - `js/power.js` runs the batteries. `js/social.js` puts one post on every phone that should have it.
-- `js/apps.js` has the video app and Moth. Worm and Paddle are in `js/flip.js`, the rest of the games in `js/games.js`. `js/moves.js` opens and closes folders.
+- `js/apps.js` has the video app. Moth is in `js/moth.js`. Worm and Paddle are in `js/flip.js`, the rest of the games in `js/games.js`. `js/moves.js` opens and closes folders.
 - `img/photos/s/` has small copies of the photos for grids. Run `tools/thumbs.sh` after adding one.
 - `cases/` also holds every other case. `js/packs.js` finds them and explains what is wrong with a broken one.
 - `js/menu.js` is the cabinet. It has a drawer for whatever is in `cases/index.json`. A swipe only looks through them and a tap opens one.

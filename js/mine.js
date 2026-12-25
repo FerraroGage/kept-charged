@@ -76,7 +76,7 @@ export const ok = (t) => text(O, t);
 export const nowT = (t) => text(T, t, 1), nowOk = (t) => text(O, t, 1);
 function next() {
   clearTimeout(bt); banner?.remove(); banner = null; const u = q.findIndex((x) => x[3]); if (u > 0) q.unshift(q.splice(u, 1)[0]); const n = q[0]; if (!n) return;
-  if (!still(n[3], n[4]) || document.querySelector('.cut')) { bt = setTimeout(next, 250 * fast()); return; }
+  if (!still(n[3], n[4]) || document.querySelector('.cut,.w14,.snapc,body.midgame')) { bt = setTimeout(next, 250 * fast()); return; }
   q.shift(); const [from, t, m, now1] = n; if (m.seen) return next(); m.seen = 1; save(); badge(); if (!quiet.on) snd.ping(); snd.hap([60, 50, 60]);
   const mine1 = banner = h('button.tban.' + from, { 'aria-live': 'polite' }, h('span.ta', null, WHO[from][0]), h('span.tx', null, h('b', null, WHO[from][1]), h('span', null, t))); document.getElementById('lines').append(banner); banner.t0 = performance.now(); banner.now1 = now1; banner.m = m;
   flick(banner, { tap: () => openThread(from), gone: () => { if (banner === mine1) next(); } });
@@ -130,7 +130,7 @@ export function hint(k, n) { const own = HELP[k]; if (own) { const t = fill(own[
 /* there is one phone he does not want to talk about. Whatever you ask him then, he gets out of it */
 function reply(t, then) { if (PACK?.mutes && current().mute) t = pick1(PACK.mutes, 'mute'); const L = [].concat(t); S.flags.ttype = 1; emit('live'); const go = () => { const x = L.shift(); setTimeout(() => { S.flags.ttype = L.length ? 1 : 0; T_(x); if (L.length) go(); else { then?.(); emit('live'); } }, (700 + x.length * 13) * fast()); }; go(); }
 /* the right number on the wrong phone. He says so once, rather than let you think the number is no good */
-on('badcode', (d, c) => { if (!d || !helpLevel() || current().mute || S.ended) return; const o = Object.keys(BENCH).find((k) => k !== d && k !== 'me' && BENCH[k].code === c); if (!o || S.said?.[`mix.${d}.${o}`]) return; say(`mix.${d}.${o}`); T_(`${c} is for ${theOne(o)}. ${theOne(d)[0].toUpperCase() + theOne(d).slice(1)} has a different code`); });
+on('badcode', (d, c) => { if (!d || BENCH[d]?.own || !helpLevel() || current().mute || S.ended) return; const o = Object.keys(BENCH).find((k) => k !== d && k !== 'me' && BENCH[k].code === c); if (!o || S.said?.[`mix.${d}.${o}`]) return; say(`mix.${d}.${o}`); T_(`${c} is for ${theOne(o)}. ${theOne(d)[0].toUpperCase() + theOne(d).slice(1)} has a different code`); });
 const say = (id) => { (S.said ||= {})[id] = Math.max(1, S.file); save(); };
 const pick1 = (list, k) => { const n = (S.turn ||= {})[k] = ((S.turn?.[k] ?? -1) + 1) % list.length; return list[n]; };
 /* where the thing you need is, next to where you are looking for it */

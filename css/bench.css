@@ -18,7 +18,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .fsl{margin:4px 0 2px;padding:0 0 0 25px;font-size:27px;line-height:1}.fsl li{padding:4px 0}.fsl small{display:block;font-size:22px;opacity:.75;margin-top:2px}.fsi{display:inline-block;width:19px;vertical-align:-3px;margin:0 2px}.fsi svg{display:block}.fsn{font-size:23px;opacity:.85;margin-top:4px!important}
 
 body{font:400 16px/1.35 Barlow,sans-serif;color:#eee;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;touch-action:manipulation}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
 button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offset:2px}
 [hidden]{display:none!important}img{display:block}p,h1,h2,h3{margin:0}
 #stage{position:fixed;inset:0;margin:auto;width:100%;max-width:max(480px,60dvh);container-type:size;overflow:hidden}
@@ -110,3 +110,6 @@ button:focus-visible,select:focus-visible{outline:2px solid #f0c64a;outline-offs
 @media(orientation:landscape) and (max-height:480px){#stage>*{visibility:hidden}#stage::after{content:"This one is held upright.";position:absolute;inset:0;display:grid;place-items:center;font:34px "Reenie Beanie",cursive;color:#e6dcc1}}
 @media(prefers-reduced-motion:reduce){.swg,.gloom,.pico .face{animation:none!important}}
 .ld{opacity:0}.lded{animation:lded .22s ease-out}@keyframes lded{from{opacity:0}}
+
+/* scrolling yes, zooming the whole page no */
+html,body,#stage,button{touch-action:pan-x pan-y}

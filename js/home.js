@@ -5,7 +5,7 @@ import { LETTERS } from './grade.js';
 import * as stubs from './stubs.js';
 
 /* these can only be had by starting over, by playing at some hour, or by getting it wrong, so nobody has to */
-const EXTRA = ['d0', 'd1', 'd2', 'quiet', 'heard', 'late', 'wrongseat', 'everybody'];
+const EXTRA = ['d0', 'd1', 'd2', 'quiet', 'heard', 'late', 'wrongseat', 'everybody', 'low'];
 const KEY = (id) => (id ? `kept-charged-case-${id}` : 'kept-charged-3') + LAB, SAVE = 'kept-charged-record' + LAB; let R = {}; try { R = JSON.parse(localStorage.getItem(SAVE) || '{}'); } catch {}
 /* the best anybody has done in a case is kept here too, so starting a case over does not take an A away */
 function note(id, st) { const r = (R[id || 'main'] ||= { best: {} }); if (st.ended) r.ended = 1; for (const f in st.best || {}) if (LETTERS.indexOf(st.best[f]) > LETTERS.indexOf(r.best[f] || '')) r.best[f] = st.best[f]; }

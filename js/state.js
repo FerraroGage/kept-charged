@@ -27,7 +27,7 @@ const own = (n) => PACK && /\.\w+$/.test(n);
 export const photo = (n) => (own(n) ? `cases/${PACK.id}/${n}` : `img/photos/${n}.webp`);
 export const thumb = (n) => (own(n) ? (PACK.small ? `cases/${PACK.id}/s/${n}` : photo(n)) : `img/photos/s/${n}.webp`);
 share(BENCH, (real ? PACK.blinks : V.BLINKS) || []);
-export const clip = (n) => (own(n + '.mp4') && !/^(ep|ghost)/.test(n) ? `cases/${PACK.id}/${n}` : `img/video/${n}`);
+export const clip = (n) => (own(n + '.mp4') && !/^(ep|ghost|low_)/.test(n) ? `cases/${PACK.id}/${n}` : `img/video/${n}`);
 export const FLIP = Object.keys(BENCH).find((k) => PHONES[BENCH[k].model]?.skin === 'kestrel');
 
 /* testing has a save of its own, so it can never touch a real one. See lab.js */

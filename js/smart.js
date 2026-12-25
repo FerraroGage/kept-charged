@@ -1,5 +1,5 @@
 // The touch phones: 2014, 2018 and 2026. Same bones, different skins (see css/phones.css).
-import { S, OPT, save, h, on, emit, when, now, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, PACK, want } from './state.js';
+import { S, OPT, save, h, on, emit, when, now as clock1, MONTH, isToday, isYesterday, isBagged, nameOf, photo as src, thumb, BENCH, PHONES, PACK, want } from './state.js';
 import { icon } from './icons.js';
 import { vidtube } from './apps.js';
 import { GAMES, played } from './games.js';
@@ -19,6 +19,8 @@ export const wear = (dev, model) => { let n = 7; for (const c of `${PACK?.id || 
 
 export function make(dev) {
   const D = BENCH[dev], M = D.apps ? { ...PHONES[D.model], apps: D.apps } : PHONES[D.model], old = M.skin === 'orrin', mid = M.skin === 'pico', neu = M.skin === 'vela', w8 = old ? 'l:' : 'f:', air0 = dev === 'wh';
+  /* a phone can have a clock that stopped */
+  const stopped = D.at && { ...when(D.at), iso: D.at, month: MONTH[when(D.at).m - 1] }, now = stopped ? () => stopped : clock1;
   const live = () => D.live || [];
   const hot = (ids) => ids.some((id) => want.ids.has(id) && !isBagged(id));
   let root, views, stack = [], sb, playing = null;
@@ -102,7 +104,7 @@ export function make(dev) {
       list.replaceChildren(...out);
       /* a suggestion pops up once, when it is new. More texts coming in leave it where it is */
       if (t.live) { t.msgs().forEach((m) => { m.seen = 1; }); save(); const q = t.quick?.() || [], seenQ = v.seenQ ||= {}; for (const k in seenQ) if (!q.includes(k)) delete seenQ[k]; if (q.length) list.append(h('div.quick' + (t.stack ? '.stack' : ''), null, q.map((s, i) => { const age = performance.now() - (seenQ[s] ??= performance.now() + i * 70); return h('button', { class: age < 280 ? 'pop' : null, style: age < 280 ? `animation-delay:${Math.round(-age)}ms` : null, onclick: () => t.pick(i, s) }, s); }))); if (t.typing?.()) list.append(h('div.m', null, h('div.bub.dots3', null, h('i'), h('i'), h('i')))); v.querySelector('.compose')?.remove(); const more = t.plus?.(); if (more) v.append(h('button.compose.plus1', { onclick: () => { snd.click(1.1); more(); }, 'aria-label': 'More to ask' }, I('plus'), h('span', null, 'Ask for something else'))); }
-      else v.querySelector('.compose')?.remove(), v.append(h('div.compose', null, !old && I('plus'), h('span', null, (air0 && S.airplane) || old ? 'No service' : mid ? 'Text message' : 'Message')));
+      else v.querySelector('.compose,.dft')?.remove(), v.append(t.draft?.() || h('div.compose', null, !old && I('plus'), h('span', null, (air0 && S.airplane) || old ? 'No service' : mid ? 'Text message' : 'Message')));
       const b = v.querySelector('.body'); b.scrollTop = b.scrollHeight; requestAnimationFrame(() => { b.scrollTop = b.scrollHeight; });
     };
     v.live = t.live ? t.id : ''; v.redraw = draw; v.addEventListener('shown', draw); draw(); if (!t.live) emit('seen', `${dev}.${t.id}`); return v;
@@ -155,8 +157,8 @@ export function make(dev) {
   const setWall = () => root.style.setProperty('--wall', wallCss(wallOf(dev, D)));
 
   /* shell */
-  const pct = () => power.level(dev);
-  const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, !old && I(air0 && S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), `${pct()}%`, h('i.bat' + (pct() <= 20 ? '.lo' : S.tog?.[dev + '.low'] ? '.eco' : ''), { style: `--b:${pct()}%` })));
+  const pct = () => D.pct?.() ?? power.level(dev);
+  const bars = () => sb?.replaceChildren(h('span', null, old ? 'No SIM' : now().time), ...(old ? [h('span', null, `${now().time} ${now().ap}`)] : []), h('span.r', null, D.signal && !D.signal() ? h('span.nosv', null, 'No service') : !old && I(air0 && S.airplane ? 'f:airplane-tilt' : 'f:wifi-high'), `${pct()}%`, h('i.bat' + (pct() <= 20 ? '.lo' : S.tog?.[dev + '.low'] ? '.eco' : ''), { style: `--b:${pct()}%` })));
   on('power', (d) => { if (d === dev && alive()) bars(); });
   on('lowbatt', ([d, n]) => { if (d !== dev || !alive()) return; root.querySelector('.lowb')?.remove(); const b = h('div.lowb', { onclick: () => b.remove() }, h('i.bat.lo', { style: `--b:${n}%` }), h('span', null, h('b', null, 'Battery low'), h('small', null, `${n}% left`))); root.querySelector('.screen').append(b); setTimeout(() => b.remove(), 3600); });
   function build() {
@@ -177,6 +179,6 @@ export function make(dev) {
   on('minute', () => { if (alive()) { bars(); stack[0]?.tickClock?.(); if (stack.length === 1 && !stack[0]?.ar?.edit()) stack[0]?.refresh?.(); } });
   on('bag', (id) => { if (!alive()) return; root.querySelectorAll('[data-id]').forEach((e) => { const k = e.dataset.id; e.classList.toggle('bagd', isBagged(k) || (e.querySelector?.('img') && isBagged(id) && e.querySelector('img').src.includes(id.replace('p.', '') + '.webp'))); }); });
   on('live', () => { if (!alive() || !D.live) return; const v = stack.at(-1); if (v?.live) v.redraw(); else v?.refresh?.(); });
-  const api = { build, leave: stop, openApp: (id) => { if (stack[0]?.digit) return; home(); setTimeout(() => root.querySelector(`[data-app="${[...M.apps, ...(M.dock || [])].find((a) => a[0] === id)?.[1]}"]`)?.click(), 40); }, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack[0]?.ar?.edit()) { stack[0].ar.done(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && stack.at(-1)?.live, openLive: (id) => { const t = live().find((x) => !id || x.id === id); if (!t || stack.at(-1)?.live === t.id || !stack.at(-1)?.classList) return; if (stack[0]?.digit) return; home(); setTimeout(() => push(thread(t)), 10); }, fresh: () => { if (stack.length === 1) { if (!stack[0]?.ar?.edit()) stack[0]?.refresh?.(); } else stack.at(-1)?.refresh?.(); }, unlocked: () => !stack[0]?.digit, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
+  const api = { build, leave: stop, show: (v, k) => push(v, k), app, bars: () => bars(), top: () => stack.at(-1), home: () => home(), openApp: (id) => { if (stack[0]?.digit) return; home(); setTimeout(() => root.querySelector(`[data-app="${[...M.apps, ...(M.dock || [])].find((a) => a[0] === id)?.[1]}"]`)?.click(), 40); }, back: () => { if (root.querySelector('.shade')) { root.querySelector('.sbk').click(); return true; } if (stack[0]?.ar?.edit()) { stack[0].ar.done(); return true; } if (stack.length < 2) return false; pop(); return true; }, reading: () => alive() && stack.at(-1)?.live, openLive: (id) => { const t = live().find((x) => !id || x.id === id); if (!t || stack.at(-1)?.live === t.id || !stack.at(-1)?.classList) return; if (stack[0]?.digit) return; home(); setTimeout(() => push(thread(t)), 10); }, fresh: () => { if (stack.length === 1) { if (!stack[0]?.ar?.edit()) stack[0]?.refresh?.(); } else stack.at(-1)?.refresh?.(); }, unlocked: () => !stack[0]?.digit, keyboard(e) { if (e.key === 'Escape') pop(); const l = stack[0]; if (l?.digit) { l.classList.add('ask'); if (/^\d$/.test(e.key)) l.digit(e.key); if (e.key === 'Backspace') l.digit('<'); } } };
   return api;
 }

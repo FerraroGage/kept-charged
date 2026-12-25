@@ -1,7 +1,7 @@
 // One game per phone, picked by whoever owned it. A phone says which with "play". Moth is in apps.js, Worm and Paddle are in flip.js.
 import { S, OPT, save, saveOpt, h, emit } from './state.js';
 import { icon } from './icons.js';
-import { moth } from './apps.js';
+import { moth } from './moth.js';
 import { rows, score, sweep } from './stubs.js';
 import * as snd from './sound.js';
 

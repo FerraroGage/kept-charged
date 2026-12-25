@@ -47,6 +47,11 @@ export function holdScreen(onBack) {
 
 /* iPhones start "go back" from the very edge of the glass. Buttons and sliders there still work. */
 document.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (e.touches.length > 1 || !t || t.target.closest?.('button,input,select,a')) return; if (t.clientX < 22 || t.clientX > innerWidth - 22) e.preventDefault(); }, { passive: false });
+/* two fingers must never zoom the page itself, not even a little: it pushes the clock and the edges off the glass. Photos do their own zooming */
+const VP = document.querySelector('meta[name=viewport]'), vv = window.visualViewport, VP0 = VP?.content; let flat = 0;
+/* some phones zoom anyway, if that is switched on in their settings. Then it is put straight back when the fingers are up */
+const unzoom = () => { if (!vv || !VP || vv.scale < 1.005 || flat) return; flat = 1; const was = VP0; VP.content = was.replace('width=device-width', `width=${innerWidth + 1}`) + ', maximum-scale=1'; setTimeout(() => { VP.content = was + ', maximum-scale=1'; scrollTo(0, 0); setTimeout(() => { flat = 0; }, 400); }, 100); };
+let zt = 0; vv?.addEventListener('resize', () => { clearTimeout(zt); zt = setTimeout(unzoom, 180); }); document.addEventListener('touchend', (e) => { if (!e.touches.length) setTimeout(unzoom, 80); }, { passive: true });
 /* nothing outside a scrolling list may drag the page */
-document.addEventListener('touchmove', (e) => { let n = e.target; for (; n && n !== document.body; n = n.parentElement) { if (n.type === 'range') return; if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return; } if (e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; } let n = e.target; for (; n && n !== document.body; n = n.parentElement) { if (n.type === 'range') return; if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return; } if (e.cancelable) e.preventDefault(); }, { passive: false });
 document.addEventListener('gesturestart', (e) => e.preventDefault());

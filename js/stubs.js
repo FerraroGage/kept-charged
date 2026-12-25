@@ -40,7 +40,7 @@ export function score(play, dev, n, el) {
 /* ---- the ticket itself ---- */
 export const stub = (g, side = '') => { const [show1, date, no] = PRINT[g], i = GAMES.indexOf(g); return h('span.tix1' + side, { style: `--h:${[14, 205, 42, 330, 190, 28, 265, 0][i]}` }, h('span.tkf', null, h('small', null, 'HARROW MEMORIAL HALL'), h('b', null, show1), h('i', null, date), h('span.tks', null, h('em', null, 'ROW', h('u', null, 'KDAMFBPC'[i])), h('em', null, 'SEAT', h('u', null, String([12, 3, 7, 21, 9, 15, 4, 18][i]))))), h('span.tkb', { style: `background-position:${(i % 2) * 100}% ${Math.floor(i / 2) / 3 * 100}%` }, h('b', null, no))); };
 /* eight padlocks on a hasp. The ones you have earned are gone */
-export const locks = (n, falling = -1) => h('span.lks', { 'aria-label': `${8 - n} locks left` }, GAMES.map((_, i) => h('i' + (i < n ? (i === falling ? '.drop' : '.off') : ''), { style: `--i:${i}` })));
+export const locks = (n) => h('span.lks', { 'aria-label': `${8 - n} locks left` }, GAMES.map((_, i) => h('i' + (i < n ? '.off' : ''))));
 
 /* the tickets you have, laid out. With all eight, the backs come together before the drawer opens for the first time */
 export function album(host, then) {
@@ -57,26 +57,36 @@ async function show(play, n, first, el) {
   const him = h('li.him', null, h('b', null, '404', h('span.scr', { html: '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 24C18 10 26 30 40 16S62 30 74 14 90 26 98 18M4 14C20 30 34 8 50 26S78 10 96 28"/></svg>' })), h('i', null, String(TOP[play]))), you = h('li.you', null, h('b', null, 'YOU'), h('i', null, String(n)));
   const list = h('ol.wl', null, him, you), w = h('div.w14', { role: 'dialog', 'aria-label': `You beat 404 at ${NAMES[play]}`, onclick: () => skip?.() }, h('i.wnoise'), h('p.wg', null, NAMES[play].toUpperCase(), ' ', h('span', null, 'HIGH SCORES')), list);
   /* the screen tears first, as if the phone did not agree */
-  const scr = el?.isConnected ? el : null; if (scr && !calm()) { scr.classList.add('tearing'); snd.fizz(); snd.hap([30, 40, 30, 40, 60]); await wait(.62); scr.classList.remove('tearing'); }
-  document.body.classList.add('winning'); stage.append(w); w.getBoundingClientRect(); w.classList.add('in'); snd.fizz(.35); await next(.75);
-  w.classList.add('ws1'); snd.climb(); snd.hap([12, 60, 12, 60, 12, 60, 50]); await next(.72); w.classList.add('ws2'); snd.scratch(); snd.hap([18, 30, 18, 30, 18]); await next(first ? 1.15 : 1.9);
+  if (first) FILM.forEach((u) => { new Image().src = u; }); const scr = el?.isConnected ? el : null; if (scr && !calm()) { scr.classList.add('tearing'); snd.fizz(); snd.hap([30, 40, 30, 40, 60]); await wait(.6); scr.classList.remove('tearing'); }
+  document.body.classList.add('winning'); stage.append(w); torn(w); await next(.42);
+  w.classList.add('ws1'); snd.climb(); snd.hap([12, 60, 12, 60, 12, 60, 50]); await next(.56); w.classList.add('ws2'); snd.marker(); snd.hap([18, 30, 18, 30, 18]); await next(first ? .62 : 1.5);
   if (first) {
-    const c = count(), t = stub(play), box = h('div.wtk', null, h('i.prslot'), h('span.wtm', null, t)); w.classList.add('ws3'); w.append(box); snd.printer(); snd.hap([20, 60, 20, 60, 20, 60, 20, 60, 40]); await next(1.35);
-    box.classList.add('up'); snd.rip(); snd.hap(40); await next(1.5); t.classList.add('turn'); snd.page(); const say = h('p.ws', null, h('b', null, c === 8 ? 'All eight.' : `${c} of 8`), h('span', null, c === 8 ? 'They all fit together.' : c === 1 ? 'There’s part of a picture on the back.' : 'Another piece of the picture.')); w.append(say); await next(2.6);
-    await next(.2); await snapped(stage, c, () => w.remove());
+    /* out of the slot, torn off, and over in one go */
+    const c = count(), t = stub(play), box = h('div.wtk', null, h('i.prslot'), h('span.wtm', null, t)); w.classList.add('ws3'); w.append(box); torn(w, .7); snd.printer(); snd.hap([14, 40, 14, 40, 14, 40, 14]); await next(.54);
+    box.classList.add('up'); snd.rip(); snd.hap(40); await next(.2); t.classList.add('turn'); snd.page(); w.append(h('p.ws', null, h('b', null, c === 8 ? 'All eight.' : `${c} of 8`), h('span', null, c === 8 ? 'They all fit together.' : c === 1 ? 'There\u2019s part of a picture on the back.' : 'Another piece of the picture.'))); await next(1.15);
+    await snapped(stage, c, () => w.remove());
   }
-  w.classList.remove('in'); w.classList.add('out'); await wait(.3); w.remove(); document.body.classList.remove('winning'); award('s_' + play); if (all()) award('stubs'); if (boards() >= BOARDS) award('boards'); setTimeout(() => emit('stubdone', count()), 900 * (window.__fast || 1));
+  w.classList.remove('in'); w.classList.add('out'); await wait(.2); w.remove(); document.body.classList.remove('winning'); award('s_' + play); if (all()) award('stubs'); if (boards() >= BOARDS) award('boards'); setTimeout(() => emit('stubdone', count()), 900 * (window.__fast || 1));
 }
+/* one picture tears into the next. Whatever is underneath shows through the gaps */
+function torn(el, k = 1) { if (!calm()) { el.classList.remove('torn'); el.getBoundingClientRect(); el.classList.add('torn'); el.addEventListener('animationend', (e) => { if (e.target === el) el.classList.remove('torn'); }, { once: true }); } el.classList.add('in'); snd.tear(k); snd.hap([12, 20, 12]); }
+/* the padlock was filmed once, giving way: tools/padlock.py. 20 pictures, five to a row */
+const FILM = ['img/bodies/lockfall.webp', 'img/bodies/drawer.webp', 'img/bodies/drawer2.webp'];
 /* a cut to the cabinet, in the dark, close up. One padlock gives. Then back to whatever was in your hand. A tap skips ahead */
 async function snapped(stage, c, there) {
-  let skip = null; const next = (s) => Promise.race([wait(s), new Promise((r) => { skip = r; })]), half = () => h('div.sch', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })), L = locks(c - 1), k = L.children[c - 1], n = h('i', null, c > 1 ? `${c - 1} of 8` : 'locked');
-  const cam = h('div.scam', null, half(), half(), h('div.drawer.dmain.dtop', null, h('div.front.dmain', null, h('img', { src: 'img/bodies/drawer.webp', alt: '' }), h('div.card', null, h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007'), n), L)), half(), half()), fl = h('i.sfl'), box = h('div.snapc', { role: 'dialog', 'aria-label': `A lock on the top drawer snaps off. ${8 - c} left`, onclick: () => skip?.() }, cam, h('i.svg1'), fl);
-  const flash = (f) => { snd.flash(); snd.hap(25); fl.classList.remove('go'); fl.getBoundingClientRect(); fl.classList.add('go'); return wait(calm() ? .22 : .07).then(f); };
-  stage.append(box); fl.classList.add('pre'); await Promise.all([...box.querySelectorAll('img')].map((m) => m.decode?.().catch(() => {}))); await flash(() => { box.classList.add('on'); there(); }); fl.classList.remove('pre');
-  await next(.7); cam.style.setProperty('--fx', `${50 + (c - 1 - 3.5) * 6.4}%`); cam.classList.add('near'); await next(1.05); k.classList.add('pull1'); snd.latch(); snd.hap([20, 50, 20]); await next(.62);
-  k.classList.remove('pull1'); k.classList.add('snap1'); cam.classList.add('jolt'); snd.unlock(); snd.hap([60, 30, 90]); setTimeout(() => snd.clank(), 560 * (window.__fast || 1)); await next(.95); n.textContent = c === 8 ? 'it\u2019s open' : `${c} of 8`; n.classList.add('ink'); snd.scratch(); await next(1.05);
-  if (c === 8) { cam.querySelector('.dtop').classList.add('ajar'); snd.latch(); await next(1.2); }
-  await flash(() => box.classList.remove('on')); await wait(.26); box.remove();
+  let skip = null; const next = (s) => Promise.race([wait(s), new Promise((r) => { skip = r; })]), half = () => h('div.sch', null, h('img', { src: FILM[2], alt: '' })), L = locks(c - 1), k = L.children[c - 1], n = h('i', null, c > 1 ? `${c - 1} of 8` : 'locked'), side = c > 4 ? -1 : 1;
+  const cam = h('div.scam', { style: `--fx:${50 + (c - 1 - 3.5) * 5.5}%` }, half(), half(), h('div.drawer.dmain.dtop', null, h('div.front.dmain', null, h('img', { src: FILM[1], alt: '' }), h('div.card', null, h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007'), n), L)), half(), half()), box = h('div.snapc', { role: 'dialog', 'aria-label': `A lock on the top drawer snaps off. ${8 - c} left`, onclick: () => skip?.() }, cam, h('i.svg1'));
+  const film = h('i.lkf'), pic = new Image(); pic.src = FILM[0]; k.append(film); stage.append(box); await Promise.race([Promise.all([pic, ...box.querySelectorAll('img')].map((m) => m.decode?.().catch(() => {}))), wait(1.5)]);
+  box.classList.add('on'); torn(box); setTimeout(there, 260 * (window.__fast || 1)); await next(.12); cam.classList.add('near'); await next(.42); k.classList.add('pull1'); snd.tug(); snd.hap([20, 40, 20, 40, 20]); await next(.36);
+  /* it goes. The shackle springs, hangs for a moment, and the lock turns over on its way to the floor */
+  k.classList.remove('pull1'); k.classList.add('gone1'); cam.classList.add('jolt'); [...L.children].forEach((q, i) => { if (i !== c - 1) { q.style.setProperty('--sw', `${(i < c - 1 ? -1 : 1) * 9 / Math.abs(i - c + 1)}deg`); q.classList.add('swing1'); } }); snd.unlock(); snd.hap([60, 30, 90]);
+  if (!calm()) for (let i = 0; i < 9; i++) k.append(h('i.flk', { style: `--x:${(Math.random() - .5) * 46}px;--y:${8 + Math.random() * 60}px;--d:${.3 + Math.random() * .35}s;--z:${1 + Math.random() * 2}px` }));
+  setTimeout(() => { snd.clank(); snd.hap([35, 60, 15]); }, 560 * (window.__fast || 1)); setTimeout(() => { n.textContent = c === 8 ? 'it\u2019s open' : `${c} of 8`; n.classList.add('ink'); snd.scratch(); }, 540 * (window.__fast || 1));
+  const show1 = (i) => { film.style.backgroundPosition = `${i % 5 * 25}% ${Math.floor(i / 5) * 33.3333}%`; }, t0 = performance.now(); let over = 0;
+  const roll = () => { const t = (performance.now() - t0) / 1000 / (window.__fast || 1); if (over || t > .86) { film.style.visibility = 'hidden'; return; } const f = t < .10 ? 1 : t < .16 ? 2 : t < .22 ? 3 : t < .28 ? 4 : Math.min(19, 5 + Math.floor((t - .28) * 28)), q = Math.max(0, t - .24); show1(f); film.style.transform = `translate(${side * q * 70}%,${q * q * 760}%) scale(${1 + q * 1.15})`; film.style.opacity = calm() ? Math.max(0, 1 - q * 5) : 1; requestAnimationFrame(roll); }; roll();
+  await next(1.14); over = 1; if (c === 8) { cam.classList.add('backoff'); cam.querySelector('.dtop').classList.add('ajar'); snd.pull(); snd.hap([20, 60, 40]); await next(1.15); }
+  /* and back */
+  snd.tear(.8); box.classList.add(calm() ? 'fade1' : 'tornout'); await wait(.2); box.remove();
 }
 /* every phone in the game that has a scoreboard */
 export const BOARDS = 17;
