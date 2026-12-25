@@ -571,6 +571,20 @@
       ]
      ]
     }
+   ],
+   "game": [
+    [
+     "tessm",
+     4
+    ],
+    [
+     "nadia.f",
+     3
+    ],
+    [
+     "derek_s",
+     2
+    ]
    ]
   },
   {
@@ -1358,6 +1372,16 @@
       ]
      ]
     }
+   ],
+   "game": [
+    [
+     "derek_s",
+     145
+    ],
+    [
+     "mel.sloan",
+     120
+    ]
    ]
   },
   {
@@ -1614,7 +1638,17 @@
       ]
      ]
     }
-   }
+   },
+   "game": [
+    [
+     "avick",
+     22
+    ],
+    [
+     "guest1",
+     8
+    ]
+   ]
   }
  ],
  "papers": [
@@ -2899,6 +2933,27 @@
    "say": [
     "No pressure. But it’s dark out there now."
    ]
+  },
+  {
+   "after": "folder:f1",
+   "wait": 150,
+   "say": [
+    "Walt Jensen got the 404 text in October. He’s the one who called it in when Lorlie Ames fell. He lived by himself.",
+    [
+     "T.",
+     "He thought it was somebody named Karen"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 140,
+   "say": [
+    [
+     "T.",
+     "Gina says if the good stapler isn’t back by Friday she’s checking everybody’s bags"
+    ]
+   ]
   }
  ],
  "outro": [
@@ -3308,6 +3363,11 @@
    "31 Quail Run",
    3,
    "It’s the end of the road out there. The owners are in Arizona until April"
+  ],
+  [
+   "404",
+   0,
+   "Four people. They still don’t have anything on him"
   ]
  ],
  "read": {

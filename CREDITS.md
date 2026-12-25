@@ -43,6 +43,8 @@ The security camera figures are drawn by `tools/cctv.py`. The broken and scratch
 
 The slips, rota, key log, newspaper page, badge, sticky note, folders and police papers were made for the game. The corkboard, its pins and its stars were made by `tools/cork.py`. The badge, the coat, the papers on tables and the evidence markers were built in Blender by `tools/props.py`. `tools/scenes.py` added the drips. They are not from real scenes.
 
+The two clips in the last case, of the evidence room and the door, were made with [Canva](https://www.canva.com)'s AI video maker. The room and the person in it do not exist. `tools/cuts.py` turns them into camera footage. The stapler was built in three.js by `tools/stapler.py`.
+
 Photos were enlarged with Real-ESRGAN (BSD 3-Clause). `tools/camera.py` adds the look of each phone's camera.
 
 ## Music

@@ -176,15 +176,15 @@
    "game": [
     [
      "JUNE",
-     212
+     117
     ],
     [
      "HAL",
-     96
+     81
     ],
     [
      "MILO",
-     71
+     36
     ]
    ],
    "play": "worm"
@@ -585,7 +585,21 @@
      "bio": "Boat life",
      "fans": 402
     }
-   }
+   },
+   "game": [
+    [
+     "renee.c",
+     8
+    ],
+    [
+     "luc.c",
+     5
+    ],
+    [
+     "MILO",
+     2
+    ]
+   ]
   },
   {
    "id": "dn",
@@ -849,6 +863,16 @@
       ]
      ]
     }
+   ],
+   "game": [
+    [
+     "dennisn",
+     155
+    ],
+    [
+     "sheila_n",
+     110
+    ]
    ]
   },
   {
@@ -1994,6 +2018,23 @@
      "Is it weird that I kind of want to text her back for him"
     ]
    ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 150,
+   "say": [
+    "Walter Gant’s dead. He sold Tess Marlow her house. That’s five people, and every one of them was in one of our folders. 404’s reading our phones. I can’t prove it yet."
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 120,
+   "say": [
+    [
+     "T.",
+     "It’s probably just a coincidence, right? It’s a small town"
+    ]
+   ]
   }
  ],
  "outro": [
@@ -2368,6 +2409,11 @@
    "Traced signatures",
    2,
    "A real one’s a little different every time. If two are exactly the same, one of them’s a copy. There was a court case about it in the 1860s, with a math professor and everything"
+  ],
+  [
+   "404",
+   0,
+   "Five people. Okafor’s got a whole wall about him"
   ]
  ],
  "read": {

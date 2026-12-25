@@ -117,6 +117,23 @@ Start from `cases/example`. The parts:
 | `events` | Things that happen while playing |
 | `ending` | One page per line |
 
+### Scenes and other extras
+
+These were made for the last case, and any case can use them.
+
+| Key | What it does |
+|---|---|
+| `cuts` | Scenes, by when they play: `open`, `end`, `wrong`, or the id of a report block. A scene is a list of steps |
+| `top` | `1` puts the case in the locked top drawer |
+| `mutes` | What T. says when he will not help. He uses them in a folder with `"mute": 1`, and Okafor sends the hint instead |
+| `loaner` | Another phone for the player, such as `{ "model": "dune-coral", "wall": "w_dune" }` |
+| `cust` | The line under the phones that says who logged them in |
+| `wrongend` | Pages for a wrong name, by person, with `*` for everybody. Used with `"final": 1` on the last report block, where the name can only be said once |
+
+A step is one of `{ "black": 2, "text": "Words on black" }`, `{ "vid": "bay", "secs": 6, "caps": [[0.5, "A caption"]] }`, `{ "img": "shelf.webp", "secs": 5, "pan": [["50% 80%", 1.7], ["40% 40%", 1]] }` or `{ "chat": ["one", "two"], "from": "T." }`. Any of them can have a `sound`.
+
+An event can send a text that the player can use as evidence: `"fake": { "id": "me.kettle", "text": "..." }`. A phone can have its own `apps`, in place of the ones its model came with.
+
 ### What goes on a phone
 
 ```json

@@ -61,7 +61,7 @@ export function unseen() {
   const f = current(), out = f.papers.filter((k) => !S.read['d.' + k] && !inBits(k)).map((k) => `the ${PAPERS[k].name.replace(/^The /, '')} paper`.replace(/ (sheet|report|sign-in|bill|receipt|form|log|card|notice|times?|roster|timetable|deposits) paper$/i, ' $1'));
   for (const k of f.phones) {
     const d = BENCH[k], n = d.called; if (d.code && !S.open[k]) { out.push(S.read[k] ? `the ${n}, it\u2019s still locked` : `the ${n}`); continue; } if (!S.read[k]) { out.push(`the ${n}`); continue; }
-    const M = PHONES[d.model], names = [...(M.apps || []), ...(M.dock || [])], ids = new Set(Object.values(ITEMS).filter((i) => i.dev === k && !i.live).map((i) => (i.app === d.attic?.name ? 'attic' : APPID[(i.app || '').split(',')[0]])).filter(Boolean));
+    const M = PHONES[d.model], names = [...(d.apps || M.apps || []), ...(M.dock || [])], ids = new Set(Object.values(ITEMS).filter((i) => i.dev === k && !i.live).map((i) => (i.app === d.attic?.name ? 'attic' : APPID[(i.app || '').split(',')[0]])).filter(Boolean));
     for (const a of ids) if (!S.apps?.[k]?.[a]) out.push(`${(names.find((x) => x[0] === a) || [a, a])[1]} on the ${n}`);
   }
   return out;
@@ -120,7 +120,7 @@ function draw() {
       h('section.pp.brief' + (all ? '.fin' : ''), null, h('span.prong'), f.photo && h('span.snap' + (/^id_/.test(f.photo) ? '.who' : ''), null, h('img', { src: thumb(f.photo), alt: '', draggable: 'false' })), f.job && h('span.job', null, f.job), h('h2', null, 'What happened'), h('p', null, f.story), f.goal && h('p.goal', null, h('b', null, 'What we need: '), f.goal), all && f.learned && h('p.hand', null, f.learned), all && !document.querySelector('.busy') && h('span.bigmark.in', null, h('b', null, 'SOLVED'), h('i', null, 'HARROW CO. EVIDENCE LAB')), all && !document.querySelector('.busy') && G_.report(f)),
       others(f),
       again(f, all),
-      h('h3', null, 'In this folder'), h('div.things', null, phones, papers),
+      h('h3', null, 'In this folder'), h('div.things', null, phones, papers), !!phones.length && !f.easy && h('p.cust', null, f.cust || PACK?.cust || 'Bay 14, shelf C. Logged in by C. Baird.'),
       sections(f),
       mine.length ? evidence(mine) : ''));
   const body = root.querySelector('.fbody'); body.scrollTop = y; const id = f.id; body.addEventListener('scroll', () => { if (body.isConnected) spot[id] = body.scrollTop; }, { passive: true });
@@ -200,17 +200,17 @@ export function view(id, go, fid) {
 }
 
 /* ---- what Okafor makes of it: [accepted, her words] ---- */
-export function judge(qid) {
+export function judge(qid, dry) {
   const f = G_.fileOf(qid), q = f.sections.find((x) => x.id === qid), g = G_.sec(qid), H = f.easy ? 2 : OPT.help, bad = [], close = [], used = [];
   for (const x of q.parts) {
-    const k = key(x), v = S.form[k]; if (x.pick) (S.lastPick ||= {})[k] = v; if (!filled(x)) { if (must(x, q)) bad.push([x]); continue; }
+    const k = key(x), v = S.form[k]; if (dry && x.pick) { if (!v) bad.push([x]); continue; } if (x.pick) (S.lastPick ||= {})[k] = v; if (!filled(x)) { if (must(x, q)) bad.push([x]); continue; }
     if (!x.slot) { if (right(x)) { if (H) S.okd[k] = 1; } else if (x.pick && FAIR.picks?.[k]?.[v] && !(g.again?.[k] || []).includes(v)) { ((g.again ||= {})[k] ||= []).push(v); close.push([x, FAIR.picks[k][v]]); } else bad.push([x]); continue; }
     if (used.includes(G_.twin(v))) { close.push([x, 'You\u2019ve got the same thing in two boxes. I need two different ones.']); continue; } used.push(G_.twin(v));
     const w = G_.weigh(x, v), had = (g.again?.[k] || []).includes(v); (g.half ||= {})[k] = 0;
     /* a near miss is explained once and costs nothing. Sent again, she takes it, for half */
     if (w === 'ok' || (w === 'near' && had)) { if (H) S.okd[k] = 1; if (w !== 'ok') g.half[k] = 1; } else if (w === 'near') { ((g.again ||= {})[k] ||= []).push(v); close.push([x, G_.why(x, v)]); } else { ((S.tried ||= {})[k] ||= []).push(v); g.off[k] = (g.off[k] || 0) + 1; bad.push([x]); }
   }
-  const off = [...bad, ...close], many = q.parts.filter(filled).length;
+  const off = [...bad, ...close], many = q.parts.filter(filled).length; if (dry && !off.length) return [2];
   if (!off.length) { const thin = q.parts.some((x) => !filled(x)); S.solved[q.id] = 1; if (q.title) S.did = ['q', q.title]; if (!f.easy) G_.mark(q); return [1, (thin && FAIR.bare?.[q.id]) || q.right]; }
   if (bad.length) { S.miss = (S.miss || 0) + 1; if (bad.some(([x]) => !x.slot)) g.miss++; for (const [x] of bad) if (x.cost && H < 2) S.wrong++; }
   if (!H) return [0, !bad.length ? 'You\u2019re very close. One of those is almost right, but it isn\u2019t the one I need.' : off.length === many && many > 1 ? 'None of that holds up. Look again.' : off.length === 1 && many > 1 ? 'You\u2019re close. One of those is wrong.' : many > 1 ? `${off.length} of those are wrong.` : 'That\u2019s wrong. Look again.'];

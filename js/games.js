@@ -2,15 +2,18 @@
 import { S, OPT, save, saveOpt, h, emit } from './state.js';
 import { icon } from './icons.js';
 import { moth } from './apps.js';
+import { rows, score, sweep } from './stubs.js';
 import * as snd from './sound.js';
 
 const pick = (L) => L[Math.floor(Math.random() * L.length)], mix = (L) => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* the scores already on the phone, with yours among them */
 function board(D, dev, unit) {
   const el = h('ol.mb'), best = () => S.hi?.[dev] || 0, mine = dev === 'me' ? 'you' : 'guest';
-  const draw = () => el.replaceChildren(h('li.mbh', null, h('span', null, 'Best'), h('b', null, unit)), ...[...(D.game || []), ...(best() ? [[mine, best()]] : [])].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, s]) => h('li' + (n === mine ? '.me' : ''), null, h('span', null, n), h('b', null, String(s))))); draw();
-  return { el, best, put(n) { if (n > best()) { const b0 = best(); (S.hi ||= {})[dev] = n; save(); emit('score', [dev, n, b0]); } draw(); } };
+  const draw = () => el.replaceChildren(h('li.mbh', null, h('span', null, 'Best'), h('b', null, unit)), ...line(rows(D.play, dev, D.game || [], mine, best()), 5)); draw(); setTimeout(() => sweep(D.play, dev, el.closest('.app')), 900);
+  return { el, best, put(n) { if (n > best()) { const b0 = best(); (S.hi ||= {})[dev] = n; save(); emit('score', [dev, n, b0]); score(D.play, dev, n, el.closest('.app')); } draw(); } };
 }
+/* one row each. A beaten 404 is scratched out */
+export const line = (L, n) => L.slice(0, n).map(([a, s, k, note]) => h('li' + (k ? '.' + k : ''), null, h('span', null, a, note && h('small', null, note)), h('b', null, String(s))));
 
 /* ---- Blackout: every bulb you touch flips the ones beside it. Curtis ran lights for a living ---- */
 function blackout({ D, dev, app }) {

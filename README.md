@@ -10,6 +10,8 @@ Every missing person has a folder. The front page says what happened and what yo
 
 The drawer underneath holds five more cases. **Dear Margaret** is a missing person and a theft. **Quarry Road** is a hit and run. **Hard Fall** is a girl who went running, and a watch that asked her if she was OK. **Somebody Home** is a woman who vanished from a locked house, and a phone call that came from inside it. **Four Dollars** is an old man's lottery ticket.
 
+The top drawer has eight padlocks on it. Somebody called 404 has the best score at every game on every phone. Beat him at one and you get an old ticket stub, and a lock comes off. Behind the locks is the last case. The game has more than one ending.
+
 It is made for a phone held upright. It also runs on a computer.
 
 ## Play it
@@ -30,6 +32,8 @@ You have a phone of your own. T. from the day shift is on it. The first folder i
 After the prank, several folders are open at once. Work on whichever you like and come back to the others when you want. Now and then one folder needs something from another, and it says so. You can switch cases from options too. Everything is kept.
 
 The board shows how far you are in every case: what is closed, your grades, who did it, and a gold star for every achievement. It fills itself in. Tap anything on it to go to that case, folder or phone.
+
+Most things can be put away with a swipe down: your own phone, papers, pictures, folders and notes. Swipe a paper sideways for the next one.
 
 The row under every phone and paper has the same buttons in the same places. Tap a message, photo or note and press "bag it", or hold a finger on it. Your own phone has a notes page for anything you want to write down.
 

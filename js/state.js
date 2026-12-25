@@ -10,7 +10,7 @@ export const PACK = wanted ? await loadCase(wanted, PHONES) : null;
 const real = PACK && !PACK.broken;
 export const PEOPLE = { ...V.PEOPLE, ...(PACK?.people || {}) };
 /* every phone: an id, the model it is, and what is on it. 'me' is always yours */
-export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [] }, ...Object.fromEntries(PACK.phones.map((p) => [p.id, p])) } : V.PHONES_IN;
+export const BENCH = real ? { me: { ...V.PHONES_IN.me, code: '', threads: [], ...(PACK.loaner || {}) }, ...Object.fromEntries(PACK.phones.map((p) => [p.id, p])) } : V.PHONES_IN;
 /* the folders on the bench. A case from cases/ is one folder, or a list of them */
 export const FILES = real ? (PACK.folders || [{ id: 'case', tab: PACK.title, year: PACK.date || '', job: PACK.job, story: PACK.story, goal: PACK.goal, phones: PACK.phones.map((p) => p.id), papers: (PACK.papers || []).map((p) => p.id), report: PACK.report }]).map((f) => ({ job: '', story: '', goal: '', year: '', ...f, sections: f.report })) : V.FILES;
 for (const f of FILES) { f.phones ||= f.phone ? [f.phone] : []; f.papers ||= []; f.sections ||= [{ id: f.id, parts: f.parts, right: f.right }]; f.sections.forEach((q, i) => { q.id ||= `${f.id}.${i}`; }); }
@@ -58,7 +58,7 @@ export const swap = (o) => { for (const k in S) delete S[k]; Object.assign(S, o)
 /* tiny event bus */
 const subs = {};
 export const on = (e, f) => { (subs[e] ||= []).push(f); };
-export const emit = (e, x) => { (subs[e] || []).forEach((f) => f(x)); };
+export const emit = (e, x, y) => { (subs[e] || []).forEach((f) => f(x, y)); };
 
 /* dom */
 export function h(tag, attrs, ...kids) {
@@ -129,6 +129,11 @@ for (const p of Object.values(PAPERS)) add({ id: `d.${p.id}`, dev: 'paper', kind
 /* messages that arrive tonight are saved whole and registered on load */
 export const addLive = (m) => add({ id: m.id, dev: 'wh', app: 'Messages, tonight', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : 'pryce', live: 1, tic: /untill|\d\.\d/.test(m.text || '') });
 S.live.forEach(addLive);
+/* in the last case what T. texts you can be bagged as well, because one of them is not from him */
+export const addT = (m) => { if (PACK?.top && !m.me) add({ id: m.id, dev: 'me', app: 'Messages, tonight', kind: 'text', when: m.t, text: m.text || '', author: 'tee' }); };
+if (PACK?.top) S.tt.forEach(addT);
+/* and what the other one sends you */
+export const addC = (m) => { if (PACK?.top) add({ id: m.id, dev: 'me', app: 'Messages, tonight', kind: 'text', when: m.t, text: m.text || '', author: 'c14' }); };
 /* the same for a conversation inside a case from cases/ */
 export const addChat = (dev, m) => add({ id: m.id, dev, app: 'Messages, tonight', kind: m.img ? 'photo' : 'text', img: m.img, when: m.t, text: m.text || '', author: m.me ? 'you' : BENCH[dev].live0?.from, live: !BENCH[dev].live0?.from, tic: m.tic });
 if (real) for (const p of PACK.phones) if (p.live) { p.live0 = p.live; p.live = null; (S.chats?.[p.id]?.m || []).forEach((m) => addChat(p.id, m)); }

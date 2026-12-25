@@ -1,0 +1,3141 @@
+{
+ "title": "404",
+ "label": "THE LAST ONE",
+ "note": "it’s open",
+ "top": 1,
+ "date": "2028",
+ "now": "2028-06-16T21:40",
+ "small": true,
+ "goal": "Find out who 404 is.",
+ "wanted": {
+  "name": "T. Ridley",
+  "photo": "id_theo.webp"
+ },
+ "loaner": {
+  "model": "dune-coral",
+  "wall": "w_dune",
+  "called": "the loaner"
+ },
+ "cust": "Logged in by Det. Okafor. Bay 1, locked.",
+ "mutes": [
+  "I don’t know anything about that phone. I’ve never seen it before",
+  "Honestly, I’d leave it alone. Just send her what you’ve got on Cole",
+  "I can’t help you with this one, sorry",
+  "Why do you want to know?",
+  "I really don’t think you should be looking at that"
+ ],
+ "people": {
+  "tee": "T. Ridley",
+  "dev": "Dev Tull",
+  "gina": "Gina Salerno",
+  "cole": "Cole Baird",
+  "okafor": "Det. Okafor",
+  "you": "You",
+  "jess": "Jess",
+  "ava": "Ava",
+  "vet": "Harrow General ER",
+  "ros": "Rosalind Pell",
+  "margaret": "Margaret Dunn",
+  "daniel": "“Daniel”",
+  "eli": "Eli Pell",
+  "unk": "Unknown number",
+  "c14": "404",
+  "carla": "Carla Dunmore",
+  "juneab": "June Abbott",
+  "bob": "Bob Sorensen",
+  "walt": "Walt Jensen",
+  "gant": "Walter Gant",
+  "vic": "Vic Halloran"
+ },
+ "cuts": {
+  "open": [
+   {
+    "black": 2.4,
+    "text": "Friday, June 16, 2028"
+   },
+   {
+    "vid": "bay",
+    "secs": 5.4
+   },
+   {
+    "black": 3.4,
+    "text": "Seven people are dead. He’s read every phone in this building."
+   }
+  ],
+  "cam": [
+   {
+    "black": 1.2
+   },
+   {
+    "vid": "bay",
+    "secs": 9.3,
+    "caps": [
+     [
+      0.4,
+      "Evidence room, May 30, 9:36 PM."
+     ],
+     [
+      3.2,
+      "That’s your phone he’s holding."
+     ],
+     [
+      6.2,
+      "Rosalind Pell has four days left."
+     ]
+    ]
+   },
+   {
+    "black": 1.6
+   }
+  ],
+  "vault": [
+   {
+    "black": 1.1
+   },
+   {
+    "img": "shelf_c.webp",
+    "secs": 5.4,
+    "pan": [
+     [
+      "50% 78%",
+      1.75
+     ],
+     [
+      "34% 40%",
+      1.05
+     ]
+    ],
+    "caps": [
+     [
+      0.5,
+      "Bay 14, shelf C."
+     ],
+     [
+      2.8,
+      "“Good one.”"
+     ]
+    ]
+   },
+   {
+    "img": "desk_c.webp",
+    "secs": 5.4,
+    "pan": [
+     [
+      "40% 30%",
+      1.4
+     ],
+     [
+      "62% 74%",
+      1.1
+     ]
+    ],
+    "caps": [
+     [
+      0.6,
+      "This was on there too."
+     ],
+     [
+      2.7,
+      "It’s your bench. He took this on Wednesday night."
+     ]
+    ]
+   },
+   {
+    "black": 1.2
+   }
+  ],
+  "name": [
+   {
+    "black": 1.4
+   }
+  ],
+  "end": [
+   {
+    "black": 1.6,
+    "sound": "knock"
+   },
+   {
+    "chat": [
+     "Hey, it’s me. I’m right outside",
+     "You always ask me for help",
+     "So let me in haha",
+     "404"
+    ],
+    "from": "T."
+   },
+   {
+    "vid": "door",
+    "secs": 6.05,
+    "sound": "steps",
+    "full": 1,
+    "caps": [
+     [
+      0.6,
+      "The other side of the door."
+     ],
+     [
+      3.0,
+      "He’s turning the lights off."
+     ]
+    ]
+   },
+   {
+    "black": 2.8,
+    "sound": "thud"
+   },
+   {
+    "black": 3.6,
+    "text": "“Theodore. Let me see your hands.”"
+   }
+  ],
+  "wrong": [
+   {
+    "black": 1.6
+   },
+   {
+    "chat": [
+     "You did it! I knew you would",
+     "I’ll walk you home",
+     "I know which way to push the door haha"
+    ],
+    "from": "T."
+   },
+   {
+    "black": 2.6,
+    "sound": "thud"
+   }
+  ]
+ },
+ "intro": [
+  "Come in and close the door. You know about 404. Everybody does. You get a text with that number on it, like the page isn’t there. Then he comes in, and you aren’t either.",
+  "That’s seven people now. What I haven’t told the news is that every one of them was in something in our evidence room. So he’s one of us.",
+  [
+   "T.",
+   "I just heard. They arrested Cole. I can’t believe it"
+  ],
+  [
+   "T.",
+   "I mean, I can a little. He’s always been kind of off"
+  ],
+  "Your own phone’s in there too, so use the loaner. Start with Cole."
+ ],
+ "events": [
+  {
+   "after": "open:tr",
+   "wait": 45,
+   "say": [
+    [
+     "T.",
+     "Is there anything on there? He’s so quiet. It’s always the quiet ones, right?"
+    ]
+   ]
+  },
+  {
+   "after": "solved:badge",
+   "wait": 14,
+   "say": [
+    [
+     "T.",
+     "Huh. I really thought it was him"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 40,
+   "fake": {
+    "id": "me.kettle",
+    "text": "I can’t stop thinking about her. She’d just put the kettle on. Who does that to somebody?"
+   }
+  },
+  {
+   "after": "folder:f3",
+   "wait": 80,
+   "sound": "thud"
+  },
+  {
+   "after": "folder:f3",
+   "wait": 86,
+   "say": [
+    [
+     "T.",
+     "Is anybody else there tonight? I thought it was just you"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 10,
+   "say": [
+    [
+     "T.",
+     "I don’t know anything about that phone. I’ve never seen it before"
+    ],
+    [
+     "T.",
+     "I’d leave it alone if I were you"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f4",
+   "wait": 26,
+   "before": "what",
+   "say": [
+    "Is T. being weird tonight? If he won’t help you with this one, I will."
+   ]
+  },
+  {
+   "after": "open:cx",
+   "wait": 50,
+   "say": [
+    [
+     "404",
+     "you got it open"
+    ],
+    [
+     "404",
+     "i knew you would"
+    ]
+   ]
+  },
+  {
+   "after": "solved:what",
+   "wait": 18,
+   "say": [
+    [
+     "T.",
+     "You got really quiet. What did you find?"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f5",
+   "wait": 5,
+   "fake": {
+    "id": "me.gn",
+    "text": "404",
+    "thread": "c"
+   }
+  },
+  {
+   "after": "folder:f5",
+   "wait": 14,
+   "lights": "off"
+  },
+  {
+   "after": "folder:f5",
+   "wait": 20,
+   "say": [
+    [
+     "T.",
+     "Hey, are you still up there? Your lights just went out"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f5",
+   "wait": 34,
+   "say": [
+    [
+     "T.",
+     "I’m right around the corner. I’ll come check on you"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f5",
+   "wait": 46,
+   "sound": "steps"
+  },
+  {
+   "after": "folder:f5",
+   "wait": 60,
+   "say": [
+    [
+     "T.",
+     "I’m downstairs. I brought you soup haha"
+    ]
+   ]
+  },
+  {
+   "after": "solved:fake",
+   "wait": 26,
+   "sound": "knock"
+  },
+  {
+   "after": "solved:fake",
+   "wait": 31,
+   "say": [
+    [
+     "T.",
+     "That’s just me. Can you let me in?"
+    ]
+   ]
+  },
+  {
+   "after": "solved:fake",
+   "wait": 75,
+   "say": [
+    "Five minutes. I just need the name."
+   ]
+  },
+  {
+   "after": "solved:fake",
+   "wait": 100,
+   "sound": "knock"
+  },
+  {
+   "after": "solved:fake",
+   "wait": 106,
+   "say": [
+    [
+     "T.",
+     "I can hear you in there"
+    ]
+   ]
+  }
+ ],
+ "outro": [
+  "I’ve got him. It’s over. You can open the door now, it’s me."
+ ],
+ "ending": [
+  "Theodore Ridley, 31, was arrested outside your door at four minutes past ten. He had a kitchen knife in one hand and a thermos of soup in the other. He asked if you were ok.",
+  "Carla Dunmore. June Abbott. Bob Sorensen. Walt Jensen. Walter Gant. Vic Halloran. Rosalind Pell. The judge read all seven names out loud, and gave him a life sentence for each one. He never said he was sorry.",
+  "They went back through every case he’d ever touched. He’d moved things and lost things in eleven of them, and then he’d been the one who found them. Everybody always thanked him.",
+  [
+   "roses_r.webp",
+   "There were sixty people at Rosalind Pell’s service. Margaret read a note Rosalind had written for the next woman who got a letter from the captain. It was two sentences long. He isn’t real. You are."
+  ],
+  "Cole got out in time to teach Ava to ride the green bike. He came back to work on Monday. Nobody knew what to say to him, so Gina gave him the good stapler.",
+  [
+   "shelf_c.webp",
+   "On Tuesday it was on your bench. There was a new piece of tape on it."
+  ],
+  "Dev took Toast home. She opens his bread drawer every night. He also went through every phone in the building and took 404 off the scoreboards. He left the scores, in case you wanted something to beat.",
+  "There’s nobody on day shift yet. If you get stuck on something, you’ll have to work it out yourself. You were always the one doing it anyway."
+ ],
+ "wrongend": {
+  "cole": "You said Cole. They already had him, so nobody even had to get up. T. came up to tell you what a good job you did.",
+  "dev": "They picked Dev Tull up in his driveway. He laughed the whole way to the car. He thought it was a prank, and that somebody had finally gotten him back.",
+  "gina": "They picked Gina Salerno up at her kitchen table. She asked them who was going to feed everybody.",
+  "okafor": "The state police met Detective Okafor on the stairs. She gave them her badge without saying a word. She was the only person coming up to help you.",
+  "*": [
+   "T. waited while you got your coat. He carried your bag. He asked you about your week, and he remembered all of it from the last time.",
+   [
+    "desk_c.webp",
+    "It’s a long walk. He knew every turn. When you got to your front door he didn’t wait for you to do it. He pushed."
+   ]
+  ]
+ },
+ "who": "Read the staff list. It’s everybody with a key",
+ "help": {
+  "lock.tr": [
+   "It’s something a dad would never forget",
+   "Read the text on the lock screen. What day was Monday?",
+   "0612. June 12, it’s Ava’s birthday"
+  ],
+  "lock.rp": [
+   "Her friend’s been telling her to stop doing that",
+   "She uses her house number for everything. It’s on the police report",
+   "1918. She lived at 1918 Tamarack Street"
+  ],
+  "lock.yo": [
+   "That’s your own phone haha",
+   "It’s the same code it had on your first night. It was on the tag",
+   "0417"
+  ],
+  "lock.cx": [
+   "Eight numbers, and he gave you eight tickets. That’s not an accident.",
+   "Every ticket has a date on the front and a number on the back. Put them in order by date, oldest first.",
+   "60141908."
+  ],
+  "lock.cx.attic": [
+   "Get it wrong once and it gives you a hint.",
+   "“The good one.” What did that break room have that everybody called the good one? It comes up in the group texts over and over.",
+   "Stapler."
+  ],
+  "tn": [
+   "Start with the times. Then look for texts from Cole at the same time, saying where he is",
+   "Look at Jess, Dev, Gina and the hospital. May 20 he was at work. May 30 there’s nothing",
+   "February 24, October 14, January 27 and April 18"
+  ],
+  "t1": [
+   "He spent that night on a floor",
+   "It’s in his texts with Dev",
+   "The first one to Dev. “they canceled it. im sleeping at gate B6”"
+  ],
+  "t2": [
+   "He asked everybody at once",
+   "His phone, Messages, Break room. February 23",
+   "“has anybody seen my badge? i had it yesterday”"
+  ],
+  "tq": [
+   "If he wasn’t there, and the door opened with his badge...",
+   "He lost it for a whole day",
+   "Somebody with a copy, I guess"
+  ],
+  "rt": [
+   "It’s in the folder, in pieces",
+   "Start with the corners",
+   "Do the four corners, and then the title along the top"
+  ],
+  "r1": [
+   "Who was she writing to back then?",
+   "Capt. Daniel, on her phone. January 2026",
+   "“I keep some in the bread box. Don’t tell anybody”"
+  ],
+  "rn": [
+   "Her checks are in the folder. Only four of them count",
+   "The four to D. Reed Shipping. 6,000, 9,500, 12,000 and 11,000",
+   "$38,500"
+  ],
+  "r2": [
+   "Somebody else had it wrong before he did",
+   "Paul kept a list. It’s in this folder",
+   "Bag the note off Paul Whitcomb’s phone"
+  ],
+  "rq": [
+   "Who could read Paul’s notes?",
+   "His phone’s been in our evidence room since February of last year",
+   "Off Paul’s phone, in our evidence room"
+  ],
+  "yn": [
+   "The door log’s in Cole’s folder, and it’s got the wrong time on it. Gina’s complained about it twice",
+   "Add 6 minutes to the door. That makes it 9:34 and 9:44. Your phone’s right",
+   "Vending machine, door in, off the charger, her address, on the charger, door out, you’re back"
+  ],
+  "y1": [
+   "Gina keeps a list of what’s broken",
+   "It’s the lined paper in this folder",
+   "Bag the repair list"
+  ],
+  "y2": [
+   "Your phone has an app that keeps track",
+   "Open Activity on your phone",
+   "Bag the one that says Maps, 9:41 PM"
+  ],
+  "yc": [
+   "Go through it slowly. Most of it’s garbage",
+   "It’s past the middle",
+   "Frame 16"
+  ],
+  "ys": [
+   "There are two labels in that picture. One’s a number and one’s a letter",
+   "The number’s the bay and the letter’s the shelf",
+   "Bay 14, shelf C. Bottom row, the last one on the right, third shelf down"
+  ],
+  "cq": [
+   "He reads them before somebody dies. Every time.",
+   "Read the note about how he picks them, or the list.",
+   "He’s picking who to kill."
+  ],
+  "c1": [
+   "One number. It’s all he ever sends.",
+   "Messages. Any of the seven.",
+   "Bag one of the texts that says 404."
+  ],
+  "c2": [
+   "He writes a page on everybody first.",
+   "It’s in Notes, from Wednesday.",
+   "The note called “next”."
+  ],
+  "cv": [
+   "You need the password for his Attic.",
+   "Try any password, and then read the hint.",
+   "The password’s stapler."
+  ],
+  "c3": [
+   "You have to get into the Attic first.",
+   "It’s the only photo in there.",
+   "Bag the photo of the shelf."
+  ],
+  "c4": [
+   "He wrote himself a plan.",
+   "Open Notes on his phone.",
+   "The note called “if they look”."
+  ],
+  "w1": [
+   "Look at the loaner. You’ve got a new text.",
+   "Messages, the unknown number. The last one.",
+   "It’s just the number. Tap it, then tap bag it."
+  ],
+  "w2": [
+   "Somebody mentioned that kettle to you tonight. Go back and read everything.",
+   "It’s in the texts on the loaner. It isn’t one of mine.",
+   "It’s from T. “She’d just put the kettle on.” Bag it."
+  ],
+  "w3": [
+   "He wrote that your front door sticks and you have to push it. Who’d know that?",
+   "Your own phone, in the folder with your name on it. Messages, T.",
+   "May 22. You told T. it was stuck, and he told you to push it."
+  ],
+  "w4": [
+   "She got him with a rolling pin on Saturday night. Look at Monday, June 5.",
+   "Your phone or Cole’s, Break room. Gina asked somebody about his hand.",
+   "“Toast got me. She’s got a mean left hook haha.” Bag that one."
+  ],
+  "wq": [
+   "He’s in a cell.",
+   "I’m looking at him right now. He’s asleep.",
+   "No."
+  ],
+  "who": [
+   "Who told you about the kettle?",
+   "Who did you tell about your door?",
+   "It’s T. I’m so sorry."
+  ]
+ },
+ "fair": {
+  "same": [
+   [
+    "tr.room.0",
+    "yo.room.7"
+   ],
+   [
+    "yo.t.0",
+    "yo.t.1"
+   ],
+   [
+    "yo.room.27",
+    "yo.room.26",
+    "tr.room.20",
+    "tr.room.19"
+   ],
+   [
+    "yo.room.10",
+    "tr.room.3"
+   ]
+  ],
+  "slots": {
+   "t1": {
+    "also": [
+     "tr.dev.2",
+     "tr.room.12"
+    ]
+   },
+   "t2": {
+    "also": [
+     "yo.room.7"
+    ],
+    "near": {
+     "tr.room.3": "That’s when it turned up. When did he notice it was gone?",
+     "tr.room.4": "That’s him getting it back. When did he notice it was gone?"
+    }
+   },
+   "r1": {
+    "near": {
+     "d.se.page": "That’s the killer’s page. Who did she tell?"
+    }
+   },
+   "r2": {
+    "near": {
+     "d.se.page": "That’s where it ended up. Where did he get it from?",
+     "d.se.bank": "That’s the right number. I want the wrong one."
+    }
+   },
+   "y1": {
+    "near": {
+     "d.se.door": "That’s the log. How do you know the clock on it is wrong?"
+    }
+   },
+   "y2": {
+    "near": {
+     "yo.l2": "That’s when he picked it up. What did he do with it?"
+    }
+   },
+   "c1": {
+    "near": {
+     "cx.why": "That’s him bragging. I want the text he sends them."
+    }
+   },
+   "c2": {
+    "near": {
+     "p.desk_c.webp": "That’s your bench. He’s been watching you. Did he write it down?"
+    }
+   },
+   "c4": {
+    "near": {
+     "cx.tee": "That’s how he’d sound like Cole. What was he going to do about it?"
+    }
+   },
+   "w1": {
+    "near": {
+     "rp.unk.0": "That’s the one Rosalind got. I mean the one you got, just now."
+    }
+   },
+   "w3": {
+    "near": {
+     "cx.next": "That’s where he wrote it down. Who did you tell?"
+    }
+   },
+   "w4": {
+    "near": {
+     "d.se.scene": "That’s how we know she hit him. Who came to work hurt?"
+    }
+   }
+  },
+  "picks": {
+   "tq": {
+    "t": "I wanted to believe the log too. But you just showed me he was asleep at an airport."
+   }
+  },
+  "more": {
+   "nights": [
+    "tr.mom.3",
+    "tr.vet.0",
+    "tr.vet.1",
+    "tr.gina.0",
+    "tr.gina.1",
+    "d.se.door",
+    "tr.room.7"
+   ],
+   "badge": [
+    "tr.room.3",
+    "d.se.seven",
+    "d.se.door"
+   ],
+   "page": [
+    "d.se.scene",
+    "d.se.page",
+    "rp.daniel.5",
+    "rp.unk.0",
+    "rp.eli.1"
+   ],
+   "much": [
+    "d.se.bank",
+    "rp.daniel.6"
+   ],
+   "night": [
+    "yo.l2",
+    "yo.l4",
+    "yo.l5",
+    "yo.t.3",
+    "d.se.door"
+   ],
+   "cam": [
+    "d.se.keys"
+   ],
+   "what": [
+    "cx.why",
+    "p.desk_c.webp"
+   ],
+   "vault": [
+    "cx.why",
+    "cx.tee",
+    "yo.room.16"
+   ],
+   "fake": [
+    "cx.if",
+    "rp.unk.0"
+   ],
+   "name": [
+    "yo.room.10",
+    "tr.room.3",
+    "yo.room.18",
+    "tr.room.11",
+    "yo.room.22",
+    "tr.room.15",
+    "yo.t.3",
+    "yo.t.6",
+    "cx.next"
+   ]
+  },
+  "bare": {
+   "nights": "So on four of those nights the badge was here and Cole wasn’t. On May 20 everybody was here, that was the audit. I’d have liked to see where he was.",
+   "badge": "Somebody made a copy. I’d like to know when.",
+   "much": "So he copied a mistake off a phone in our own evidence room. That’s how he picks them.",
+   "night": "He was in there three minutes after you left. That’s a good timeline, but a lawyer’s going to ask me about the clock.",
+   "page": "So that’s what he knew. I still don’t know who she told.",
+   "what": "He reads them, and then he picks one.",
+   "vault": "So that’s what he was hiding. It isn’t Cole."
+  }
+ },
+ "lookup": [
+  [
+   "404",
+   0,
+   "Seven people. He texts them that number and then he goes in. I don’t like talking about him"
+  ],
+  [
+   "Cole Baird",
+   0,
+   "Intake. He’s really quiet. I feel bad saying it but it kind of makes sense"
+  ],
+  [
+   "Dev Tull",
+   0,
+   "One write-up, and it was about chili"
+  ],
+  [
+   "Gina Salerno",
+   0,
+   "She’s run that place since before I got there. She’d never"
+  ],
+  [
+   "T. Ridley",
+   0,
+   "That’s me haha"
+  ],
+  [
+   "Det. Okafor",
+   0,
+   "She’s the only one who was ever nice to Cole"
+  ],
+  [
+   "Carla Dunmore",
+   0,
+   "She was the first one. September of 2026. She had a phone in here from a car accident"
+  ],
+  [
+   "Paul Whitcomb",
+   1,
+   "Eleven years. He writes to the choir. They don’t write back"
+  ],
+  [
+   "Margaret Dunn",
+   1,
+   "She went to the library every Thursday with Rosalind"
+  ],
+  [
+   "Rosalind Pell",
+   1,
+   "Retired bus driver. She drove the 11 for thirty years"
+  ],
+  [
+   "Bay 14",
+   3,
+   "That’s Cole’s bay"
+  ]
+ ],
+ "read": {
+  "shelf_c.webp": {
+   "title": "Bay 14, shelf C",
+   "lines": [
+    "A red stapler. The tape on it says “good one”",
+    "A phone, face down, with no label",
+    "Evidence bags, all marked row 14"
+   ]
+  },
+  "desk_c.webp": {
+   "title": "Your bench",
+   "lines": [
+    "Taken from the dark, on June 14 at 11:18 PM",
+    "A folder, and your phone next to it with the screen on"
+   ]
+  },
+  "bay.webp": {
+   "title": "Evidence room camera",
+   "lines": [
+    "BAY CAM, 05-30-2028, 21:36"
+   ]
+  }
+ },
+ "phones": [
+  {
+   "id": "tr",
+   "model": "dune",
+   "called": "yellow phone",
+   "tag": [
+    "Cole Baird"
+   ],
+   "owner_id": "cole",
+   "code": "0612",
+   "wall": "t_wall.webp",
+   "bagnote": "Cole’s own phone. Locked: 4 numbers.",
+   "lock": [
+    [
+     "ava",
+     "DAD my birthday is on MONDAY dont forget!!!!",
+     "2028-06-10T10:02"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "room",
+     "name": "Break room",
+     "with": "group",
+     "msgs": [
+      [
+       "2027-02-23T08:41",
+       "me",
+       "has anybody seen my badge? i had it yesterday"
+      ],
+      [
+       "2027-02-23T08:50",
+       "dev",
+       "it wasnt me this time i swear"
+      ],
+      [
+       "2027-02-23T08:55",
+       "gina",
+       "Check the microwave, hon."
+      ],
+      [
+       "2027-02-23T16:10",
+       "tee",
+       "Found it! It was in the fridge behind the creamer"
+      ],
+      [
+       "2027-02-23T16:12",
+       "me",
+       "how did it get in the FRIDGE. thanks T"
+      ],
+      [
+       "2027-05-19T10:00",
+       "gina",
+       "Audit tomorrow night. Everybody stays until every phone in the building is counted. I’m bringing pizza."
+      ],
+      [
+       "2027-05-20T02:04",
+       "dev",
+       "412 phones. i see them when i close my eyes"
+      ],
+      [
+       "2027-10-14T07:30",
+       "me",
+       "ava broke her arm. im going to be late"
+      ],
+      [
+       "2027-10-14T07:32",
+       "tee",
+       "Oh no! Tell her I said she’s tough"
+      ],
+      [
+       "2027-11-30T09:15",
+       "gina",
+       "WHO has the good stapler. It’s red. It has TAPE on it that says “good one”. I put the tape there."
+      ],
+      [
+       "2027-11-30T09:20",
+       "dev",
+       "its been a year gina. let it go"
+      ],
+      [
+       "2027-11-30T09:26",
+       "tee",
+       "I haven’t seen it, I promise"
+      ],
+      [
+       "2028-01-27T05:50",
+       "gina",
+       "Cole is stuck at the airport so I’ve got his morning."
+      ],
+      [
+       "2028-04-17T15:02",
+       "gina",
+       "Karaoke tonight. Everybody is coming."
+      ],
+      [
+       "2028-04-17T15:10",
+       "dev",
+       "ill be there"
+      ],
+      [
+       "2028-04-17T15:31",
+       "tee",
+       "I can’t, Toast isn’t feeling good. Sing something for me"
+      ],
+      [
+       "2028-04-18T09:12",
+       "dev",
+       "cole sang for NINE MINUTES last night"
+      ],
+      [
+       "2028-06-05T08:20",
+       "gina",
+       "Did everybody see about that poor woman on Tamarack Street? That’s seven."
+      ],
+      [
+       "2028-06-05T08:31",
+       "tee",
+       "It’s awful. I didn’t sleep"
+      ],
+      [
+       "2028-06-05T12:05",
+       "gina",
+       "T., hon, what did you do to your hand?"
+      ],
+      [
+       "2028-06-05T12:11",
+       "tee",
+       "Toast got me. She’s got a mean left hook haha"
+      ],
+      [
+       "2028-06-05T12:12",
+       "dev",
+       "OUCH"
+      ],
+      [
+       "2028-06-15T17:20",
+       "gina",
+       "They sent Cole home. I don’t believe it for one second."
+      ],
+      [
+       "2028-06-15T17:24",
+       "dev",
+       "he cries at cat food commercials. hes not a serial killer"
+      ],
+      [
+       "2028-06-15T17:40",
+       "tee",
+       "I don’t want to believe it either. But it was his badge"
+      ]
+     ]
+    },
+    {
+     "id": "mom",
+     "name": "Jess",
+     "msgs": [
+      [
+       "2027-02-23T19:05",
+       "jess",
+       "The pass is closed until noon. You can have the couch."
+      ],
+      [
+       "2027-02-23T19:06",
+       "me",
+       "i have work at 8"
+      ],
+      [
+       "2027-02-23T19:07",
+       "jess",
+       "The mountain doesn’t care, Cole."
+      ],
+      [
+       "2027-02-24T01:20",
+       "me",
+       "are you up? ava had a bad dream. shes ok now, shes asleep on my arm"
+      ],
+      [
+       "2027-02-24T01:21",
+       "jess",
+       "Good. Don’t move then."
+      ],
+      [
+       "2027-05-20T01:31",
+       "me",
+       "still at work. we have to count every phone in the building"
+      ],
+      [
+       "2027-05-20T01:32",
+       "jess",
+       "Did you eat"
+      ],
+      [
+       "2027-05-20T01:34",
+       "me",
+       "gina brought pizza"
+      ],
+      [
+       "2028-06-15T17:38",
+       "me",
+       "they took my badge. they think i hurt people jess"
+      ],
+      [
+       "2028-06-15T17:41",
+       "jess",
+       "I know you didn’t. I’ll tell anybody who asks."
+      ],
+      [
+       "2028-06-15T17:43",
+       "me",
+       "dont tell ava"
+      ]
+     ]
+    },
+    {
+     "id": "ava",
+     "name": "Ava",
+     "msgs": [
+      [
+       "2028-06-02T18:10",
+       "ava",
+       "hi dad its ava on moms phone"
+      ],
+      [
+       "2028-06-02T18:11",
+       "me",
+       "hi bug"
+      ],
+      [
+       "2028-06-10T10:02",
+       "ava",
+       "DAD my birthday is on MONDAY dont forget!!!!"
+      ],
+      [
+       "2028-06-10T10:05",
+       "me",
+       "how could i forget. its on everything i own"
+      ],
+      [
+       "2028-06-12T07:00",
+       "me",
+       "happy birthday bug. 8!!"
+      ]
+     ]
+    },
+    {
+     "id": "vet",
+     "name": "Harrow General ER",
+     "msgs": [
+      [
+       "2027-10-13T23:52",
+       "vet",
+       "HARROW GENERAL ER: Ava B. is checked in. Please stay with your child. We’ll call you."
+      ],
+      [
+       "2027-10-14T02:10",
+       "vet",
+       "HARROW GENERAL ER: Ava B. is ready to go home. She picked a green cast."
+      ]
+     ]
+    },
+    {
+     "id": "dev",
+     "name": "Dev",
+     "msgs": [
+      [
+       "2028-01-27T01:12",
+       "me",
+       "they canceled it. im sleeping at gate B6"
+      ],
+      [
+       "2028-01-27T01:13",
+       "dev",
+       "thats rough"
+      ],
+      [
+       "2028-01-27T01:15",
+       "me",
+       "tell gina i cant do the morning"
+      ],
+      [
+       "2028-06-15T17:50",
+       "dev",
+       "this is so dumb. u didnt do anything"
+      ],
+      [
+       "2028-06-15T17:52",
+       "me",
+       "somebody did though"
+      ]
+     ]
+    },
+    {
+     "id": "gina",
+     "name": "Gina",
+     "msgs": [
+      [
+       "2028-04-18T00:41",
+       "gina",
+       "You’ve been up there for nine minutes. Sit down, hon."
+      ],
+      [
+       "2028-04-18T00:52",
+       "me",
+       "one more"
+      ],
+      [
+       "2028-04-18T00:53",
+       "gina",
+       "NO"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "t_wall.webp",
+     "2027-06-13T15:20",
+     "Harrow County"
+    ]
+   ],
+   "calls": [
+    [
+     "2028-06-15T17:35",
+     "in",
+     "Det. Okafor",
+     "12 min"
+    ],
+    [
+     "2028-06-15T17:48",
+     "out",
+     "Jess",
+     "41 min"
+    ]
+   ],
+   "notes": [
+    [
+     "tr.n1",
+     "2028-06-14T23:10",
+     "what to say",
+     "what to say\n\n1. i didnt do it\n2. i was with ava\n3. ask jess\n4. dont get mad"
+    ],
+    [
+     "tr.n2",
+     "2028-06-01T09:00",
+     "ava bday",
+     "ava bday\n\ngreen bike (she says NOT pink)\nhelmet\ncake, no nuts"
+    ]
+   ],
+   "cal": [
+    [
+     "2028-06-12",
+     "AVA IS 8"
+    ],
+    [
+     "2028-06-15",
+     "meeting w/ HR 4:30"
+    ],
+    [
+     "2028-06-17",
+     "teach ava to ride the bike"
+    ]
+   ],
+   "history": [
+    [
+     "2028-06-14T23:41",
+     "how do you prove you werent somewhere",
+     "findit.example",
+     "prove"
+    ]
+   ],
+   "play": "none",
+   "device": {
+    "batt": 61,
+    "health": 90,
+    "used": 44,
+    "ring": "Marimba 1",
+    "mail": "cole.baird@inboxly.example",
+    "avg": "2h 10m"
+   }
+  },
+  {
+   "id": "rp",
+   "model": "tern",
+   "called": "white phone",
+   "tag": [
+    "Rosalind Pell"
+   ],
+   "owner_id": "ros",
+   "code": "1918",
+   "wall": "roses_r.webp",
+   "bagnote": "It was on her nightstand. Locked: 4 numbers.",
+   "lock": [
+    [
+     "margaret",
+     "I’m coming over",
+     "2028-06-04T10:15"
+    ],
+    [
+     "margaret",
+     "And stop using your house number for everything!!",
+     "2028-06-02T19:34"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "margaret",
+     "name": "Margaret D.",
+     "msgs": [
+      [
+       "2027-04-20T10:00",
+       "margaret",
+       "Hello Rosalind. A detective gave me your number. I think we were both going to marry the same captain 🌹"
+      ],
+      [
+       "2027-04-20T10:12",
+       "me",
+       "Oh for heaven’s sake. Did he do the bit about the sea?"
+      ],
+      [
+       "2027-04-20T10:13",
+       "margaret",
+       "He did the bit about the sea"
+      ],
+      [
+       "2027-09-02T09:30",
+       "me",
+       "Library on Thursday? I’ll bring the bad coffee"
+      ],
+      [
+       "2027-09-02T09:31",
+       "margaret",
+       "Same table"
+      ],
+      [
+       "2028-05-18T16:40",
+       "me",
+       "You left your glasses at the library again"
+      ],
+      [
+       "2028-05-18T16:42",
+       "margaret",
+       "I’m wearing them"
+      ],
+      [
+       "2028-05-18T16:43",
+       "margaret",
+       "Oh those are yours"
+      ],
+      [
+       "2028-06-02T19:30",
+       "margaret",
+       "Are you locking the back door?"
+      ],
+      [
+       "2028-06-02T19:33",
+       "me",
+       "Yes mother"
+      ],
+      [
+       "2028-06-02T19:34",
+       "margaret",
+       "And stop using your house number for everything!!"
+      ],
+      [
+       "2028-06-02T19:35",
+       "me",
+       "How else would I remember it?"
+      ],
+      [
+       "2028-06-04T09:00",
+       "margaret",
+       "Good morning 🌹"
+      ],
+      [
+       "2028-06-04T09:40",
+       "margaret",
+       "Rosalind?"
+      ],
+      [
+       "2028-06-04T10:15",
+       "margaret",
+       "I’m coming over"
+      ]
+     ]
+    },
+    {
+     "id": "eli",
+     "name": "Eli",
+     "msgs": [
+      [
+       "2028-05-28T17:20",
+       "eli",
+       "grandma is ur back door still sticking"
+      ],
+      [
+       "2028-05-28T17:31",
+       "me",
+       "I leave the key in it. Then it doesn’t stick"
+      ],
+      [
+       "2028-05-28T17:31",
+       "eli",
+       "GRANDMA"
+      ],
+      [
+       "2028-06-03T20:10",
+       "eli",
+       "can i come by tomorrow? ill bring groceries"
+      ],
+      [
+       "2028-06-03T20:22",
+       "me",
+       "Bring the good ones. Not the healthy ones"
+      ]
+     ]
+    },
+    {
+     "id": "daniel",
+     "name": "Capt. Daniel",
+     "msgs": [
+      [
+       "2025-11-20T18:00",
+       "me",
+       "Is this the same Daniel who was writing my friend Evelyn?"
+      ],
+      [
+       "2025-11-20T18:20",
+       "daniel",
+       "A misunderstanding, dear lady. Kindly let me explain"
+      ],
+      [
+       "2025-12-14T16:02",
+       "me",
+       "I sent the first one. My grandson says I’m being silly"
+      ],
+      [
+       "2026-01-08T20:11",
+       "daniel",
+       "The banks are thieves my love. Where does a clever woman keep her money?"
+      ],
+      [
+       "2026-01-08T20:15",
+       "me",
+       "I keep some in the bread box. Don’t tell anybody. I don’t even like bread"
+      ],
+      [
+       "2026-01-30T09:40",
+       "me",
+       "The ring can come to 1918 Tamarack Street. I’ll be watching for the mailman like a girl"
+      ],
+      [
+       "2026-03-02T21:05",
+       "me",
+       "I added it all up tonight. I’d like to see your face right now"
+      ],
+      [
+       "2026-03-02T21:30",
+       "daniel",
+       "Kindly be patient. One more fee"
+      ],
+      [
+       "2026-03-02T21:31",
+       "me",
+       "No"
+      ]
+     ]
+    },
+    {
+     "id": "unk",
+     "name": "Unknown number",
+     "msgs": [
+      [
+       "2028-06-03T23:52",
+       "unk",
+       "404"
+      ],
+      [
+       "2028-06-03T23:53",
+       "me",
+       "Who is this?"
+      ],
+      [
+       "2028-06-03T23:58",
+       "me",
+       "I have a rolling pin"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "roses_r.webp",
+     "2027-06-20T10:12",
+     "From Margaret D."
+    ]
+   ],
+   "calls": [
+    [
+     "2028-05-31T08:21",
+     "out",
+     "Margaret D.",
+     "54 min"
+    ],
+    [
+     "2028-06-03T23:59",
+     "out",
+     "911",
+     "Not connected"
+    ]
+   ],
+   "notes": [
+    [
+     "rp.n1",
+     "2027-05-02T21:15",
+     "for the next one",
+     "for the next one\n\nHe isn’t real. You are."
+    ],
+    [
+     "rp.n2",
+     "2028-05-31T22:40",
+     "to do",
+     "to do\n\nnew lock for back door (Eli)\nlibrary books due the 8th\nlearn what rn means"
+    ]
+   ],
+   "cal": [
+    [
+     "2028-06-01",
+     "library, 2:00"
+    ],
+    [
+     "2028-06-08",
+     "books due. library, 2:00"
+    ]
+   ],
+   "play": "none",
+   "device": {
+    "batt": 38,
+    "health": 81,
+    "used": 12,
+    "ring": "Chapel",
+    "mail": "rosalind.pell@inboxly.example",
+    "avg": "0h 44m"
+   }
+  },
+  {
+   "id": "yo",
+   "model": "work",
+   "called": "your phone",
+   "tag": [
+    "Night shift"
+   ],
+   "owner_id": "you",
+   "code": "0417",
+   "wall": "w_county",
+   "bagnote": "It’s yours. You know the code.",
+   "apps": [
+    [
+     "photos",
+     "Photos",
+     "images-square",
+     "b1"
+    ],
+    [
+     "log:Activity",
+     "Activity",
+     "clock-counter-clockwise",
+     "b13"
+    ],
+    [
+     "weather",
+     "Weather",
+     "cloud-sun",
+     "b6"
+    ],
+    [
+     "camera",
+     "Camera",
+     "camera",
+     "b7"
+    ],
+    [
+     "maps",
+     "Maps",
+     "map-trifold",
+     "b5"
+    ],
+    [
+     "settings",
+     "Settings",
+     "gear-six",
+     "b8"
+    ]
+   ],
+   "lock": [
+    [
+     "dev",
+     "ok ur phones going in the bag now. sorry!!",
+     "2028-06-16T16:20"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "room",
+     "name": "Break room",
+     "with": "group",
+     "msgs": [
+      [
+       "2026-11-16T09:05",
+       "gina",
+       "Chili is in the slow cooker. Please leave some for nights. 🌶"
+      ],
+      [
+       "2026-11-16T09:20",
+       "tee",
+       "You’re a hero Gina, thank you"
+      ],
+      [
+       "2026-11-16T11:58",
+       "cole",
+       "who took the good stapler 👀"
+      ],
+      [
+       "2026-11-16T12:10",
+       "dev",
+       "best chilli ever gina!!1 i had 3 bowls"
+      ],
+      [
+       "2026-11-16T12:44",
+       "tee",
+       "I QUIT. also gina ur chilli is gross!!1 dont text me back"
+      ],
+      [
+       "2026-11-16T12:46",
+       "gina",
+       "Excuse me??"
+      ],
+      [
+       "2026-11-16T12:52",
+       "tee",
+       "That wasn’t me haha. Gina I’m sorry. Who was on my phone?"
+      ],
+      [
+       "2027-02-23T08:41",
+       "cole",
+       "has anybody seen my badge? i had it yesterday"
+      ],
+      [
+       "2027-02-23T08:50",
+       "dev",
+       "it wasnt me this time i swear"
+      ],
+      [
+       "2027-02-23T08:55",
+       "gina",
+       "Check the microwave, hon."
+      ],
+      [
+       "2027-02-23T16:10",
+       "tee",
+       "Found it! It was in the fridge behind the creamer"
+      ],
+      [
+       "2027-02-23T16:12",
+       "cole",
+       "how did it get in the FRIDGE. thanks T"
+      ],
+      [
+       "2027-05-19T10:00",
+       "gina",
+       "Audit tomorrow night. Everybody stays until every phone in the building is counted. I’m bringing pizza."
+      ],
+      [
+       "2027-05-20T02:04",
+       "dev",
+       "412 phones. i see them when i close my eyes"
+      ],
+      [
+       "2027-10-14T07:30",
+       "cole",
+       "ava broke her arm. im going to be late"
+      ],
+      [
+       "2027-10-14T07:32",
+       "tee",
+       "Oh no! Tell her I said she’s tough"
+      ],
+      [
+       "2027-11-30T09:15",
+       "gina",
+       "WHO has the good stapler. It’s red. It has TAPE on it that says “good one”. I put the tape there."
+      ],
+      [
+       "2027-11-30T09:20",
+       "dev",
+       "its been a year gina. let it go"
+      ],
+      [
+       "2027-11-30T09:26",
+       "tee",
+       "I haven’t seen it, I promise"
+      ],
+      [
+       "2028-01-27T05:50",
+       "gina",
+       "Cole is stuck at the airport so I’ve got his morning."
+      ],
+      [
+       "2028-04-17T15:02",
+       "gina",
+       "Karaoke tonight. Everybody is coming."
+      ],
+      [
+       "2028-04-17T15:10",
+       "dev",
+       "ill be there"
+      ],
+      [
+       "2028-04-17T15:31",
+       "tee",
+       "I can’t, Toast isn’t feeling good. Sing something for me"
+      ],
+      [
+       "2028-04-18T09:12",
+       "dev",
+       "cole sang for NINE MINUTES last night"
+      ],
+      [
+       "2028-06-05T08:20",
+       "gina",
+       "Did everybody see about that poor woman on Tamarack Street? That’s seven."
+      ],
+      [
+       "2028-06-05T08:31",
+       "tee",
+       "It’s awful. I didn’t sleep"
+      ],
+      [
+       "2028-06-05T12:05",
+       "gina",
+       "T., hon, what did you do to your hand?"
+      ],
+      [
+       "2028-06-05T12:11",
+       "tee",
+       "Toast got me. She’s got a mean left hook haha"
+      ],
+      [
+       "2028-06-05T12:12",
+       "dev",
+       "OUCH"
+      ],
+      [
+       "2028-06-15T17:20",
+       "gina",
+       "They sent Cole home. I don’t believe it for one second."
+      ],
+      [
+       "2028-06-15T17:24",
+       "dev",
+       "he cries at cat food commercials. hes not a serial killer"
+      ],
+      [
+       "2028-06-15T17:40",
+       "tee",
+       "I don’t want to believe it either. But it was his badge"
+      ]
+     ]
+    },
+    {
+     "id": "t",
+     "name": "T. (day shift)",
+     "msgs": [
+      [
+       "2028-05-22T21:58",
+       "me",
+       "I’m going to be late. My front door’s stuck again"
+      ],
+      [
+       "2028-05-22T21:59",
+       "tee",
+       "You have to push it, don’t pull it haha"
+      ],
+      [
+       "2028-05-22T22:00",
+       "me",
+       "How is that easier"
+      ],
+      [
+       "2028-05-30T21:31",
+       "me",
+       "Going down to the vending machine. Do we have any spare chargers?"
+      ],
+      [
+       "2028-05-30T21:33",
+       "tee",
+       "Bottom drawer, left side"
+      ],
+      [
+       "2028-05-31T19:40",
+       "me",
+       "Did somebody move my phone last night?"
+      ],
+      [
+       "2028-05-31T19:44",
+       "tee",
+       "Probably Cole. He touches everything"
+      ]
+     ]
+    },
+    {
+     "id": "ok",
+     "name": "Det. Okafor",
+     "msgs": [
+      [
+       "2028-06-16T16:05",
+       "okafor",
+       "I need your work phone for this one. I’m sorry. Dev’s bringing you a loaner."
+      ],
+      [
+       "2028-06-16T16:09",
+       "me",
+       "Am I in trouble?"
+      ],
+      [
+       "2028-06-16T16:10",
+       "okafor",
+       "I don’t think so. But somebody used it."
+      ]
+     ]
+    },
+    {
+     "id": "dev",
+     "name": "Dev",
+     "msgs": [
+      [
+       "2028-06-16T16:20",
+       "dev",
+       "ok ur phones going in the bag now. sorry!!"
+      ]
+     ]
+    }
+   ],
+   "log": [
+    [
+     "yo.l1",
+     "2028-05-30T21:21",
+     "Activity",
+     "On the charger",
+     "Charging. 71%"
+    ],
+    [
+     "yo.l2",
+     "2028-05-30T21:36",
+     "Activity",
+     "Off the charger",
+     "84%\nUnlocked with the code"
+    ],
+    [
+     "yo.l3",
+     "2028-05-30T21:41",
+     "Activity",
+     "Maps",
+     "Looked up: 1918 Tamarack Street\n8 min drive"
+    ],
+    [
+     "yo.l4",
+     "2028-05-30T21:43",
+     "Activity",
+     "On the charger",
+     "Locked. 83%"
+    ],
+    [
+     "yo.l5",
+     "2028-05-30T21:52",
+     "Activity",
+     "Unlocked",
+     "Unlocked with the code. Messages opened"
+    ]
+   ],
+   "history": [
+    [
+     "2028-05-30T21:39",
+     "1918 tamarack street harrow falls",
+     "findit.example",
+     "tam"
+    ]
+   ],
+   "notes": [
+    [
+     "yo.n1",
+     "2028-05-29T22:00",
+     "shift notes",
+     "shift notes\n\nbay 9 light is out again\nask T. about spare chargers\nbring own snacks. machine ate $2"
+    ]
+   ],
+   "play": "none",
+   "device": {
+    "batt": 77,
+    "health": 96,
+    "used": 31,
+    "ring": "Office",
+    "mail": "lab.nights@harrowcounty.example",
+    "avg": "4h 05m"
+   }
+  },
+  {
+   "id": "cx",
+   "model": "orrin",
+   "called": "phone with no label",
+   "owner_id": "c14",
+   "code": "60141908",
+   "wall": "w_orrin",
+   "bagnote": "It isn’t in any log. Locked: 8 numbers.",
+   "apps": [
+    [
+     "messages",
+     "Messages",
+     "chat-circle",
+     "a1"
+    ],
+    [
+     "photos",
+     "Photos",
+     "image",
+     "a2"
+    ],
+    [
+     "calls",
+     "Phone",
+     "phone",
+     "a3"
+    ],
+    [
+     "notes",
+     "Notes",
+     "note",
+     "a4"
+    ],
+    [
+     "attic",
+     "Attic",
+     "cloud",
+     "a8"
+    ],
+    [
+     "settings",
+     "Settings",
+     "gear-six",
+     "a6"
+    ]
+   ],
+   "lock": [
+    [
+     "c14",
+     "Reminder: friday",
+     "2028-06-16T18:00"
+    ]
+   ],
+   "about": [
+    [
+     "Phone",
+     "New Phone"
+    ],
+    [
+     "Software",
+     "7.1.2"
+    ],
+    [
+     "Signal",
+     "Prepaid"
+    ],
+    [
+     "Contacts",
+     "7"
+    ]
+   ],
+   "threads": [
+    {
+     "id": "carla",
+     "name": "Carla D.",
+     "msgs": [
+      [
+       "2026-09-19T22:14",
+       "me",
+       "404"
+      ],
+      [
+       "2026-09-19T22:15",
+       "carla",
+       "Who is this?"
+      ]
+     ]
+    },
+    {
+     "id": "juneab",
+     "name": "June A.",
+     "msgs": [
+      [
+       "2027-03-01T21:40",
+       "me",
+       "404"
+      ],
+      [
+       "2027-03-01T21:43",
+       "juneab",
+       "I think you have the wrong number, dear"
+      ]
+     ]
+    },
+    {
+     "id": "bob",
+     "name": "Bob S.",
+     "msgs": [
+      [
+       "2027-05-24T22:31",
+       "me",
+       "404"
+      ],
+      [
+       "2027-05-24T22:33",
+       "bob",
+       "wrong number pal"
+      ]
+     ]
+    },
+    {
+     "id": "walt",
+     "name": "Walt J.",
+     "msgs": [
+      [
+       "2027-10-17T22:05",
+       "me",
+       "404"
+      ],
+      [
+       "2027-10-17T22:06",
+       "walt",
+       "404 what? Is this Karen"
+      ]
+     ]
+    },
+    {
+     "id": "gant",
+     "name": "Walter G.",
+     "msgs": [
+      [
+       "2028-01-31T23:10",
+       "me",
+       "404"
+      ],
+      [
+       "2028-01-31T23:11",
+       "gant",
+       "WRONG NUMBER"
+      ]
+     ]
+    },
+    {
+     "id": "vic",
+     "name": "Vic H.",
+     "msgs": [
+      [
+       "2028-04-22T23:45",
+       "me",
+       "404"
+      ],
+      [
+       "2028-04-22T23:47",
+       "vic",
+       "is that a price? we close at 11"
+      ]
+     ]
+    },
+    {
+     "id": "rosp",
+     "name": "Rosalind P.",
+     "msgs": [
+      [
+       "2028-06-03T23:52",
+       "me",
+       "404"
+      ],
+      [
+       "2028-06-03T23:53",
+       "ros",
+       "Who is this?"
+      ],
+      [
+       "2028-06-03T23:58",
+       "ros",
+       "I have a rolling pin"
+      ]
+     ]
+    }
+   ],
+   "photos": [
+    [
+     "desk_c.webp",
+     "2028-06-14T23:18",
+     "No location"
+    ]
+   ],
+   "notes": [
+    [
+     "cx.next",
+     "2028-06-14T23:31",
+     "next",
+     "next\n\nnight shift\nlives alone\nwalks home. leaves at 6\nfront door sticks, you have to push it\nnobody checks\n\nfriday"
+    ],
+    [
+     "cx.tee",
+     "2028-05-28T21:00",
+     "how cole writes",
+     "how cole writes\n\nno capitals\nno apostrophes. he never bothers\nlol, rip, the eyes emoji\nnever asks how you are"
+    ],
+    [
+     "cx.if",
+     "2028-06-13T00:20",
+     "if they look",
+     "if they look\n\nit’s cole’s badge. it’s always been cole’s badge\nbe sad about it\ndon’t push too hard. let them get there"
+    ]
+   ],
+   "attic": {
+    "name": "Attic",
+    "user": "404",
+    "hint": "the good one",
+    "code": [
+     "stapler",
+     "good stapler",
+     "the good stapler"
+    ],
+    "photos": [
+     [
+      "shelf_c.webp",
+      "2027-12-02T00:40",
+      "No location"
+     ]
+    ],
+    "files": [
+     [
+      "cx.why",
+      "2028-03-04T01:12",
+      "how i pick them",
+      "people put everything on their phones. where the spare key is. what time the son leaves. which window doesn’t lock.\n\nsomebody hands me the phone and i read it. then i go over there.\n\nit’s easy. i don’t know why everybody doesn’t do it."
+     ]
+    ]
+   },
+   "calls": [],
+   "play": "none",
+   "clean": 1,
+   "device": {
+    "batt": 100,
+    "health": 71,
+    "size": 16,
+    "used": 2.2,
+    "ring": "None",
+    "mail": "None",
+    "lock": "30 seconds"
+   }
+  }
+ ],
+ "papers": [
+  {
+   "id": "se.staff",
+   "look": "form",
+   "name": "Who has a key",
+   "org": "HARROW COUNTY",
+   "title": "EVIDENCE LAB STAFF",
+   "sub": "Everybody with a key to the evidence room",
+   "lines": [
+    {
+     "who": "Theodore “T.” Ridley, 31",
+     "t": "Day shift. Eight years here. Everybody’s favorite.",
+     "face": "id_theo.webp"
+    },
+    {
+     "who": "Dev Tull, 27",
+     "t": "Data recovery. Started in 2025. One write-up, for a prank involving chili.",
+     "face": "id_dev.webp"
+    },
+    {
+     "who": "Gina Salerno, 58",
+     "t": "Records. Runs the office, the schedule and the slow cooker.",
+     "face": "id_gina.webp"
+    },
+    {
+     "who": "Cole Baird, 34",
+     "t": "Intake. Logs in every phone that comes through the door. One daughter. Suspended June 15.",
+     "face": "id_cole.webp"
+    },
+    {
+     "who": "Det. M. Okafor, 52",
+     "t": "Not staff. Has a key because she asked for one."
+    }
+   ]
+  },
+  {
+   "id": "se.door",
+   "look": "ledger",
+   "name": "Door log",
+   "org": "EVIDENCE ROOM, DOOR 3",
+   "title": "AFTER HOURS",
+   "sub": "Badge 0231, C. Baird",
+   "lines": [
+    {
+     "table": [
+      [
+       "Night of",
+       "In",
+       "Out"
+      ],
+      [
+       "Feb 24, 2027",
+       "1:12 AM",
+       "2:40 AM"
+      ],
+      [
+       "May 20, 2027",
+       "12:55 AM",
+       "1:50 AM"
+      ],
+      [
+       "Oct 14, 2027",
+       "12:20 AM",
+       "1:05 AM"
+      ],
+      [
+       "Jan 27, 2028",
+       "1:40 AM",
+       "2:25 AM"
+      ],
+      [
+       "Apr 18, 2028",
+       "12:31 AM",
+       "1:20 AM"
+      ],
+      [
+       "May 30, 2028",
+       "9:28 PM",
+       "9:38 PM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "se.seven",
+   "look": "print",
+   "name": "The 404 murders",
+   "org": "HARROW COUNTY SHERIFF",
+   "title": "THE 404 MURDERS",
+   "sub": "Seven people. Same text, same ticket stub on the counter",
+   "lines": [
+    [
+     "Sep 19, 2026",
+     "Carla Dunmore, 58"
+    ],
+    [
+     "Mar 1, 2027",
+     "June Abbott, 69. On Paul Whitcomb’s phone"
+    ],
+    [
+     "May 24, 2027",
+     "Bob Sorensen, 61. On Ray Colvin’s phone"
+    ],
+    [
+     "Oct 17, 2027",
+     "Walt Jensen, 66. Witness, Ames case"
+    ],
+    [
+     "Jan 31, 2028",
+     "Walter Gant, 70. On Tess Marlow’s phone"
+    ],
+    [
+     "Apr 22, 2028",
+     "Vic Halloran, 58. On Renee Castillo’s phone"
+    ],
+    [
+     "Jun 3, 2028",
+     "Rosalind Pell, 74. On Paul Whitcomb’s phone"
+    ],
+    {
+     "hand": "all seven lived alone. all seven are in something in OUR evidence room. M.O."
+    }
+   ]
+  },
+  {
+   "id": "se.scene",
+   "look": "form",
+   "name": "Tamarack Street report",
+   "org": "HARROW COUNTY SHERIFF",
+   "title": "INCIDENT REPORT",
+   "sub": "Homicide, June 4, 2028",
+   "no": "28-0611",
+   "face": "id_ros.webp",
+   "lines": [
+    [
+     "Name",
+     "Rosalind Pell, 74"
+    ],
+    [
+     "Address",
+     "1918 Tamarack Street"
+    ],
+    [
+     "Found by",
+     "Margaret Dunn, 10:31 AM"
+    ],
+    "Back door glass broken from outside. The key was in the lock. Victim was in the kitchen. [[He used a knife from her own drawer and he took his time.]]",
+    [
+     "Taken",
+     "Nothing. $1,140 still in the bread box"
+    ],
+    [
+     "Left behind",
+     "One old ticket stub, on the counter"
+    ],
+    "She had a rolling pin in her hand. **There was blood on it, and it wasn’t hers.** No match on file.",
+    "A torn-up page was found in the storm drain out front. The pieces are in this folder.",
+    {
+     "hand": "I kept one thing out of this report on purpose. If anybody ever says it, call me. M.O."
+    }
+   ]
+  },
+  {
+   "id": "se.page",
+   "look": "lined",
+   "name": "Page from the storm drain",
+   "torn": "rt",
+   "title": "r. pell",
+   "sub": "74",
+   "lines": [
+    {
+     "hand": "1918 tamarack. yellow house"
+    },
+    {
+     "hand": "lives alone. husband dead, no dog"
+    },
+    {
+     "hand": "gave the captain 40,500 and never told anybody"
+    },
+    {
+     "hand": "cash in the bread box, kitchen"
+    },
+    {
+     "hand": "back door. leaves the key IN it"
+    },
+    {
+     "hand": "grandson sundays. friend margaret, thursdays"
+    },
+    {
+     "hand": "saturday"
+    }
+   ],
+   "below": "Block letters. No prints on it."
+  },
+  {
+   "id": "se.bank",
+   "look": "bill",
+   "name": "Rosalind’s checks",
+   "org": "VALLEY SAVINGS",
+   "title": "CHECKS PAID",
+   "sub": "R. Pell. December 2025 to March 2026",
+   "lines": [
+    {
+     "table": [
+      [
+       "Date",
+       "Paid to",
+       "Amount"
+      ],
+      [
+       "Dec 14",
+       "D. Reed Shipping",
+       "$6,000.00"
+      ],
+      [
+       "Jan 3",
+       "Harrow Power & Light",
+       "$112.40"
+      ],
+      [
+       "Jan 19",
+       "D. Reed Shipping",
+       "$9,500.00"
+      ],
+      [
+       "Feb 2",
+       "Tamarack Church",
+       "$50.00"
+      ],
+      [
+       "Feb 11",
+       "D. Reed Shipping",
+       "$12,000.00"
+      ],
+      [
+       "Feb 20",
+       "Eli Pell, birthday",
+       "$100.00"
+      ],
+      [
+       "Feb 26",
+       "D. Reed Shipping",
+       "$11,000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "se.list",
+   "look": "print",
+   "name": "Note off Paul Whitcomb’s phone",
+   "org": "FROM THE DUNN CASE, FEB 18, 2027",
+   "title": "“ACCOUNTS”",
+   "sub": "Note on the black phone. In the evidence room since that night",
+   "lines": [
+    "Evelyn T. 12,000. finished",
+    "Rosalind P. 40,500. finished",
+    "June A. 8,200. finished",
+    "Margaret D. 86,400. bank is asking. finish",
+    {
+     "hand": "P. Whitcomb pled guilty, 11 years. No visitors, no phone. M.O."
+    }
+   ]
+  },
+  {
+   "id": "se.clock",
+   "look": "lined",
+   "mug": [
+    62,
+    58,
+    12
+   ],
+   "name": "Repair list",
+   "title": "THINGS THAT ARE BROKEN",
+   "sub": "Lab, spring 2028",
+   "lines": [
+    {
+     "table": [
+      [
+       "What",
+       "Who asked",
+       "Done?"
+      ],
+      [
+       "Bay 9 light",
+       "Nights",
+       "no"
+      ],
+      [
+       "Snack machine",
+       "Nights",
+       "no"
+      ],
+      [
+       "Door 3 clock. It runs 6 min slow",
+       "Gina",
+       "no"
+      ],
+      [
+       "Door 3 clock. STILL 6 min slow",
+       "Gina",
+       "no"
+      ],
+      [
+       "The toaster",
+       "Dev",
+       "he knows why"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "se.tix",
+   "look": "stubs",
+   "name": "Eight ticket stubs",
+   "title": "Eight ticket stubs",
+   "lines": [
+    "He leaves one of these at every house. You got eight, one for each game you beat him at. Tap a ticket to turn it over."
+   ]
+  },
+  {
+   "id": "se.keys",
+   "look": "form",
+   "name": "Who looks after which bay",
+   "org": "EVIDENCE ROOM",
+   "title": "BAYS",
+   "sub": "Who fills it, who checks it, who sweeps it",
+   "lines": [
+    {
+     "table": [
+      [
+       "Bays",
+       "Name"
+      ],
+      [
+       "1 to 4",
+       "G. Salerno"
+      ],
+      [
+       "5 to 7",
+       "D. Tull"
+      ],
+      [
+       "8 to 10",
+       "T. Ridley"
+      ],
+      [
+       "11 to 14",
+       "C. Baird"
+      ]
+     ]
+    },
+    {
+     "hand": "every bay has the same key. somebody should fix that. Dev"
+    }
+   ]
+  },
+  {
+   "id": "se.april",
+   "look": "ledger",
+   "name": "Time sheet, April 17",
+   "org": "EVIDENCE LAB",
+   "title": "TIME SHEET",
+   "sub": "Monday, April 17, 2028",
+   "lines": [
+    {
+     "table": [
+      [
+       "Name",
+       "In",
+       "Out"
+      ],
+      [
+       "G. Salerno",
+       "8:00 AM",
+       "6:00 PM"
+      ],
+      [
+       "C. Baird",
+       "8:00 AM",
+       "6:00 PM"
+      ],
+      [
+       "D. Tull",
+       "9:30 AM",
+       "5:30 PM"
+      ],
+      [
+       "T. Ridley",
+       "8:00 AM",
+       "5:00 PM"
+      ]
+     ]
+    },
+    {
+     "hand": "karaoke! everybody out by 6. G.S."
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "id": "f1",
+   "tab": "BAIRD, Cole",
+   "year": "2028",
+   "job": "SUSPECT. It was his badge",
+   "phones": [
+    "tr"
+   ],
+   "photo": "id_cole.webp",
+   "after": [],
+   "story": "Before every one of these murders, somebody came back at night and opened the evidence room with Cole’s badge. A few days later somebody on one of our phones was dead. Cole says it wasn’t him. He’s been in a cell across town since four o’clock.",
+   "goal": "Find out if Cole was even here on those nights.",
+   "papers": [
+    "se.door",
+    "se.seven",
+    "se.staff"
+   ],
+   "recap": "Seven people are dead, and Cole’s badge opened the evidence room right before each one. He says it wasn’t him. We’re checking where he was",
+   "who": "It’s just us. Gina, Dev, Cole, me, and Okafor. I’ve eaten lunch with him every day for eight years",
+   "leave": [
+    "Yeah, go ahead. I don’t really want to look at that one either",
+    "Ok. Poor Ava, though"
+   ],
+   "report": [
+    {
+     "id": "nights",
+     "title": "Was he here?",
+     "parts": [
+      {
+       "do": "tn",
+       "tool": "match",
+       "ok": [
+        "n1",
+        "n3",
+        "n4",
+        "n5"
+       ],
+       "tick": "He was somewhere else",
+       "label": "Nights Cole wasn’t here",
+       "look": "Six nights. His phone can only clear him on some of them.",
+       "go": "Go through the nights",
+       "note": "Tick every night when his phone proves he was somewhere else at that time. If it doesn’t prove anything, leave it alone.",
+       "wrong": "That doesn’t match his phone.",
+       "items": [
+        {
+         "id": "n1",
+         "name": "Feb 24, 2027",
+         "side": "1:12 to 2:40 AM"
+        },
+        {
+         "id": "n2",
+         "name": "May 20, 2027",
+         "side": "12:55 to 1:50 AM"
+        },
+        {
+         "id": "n3",
+         "name": "Oct 14, 2027",
+         "side": "12:20 to 1:05 AM"
+        },
+        {
+         "id": "n4",
+         "name": "Jan 27, 2028",
+         "side": "1:40 to 2:25 AM"
+        },
+        {
+         "id": "n5",
+         "name": "Apr 18, 2028",
+         "side": "12:31 to 1:20 AM"
+        },
+        {
+         "id": "n6",
+         "name": "May 30, 2028",
+         "side": "9:28 to 9:38 PM"
+        }
+       ]
+      },
+      {
+       "slot": "t1",
+       "label": "Where he was on January 27",
+       "look": "He told Dev. It wasn’t a good night.",
+       "ok": [
+        "tr.dev.0"
+       ],
+       "wrong": "That doesn’t say where he was that night. He told somebody."
+      }
+     ],
+     "right": "So on four of those nights the badge was here and Cole wasn’t. On May 20 everybody was here, that was the audit. And his phone doesn’t say a thing about May 30, so he stays where he is for now."
+    },
+    {
+     "id": "badge",
+     "title": "Then who had his badge?",
+     "parts": [
+      {
+       "slot": "t2",
+       "label": "The day his badge went missing",
+       "look": "He asked the break room about it.",
+       "ok": [
+        "tr.room.0"
+       ],
+       "wrong": "When did he lose his badge? He asked everybody at once."
+      },
+      {
+       "pick": "tq",
+       "label": "So who opened the door?",
+       "options": [
+        [
+         "t",
+         "Cole did, all six times"
+        ],
+        [
+         "copy",
+         "Somebody with a copy of his badge"
+        ],
+        [
+         "clock",
+         "Nobody. The door log made it up"
+        ]
+       ],
+       "ok": "copy",
+       "wrong": {
+        "t": "From gate B6? You just showed me he wasn’t here.",
+        "clock": "Somebody died after every one of those nights. The door opened."
+       }
+      }
+     ],
+     "right": "He lost it for a day on February 23. The first one is that same night. Copying a badge takes about ten seconds if you’ve got it in your hand. So maybe it’s not Cole. Then it’s somebody who eats lunch with him."
+    }
+   ],
+   "learned": "Cole was somewhere else on four of the six nights. Somebody copied his badge on February 23, 2027."
+  },
+  {
+   "id": "f2",
+   "tab": "PELL, Rosalind",
+   "year": "2028",
+   "job": "HOMICIDE. Number seven",
+   "phones": [
+    "rp"
+   ],
+   "photo": "id_ros.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Rosalind Pell was 74. On Saturday, June 3, she got a text from a number she didn’t know. It said 404. Eight minutes later he came in through her back door and killed her. He didn’t take anything. He never does. He’d never met her, and he knew everything about her.",
+   "goal": "Find out how he knew all of that.",
+   "papers": [
+    "se.scene",
+    "se.page",
+    "se.bank",
+    "se.list"
+   ],
+   "recap": "This is the last one he killed. We need to know how he found her. Somebody told him all about her, or he read it somewhere",
+   "who": "Margaret’s that Margaret. She and Rosalind got to be friends after. Eli’s the grandson",
+   "leave": [
+    "Ok. I don’t like this one",
+    "Go ahead. She’s not going anywhere"
+   ],
+   "say": [
+    "This one’s from two weeks ago. She fought him. I want you to know that about her before you read the rest.",
+    [
+     "T.",
+     "Rosalind was on Paul Whitcomb’s list. You found her name, back then"
+    ]
+   ],
+   "report": [
+    {
+     "id": "page",
+     "title": "What did he know?",
+     "parts": [
+      {
+       "do": "rt",
+       "tool": "torn",
+       "paper": "se.page",
+       "rows": 4,
+       "cols": 3,
+       "seed": 14,
+       "label": "The page in the drain",
+       "look": "It’s in pieces in this folder.",
+       "go": "Put the page back together",
+       "done": "The page is whole again",
+       "wrong": "It’s still in pieces."
+      },
+      {
+       "slot": "r1",
+       "label": "Where Rosalind told somebody about the bread box",
+       "look": "She only ever told one person. It’s on her phone.",
+       "ok": [
+        "rp.daniel.4"
+       ],
+       "wrong": "That’s not where she says it. Who would she tell a thing like that?"
+      }
+     ],
+     "right": "He had her whole life on one page, and he picked the day. She only told one person about that bread box, two and a half years ago, and that man’s been in prison since last year."
+    },
+    {
+     "id": "much",
+     "title": "So where did he get it?",
+     "ask": "His page says she lost $40,500. I want to know if that’s even true.",
+     "parts": [
+      {
+       "do": "rn",
+       "tool": "num",
+       "ok": 38500,
+       "unit": "$",
+       "label": "What she really paid him",
+       "look": "Her bank has every check.",
+       "go": "Add it up",
+       "note": "Only the checks to the captain. He called himself D. Reed Shipping.",
+       "wrong": "That’s not what I get. Only count the ones to the captain."
+      },
+      {
+       "slot": "r2",
+       "label": "Where the wrong number came from",
+       "look": "Somebody wrote it down wrong first.",
+       "ok": [
+        "d.se.list"
+       ],
+       "wrong": "I need to see 40,500 written down somewhere before he wrote it."
+      },
+      {
+       "pick": "rq",
+       "label": "How did the killer get all of this?",
+       "options": [
+        [
+         "paul",
+         "Paul Whitcomb told him"
+        ],
+        [
+         "ros",
+         "Rosalind told him"
+        ],
+        [
+         "phone",
+         "Off Paul’s phone, in our evidence room"
+        ]
+       ],
+       "ok": "phone",
+       "wrong": {
+        "paul": "Paul’s in prison. No visitors, no phone.",
+        "ros": "She’d have said 38,500. She added it up herself."
+       }
+      }
+     ],
+     "right": "Paul wrote down the wrong number, and the killer copied the mistake. That note is only on one phone, and that phone’s been in our evidence room since February of last year. He’s reading our phones to find people. That’s how he picks them."
+    }
+   ],
+   "learned": "He copied Rosalind’s life off Paul Whitcomb’s phone, in our own evidence room. Four days later he killed her."
+  },
+  {
+   "id": "f3",
+   "tab": "YOU",
+   "year": "2028",
+   "job": "WITNESS. He used your phone",
+   "phones": [
+    "yo"
+   ],
+   "photo": "bay.webp",
+   "after": [
+    "f1"
+   ],
+   "story": "Four days before Rosalind died, somebody looked up her house on your work phone. It was on the charger in the evidence room, and you were downstairs getting a snack. I had to log it like any other phone. Sorry.",
+   "goal": "Find out exactly what happened that night, and where he was sitting.",
+   "papers": [
+    "se.clock"
+   ],
+   "recap": "This one’s your phone. Somebody picked it up on May 30 while you were at the vending machine",
+   "who": "It’s everybody you already know. That’s your phone",
+   "leave": [
+    "Is it weird looking through your own phone like that?",
+    "Ok. I’d want a break from that too"
+   ],
+   "say": [
+    "I don’t like doing this one. It’s your phone. I know it wasn’t you, but I need you to show me."
+   ],
+   "report": [
+    {
+     "id": "night",
+     "title": "The night of May 30",
+     "ask": "I need one timeline I can trust. Your phone has the right time. I’m not so sure about the door.",
+     "parts": [
+      {
+       "do": "yn",
+       "tool": "order",
+       "label": "What happened, in order",
+       "look": "Seven cards. Your phone and the door log each have a piece of it.",
+       "go": "Put the night in order",
+       "ok": [
+        "snack",
+        "in",
+        "off",
+        "post",
+        "on",
+        "out",
+        "back"
+       ],
+       "wrong": "That can’t be right. Check every clock.",
+       "items": [
+        {
+         "id": "post",
+         "s": "her address",
+         "t": "Your phone looks up Rosalind’s house"
+        },
+        {
+         "id": "out",
+         "s": "door, out",
+         "t": "Door 3 closes. Cole’s badge goes out"
+        },
+        {
+         "id": "off",
+         "s": "off the charger",
+         "t": "Your phone comes off the charger"
+        },
+        {
+         "id": "back",
+         "s": "you’re back",
+         "t": "You come back and unlock your phone"
+        },
+        {
+         "id": "in",
+         "s": "door, in",
+         "t": "Door 3 opens with Cole’s badge"
+        },
+        {
+         "id": "on",
+         "s": "on the charger",
+         "t": "Your phone goes back on the charger"
+        },
+        {
+         "id": "snack",
+         "s": "vending machine",
+         "t": "You text T. that you’re going to the vending machine"
+        }
+       ]
+      },
+      {
+       "slot": "y1",
+       "label": "Why you can’t trust the door log",
+       "look": "Gina’s been asking somebody to fix it.",
+       "ok": [
+        "d.se.clock"
+       ],
+       "wrong": "Something’s off by a few minutes. Has anybody complained about it?"
+      },
+      {
+       "slot": "y2",
+       "label": "What he did with your phone",
+       "look": "It writes down everything it does.",
+       "ok": [
+        "yo.l3"
+       ],
+       "wrong": "Your phone keeps a list. What did it do while it was off the charger?"
+      }
+     ],
+     "right": "He was in that room three minutes after you left it. That’s not luck. He knew you’d be gone."
+    },
+    {
+     "id": "cam",
+     "title": "Where was he sitting?",
+     "ask": "There’s a camera in there. Gina found the recording. It’s awful.",
+     "parts": [
+      {
+       "do": "yc",
+       "tool": "scrub",
+       "sheet": "bay_sheet.webp",
+       "cols": 6,
+       "n": 24,
+       "ok": [
+        15
+       ],
+       "label": "One frame you can read",
+       "look": "It’s mostly dirt, but there’s one good one.",
+       "go": "Watch the recording",
+       "note": "Evidence room, May 30, 9:36 PM.",
+       "wrong": "I can’t read that one. Is there a better one?"
+      },
+      {
+       "do": "ys",
+       "tool": "spot",
+       "after": "yc",
+       "wait": "Find a good frame first",
+       "label": "Where is he?",
+       "look": "Look at the labels in the picture.",
+       "go": "Mark it on the wall chart",
+       "note": "Put a pin on the shelf he’s sitting in front of.",
+       "go2": "He was here",
+       "ok": [
+        479,
+        489,
+        86,
+        56
+       ],
+       "svg": "<svg viewBox=\"0 0 600 700\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Barlow Condensed,sans-serif\"><rect width=\"600\" height=\"700\" fill=\"#e9e4d3\"/><text x=\"41\" y=\"40\" font-size=\"25\" font-weight=\"600\" fill=\"#2b2a26\">EVIDENCE ROOM, WALL CHART</text><text x=\"559\" y=\"40\" font-size=\"19\" text-anchor=\"end\" fill=\"#6a665a\">bays 1 to 14, shelves A to F</text><rect x=\"41\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"78.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">1</text><rect x=\"41\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"152.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">2</text><rect x=\"115\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"226.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">3</text><rect x=\"189\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"300.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">4</text><rect x=\"263\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"374.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">5</text><rect x=\"337\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"448.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">6</text><rect x=\"411\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"60\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"522.0\" y=\"80\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">7</text><rect x=\"485\" y=\"86\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"128\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"170\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"212\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"254\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"296\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><text x=\"24\" y=\"115\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">A</text><text x=\"576\" y=\"115\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">A</text><text x=\"24\" y=\"157\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">B</text><text x=\"576\" y=\"157\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">B</text><text x=\"24\" y=\"199\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">C</text><text x=\"576\" y=\"199\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">C</text><text x=\"24\" y=\"241\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">D</text><text x=\"576\" y=\"241\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">D</text><text x=\"24\" y=\"283\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">E</text><text x=\"576\" y=\"283\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">E</text><text x=\"24\" y=\"325\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">F</text><text x=\"576\" y=\"325\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">F</text><rect x=\"41\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"78.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">8</text><rect x=\"41\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"41\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"152.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">9</text><rect x=\"115\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"115\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"226.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">10</text><rect x=\"189\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"189\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"300.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">11</text><rect x=\"263\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"263\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"374.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">12</text><rect x=\"337\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"337\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"448.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">13</text><rect x=\"411\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"411\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"386\" width=\"74\" height=\"26\" fill=\"#3f4a48\"/><text x=\"522.0\" y=\"406\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#f1ecdc\">14</text><rect x=\"485\" y=\"412\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"454\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"496\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"538\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"580\" width=\"74\" height=\"42\" fill=\"#e2dcc8\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><rect x=\"485\" y=\"622\" width=\"74\" height=\"42\" fill=\"#d8d2bd\" stroke=\"#7b776a\" stroke-width=\"1.4\"/><text x=\"24\" y=\"441\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">A</text><text x=\"576\" y=\"441\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">A</text><text x=\"24\" y=\"483\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">B</text><text x=\"576\" y=\"483\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">B</text><text x=\"24\" y=\"525\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">C</text><text x=\"576\" y=\"525\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">C</text><text x=\"24\" y=\"567\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">D</text><text x=\"576\" y=\"567\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">D</text><text x=\"24\" y=\"609\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">E</text><text x=\"576\" y=\"609\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">E</text><text x=\"24\" y=\"651\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">F</text><text x=\"576\" y=\"651\" font-size=\"21\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2b2a26\">F</text></svg>",
+       "wrong": "That’s not where he is. Read the two labels in the picture again."
+      }
+     ],
+     "right": "Bay 14, shelf C. That’s where we keep everything you’ve ever worked on. He pulled up a chair. I’m going to go open it."
+    }
+   ],
+   "learned": "He waited until you left, looked up Rosalind’s house on your phone, and put it back. He was sitting at bay 14, shelf C."
+  },
+  {
+   "id": "f4",
+   "mute": 1,
+   "tab": "BAY 14",
+   "year": "2028",
+   "job": "EVIDENCE. What he hid there",
+   "phones": [
+    "cx"
+   ],
+   "photo": "shelf_c.webp",
+   "after": [
+    "f2",
+    "f3"
+   ],
+   "story": "We opened bay 14. Behind the boxes on shelf C there was a gray hoodie, a box of old ticket stubs, and a phone that isn’t in any log. I’m putting your stubs in here too. I don’t think he gave you those for fun.",
+   "goal": "Get into his phone, and find out what he’s been doing.",
+   "papers": [
+    "se.tix",
+    "se.keys"
+   ],
+   "recap": "I don’t know anything about that phone. I’ve never seen it before",
+   "who": "I don’t know. Ask Okafor",
+   "leave": [
+    "Good. I’d leave that one alone",
+    "Yeah, put that thing back"
+   ],
+   "say": [
+    "Folder’s on your bench. Eight numbers to get in, and I’ve got no idea what they are. He’s a show-off, though. I bet he told somebody."
+   ],
+   "report": [
+    {
+     "id": "what",
+     "title": "Is this him?",
+     "parts": [
+      {
+       "slot": "c1",
+       "label": "Proof this is the killer’s phone",
+       "look": "You know what he sends them.",
+       "ok": [
+        "cx.carla.0",
+        "cx.juneab.0",
+        "cx.bob.0",
+        "cx.walt.0",
+        "cx.gant.0",
+        "cx.vic.0",
+        "cx.rosp.0"
+       ],
+       "wrong": "I need something only the killer would have on his phone."
+      },
+      {
+       "pick": "cq",
+       "label": "What does he use our phones for?",
+       "options": [
+        [
+         "sell",
+         "Selling secrets to the news"
+        ],
+        [
+         "pick",
+         "Picking who to kill"
+        ],
+        [
+         "hide",
+         "Hiding evidence for somebody"
+        ]
+       ],
+       "ok": "pick",
+       "wrong": {
+        "sell": "There’s no money on here. What’s he looking for when he reads them?",
+        "hide": "He moves things around, sure. But why does he read them?"
+       }
+      },
+      {
+       "slot": "c2",
+       "label": "Who’s next",
+       "look": "He makes a list for everybody. There’s a new one.",
+       "ok": [
+        "cx.next"
+       ],
+       "wrong": "He plans them out ahead of time. Who’s he planning now?"
+      }
+     ],
+     "right": "All seven texts came from this phone. And that note’s about you. Friday is today. You’re not walking home tonight."
+    },
+    {
+     "id": "vault",
+     "title": "What else is he hiding?",
+     "parts": [
+      {
+       "do": "cv",
+       "tool": "state",
+       "open": "cx.attic",
+       "label": "Get into his Attic",
+       "look": "There’s a hint, if you get it wrong once.",
+       "done": "You’re in",
+       "wrong": "I need whatever’s in that Attic."
+      },
+      {
+       "slot": "c3",
+       "label": "Something he took from the break room",
+       "look": "There’s a picture of it in the Attic.",
+       "ok": [
+        "p.shelf_c.webp"
+       ],
+       "wrong": "Not that. What’s on that shelf that doesn’t belong there?"
+      },
+      {
+       "slot": "c4",
+       "label": "How he was going to get away with it",
+       "look": "He made a plan for this. It’s in his notes.",
+       "ok": [
+        "cx.if"
+       ],
+       "wrong": "That’s not the plan. What was he going to do if we came looking?"
+      }
+     ],
+     "right": "That’s Gina’s stapler. So he’s one of ours, he’s in that break room every day, and it isn’t Cole. He was going to let Cole go to prison for all seven of them, and be sad about it."
+    }
+   ],
+   "learned": "The killer picks people off our phones. He’s one of us, he set Cole up, and he wrote down that you’re next. Friday."
+  },
+  {
+   "id": "f5",
+   "mute": 1,
+   "tab": "404",
+   "year": "tonight",
+   "job": "TONIGHT. Who is he?",
+   "phones": [],
+   "photo": "door.webp",
+   "after": [
+    "f4"
+   ],
+   "story": "Everybody else has gone home. Cole’s in a cell across town, and I’m standing in front of it. It’s you and three empty floors. Check your phone.",
+   "goal": "Say who 404 is, and prove it, before he gets up the stairs.",
+   "papers": [
+    "se.april",
+    "se.staff"
+   ],
+   "recap": "You’re almost done, right? Just send her what you’ve got on Cole and I’ll walk you home",
+   "who": "You know everybody on that list",
+   "leave": [
+    "Are you ok up there?",
+    "Where are you going?"
+   ],
+   "say": [
+    "I’m coming back. Eleven minutes. Lock your door and don’t open it for anybody. I mean anybody."
+   ],
+   "report": [
+    {
+     "id": "fake",
+     "title": "Is it Cole?",
+     "parts": [
+      {
+       "slot": "w1",
+       "label": "The text you just got",
+       "look": "On the loaner, in Messages. It’s from the unknown number.",
+       "ok": [
+        "me.gn"
+       ],
+       "must": true,
+       "wrong": "No, the other one. The one with just a number in it."
+      },
+      {
+       "pick": "wq",
+       "label": "Did Cole send it?",
+       "options": [
+        [
+         "yes",
+         "Yes, it’s him"
+        ],
+        [
+         "no",
+         "No. He’s in a cell, with no phone"
+        ]
+       ],
+       "ok": "no",
+       "wrong": {
+        "yes": "I’m looking right at him. He’s asleep. He hasn’t got a phone."
+       }
+      }
+     ],
+     "right": "Then he’s still out there, and he just texted you. Ok. Remember I kept one thing out of Rosalind’s report? The kettle had boiled dry on the stove. She’d just put it on when he came in. I never told anybody that. Not one person. So if somebody’s ever said it to you, I need to know who."
+    },
+    {
+     "id": "name",
+     "title": "Who is 404?",
+     "final": 1,
+     "ask": "The state police are on their way with me, and they’ll arrest whoever you say. You get to say one name, so prove it to me first.",
+     "parts": [
+      {
+       "slot": "w2",
+       "label": "Something nobody ever told him",
+       "look": "The kettle. Somebody said it to you tonight.",
+       "ok": [
+        "me.kettle"
+       ],
+       "must": true,
+       "wrong": "I need somebody talking about that kettle. It was in a text, tonight."
+      },
+      {
+       "slot": "w3",
+       "label": "How he knew about your front door",
+       "look": "You only ever told one person. It’s on your own phone.",
+       "ok": [
+        "yo.t.0",
+        "yo.t.1"
+       ],
+       "must": true,
+       "wrong": "“Front door sticks, you have to push it.” Who did you tell?"
+      },
+      {
+       "slot": "w4",
+       "label": "What Rosalind did to him",
+       "look": "She hit him with that rolling pin. Who came to work hurt on Monday?",
+       "ok": [
+        "yo.room.27",
+        "yo.room.26",
+        "tr.room.20",
+        "tr.room.19"
+       ],
+       "must": true,
+       "wrong": "She got him with a rolling pin on Saturday night. Did anybody in that break room have a bad hand on Monday?"
+      },
+      {
+       "pick": "who",
+       "label": "Who is 404?",
+       "options": [
+        "cole",
+        "dev",
+        "gina",
+        "tee",
+        "okafor"
+       ],
+       "ok": "tee",
+       "wrong": "Are you sure?"
+      }
+     ],
+     "right": "T. All this time. He’s been helping you with every single one of these. Don’t answer him. I’m on the stairs."
+    }
+   ],
+   "learned": "404 was T. He helped you with every case you ever worked on, and he read every one of those phones first."
+  }
+ ]
+}

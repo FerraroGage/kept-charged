@@ -15,7 +15,7 @@ export const phone = {
       ['2026-11-16T12:52', 'tee', 'That wasn\u2019t me haha. Gina I\u2019m sorry. Who was on my phone?'],
     ] },
   ],
-  game: [['dev_t', 31], ['T.', 24], ['gina', 18], ['okafor', 2]],
+  game: [['dev_t', 24], ['T.', 19], ['gina', 14], ['okafor', 2]],
   photos: [['mt_bridge', '2026-11-08T16:20', 'Route 9 lookout'], ['mt_wall2', '2026-10-25T14:02', 'Creek shelter']],
   notes: [['yn1', '2026-11-16T22:10', 'First night', 'First night\n\nLab is cold, bring a jacket\nT. = day shift. Nice guy\nOkafor = the detective\nVending machine doesn\u2019t take dollars']],
   calls: [['2026-11-16T10:02', 'in', 'Harrow Co. Evidence Lab', '6 min']],

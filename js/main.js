@@ -1,5 +1,5 @@
 // The shell: moving between the bench, the folders, the papers and the phones.
-import { string, thumb, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
+import { string, thumb, CASES, S, OPT, save, saveOpt, wipe, swap, h, on, emit, now, nameOf, bag, isBagged, ITEMS, PACK, BENCH, PHONES, FLIP, FILES, photo, when, want } from './state.js';
 import { graph, low, bars } from './pulse.js';
 import * as snd from './sound.js';
 import * as flip from './flip.js';
@@ -18,6 +18,10 @@ import * as night from './night.js';
 import * as chat from './chat.js';
 import * as board from './board.js';
 import * as lab from './lab.js';
+import * as cut from './cut.js';
+import * as stubs from './stubs.js';
+import { home } from './home.js';
+import './swipe.js';
 
 /* the stage itself never scrolls, whatever is inside it */
 for (const id of ['stage', 'here']) document.getElementById(id).addEventListener('scroll', (e) => { if (e.target.id === id) e.target.scrollTop = e.target.scrollLeft = 0; });
@@ -37,9 +41,9 @@ const motes = () => { const L = [11, 12.75, 14.5, 16, 17.75, 19.5, 21.25, 23, 24
 function table() {
   const m = PHONES[BENCH.me.model], first = !S.flags.f_me;
   return h('div.table', null, motes(),
-    h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), h('button.tocab.strip', { onclick: () => { snd.put(); cabinet(); } }, 'cases'), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
-    shelf(go),
-    h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? 'your work phone' : 'stuck?'), h('span', null, S.open.me || PACK ? 'text T.' : 'code 0417')),
+    h('div.top', null, h('span.clock', null, h('b', null, now().time), ' ' + now().ap), h('button.tocab.strip', { onclick: () => { snd.put(); cabinet(); } }, 'cases'), S.stage !== 'first' && h('button.bopen.strip', { onclick: () => board.open(stage, jump, 'bench', goHome) }, 'board'), h('button.opt.strip', { onclick: options }, 'options')),
+    shelf(go), stubs.caught() && h('img.o-stap', { src: 'img/bodies/stapler.webp', alt: 'A red stapler. There is tape on it that says good one' }),
+    h('button.obj.o-me' + (first ? '.call' : ''), { onclick: () => mine.raise('t'), 'aria-label': 'Your phone' }, h('span.plain', { style: `--case:${m.case}` }), h('span.glow'), h('em'), h('span.tag', null, h('span', null, first ? (PACK?.loaner ? 'a loaner' : 'your work phone') : PACK?.top && S.ended ? 'nobody\u2019s on' : 'stuck?'), h('span', null, PACK?.top && S.ended ? 'day shift' : S.open.me || PACK ? 'text T.' : 'code 0417')),
       /* tied right round the phone */ h('span.tied', { html: string('0 0 100 204', 'M-10 151 C-6 142 -3 141 1 141 C35 145 66 143 98 137 C100 136 100 138 100 140', 'M-10 151 C-7 158 -4 157 1 156') })));
 }
 const held = {}, still = () => OPT.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -136,9 +140,17 @@ function credits(m) {
 }
 
 /* ------------------------------------------------- handing in a form --- */
-on('submit', (id) => {
-  const [good, words] = judge(id), f = FILES.find((x) => x.sections.some((q) => q.id === id)), F = window.__fast || 1; if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
-  emit('solved', id); if (id === 'who' && S.flags.called) award('called'); save();
+/* the last question of the last case: she checks the proof first, and then you say one name out loud */
+function sure(q, x) {
+  const v = S.form[x.pick], off = () => m.remove(), m = h('div.thin', { role: 'dialog', 'aria-label': 'Are you sure?', onclick: (e) => { if (e.target === m) off(); } }, h('div.sticky', null, h('h2', null, nameOf(v) + '?'), h('p', null, 'She believes you. Whoever you say, they\u2019ll arrest. You can only say it once.'), h('div.two', null, h('button.pen', { onclick: () => { snd.click(); off(); } }, 'wait'), h('button.pen.ok', { onclick: () => { off(); if (v === x.ok) return emit('submit', q.id, 1); wrongName(v, q); } }, 'I\u2019m sure')))); snd.peel(); stage.append(m);
+}
+async function wrongName(v, q) {
+  sheet(FILES.find((f) => f.sections.includes(q))).secs[q.id].miss++; S.flags.wronged = (S.flags.wronged || 0) + 1; save(); mine.clearBanners(); mine.lower(); document.body.classList.remove('dusk'); await cut.play(stage, PACK.cuts?.wrong); award('wrongseat'); const W = PACK.wrongend || {};
+  pages([W[v], ...(W['*'] || [])].filter(Boolean), () => [h('h1', null, 'Not found'), h('p.sm', null, 'It doesn\u2019t have to end like this. You\u2019ve still got the folder, and he isn\u2019t up the stairs yet.'), h('button', { onclick: () => { $('.end').remove(); delete S.form.who; save(); where = ''; go('f:' + S.cur); } }, 'Go back to the folder'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet')]);
+}
+on('submit', async (id, now1) => {
+  const f = FILES.find((x) => x.sections.some((q) => q.id === id)), Q = f.sections.find((q) => q.id === id), one = Q.final && !now1 && Q.parts.find((x) => x.pick), [good, words] = judge(id, !!one), F = window.__fast || 1; if (good === 2) { emit('redraw'); return sure(Q, one); } if (!good) { snd.bad(); snd.hap([30, 50, 30]); save(); (f.easy ? T_ : ok)(words); emit('redraw'); return; }
+  emit('solved', id); if (PACK?.cuts?.[id] && !S.redo) { save(); await cut.play(stage, PACK.cuts[id]); } if (id === 'who' && S.flags.called) award('called'); save();
   if (f.sections.find((q) => q.id === id)?.extra || !done(f)) { snd.thud(); snd.hap(40); (f.easy ? T_ : ok)(words); emit('redraw'); setTimeout(() => { const b = $('.fbody'), q = $(`[data-q="${id}"]`); if (b && q) b.scrollTo({ top: q.offsetTop - 12, behavior: 'smooth' }); }, 80); return; }
   const l = grade(f); emit('solvedfile', f); if (l) emit('graded', [f, l]); solvedFile(f, words, l);
 });
@@ -190,7 +202,7 @@ function skip() { if (S.stage !== 'first') return; S.open.me = 1; S.flags.f_me =
 const clock = () => { const c = $('.clock'); if (c) c.replaceChildren(h('b', null, now().time), ' ' + now().ap); };
 function ending() {
   mine.clearBanners(); mine.lower();
-  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => board.open(stage, jump, 'back') }, 'See the board'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
+  if (PACK) return pages((PACK.ending || ['Case closed.']).map((p) => (p.if ? (S.flags[p.if] || S.solved[p.if] ? p.then : p.else) : p)).filter(Boolean), () => [h('h1', null, PACK.title), reportCard() || '', h('p.sm', null, PACK.credit || ''), h('button', { onclick: () => { $('.end').remove(); where = ''; go('table'); } }, 'Look through the folders again'), h('button', { onclick: () => board.open(stage, jump, 'back', goHome) }, 'See the board'), h('button', { onclick: () => { $('.end').remove(); cabinet(); } }, 'Back to the cabinet'), h('button', { onclick: wipe }, 'Play it again')]);
   const P = [
     S.ended === 'clean' ? 'Alan Pryce, 71, was arrested on the third floor of the county building at 1:29 in the morning. He asked if somebody could lock up the organ.' : 'They found Alan Pryce at ten past four in the morning, in the empty hall. He was at the organ. He finished the hymn before he stood up.',
     ['sc_wall', `Claire Halloway had been in the back bedroom at 41 Alder Court for nine days. She asked for water, then for Kate.${S.wrong ? ' One car had gone to the wrong place first. The medic said not to dwell on it.' : ''}`],
@@ -211,24 +223,26 @@ function pages(P, last, note) {
 
 
 /* ------------------------------------------ cases from the cases/ folder --- */
-const talk = (l) => l.forEach((x) => (Array.isArray(x) && x[0] === 'T.' ? T_(x[1]) : ok(Array.isArray(x) ? x[1] : x)));
+const talk = (l) => l.forEach((x) => (Array.isArray(x) && x[0] === '404' ? stubs.says(x[1]) : Array.isArray(x) && x[0] === 'T.' ? T_(x[1]) : ok(Array.isArray(x) ? x[1] : x)));
 function packTick() {
   if (S.redo) return; S.t += 1 / 22; const m = Math.floor(S.t); if (m !== S.m) { S.m = m; emit('minute'); clock(); } S.at ||= {}; S.at.start ||= 1; for (const k in S.open) S.at['open:' + k] ||= 1; for (const k of S.bag) S.at['bag:' + k] ||= 1; FILES.flatMap((f) => f.sections).forEach((q, i) => { if (S.solved[q.id]) { S.at['solved:' + (i + 1)] ||= 1; S.at['solved:' + q.id] ||= 1; } }); FILES.filter(isOpen).forEach((f) => { S.at['folder:' + f.id] ||= 1; }); chat.tick(); for (const k in S.at) S.at[k]++;
-  (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || S.solved[e.before] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.fall) emit('watchfall', e.fall); if (e.ping) emit('ping', e.ping); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle('dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
+  (PACK.events || []).forEach((e, i) => { if (S.flags['e' + i] || S.solved[e.before] || !(S.at[e.after || 'start'] > (e.wait || 0))) return; S.flags['e' + i] = 1; save(); if (e.sound === 'knock') snd.knock(3); if (e.sound === 'steps') snd.steps(6, 0.5); if (e.sound === 'thud') snd.thud(); if (e.fall) emit('watchfall', e.fall); if (e.ping) emit('ping', e.ping); if (e.sound === 'buzz') { snd.buzz(2); snd.hap([240, 160, 240]); } if (e.lights) { document.body.classList.toggle(PACK.top ? 'dusk' : 'dark', e.lights === 'off'); snd.lights(e.lights !== 'off'); if (PACK.top) S.flags.dusk = e.lights === 'off' ? 1 : 0; } if (e.fake) { if (e.fake.thread === 'c') stubs.says(e.fake.text, e.fake.id); else mine.text('t', e.fake.text, 0, { id: e.fake.id }); } if (e.say) talk(e.say); }); if (S.at.start % 5 === 0) save();
 }
 on('talk', (l) => talk(l)); on('goto', (w) => { board.close(); mine.lower(); if (where !== w) go(w); });
 /* somebody has to answer the watch. What you press is what you press */
 on('watchok', ([id, how]) => { S.flags.watch = how; save(); if (how === 1) award('okay'); const d = (BENCH[id].answer || [])[how]; if (d) talk(d); });
-async function closePack() { go('table'); document.body.classList.remove('dark'); if (PACK.outro) talk(PACK.outro); await wait(1.5 + (PACK.outro || []).length * 3.6); S.ended = 'clean'; save(); emit('ended', 'clean'); ending(); }
+async function closePack() { go('table'); document.body.classList.remove('dark', 'dusk'); S.flags.dusk = 0; if (PACK.cuts?.end) { mine.clearBanners(); mine.lower(); await cut.play(stage, PACK.cuts.end); if (PACK.top) stubs.setCaught(); } if (PACK.outro) talk(PACK.outro); await wait(1.5 + (PACK.outro || []).length * 3.6); S.ended = 'clean'; save(); emit('ended', 'clean'); ending(); }
 
 /* -------------------------------------------------------------- start --- */
 night.setup({ go, where: () => where, vela: PH.wh, cap, clock, ending });
 mine.mount(stage, () => where);
 if (PACK && !PACK.broken) chat.setup({ go, where: () => where, phone: (k) => PH[k] });
-on('mine', (up) => { stage.classList.toggle('minedup', up); mine.stubFor(where); if (!up && where === 'table') { where = ''; go('table'); } });
+if (S.flags.dusk && PACK?.top && !S.ended) document.body.classList.add('dusk'); cut.warm(); on('mine', (up) => { stage.classList.toggle('minedup', up); mine.stubFor(where); if (!up && where === 'table') { where = ''; go('table'); } });
 on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1; save(); await wait(0.5); S.flags.askhelp = 1; T_('Hey, you got it open. I\u2019m T., I work days. Welcome to the evidence lab'); await wait(1.6); T_('So basically detectives send us phones and we figure out what happened. How much help do you want tonight?'); });
 /* T. minds a lot about his score */
-on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 24 && b0 <= 24) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
+on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 19 && b0 <= 19) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
+/* the first time anybody sees who is at the top of a scoreboard */
+on('played', () => { if (OPT.saw404 || !S.started || PACK?.top) return; OPT.saw404 = 1; saveOpt(); setTimeout(() => { T_('Don\u2019t worry about that name on the scoreboard. I think Dev put it on there to be funny'); ok('It isn\u2019t funny. 404 is what that man texts people right before he kills them. You get the number, and then he\u2019s in your house.'); ok('I don\u2019t know who\u2019s putting it on our phones, but I\u2019m going to find out.'); }, 6500 * (window.__fast || 1)); });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
 on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
 /* what a phone does about its battery. T. mentions it once */
@@ -255,8 +269,9 @@ const enter = (id, name, cov) => { try { sessionStorage.setItem('kc-go', '*'); }
 /* out of the drawer and onto the desk */
 const lay = (cov) => { if (cov) moves.deal(stage, cov, current().id, snd).catch(() => cov.remove()); };
 /* the cabinet again, without loading anything */
+const goHome = () => { board.close(); mine.lower(); mine.clearBanners(); home(stage, cut.play).then(() => { $('.end')?.remove(); $('.cabinet')?.remove(); cabinet(); }); };
 let inside = false; const begin = (cov) => { if (inside) { where = ''; go('table'); if (S.ended) ending(); else mine.badge(); return lay(cov); } inside = true; start(); lay(cov); };
-function cabinet() { const up = $('.cabinet'); if (up) return up; mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
+function cabinet() { const up = $('.cabinet'); if (up) return up; mine.clearBanners(); mine.lower(); snd.stopRec(); const c = menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet', goHome) }); stage.append(c); mine.stubFor(where); paintBag(); c.lit(); return c; }
 
 addEventListener('keydown', (e) => { if (e.target.matches('input,select,textarea') || e.key === 'Tab') return; if (mine.isUp()) return e.key === 'Escape' ? goBack() : mine.phone.keyboard(e); if (where === FLIP) return flip.keyboard(e); if (PH[where]) return PH[where].keyboard?.(e); if (e.key === 'Escape') goBack(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { snd.stopRec(); snd.stopAlarm(); } else if (night.ringNow()) snd.alarm(); });
@@ -271,10 +286,12 @@ const crossing = () => { try { const t = sessionStorage.getItem('kc-from'); sess
 async function start() {
   crossing();
   snd.wake(); snd.lights(true); snd.music(); mine.badge(); mine.stubFor(where); if (S.queue?.length) night.pump(); if (S.ended) return ending(); if (S.started) { if (S.redo) { if (done(current())) { unredo(1); where = ''; go('table'); } return; } if (S.stage === 'first' ? done(FILES[0]) : ready().length) nextFile(); else if (PACK && FILES.every(done)) closePack(); else mine.welcome(); return; }
-  S.started = 1; ready().forEach((f) => { (S.landed ||= {})[f.id] = 1; }); S.flags['i_' + FILES[0].id] = 1; save(); if (PACK) { await wait(0.9); talk(PACK.intro || []); return; }
+  S.started = 1; ready().forEach((f) => { (S.landed ||= {})[f.id] = 1; }); S.flags['i_' + FILES[0].id] = 1; save(); if (PACK) { if (PACK.cuts?.open) await cut.play(stage, PACK.cuts.open); await wait(0.9); talk(PACK.intro || []); return; }
   await wait(0.9); while (!S.flags.f_me) { snd.buzz(2); snd.hap([240, 160, 240]); await wait(4); }
 }
 for (const f of ['400 16px "Source Sans 3"', '600 16px "Source Sans 3"', '16px "Reenie Beanie"', '600 16px "Barlow Condensed"', '400 16px "Courier Prime"', '700 16px "Courier Prime"']) document.fonts?.load(f);
+/* the top drawer is locked until there are eight tickets, however you got to its address */
+const shutOut = PACK?.top && !stubs.opened() && !lab.LAB1; if (shutOut) leave('');
 if (PACK?.broken) { window.__load.done(); stage.append(h('div.broken', null, h('h2', null, 'This case won\u2019t open'), PACK.broken.map((t) => h('p', null, t)), h('button.wide', { onclick: () => leave('') }, 'Back to the cabinet'))); } else go('table');
 /* a newer build is out: say so once, and never in the middle of something. Everything is already saved */
 let built = 0, told = 0; async function newer() {
@@ -284,11 +301,11 @@ let built = 0, told = 0; async function newer() {
   } catch {}
 }
 newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
-window.__game = { newer,  quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
+window.__game = { newer, goHome, cut, stubs, wrong: (v) => wrongName(v, FILES.at(-1).sections.at(-1)), quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
 lab.wake(stage);
 /* the loading screen goes when what is behind it can really be seen, and not before */
-if (!PACK?.broken) (async () => {
-  const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet') }); if (c) stage.append(c);
+if (!PACK?.broken && !shutOut) (async () => {
+  const to = jumped(), direct = to != null && (to === '*' || S.started), c = direct ? null : menu({ start: begin, options, enter, hold: () => holdScreen(goBack), early: tapFull, board: () => board.open(stage, jump, 'cabinet', goHome) }); if (c) stage.append(c);
   const see = (u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }, face = (f) => document.fonts?.load(f).catch(() => {});
   await Promise.race([Promise.all([face('16px "Reenie Beanie"'), face('600 16px "Barlow Condensed"'), face('500 16px "Barlow Condensed"'), ...[matchMedia('(max-width:480px) and (max-height:853px) and (max-resolution:2dppx)').matches ? 'bench_s' : 'bench', ...(c ? ['drawer', 'drawer2', 'cables', 'tag_v', 'tape'] : ['folder', 'manila', 'sheet', 'tag_h'])].map((n) => see(`img/bodies/${n}.webp`))]), wait(12)]);
   const got = await window.__load.done(direct); if (c) { c.lit(); await wait(1.5); if (c.isConnected && !$('.options,.board')) askFull(stage); return; }

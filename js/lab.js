@@ -2,6 +2,7 @@
 // Testing has its own save, so trying things out never touches a real game. tools/lab.mjs packs and opens the file.
 import { h, LAB } from './state.js';
 import * as snd from './sound.js';
+export const LAB1 = !!LAB;
 const base = new URL('../', import.meta.url).href, KEY = 'kc-lab-key', b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))), raw = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, sess = (v) => { try { v ? sessionStorage.setItem('kc-lab', '1') : sessionStorage.removeItem('kc-lab'); } catch {} };
 export const tidy = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');

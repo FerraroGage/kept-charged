@@ -14,7 +14,7 @@ export const phone = {
     { id: 'gc0', who: 'curtis', at: 'cbell2214', img: 'cb_stage', t: '2014-11-08T23:10', text: 'gala nite 2. hung every 1 of those lights \u{1f4a1}', likes: 14, says: [['cb.gl.0', 'deb', 'deb.bell', 'proud of u dork \u2764', '2014-11-08T23:20'], ['cb.gl.1', 'frank', 'f_voss', 'u missed 1', '2014-11-09T08:05']] },
     { id: 'gc1', who: 'deb', at: 'deb.bell', img: 'us_curtis', t: '2014-08-17T15:02', text: 'made him go outside', likes: 22, says: [['cb.gl.2', 'curtis', 'cbell2214', 'there were bugs', '2014-08-17T15:30']] },
   ],
-  play: 'blackout', game: [['cbell2214', 61], ['deb_b', 44], ['frankv', 9]],
+  play: 'blackout', game: [['cbell2214', 5], ['deb_b', 4], ['frankv', 1]],
   threads: [
     { id: 'deb', name: 'Deb', with: 'deb', msgs: [
       ['2014-10-19T13:02', 'me', 'moved a piano today. never doin that again smh \u{1f629}'],

@@ -1,7 +1,7 @@
 // File 1: Joanna Pruitt, 2008. Her phone, the papers in her folder and what has to be proved.
 export const phone = {
   tip: 'You have not eaten out since Nov 7, 2008.',
-  game: [['CURT2214', 188], ['JO', 164], ['KELSEY', 97], ['MR SAYLE', 12]],
+  game: [['CURT2214', 117], ['JO', 99], ['KELSEY', 63], ['MR SAYLE', 9]],
   contacts: [['Curtis', '0142'], ['Kelsey', '0119'], ['MAMA', '0107'], ['Martin S', '0160'], ['Mr Pryce', '0138'], ['Ms Amberley', '0161'], ['Frank V', '0155']],
   inbox: [
     ['2008-11-19T08:12', 'mama', 'baby i got ur msgs. thank God thank God. i dont understand but i love u. call when u can. mama'],

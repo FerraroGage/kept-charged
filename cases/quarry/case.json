@@ -405,15 +405,15 @@
    "game": [
     [
      "marcush",
-     16
+     8
     ],
     [
      "dana.r",
-     14
+     6
     ],
     [
      "lou",
-     3
+     2
     ]
    ],
    "people": {
@@ -1105,11 +1105,11 @@
    "game": [
     [
      "neilc",
-     615
+     150
     ],
     [
      "rayc",
-     385
+     125
     ]
    ]
   },
@@ -1244,11 +1244,11 @@
     ],
     [
      "TROY",
-     131
+     130
     ],
     [
      "BOB S",
-     22
+     25
     ]
    ],
    "play": "paddle"
@@ -2186,6 +2186,27 @@
    "say": [
     "Don’t open the door."
    ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 80,
+   "say": [
+    "Remember June A., on Paul Whitcomb’s list? Her name was June Abbott. She got the 404 text in March. She’s the second one.",
+    [
+     "T.",
+     "She told him he had the wrong number. That’s so sad"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 70,
+   "say": [
+    [
+     "T.",
+     "Cole lost his badge for a whole day in February and I found it in the FRIDGE. I still think about that"
+    ]
+   ]
   }
  ],
  "outro": [
@@ -2561,6 +2582,11 @@
    "Neil Colvin",
    3,
    "Nineteen years, and there’s a commendation. I can’t open the rest of his file, I’d need Okafor for that"
+  ],
+  [
+   "404",
+   0,
+   "Two people. It’s all anybody talks about"
   ]
  ],
  "blinks": [

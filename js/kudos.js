@@ -28,10 +28,23 @@ export const LIST = {
   tamper: ['Evidence Tampering', 'Liked a post on somebody else\u2019s phone.', ''],
   nosy: ['Thorough', 'Opened every app on Claire\u2019s phone.', 'Open every app on Claire\u2019s phone.'],
   paperwork: ['Paper Trail', 'Read every sheet of paper in the first case.', 'Read every paper in the first case.'],
-  seat: ['This Seat\u2019s Taken', 'Looked at 14C twice, eighteen years apart.', ''],
+  seat2: ['This Seat\u2019s Taken', 'Looked at seat 14C twice, eighteen years apart.', ''],
   chatty: ['Water Cooler', 'Asked T. ten things that were not about work.', 'Talk to T. about something else.'],
   show: ['Show and Tell', 'Showed T. ten pieces of evidence.', 'Show T. some evidence.'],
   hoard: ['Evidence Room', 'Had thirty things in the bag at once.', 'Bag a lot of things.'],
+  s_moth: ['Porch Light', 'Took #1 at Moth from 404.', 'Get the top score at Moth. It is on your own phone.'],
+  s_worm: ['Early Bird', 'Took #1 at Worm.', 'Get the top score at Worm.'],
+  s_paddle: ['Return to Sender', 'Took #1 at Paddle.', 'Get the top score at Paddle.'],
+  s_blackout: ['Lights Out', 'Took #1 at Blackout.', 'Get the top score at Blackout.'],
+  s_hunch: ['Spelling Counts', 'Took #1 at Hunch.', 'Get the top score at Hunch.'],
+  s_patience: ['A Virtue', 'Took #1 at Patience.', 'Get the top score at Patience.'],
+  s_orders: ['Employee of the Month', 'Took #1 at Order Up. Different building, same mug.', 'Get the top score at Order Up.'],
+  s_jacks: ['House Money', 'Took #1 at Jacks.', 'Get the top score at Jacks.'],
+  stubs: ['Season Ticket', 'Has all eight stubs. HR does not remember giving these out.', 'Collect all eight ticket stubs.'],
+  boards: ['No Vacancy', 'Took 404 off every scoreboard on every phone.', 'Beat 404 on every single phone.'],
+  seat: ['Not Found', 'Caught 404. HR would like you to take a week off.', 'Finish what is in the top drawer.'],
+  wrongseat: ['Walked Home', 'Said the wrong name out loud.', ''],
+  everybody: ['Everybody Goes Home', 'There is nothing left in the evidence room. HR would like the lights turned off.', 'Close every case, get an A on every folder, take every scoreboard, and earn all the rest.'],
   moth: ['Paid Break', 'Beat Dev\u2019s score at Moth. On the clock.', 'Beat Dev at Moth on your own phone.'],
   worm: ['Cousin of the Moth', 'Scored 90 at Worm.', 'Score 90 at Worm on the red phone.'],
   arcade: ['Productivity Report', 'Played five different games on other people\u2019s phones.', 'Everybody\u2019s phone has a different game on it.'],
@@ -48,6 +61,8 @@ export const LIST = {
   quarry: ['Quarry Road', 'Closed the Quarry Road case.', 'Finish \u201cQuarry Road\u201d.'],
 };
 const KEY = 'kept-charged-kudos' + LAB; let got = {}; try { got = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+/* one of them had to change its name to make room */
+if (got.seat && !got.v2) { got.seat2 = got.seat; delete got.seat; } got.v2 = 1;
 export const has = (id) => !!got[id]; export const day = (id) => (got[id] ? new Date(got[id] + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ''); export const count = () => Object.keys(got).filter((k) => LIST[k]).length;
 const q = []; let showing = 0;
 export function award(id) {
@@ -72,10 +87,10 @@ on('died', () => award('flat'));
 on('lowbatt', () => { S.sagged = 1; }); on('solvedfile', (f) => { if (!f.easy && f.phones.length && !S.sagged) award('juice'); S.sagged = 0; });
 on('badcode', () => { if (C('bad') >= 5) award('locked'); });
 on('heart', () => award('tamper'));
-on('score', ([dev, n]) => { if (dev === 'me' && n > 31) award('moth'); if (dev === 'jo' && n >= 90) award('worm'); });
+on('score', ([dev, n]) => { if (dev === 'me' && n > 24) award('moth'); if (dev === 'jo' && n >= 90) award('worm'); });
 on('bag', () => { if (S.bag.length >= 30) award('hoard'); });
 on('played', (n) => { if (n >= 5) award('arcade'); });
-on('seen', (id) => { if (id === 'p.jo_seat' || id === 'p.wr_seats') { (S.tally ||= {})[id] = 1; if (S.tally['p.jo_seat'] && S.tally['p.wr_seats']) award('seat'); } });
+on('seen', (id) => { if (id === 'p.jo_seat' || id === 'p.wr_seats') { (S.tally ||= {})[id] = 1; if (S.tally['p.jo_seat'] && S.tally['p.wr_seats']) award('seat2'); } });
 on('app', ([dev, id, all]) => { if (dev !== 'wh') return; ((S.tally ||= {}).apps ||= {})[id] = 1; if (all.every((k) => S.tally.apps[k])) award('nosy'); });
 on('unlock', (k) => { if (k === 'wh.attic') award('goldfish'); });
 on('air', () => { if (S.airplane && S.live.length && S.beat < 3) award('air'); });

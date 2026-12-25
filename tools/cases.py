@@ -61,3 +61,6 @@ if "ticket" in only:
     shot(s, "dn_wall", "sea", 28, 9, 0, 50, size=(780, 1560), ev=-1.2, cam=dict(noise=3, chroma=2)); shot(s, "dn_lake", "sea", 10, 3, 0, 76, ev=-1.2, cam=dict(noise=4, chroma=3))
     shot(s, "jn_wall", "trail", 40, 0, 0, 58, size=(780, 1380), ev=-1.9, wb=(1.05, 1, .9), cam=dict(noise=4, chroma=3)); shot(s, "jn_garden", "meadow", -140, 6, 0, 60, ev=-.6, cam=dict(noise=4, chroma=3))
     staff(s, hal=(729, .71, 3.2), dennis=(735, .71), renee=(791, .71), vic=(739, .71, 1.8))
+if "seat" in only:
+    s = out("seat"); s("roses_r", cv2.imread(HERE + "/../cases/margaret/garden.webp"), 80); shot(s, "t_wall", "meadow", 150, 2, 0, 56, size=(780, 1560), ev=-.5, cam=dict(noise=2, chroma=1));
+    staff(s, theo=(859, .66), dev=(879, .75, .4), gina=(871, .72, 4), cole=(830, .72, .5), ros=(831, .72, 4.4))

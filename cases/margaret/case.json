@@ -497,15 +497,15 @@
    "game": [
     [
      "walterd",
-     52
-    ],
-    [
-     "helenm",
-     52
+     21
     ],
     [
      "margaretd",
-     47
+     17
+    ],
+    [
+     "helenm",
+     9
     ]
    ],
    "people": {
@@ -1741,6 +1741,20 @@
    "say": [
     "It’s 25 out there now. We need to hurry."
    ]
+  },
+  {
+   "after": "folder:f2",
+   "wait": 70,
+   "say": [
+    [
+     "T.",
+     "They’re talking about 404 on the news again. It’s been five months and they’ve got nobody"
+    ],
+    [
+     "T.",
+     "He locks the door behind him when he leaves. Isn’t that weird?"
+    ]
+   ]
   }
  ],
  "outro": [
@@ -2046,6 +2060,11 @@
    "Heron Point",
    2,
    "The lighthouse is automatic. You can see it from anywhere on that beach"
+  ],
+  [
+   "404",
+   0,
+   "He’s killed one person so far. That we know of"
   ]
  ]
 }

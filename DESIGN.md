@@ -247,6 +247,29 @@ Planned, best first:
 
 What it will not do: punish anybody for missing a night, send reminders, sell anything, use random rewards, or make people wait. Tonight's phone counts the nights worked. It does not have a streak to lose.
 
+## The top drawer
+
+This part gives away the ending.
+
+T. is 404. He has been your friend and your hint button for the whole game, so he is the last person you look at. He kills people who live alone, and he finds them by reading the phones in the evidence room. He texts them 404 first.
+
+Seven people: Carla Dunmore (Sept 2026), June Abbott (March 2027, from Paul Whitcomb's list), Bob Sorensen (May 2027, Quarry Road), Walt Jensen (Oct 2027, the witness in Hard Fall), Walter Gant (Jan 2028, sold Tess her house), Vic Halloran (April 2028, Halloran's Corner) and Rosalind Pell (June 2028, also on Paul's list). Each case mentions the ones before it, with the dates the case is set in.
+
+What gives him away, from smallest to biggest:
+
+- 404 writes in lower case and never gets an apostrophe wrong. Nobody else in the building writes like that. Cole and Dev leave them all out.
+- In the earlier cases T. says what the victims texted back. Those replies are only on the killer's phone.
+- He "found" Cole's badge. He "hasn't seen" the stapler.
+- He says his cat scratched his hand, two days after Rosalind hit somebody with a rolling pin.
+- He was the only person who knew you had gone downstairs, and the only one who knew about your front door.
+- He mentions the kettle. It was never in any report.
+
+He helps right up until the hidden phone. Then he will not talk about it, and Okafor sends the hints.
+
+The scores 404 has are ones a new player can beat in a few tries. Eight different games, eight tickets. The numbers on the backs, in order of the dates on the fronts, open his phone.
+
+There are three ways out: the right name, a wrong name (you can go back), and one more after everything in the game is finished.
+
 ## Next
 
 - Real recorded sounds

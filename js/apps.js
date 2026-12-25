@@ -1,4 +1,6 @@
 // The apps people kill time in: VidTube (videos) and Moth (a game). The other games are in games.js.
+import { rows, sweep, score as beat } from './stubs.js';
+import { line } from './games.js';
 import { clip, S, OPT, save, h, emit, when } from './state.js';
 import { icon } from './icons.js';
 import * as snd from './sound.js';
@@ -23,7 +25,7 @@ export function vidtube({ D, app, push, bar }) {
 export function moth({ D, dev, app }) {
   const W = 300, H = 460, cv = h('canvas', { width: W * 2, height: H * 2, 'aria-label': 'Moth, a game. Drag to fly. Stay near the light.' }), g = cv.getContext('2d'), board = h('ol.mb'), wrap = h('div.mg', null, cv, board); g.scale(2, 2);
   const mine = dev === 'me' ? 'you' : 'guest', best = () => S.hi?.[dev] || 0, R = Math.random, TAU = 6.2832;
-  const table = () => board.replaceChildren(...[...(D.game || []), ...(best() ? [[mine, best()]] : [])].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, s]) => h('li' + (n === mine ? '.me' : ''), null, h('span', null, n), h('b', null, String(s)))));
+  const table = () => board.replaceChildren(...line(rows('moth', dev, D.game || [], mine, best()), 6)); setTimeout(() => sweep('moth', dev, wrap.closest('.app')), 900);
   const grass = Array.from({ length: 46 }, (_, i) => [i * 6.7 + R() * 5, 14 + R() * 34, R() * 14 - 7]); let m, lamp, warm, score, motes, bats, bits, T, state = 'ready', last = 0, raf = 0, aim = null, shake = 0, pop = 0, nextBat = 0;
   const mote = () => { let x, y, n = 0; do { x = 22 + R() * (W - 44); y = 60 + R() * (H - 130); } while (++n < 12 && Math.hypot(x - lamp.x, y - lamp.y) < lamp.r * .95); motes.push({ x, y, t: 0, big: R() < .1, p: R() * 7 }); };
   const reset = () => { T = 0; score = 0; warm = 1; lamp = { x: W / 2, y: 150, r: 112 }; m = { x: W / 2 + 46, y: 214, vx: 0, vy: 0, a: 0 }; motes = []; bats = []; bits = []; aim = null; nextBat = 9; for (let i = 0; i < 4; i++) mote(); }; reset();
@@ -42,7 +44,7 @@ export function moth({ D, dev, app }) {
     /* how warm it still is */ if (state === 'on') { g.fillStyle = 'rgba(255,255,255,.13)'; g.fillRect(W / 2 - 55, 17, 110, 5); g.fillStyle = warm > .3 ? '#f6c667' : '#ef5a43'; g.fillRect(W / 2 - 55, 17, 110 * Math.max(0, warm), 5); }
     g.fillStyle = '#f3efe4'; g.textAlign = 'center'; if (state !== 'ready') { g.font = `600 ${34 + pop * 14}px Barlow Condensed, sans-serif`; g.fillText(score, W / 2, 56); } g.font = '600 21px Barlow Condensed, sans-serif'; if (state === 'ready') { g.fillText('drag to fly', W / 2, H * .66); g.font = '500 17px Barlow Condensed, sans-serif'; g.fillStyle = '#b9b4a6'; g.fillText('the dark has the good stuff.', W / 2, H * .66 + 25); g.fillText('the light keeps you alive.', W / 2, H * .66 + 46); } if (state === 'dead') g.fillText('tap to go again', W / 2, H * .68);
   };
-  const die = () => { state = 'dead'; last = performance.now(); snd.bad(); snd.hap(60); puff(m.x, m.y, '#d9cbb0', 18, 90); shake = 8; if (score > best()) { const b0 = best(); (S.hi ||= {})[dev] = score; save(); emit('score', [dev, score, b0]); } table(); };
+  const die = () => { state = 'dead'; last = performance.now(); snd.bad(); snd.hap(60); puff(m.x, m.y, '#d9cbb0', 18, 90); shake = 8; if (score > best()) { const b0 = best(); (S.hi ||= {})[dev] = score; save(); emit('score', [dev, score, b0]); beat('moth', dev, score, wrap.closest('.app')); } table(); };
   const step = (n) => {
     if (!cv.isConnected) return; const dt = Math.min(.034, (n - last) / 1000 || .016); last = n; T += dt; shake = Math.max(0, shake - dt * 24); pop = Math.max(0, pop - dt * 4); for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 40 * dt; b.t -= dt; } bits = bits.filter((b) => b.t > 0);
     if (state === 'dead') { paint(); if (bits.length || shake) raf = requestAnimationFrame(step); return; } if (state !== 'on') return paint();

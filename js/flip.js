@@ -1,4 +1,5 @@
 // The flip phone. The screen is a real 240 x 320 canvas and it only listens to buttons.
+import { rows, sweep, score as beat } from './stubs.js';
 import { S, OPT, save, h, on, emit, when, now, isBagged, nameOf, photo, BENCH, FLIP, PHONES } from './state.js';
 import { level } from './power.js';
 import * as snd from './sound.js';
@@ -104,13 +105,13 @@ function voice(i) {
   key(k) { if (k === 'ok' || k === 'softL') { t0 ? stop() : start(); tick(); } draw(); } };
 }
 /* Worm, the game every phone had */
-const scores = () => [...(JO.game || []), ...(S.hi?.[FLIP] ? [['GUEST', S.hi[FLIP]]] : [])].sort((a, b) => b[1] - a[1]);
+const PLAY1 = JO.play === 'paddle' ? 'paddle' : 'worm', scores = () => rows(PLAY1, FLIP, JO.game || [], 'GUEST', S.hi?.[FLIP]).map(([n, s, k]) => [k === 'gone' ? '\u2592\u2592\u2592' : n, s]);
 const GN = JO.play === 'paddle' ? 'Paddle' : 'Worm';
-const games = () => list('Games', [{ t: GN, s: 'Play', go: () => { played(GN.toLowerCase()); push(GN === 'Worm' ? worm() : paddle()); } }, { t: 'High scores', s: GN, go: () => push(page('High scores', scores().map(([n, s], i) => `${i + 1}.  ${n}   ${s}`).join('\n') || 'Nobody yet.')) }], { left: 'OK' });
+const games = () => list('Games', [{ t: GN, s: 'Play', go: () => { played(GN.toLowerCase()); setTimeout(() => sweep(PLAY1, FLIP, cv), 700); push(GN === 'Worm' ? worm() : paddle()); } }, { t: 'High scores', s: GN, go: () => push(page('High scores', scores().map(([n, s], i) => `${i + 1}.  ${n}   ${s}`).join('\n') || 'Nobody yet.')) }], { left: 'OK' });
 function worm() {
   const N = 20, M = 20, C1 = 12, oy = 50; let w, d, nx, f, sc, dead, id; const put = () => { do f = [Math.floor(Math.random() * N), Math.floor(Math.random() * M)]; while (w.some((p) => p[0] === f[0] && p[1] === f[1])); };
   const reset = () => { w = [[6, 10], [5, 10], [4, 10], [3, 10]]; d = nx = [1, 0]; sc = 0; dead = 0; put(); clearInterval(id); id = setInterval(step, 150); };
-  const step = () => { if (!cv?.isConnected || cur() !== me) return; d = nx; const q = [w[0][0] + d[0], w[0][1] + d[1]]; if (q[0] < 0 || q[1] < 0 || q[0] >= N || q[1] >= M || w.some((p) => p[0] === q[0] && p[1] === q[1])) { dead = 1; clearInterval(id); snd.bad(); if (sc > (S.hi?.[FLIP] || 0)) { const b = S.hi?.[FLIP] || 0; (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b]); } return draw(); } w.unshift(q); if (q[0] === f[0] && q[1] === f[1]) { sc += 9; snd.click(2); put(); } else w.pop(); draw(); };
+  const step = () => { if (!cv?.isConnected || cur() !== me) return; d = nx; const q = [w[0][0] + d[0], w[0][1] + d[1]]; if (q[0] < 0 || q[1] < 0 || q[0] >= N || q[1] >= M || w.some((p) => p[0] === q[0] && p[1] === q[1])) { dead = 1; clearInterval(id); snd.bad(); if (sc > (S.hi?.[FLIP] || 0)) { const b = S.hi?.[FLIP] || 0; (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b]); beat(PLAY1, FLIP, sc, cv); } return draw(); } w.unshift(q); if (q[0] === f[0] && q[1] === f[1]) { sc += 9; snd.click(2); put(); } else w.pop(); draw(); };
   const me = { leave: () => clearInterval(id), draw() { box(0, 0, W, H, '#a9b98a'); status(); T(`Worm   ${sc}`, 8, 36, F(14), '#26301a'); T(`Best ${scores()[0]?.[1] || 0}`, W - 8, 36, F(14), '#26301a', 'right'); g.strokeStyle = '#26301a'; g.lineWidth = 2; g.strokeRect(1, oy - 2, 238, M * C1 + 4); w.forEach(([x, y]) => box(x * C1 + 1, oy + y * C1 + 1, C1 - 2, C1 - 2, '#26301a')); box(f[0] * C1 + 3, oy + f[1] * C1 + 3, C1 - 6, C1 - 6, '#26301a'); if (dead) { box(36, 130, 168, 62, '#26301a'); T('GAME OVER', W / 2, 150, F(17), '#cfdcb4', 'center'); T('OK to play again', W / 2, 174, F(14, 400), '#cfdcb4', 'center'); } softs(dead ? 'Again' : '', 'Back'); },
     key(k) { const m = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], 2: [0, -1], 8: [0, 1], 4: [-1, 0], 6: [1, 0] }[k]; if (dead) { if (k === 'ok' || k === 'softL') { reset(); draw(); } return; } if (m && m[0] + d[0] + m[1] + d[1] !== 0) nx = m; } };
   reset(); return me;
@@ -120,7 +121,7 @@ function paddle() {
   const X0 = 4, X1 = W - 4, Y0 = 46, YB = 284, BW = 44; let x, d, b, L, sc, st, lives, id, lvl; const wall = () => { L = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) L.push([X0 + 2 + c * 28.6, Y0 + 14 + r * 12, r]); };
   const serve = () => { b = [x + BW / 2, YB - 8, 1.7 + Math.random() * .7, -2.5 - lvl * .25]; st = 'hold'; };
   const reset = () => { x = W / 2 - BW / 2; d = 0; sc = 0; lives = 3; lvl = 0; wall(); serve(); };
-  const over = () => { st = 'dead'; snd.bad(); const b0 = S.hi?.[FLIP] || 0; if (sc > b0) { (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b0]); } };
+  const over = () => { st = 'dead'; snd.bad(); const b0 = S.hi?.[FLIP] || 0; if (sc > b0) { (S.hi ||= {})[FLIP] = sc; save(); emit('score', [FLIP, sc, b0]); beat(PLAY1, FLIP, sc, cv); } };
   const step = () => {
     if (!cv?.isConnected || cur() !== me) return; x = Math.max(X0, Math.min(X1 - BW, x + d * 4.4)); if (st === 'hold') { b[0] = x + BW / 2; if (d) draw(); return; } if (st !== 'on') return;
     b[0] += b[2]; b[1] += b[3]; if (b[0] < X0 + 3 || b[0] > X1 - 3) { b[2] *= -1; b[0] = Math.max(X0 + 3, Math.min(X1 - 3, b[0])); snd.click(1.4); } if (b[1] < Y0 + 3) { b[3] = Math.abs(b[3]); snd.click(1.4); }

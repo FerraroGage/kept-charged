@@ -556,6 +556,20 @@
       ]
      ]
     }
+   ],
+   "game": [
+    [
+     "lorlie.a",
+     4
+    ],
+    [
+     "taytay",
+     3
+    ],
+    [
+     "mason_p",
+     1
+    ]
    ]
   },
   {
@@ -1199,7 +1213,21 @@
      "bio": "xc. #2208. early",
      "fans": 402
     }
-   }
+   },
+   "game": [
+    [
+     "mason_p",
+     5
+    ],
+    [
+     "lorlie.a",
+     3
+    ],
+    [
+     "coltv",
+     2
+    ]
+   ]
   },
   {
    "id": "bp",
@@ -1588,7 +1616,21 @@
      "bio": "trucks",
      "fans": 88
     }
-   }
+   },
+   "game": [
+    [
+     "brooklie",
+     8
+    ],
+    [
+     "lorlie.a",
+     7
+    ],
+    [
+     "coltv",
+     3
+    ]
+   ]
   },
   {
    "id": "bw",
@@ -2969,6 +3011,24 @@
    "after": "folder:f4",
    "wait": 46,
    "fall": "lw"
+  },
+  {
+   "after": "folder:f2",
+   "wait": 95,
+   "say": [
+    "Bob Sorensen’s dead. He’s the man who found Marcus Hale out on Quarry Road. He got a 404 text.",
+    [
+     "T.",
+     "And he just wrote back “wrong number pal”. Poor guy"
+    ]
+   ]
+  },
+  {
+   "after": "folder:f3",
+   "wait": 100,
+   "say": [
+    "That’s three people he’s killed, and two of them were on phones we had in here. I don’t like it."
+   ]
   }
  ],
  "outro": [
@@ -3321,6 +3381,11 @@
    "Dale Brandt",
    3,
    "Coached there for twenty years. He’s taking this really hard"
+  ],
+  [
+   "404",
+   0,
+   "Three people now. I don’t really like talking about him"
   ]
  ],
  "read": {

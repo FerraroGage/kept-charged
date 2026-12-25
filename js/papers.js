@@ -1,5 +1,7 @@
 // Draws the papers in a folder. What they say is in the case files.
 import { h, photo, thumb, PAPERS } from './state.js';
+import { GAMES, stub } from './stubs.js';
+import * as snd from './sound.js';
 
 /* **bold**, __underlined__ and [[blacked out]] inside a line */
 function ink(t) {
@@ -25,6 +27,7 @@ function line(l, look) {
 export function paper(id, small, bare) {
   const p = PAPERS[id], src = small ? thumb : photo;
   if (p.look === 'photo') return h('article.pp.photo', null, h('img', { src: src(p.img), alt: p.name, draggable: 'false' }), p.cap && h('p.hand', null, p.cap));
+  if (p.look === 'stubs') return h('article.pp.stubs', null, GAMES.map((g) => h('button', { 'aria-label': 'A ticket. Tap to turn it over', onclick: (e) => { e.stopPropagation(); snd.page(); e.currentTarget.firstChild.classList.toggle('turn'); } }, stub(g))));
   return h('article.pp.' + p.look, null,
     p.fold && h('i.crease'), p.mug && h('i.cup', { style: `left:${p.mug[0]}%;top:${p.mug[1]}%;rotate:${p.mug[2] || 0}deg` }), p.clip && h('span.clip'), h('header', null, p.org && h('small', null, p.org), h('h2', null, p.title), p.sub && h('p', null, p.sub), p.no && h('em', null, p.no)),
     p.face && h('span.mug', null, h('img', { src: src(p.face), alt: 'Photo of the missing person', draggable: 'false' })),

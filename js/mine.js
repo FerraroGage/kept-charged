@@ -1,7 +1,8 @@
 // Your own phone. T. and Okafor text you on it, and you can ask T. for help on anything.
-import { nameOf, string, S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS } from './state.js';
+import { nameOf, string, S, OPT, save, saveOpt, h, on, emit, now, BENCH, PHONES, HELP, FILES, PACK, ITEMS, PAPERS, addT, addC } from './state.js';
 import { RECAP, TALK, LEAVE, SHOW, SHRUG, NONE, LOOK } from '../cases/memorial/index.js';
 import { award, tally, audit } from './kudos.js';
+import * as stubs from './stubs.js';
 import { make } from './smart.js';
 import { icon } from './icons.js';
 import { flick } from './flick.js';
@@ -45,7 +46,11 @@ const quick = () => lines().map((x) => x.t), more = () => S.started && !S.ended 
 BENCH.me.live = [
   { id: T, live: 1, stack: 1, name: 'T. (day shift)', msgs: () => S.tt, quick, plus: () => (more() ? favors : null), pick: (i, s) => ask(i, s), typing: () => S.flags.ttype },
   { id: O, live: 1, name: 'Det. Okafor', msgs: () => S.ot },
+  /* whoever is at the top of all those scoreboards */
+  { id: 'c', live: 1, unknown: 1, name: 'Unknown', msgs: () => stubs.msgs() },
 ];
+const WHO = { t: ['T', PACK?.t?.name || 'T. (day shift)'], ok: ['O', 'Det. Okafor'], c: ['?', 'Unknown'] }; if (PACK?.t?.name) BENCH.me.live[0].name = PACK.t.name;
+stubs.msgs().forEach(addC); on('c14', (m) => { addC(m); emit('live'); badge(); if (up && phone.reading() === 'c') { snd.ping(); return; } q.push(['c', m.text, m, 1, performance.now()]); if (!banner) next(); });
 export const phone = make('me');
 
 /* nothing shows up under your thumb. A text waits until you have stopped tapping for a few seconds, and if you start again it gets
@@ -57,10 +62,10 @@ export const stir = () => { touched = performance.now(); };
 const still = (n, t0) => { const k = performance.now(), idle = (k - touched) / fast(), late = (k - t0) / fast(); return n ? idle > 900 || late > 3500 : idle > 4200 || (late > 25000 && idle > 1600); };
 export const whenStill = (fn, n = 1) => { const t0 = performance.now(), go = () => (still(n, t0) ? fn() : setTimeout(go, 200 * fast())); go(); };
 const q = []; let banner = null, bt = 0;
-function post(to, m) { const list = to === T ? S.tt : S.ot; list.push({ id: `me.${to}.${list.length}`, t: now().iso, seen: 0, ...m }); if (list.length > 60) list.splice(0, 20); save(); emit('live'); badge(); return list.at(-1); }
+function post(to, m) { const list = to === T ? S.tt : S.ot; list.push({ id: `me.${to}.${(S.mn = (S.mn || 0) + 1)}`, t: now().iso, seen: 0, ...m }); if (to === T) addT(list.at(-1)); if (list.length > 60 && !PACK?.top) list.splice(0, 20); save(); emit('live'); badge(); return list.at(-1); }
 /* a text comes in: it lands in the thread, and shows at the top if you are not reading that thread */
-export function text(from, t, now1 = 0) {
-  const m = post(from, { text: t }); last = performance.now(); if (up && phone.reading() === from) { snd.ping(); return; }
+export function text(from, t, now1 = 0, x = {}) {
+  const m = post(from, { text: t, ...x }); last = performance.now(); if (up && phone.reading() === from) { snd.ping(); return; }
   q.push([from, t, m, now1, performance.now()]); if (!banner) next();
 }
 export const T_ = (t) => text(T, t);
@@ -68,9 +73,9 @@ export const ok = (t) => text(O, t);
 export const nowT = (t) => text(T, t, 1), nowOk = (t) => text(O, t, 1);
 function next() {
   clearTimeout(bt); banner?.remove(); banner = null; const u = q.findIndex((x) => x[3]); if (u > 0) q.unshift(q.splice(u, 1)[0]); const n = q[0]; if (!n) return;
-  if (!still(n[3], n[4])) { bt = setTimeout(next, 250 * fast()); return; }
+  if (!still(n[3], n[4]) || document.querySelector('.cut')) { bt = setTimeout(next, 250 * fast()); return; }
   q.shift(); const [from, t, m, now1] = n; if (m.seen) return next(); m.seen = 1; save(); badge(); if (!quiet.on) snd.ping(); snd.hap([60, 50, 60]);
-  const mine1 = banner = h('button.tban.' + from, { 'aria-live': 'polite' }, h('span.ta', null, from === T ? 'T' : 'O'), h('span.tx', null, h('b', null, from === T ? 'T. (day shift)' : 'Det. Okafor'), h('span', null, t))); document.getElementById('lines').append(banner); banner.t0 = performance.now(); banner.now1 = now1; banner.m = m;
+  const mine1 = banner = h('button.tban.' + from, { 'aria-live': 'polite' }, h('span.ta', null, WHO[from][0]), h('span.tx', null, h('b', null, WHO[from][1]), h('span', null, t))); document.getElementById('lines').append(banner); banner.t0 = performance.now(); banner.now1 = now1; banner.m = m;
   flick(banner, { tap: () => openThread(from), gone: () => { if (banner === mine1) next(); } });
   const off = () => { if (mine1.held) bt = setTimeout(off, 400); else next(); }; bt = setTimeout(off, (3200 + t.length * 62) * fast());
 }
@@ -83,13 +88,15 @@ export const clearBanners = () => { q.length = 0; next(); };
 /* ---- picking it up and putting it down ---- */
 export function mount(st, where) { stage = st; place = where; }
 const stub = h('button.tstub', { hidden: true, 'aria-label': 'Your phone', onclick: () => raise(T) }, h('i', { html: icon('f:chat-circle-dots') }), h('em'));
-export function badge() { const n = [...S.tt, ...S.ot].filter((m) => !m.me && !m.seen).length; stub.lastChild.textContent = n || ''; document.body.classList.toggle('minenew', n > 0); }
+export function badge() { const n = [...S.tt, ...S.ot, ...stubs.msgs()].filter((m) => !m.me && !m.seen).length; stub.lastChild.textContent = n || ''; document.body.classList.toggle('minenew', n > 0); }
 export function stubFor(w) { if (!stub.isConnected) stage.append(stub); stub.hidden = w === 'table' || !S.open.me && !PACK || up || !!stage.querySelector('.cabinet'); }
 export function raise(th) {
   if (up) return; up = true; snd.click(0.8); S.flags.f_me = 1; save(); clearBanners();
   if (!shown) shown = h('div.mine', null, h('div.shade0', { onclick: lower }), h('div.body0', { style: `--case:${PHONES[BENCH.me.model].case}` }, h('div.glass', null, phone.build())), h('span.tag.mytag', null, h('span', null, 'your phone'), h('span', null, 'code 0417'), h('span.tied.t2', { html: string('0 0 40 60', 'M19 46 C15 38 14 29 16 19', 'M21 46 C24 38 21 29 18 19') })), h('button.strip.edge2', { onclick: lower }, 'put away'));
   /* the code on the tag is only there until you have used it */
   shown.querySelector('.mytag').classList.toggle('done1', !!S.open.me || !!PACK); if (!shown.isConnected) stage.append(shown); shown.getBoundingClientRect(); shown.classList.add('in'); pointers(); phone.fresh(); if (th && phone.unlocked()) phone.openLive(th); stub.hidden = true; emit('mine', true);
+  /* said on tape until you have done it once */
+  shown.querySelector('.swhint')?.remove(); if (!OPT.swiped && S.open.me + (S.nup = (S.nup || 0) + 1) > 1 && matchMedia('(pointer:coarse)').matches) shown.append(h('p.strip.swhint', null, 'swipe it down to put it away'));
 }
 export function lower() { if (!up) return; up = false; shown.classList.remove('in'); phone.leave(); emit('mine', false); badge(); }
 export const isUp = () => up;
@@ -113,7 +120,8 @@ export function step() {
 }
 function part(k) { return FILES.flatMap((f) => f.sections).flatMap((s) => s.parts).find((x) => key(x) === k); }
 export function hint(k, n) { const own = HELP[k]; if (own) return fill(own[Math.min(n, own.length - 1)]); const p = part(k); return p?.look || 'I\u2019m not sure on this one. Go back through everything in the folder'; }
-function reply(t, then) { const L = [].concat(t); S.flags.ttype = 1; emit('live'); const go = () => { const x = L.shift(); setTimeout(() => { S.flags.ttype = L.length ? 1 : 0; T_(x); if (L.length) go(); else { then?.(); emit('live'); } }, (700 + x.length * 13) * fast()); }; go(); }
+/* there is one phone he does not want to talk about. Whatever you ask him then, he gets out of it */
+function reply(t, then) { if (PACK?.mutes && current().mute) t = pick1(PACK.mutes, 'mute'); const L = [].concat(t); S.flags.ttype = 1; emit('live'); const go = () => { const x = L.shift(); setTimeout(() => { S.flags.ttype = L.length ? 1 : 0; T_(x); if (L.length) go(); else { then?.(); emit('live'); } }, (700 + x.length * 13) * fast()); }; go(); }
 const say = (id) => { (S.said ||= {})[id] = Math.max(1, S.file); save(); };
 const pick1 = (list, k) => { const n = (S.turn ||= {})[k] = ((S.turn?.[k] ?? -1) + 1) % list.length; return list[n]; };
 /* where the thing you need is, next to where you are looking for it */
@@ -127,7 +135,7 @@ function help() {
   const k = step(); if (!k) return reply('Nope, you\u2019re done. Nice work'); const f = current(), t = S.stuck?.k === k ? S.stuck.n : 0, H = f.easy ? 2 : helpLevel(); tally('now.' + f.id); const free = f.easy || ['open', 'back', 'fill', 'send', 'keeper', 'hold'].includes(k); if (k.startsWith('lock.')) say(k);
   if (!free && H === 0) return reply(pick1(NONE, 'none')); const len = ownOf(k), n = Math.min(S.lvl[k] || 0, len - 1); if (k === 'send') { const r = proof(); S.askedq = k; if (r && H) return reply(r.bad ? `Not yet. I\u2019d look at ${COUNT[r.bad] || 'some'} of those again` : r.gaps ? 'It\u2019s right, but some of the boxes are empty. You can send it, it just won\u2019t get as good a grade' : 'Yeah, send it. It\u2019s the dark button at the bottom of the folder'); }
   if (!free && H === 1 && n === len - 1 && len > 2 && t < 240) return reply(`You wanted to work it out, so not yet. ${hint(k, n - 1)}`);
-  const again = S.askedq === k; S.lvl[k] = Math.min(len, (S.lvl[k] || 0) + 1); S.askedq = k; save(); pointers(); emit('redraw'); const b = !again && n < len - 1 ? bearing(k) : ''; if (!free && n === len - 1 && len > 2 && !S.flags.told) { S.flags.told = 1; return reply([hint(k, n), 'If I have to tell you the answer it takes a little off your grade, just so you know']); } reply(b ? [b.replace(/\.$/, ''), hint(k, n)] : hint(k, n));
+  const again = S.askedq === k; S.lvl[k] = Math.min(len, (S.lvl[k] || 0) + 1); S.askedq = k; save(); pointers(); emit('redraw'); const b = !again && n < len - 1 ? bearing(k) : ''; if (!free && n === len - 1 && len > 2 && !S.flags.told) { S.flags.told = 1; return reply([hint(k, n), 'If I have to tell you the answer it takes a little off your grade, just so you know']); } if (PACK?.mutes && f.mute) return reply('', () => setTimeout(() => ok(hint(k, n)), 2200 * fast())); reply(b ? [b.replace(/\.$/, ''), hint(k, n)] : hint(k, n));
 }
 /* is there anything here we need? */
 function whatsOn(d) {

@@ -5,11 +5,14 @@ import { LAB, S, h, on, CASES, PACK, PHONES } from './state.js';
 import { LIST, has, count, day } from './kudos.js';
 import { LETTERS } from './grade.js';
 import * as snd from './sound.js';
+import * as stubs from './stubs.js';
+import { left } from './home.js';
 
 const here = PACK?.id || '', KEY = (id) => (id ? `kept-charged-case-${id}` : 'kept-charged-3') + LAB;
 /* every case: the folders in it, the phones in them, and the save it belongs to */
 const norm = (L) => L.map((f, i) => ({ ...f, phones: f.phones || (f.phone ? [f.phone] : []), after: f.after || (i ? [L[i - 1].id] : []), secs: (f.sections || f.report || [{ id: f.id }]).map((q, j) => ({ id: q.id || `${f.id}.${j}`, extra: q.extra })) }));
-const book = () => [{ id: '', title: 'Memorial Hall', files: norm(V.FILES), phones: V.PHONES_IN, wanted: V.WANTED }, ...CASES.map(({ id, title, c }) => ({ id, title, files: norm(c.folders || [{ id: 'case', tab: c.title, year: c.date, phones: c.phones.map((p) => p.id), sections: c.report, photo: c.photo }]), phones: Object.fromEntries(c.phones.map((p) => [p.id, p])), wanted: c.wanted, small: c.small }))];
+/* the last case is not on the board until its drawer is open */
+const book = () => [{ id: '', title: 'Memorial Hall', files: norm(V.FILES), phones: V.PHONES_IN, wanted: V.WANTED }, ...CASES.filter((x) => !x.c.top || stubs.opened() || x.id === here).map(({ id, title, c }) => ({ id, title, files: norm(c.folders || [{ id: 'case', tab: c.title, year: c.date, phones: c.phones.map((p) => p.id), sections: c.report, photo: c.photo }]), phones: Object.fromEntries(c.phones.map((p) => [p.id, p])), wanted: c.wanted, small: c.small }))];
 const saved = (id) => { if (id === here) return S; try { return JSON.parse(localStorage.getItem(KEY(id)) || 'null') || {}; } catch { return {}; } };
 const pic = (b, n) => (/\.\w+$/.test(n) ? `cases/${b.id}/${b.small ? 's/' : ''}${n}` : `img/photos/s/${n}.webp`);
 const shut = (b, st, f) => { const i = b.files.indexOf(f); return (!st.v && i < (st.file || 0)) || (!!f.secs.length && f.secs.every((q) => q.extra || st.solved?.[q.id])); };
@@ -24,7 +27,7 @@ export function progress(id) { const b = book().find((x) => x.id === id); if (!b
 let root = null; export const isUp = () => !!root?.isConnected;
 export function close() { if (!isUp()) return false; document.body.classList.remove('under'); const r = root; root = null; snd.put(); r.classList.remove('in'); setTimeout(() => r.remove(), 260); return true; }
 /* jump(case, place): '' is just the case, 'f:<folder>' a folder, anything else a phone */
-export function open(stage, jump, label = 'bench') {
+export function open(stage, jump, label = 'bench', goHome) {
   if (isUp()) return; snd.page(); const B = book().map((b) => ({ ...b, st: saved(b.id) })); let pin = 0;
   const P = (c) => h('i.pin', { style: `background-image:url(img/board/pin_${c || COLS[pin++ % 5]}.webp)` });
   const slip = (t, d, act) => { if (!root) return; root.querySelector('.bslip')?.remove(); const s = h('div.bslip', { role: 'status' }, h('b', null, t), d && h('p', null, d), act && h('button', { onclick: act[1] }, act[0])); root.append(s); clearTimeout(slip.t); slip.t = setTimeout(() => s.remove(), 6500); };
@@ -48,7 +51,10 @@ export function open(stage, jump, label = 'bench') {
   });
   const avg = marks.length ? LETTERS[Math.round(marks.reduce((a, x) => a + x, 0) / marks.length)] : '', K = Object.entries(LIST), got = count();
   const stars = h('section.bstars', null, P('yellow'), P('yellow'), h('small', null, 'HARROW COUNTY EMPLOYEE RECOGNITION'), h('h3', null, 'Night shift'), h('p', null, `${got} of ${K.length}. Tap one to read it.`), h('div.bsg', null, K.map(([id, [t, d, hint]], i) => { const y = has(id); return h('button.bstar' + (y ? '.on' : ''), { 'aria-label': y || hint ? t : 'A secret one', onclick: () => { snd.click(1.3); slip(y || hint ? t : 'A secret one', y ? `${d} ${day(id)}` : hint || 'Nobody will say what this one is for.'); } }, h('i', { style: `rotate:${tilt(i) * 4}deg` }), h('span', null, y || hint ? t : '?')); })));
-  root = h('div.board', { role: 'dialog', 'aria-label': 'The corkboard' }, h('div.bscroll', null, h('div.bcork', null, h('div.bsum', { style: 'rotate:-1.2deg' }, P('red'), h('h2', null, 'the board'), h('dl', null, [['cases closed', `${shutC} of ${B.length}`], ['folders closed', `${shutF} of ${all}`], ['average grade', avg || 'none yet'], ['gold stars', `${got} of ${K.length}`]].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b))))), cases, stars)), h('i.bframe'), h('button.strip.bback', { onclick: close }, label));
+  /* the tickets, and after the last case, what is still left to do */
+  const T = stubs.count(), tix = h('section.btix', null, P('green'), h('h3', null, stubs.opened() ? 'Eight tickets' : `${T} of 8 tickets`), h('p', null, stubs.opened() ? 'They opened the top drawer.' : '404 leaves one at every house. Take #1 from him at a phone game and you get one too.'), h('div.btr', null, stubs.GAMES.map((g, i) => h('button' + (stubs.has(g) ? '.on' : ''), { style: `rotate:${tilt(i + 40) * .9}deg`, 'aria-label': stubs.has(g) ? `${stubs.NAMES[g]} ticket` : `${stubs.NAMES[g]}, not yet`, onclick: () => { snd.click(1.2); stubs.album(root); } }, stubs.has(g) ? stubs.stub(g) : h('span', null, stubs.NAMES[g])))));
+  const L8 = stubs.caught() && left(B), all8 = L8 && L8.every(([, a, b]) => a >= b), rest = L8 && h('section.brest', null, P('red'), h('h3', null, all8 ? 'Everybody\u2019s here' : 'Before they can go home'), h('ul', null, L8.map(([t, a, b]) => h('li' + (a >= b ? '.ok' : ''), null, h('i'), h('span', null, t), h('b', null, `${a} of ${b}`)))), h('p', null, all8 ? 'The families are downstairs.' : 'When all of this is done, the families can come and get their phones.'), all8 && h('button.strip', { onclick: () => { snd.click(); goHome?.(); } }, stubs.isHome() ? 'see it again' : 'let them in'));
+  root = h('div.board', { role: 'dialog', 'aria-label': 'The corkboard' }, h('div.bscroll', null, h('div.bcork', null, h('div.bsum', { style: 'rotate:-1.2deg' }, P('red'), h('h2', null, 'the board'), h('dl', null, [['cases closed', `${shutC} of ${B.length}`], ['folders closed', `${shutF} of ${all}`], ['average grade', avg || 'none yet'], ['gold stars', `${got} of ${K.length}`]].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b))))), cases, tix, rest, stars)), h('i.bframe'), h('button.strip.bback', { onclick: close }, label));
   stage.append(root); root.getBoundingClientRect(); root.classList.add('in'); setTimeout(() => isUp() && document.body.classList.add('under'), 340); const cur = root.querySelector(`[data-case="${here || 'main'}"]`); string(); setTimeout(string, 700); root.querySelectorAll('img').forEach((i) => { if (!i.complete) i.addEventListener('load', string, { once: true }); }); if (here && cur) root.querySelector('.bscroll').scrollTop = cur.offsetTop - 60;
 }
 /* red string: from the case card to every folder that is open, and from every closed one to whoever did it */
