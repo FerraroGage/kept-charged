@@ -5,6 +5,7 @@ import * as snd from './sound.js';
 import * as flip from './flip.js';
 import { make } from './smart.js';
 import { menu } from './menu.js';
+import { offerAdd, addNote, canAdd } from './addhome.js';
 import { holdScreen, askFull, offerFull, toggleFull, tapFull } from './hold.js';
 import * as moves from './moves.js';
 import { shelf, open as openFile, view as openPaper, judge, done, current, pointers, helpLevel, isOpen, forget, working, ready, wanted, short } from './files.js';
@@ -123,6 +124,7 @@ function options() {
     h('div.lev', null, h('span', null, 'help from T.'), h('div', null, [[2, 'lots'], [1, 'some'], [0, 'none']].map(([v, t]) => h('button', { 'aria-pressed': OPT.help === v ? 'true' : 'false', onclick: () => { if (v === OPT.help) return warn.replaceChildren(); const set = () => { OPT.help = v; saveOpt(); }; snd.scratch(); if (!S.started || S.ended || S.flags.askhelp || !S.flags.met && !PACK) { set(); mark(v); return; } mark(v); warn.replaceChildren(`the ${short(current())} folder starts over, and this run won\u2019t count for a difficulty in Kudos. `, h('button.pen', { onclick: () => { set(); warn.replaceChildren(); off(); S.mixed = 1; const f = current(); clearFile(f); save(); where = ''; go('table'); T_(['Ok, no more hints from me', 'Ok, I\u2019ll only step in if you\u2019re stuck', 'Ok, I\u2019ll help you out more'][OPT.help] + `. You\u2019re starting the ${short(f)} folder over`); } }, 'do it'), ' ', h('button.pen', { onclick: () => { mark(OPT.help); warn.replaceChildren(); } }, 'never mind')); } }, t))), warn),
     sw('captions', 'write down what I hear'), sw('buzz', 'buzz', 'Android only'), sw('calm', 'go easier on me', 'no flashing, more time'),
     offerFull() && act('full screen', () => { off(); toggleFull(stage); }),
+    canAdd() && act('add to home screen', () => { off(); setTimeout(() => addNote(stage), 260); }),
     S.stage === 'first' && !!S.started && act('skip the practice file', () => { off(); skip(); }),
     !!S.started && !$('.cabinet') && act('back to the cabinet', () => { off(); cabinet(); }),
     !!S.started && act('start over', (e) => { const b = e.target; if (b.dataset.sure) wipe(); b.dataset.sure = 1; b.textContent = 'sure? erases all of it'; }), act('ok', off, '.ok')));
@@ -186,13 +188,15 @@ const INTRO = {
 };
 function introduce(f) { if (S.flags['i_' + f.id]) return; S.flags['i_' + f.id] = 1; save(); talk((PACK ? f.say : INTRO[f.id]) || []); }
 /* a file is finished: whatever it was holding up lands on the bench */
+/* a moment when a note on the screen is in nobody's way */
+const quiet0 = () => where === 'table' && !mine.isUp() && !$('.options,.cut,.work,.cabinet,.board,.alb,.w14,.snapc,.thin,.end,.toast') && !document.querySelector('.tban') && !document.body.matches('.dark,.ringing,.blink,.winning');
 async function nextFile() {
   S.file = FILES.filter(done).length; S.since = 0; S.miss = 0; save(); const first = !PACK && S.stage === 'first';
   if (first) { T_('Ok, that\u2019s the warm-up done. Okafor has the real one for you'); await wait(3.5); go('table'); snd.lights(false); document.body.classList.add('blink'); snd.thud(); await wait(1.2); document.body.classList.remove('blink'); snd.lights(true); S.stage = 'main'; S.bag = []; save(); }
   const N = ready(); N.forEach((f) => { (S.landed ||= {})[f.id] = 1; }); const L = working(); if (N.length === 1) S.cur = N[0].id; save(); where = ''; go('table');
   if (!N.length) { if (L.length) { await wait(.6); T_(`Nice. ${L.map(short).join(' and ')} ${L.length > 1 ? 'are' : 'is'} still on your bench`); } return; }
   for (const f of N) { $(`[data-f="${f.id}"]`)?.classList.add('land'); snd.put(); snd.hap(30); if (N.length > 1) await wait(.16); } await wait(.8);
-  if (first) { ok('This is Detective Okafor. Three phones were turned in from Harrow Memorial Hall yesterday. They belong to three people who went missing years apart, and all three families got a text saying they were fine. I don\u2019t think any of them sent those texts.'); await wait(3); ok('All three folders are on your bench. Jo Pruitt was the first, so she\u2019s a good place to start, but you can work them in any order and go back and forth.'); return; }
+  if (first) { ok('This is Detective Okafor. Three phones were turned in from Harrow Memorial Hall yesterday. They belong to three people who went missing years apart, and all three families got a text saying they were fine. I don\u2019t think any of them sent those texts.'); await wait(3); ok('All three folders are on your bench. Jo Pruitt was the first, so she\u2019s a good place to start, but you can work them in any order and go back and forth.'); offerAdd(stage, quiet0); return; }
   if (N.length > 1) return ok(`${N.map(short).join(' and ')} are on your bench too now. Work them in any order you want, and go back and forth if you get stuck.`);
   introduce(N[0]);
 }
@@ -243,6 +247,7 @@ on('open', async (k) => { if (k !== 'me' || S.flags.met) return; S.flags.met = 1
 on('score', ([dev, n, b0]) => { if (dev === 'me' && n > 19 && b0 <= 19) T_('Did you just beat my Moth score?'); else if (dev !== 'me' && b0 === 0 && n > 0 && !(PACK && S.t < 1) && !S.flags.gamed) { S.flags.gamed = 1; T_('Are you playing games on an evidence phone? Haha'); } });
 /* the first time anybody sees who is at the top of a scoreboard */
 on('played', () => { if (OPT.saw404 || !S.started || PACK?.top) return; OPT.saw404 = 1; saveOpt(); setTimeout(() => { T_('Don\u2019t worry about that name on the scoreboard. I think Dev put it on there to be funny'); ok('It isn\u2019t funny. 404 is what that man texts people right before he kills them. You get the number, and then he\u2019s in your house.'); ok('I don\u2019t know who\u2019s putting it on our phones, but I\u2019m going to find out.'); }, 6500 * (window.__fast || 1)); });
+on('solvedfile', (f) => { if (!f.easy) offerAdd(stage, quiet0); });
 on('bag', () => { pointers(); if (mine.isUp()) mine.phone.fresh(); });
 on('helpset', async () => { pointers(); if (S.stage !== 'first') return; await wait(0.4); T_('Let\u2019s do an easy one first. Yesterday somebody got on my phone and told the whole break room I quit'); await wait(2.2); T_('There\u2019s a practice file on your bench for it. Start by finding the text I didn\u2019t write. It\u2019s in Messages, under Break room. Tap it, then tap bag it'); });
 /* what a phone does about its battery. T. mentions it once */
@@ -301,7 +306,7 @@ let built = 0, told = 0; async function newer() {
   } catch {}
 }
 newer(); setInterval(newer, 4 * 6e4); document.addEventListener('visibilitychange', newer);
-window.__game = { newer, goHome, cut, stubs, wrong: (v) => wrongName(v, FILES.at(-1).sections.at(-1)), quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
+window.__game = { addNote: () => addNote(stage), offerAdd: () => offerAdd(stage, quiet0), newer, goHome, cut, stubs, wrong: (v) => wrongName(v, FILES.at(-1).sections.at(-1)), quietly: mine.clearBanners, phoneOf: (k) => PH[k], S, OPT, leave, go, ITEMS, bag: doBag, submit: (id) => emit('submit', id), press: flip.press, hush: night.hush, isBagged, mine, FILES, emit, ending, cabinet, place: () => where, table: () => { where = ''; go('table'); }, anew: (k) => { held[k]?.remove(); delete held[k]; if (where === k) where = ''; }, finish: (f, l) => solvedFile(f, 'Got it.', l) };
 lab.wake(stage);
 /* the loading screen goes when what is behind it can really be seen, and not before */
 if (!PACK?.broken && !shutOut) (async () => {

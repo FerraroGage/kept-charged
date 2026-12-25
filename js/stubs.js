@@ -63,11 +63,20 @@ async function show(play, n, first, el) {
   if (first) {
     const c = count(), t = stub(play), box = h('div.wtk', null, h('i.prslot'), h('span.wtm', null, t)); w.classList.add('ws3'); w.append(box); snd.printer(); snd.hap([20, 60, 20, 60, 20, 60, 20, 60, 40]); await next(1.35);
     box.classList.add('up'); snd.rip(); snd.hap(40); await next(1.5); t.classList.add('turn'); snd.page(); const say = h('p.ws', null, h('b', null, c === 8 ? 'All eight.' : `${c} of 8`), h('span', null, c === 8 ? 'They all fit together.' : c === 1 ? 'There’s part of a picture on the back.' : 'Another piece of the picture.')); w.append(say); await next(2.6);
-    /* and one of the locks on the top drawer lets go */
-    const l = locks(c - 1); const dr = h('div.wdr', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' }), h('span.wdc', null, h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007')), l); say.remove(); w.classList.add('ws4'); w.append(dr); await next(.8); const k = l.children[c - 1]; k.classList.add('drop'); snd.unlock(); snd.hap([30, 40, 70]); await next(c === 8 ? 1.5 : 1.25);
-    if (c === 8) { dr.classList.add('loose'); snd.latch(); await next(1.3); }
+    await next(.2); await snapped(stage, c, () => w.remove());
   }
   w.classList.remove('in'); w.classList.add('out'); await wait(.3); w.remove(); document.body.classList.remove('winning'); award('s_' + play); if (all()) award('stubs'); if (boards() >= BOARDS) award('boards'); setTimeout(() => emit('stubdone', count()), 900 * (window.__fast || 1));
+}
+/* a cut to the cabinet, in the dark, close up. One padlock gives. Then back to whatever was in your hand. A tap skips ahead */
+async function snapped(stage, c, there) {
+  let skip = null; const next = (s) => Promise.race([wait(s), new Promise((r) => { skip = r; })]), half = () => h('div.sch', null, h('img', { src: 'img/bodies/drawer2.webp', alt: '' })), L = locks(c - 1), k = L.children[c - 1], n = h('i', null, c > 1 ? `${c - 1} of 8` : 'locked');
+  const cam = h('div.scam', null, half(), half(), h('div.drawer.dmain.dtop', null, h('div.front.dmain', null, h('img', { src: 'img/bodies/drawer.webp', alt: '' }), h('div.card', null, h('small', null, 'TICKET STUBS'), h('small', null, '1991 TO 2007'), n), L)), half(), half()), fl = h('i.sfl'), box = h('div.snapc', { role: 'dialog', 'aria-label': `A lock on the top drawer snaps off. ${8 - c} left`, onclick: () => skip?.() }, cam, h('i.svg1'), fl);
+  const flash = (f) => { snd.flash(); snd.hap(25); fl.classList.remove('go'); fl.getBoundingClientRect(); fl.classList.add('go'); return wait(calm() ? .22 : .07).then(f); };
+  stage.append(box); fl.classList.add('pre'); await Promise.all([...box.querySelectorAll('img')].map((m) => m.decode?.().catch(() => {}))); await flash(() => { box.classList.add('on'); there(); }); fl.classList.remove('pre');
+  await next(.7); cam.style.setProperty('--fx', `${50 + (c - 1 - 3.5) * 6.4}%`); cam.classList.add('near'); await next(1.05); k.classList.add('pull1'); snd.latch(); snd.hap([20, 50, 20]); await next(.62);
+  k.classList.remove('pull1'); k.classList.add('snap1'); cam.classList.add('jolt'); snd.unlock(); snd.hap([60, 30, 90]); setTimeout(() => snd.clank(), 560 * (window.__fast || 1)); await next(.95); n.textContent = c === 8 ? 'it\u2019s open' : `${c} of 8`; n.classList.add('ink'); snd.scratch(); await next(1.05);
+  if (c === 8) { cam.querySelector('.dtop').classList.add('ajar'); snd.latch(); await next(1.2); }
+  await flash(() => box.classList.remove('on')); await wait(.26); box.remove();
 }
 /* every phone in the game that has a scoreboard */
 export const BOARDS = 17;

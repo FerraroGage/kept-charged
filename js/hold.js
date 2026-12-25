@@ -14,7 +14,7 @@ const apple = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Mac/.test(naviga
 const strip = () => E.classList.toggle('fullon', !apple && (!!now1() || matchMedia('(display-mode: fullscreen)').matches)); strip(); for (const t of ['fullscreenchange', 'webkitfullscreenchange', 'resize']) addEventListener(t, strip, true);
 export const canFull = () => !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
 /* no website can fill the screen of an iPhone. A game on the Home Screen can */
-const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull() || byHand();
+const byHand = () => apple && !canFull() && !alone(); export const offerFull = () => canFull();
 let no = false, yes = false, card = null, host = null; try { no = !!sessionStorage.getItem('kc-nofull'); yes = !!sessionStorage.getItem('kc-full'); } catch {}
 let since = 0; const ask = () => { since = performance.now(); try { return Promise.resolve(E.requestFullscreen ? E.requestFullscreen({ navigationUI: 'hide' }) : E.webkitRequestFullscreen?.()); } catch (e) { return Promise.reject(e); } };
 const full = () => ask().then(() => { screen.orientation?.lock?.('portrait')?.catch(() => {}); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); }).catch(() => {});

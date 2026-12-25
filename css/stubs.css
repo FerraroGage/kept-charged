@@ -39,4 +39,15 @@
 .brest{margin-bottom:34px}
 /* nothing to stop at while it is locked, so the list slides back to the first drawer by itself */
 .cabinet.barred .dtop,.cabinet.barred .fill.up *{scroll-snap-align:none!important;scroll-snap-stop:normal}
-.cabinet.barred .roll{margin-top:calc(min(100cqw,64cqh)*-.414)}
+/* a lock gives: a cut to the cabinet and back */
+.snapc{position:absolute;inset:0;z-index:92;container-type:size;overflow:hidden;visibility:hidden}.snapc.on{visibility:visible;background:#040504}
+.scam{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:var(--fx,50%) 53%;transform:scale(1.04);filter:brightness(.86);transition:transform 1.15s cubic-bezier(.3,0,.15,1)}.scam.near{transform:scale(2.05)}.sch{width:min(100cqw,64cqh);aspect-ratio:2;flex:none}.sch img{width:100%;height:100%;display:block}.scam .drawer{cursor:default}
+.scam.jolt{animation:jolt .34s}@keyframes jolt{0%{translate:0 0}18%{translate:0 7px}40%{translate:0 -4px}70%{translate:0 2px}100%{translate:0 0}}
+.svg1{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.72) 96%)}
+.sfl{position:absolute;inset:0;background:#fff;opacity:0;visibility:visible;pointer-events:none}.sfl.go{animation:sfl .42s ease-out}@keyframes sfl{0%{opacity:0}16%{opacity:1}100%{opacity:0}}.calm .sfl{background:#000}.calm .sfl.go{animation-duration:.6s;animation-timing-function:linear}
+.lks i.pull1{animation:pull1 .16s 4 linear}@keyframes pull1{25%{rotate:7deg}75%{rotate:-7deg}}
+.lks i.snap1{z-index:4;animation:snap1 1s .1s cubic-bezier(.45,0,.9,.55) forwards}.lks i.snap1::before{animation:snap2 .1s forwards cubic-bezier(.2,.9,.3,1.6)}@keyframes snap2{to{translate:14% -17%;rotate:24deg}}
+@keyframes snap1{0%{transform:none}12%{transform:translateY(-9%) rotate(10deg)}26%{transform:translateY(4%) rotate(-7deg)}100%{transform:translateY(900%) rotate(115deg)}}
+.snapc .card i.ink{animation:ink1 .5s}@keyframes ink1{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -4% 0 0)}}
+.scam .dtop.ajar .front{transform:translateY(5%) scale(1.012);transition:transform .7s cubic-bezier(.3,0,.2,1)}
+.calm .scam,.calm .scam.near{transform:scale(1.25);transition:none}.calm .scam.jolt{animation:none}

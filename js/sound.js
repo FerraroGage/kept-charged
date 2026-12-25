@@ -30,6 +30,11 @@ const env = (g, t, pts) => { g.gain.setValueAtTime(0.0001, t); pts.forEach(([dt,
 const safe = (f) => (...a) => { if (ac && OPT.sound > 0) try { return f(...a); } catch {} };
 
 export const click = safe((p = 1) => { const t = ac.currentTime, g = G(0); env(g, t, [[0.001, 0.12], [0.02, 0]]); noise(g, t, t + 0.03, 2600 * p, 'bandpass', 2); });
+/* the click wheel ticks from a tiny speaker inside it. While its own music plays, the game's keeps quiet */
+export const tick = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[.0006, .10], [.006, 0]]); noise(g, t, t + .009, 4200, 'bandpass', 1.6); }); export const hold1 = (on) => { try { dim(on ? 0 : 1, .25); } catch {} }; export const volume = () => Math.min(1, OPT.sound);
+/* a camera flash, and a padlock landing on a concrete floor and rolling over */
+export const flash = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[.002, .16], [.03, .05], [.16, 0]]); const f = noise(g, t, t + .18, 5200, 'bandpass', .7); f.frequency.linearRampToValueAtTime(1500, t + .16); });
+export const clank = safe(() => { const t = ac.currentTime; for (const [d, v, p] of [[0, .5, 1], [.17, .26, 1.07], [.27, .13, .96], [.34, .07, 1.1]]) { const to = G(.55, room); for (const [f, k] of [[1870, 1], [2930, .7], [4410, .5], [6120, .25]]) { const g = G(0); g.connect(to); env(g, t + d, [[.001, v * .15 * k], [.05, v * .05 * k], [.24, 0]]); osc(f * p, 'sine', g, t + d, t + d + .26); } const n = G(0); env(n, t + d, [[.001, v * .4], [.03, 0]]); noise(n, t + d, t + d + .05, 900 * p, 'bandpass', 1.2); } });
 export const key = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.002, 0.1], [0.035, 0.02], [0.05, 0]]); noise(g, t, t + 0.06, 1700, 'bandpass', 3); const b = G(0); env(b, t, [[0.002, 0.014], [0.05, 0.01], [0.07, 0]]); osc(1320, 'triangle', b, t, t + 0.09); });
 export const flip = safe(() => { const t = ac.currentTime; for (const d of [0, 0.09]) { const g = G(0); env(g, t + d, [[0.002, d ? 0.35 : 0.14], [0.05, 0]]); noise(g, t + d, t + d + 0.07, d ? 900 : 2200, 'bandpass', 1.4); } });
 export const bagged = safe(() => { const t = ac.currentTime, g = G(0); env(g, t, [[0.01, 0.1], [0.06, 0.03], [0.09, 0.13], [0.2, 0]]); noise(g, t, t + 0.22, 5200, 'highpass', 0.5); });

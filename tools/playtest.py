@@ -14,7 +14,7 @@ with sync_playwright() as p:
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_timeout(2600); J = g.evaluate; W = g.wait_for_timeout; F = dict(force=True)
     def shot(n): SHOT and g.screenshot(path=f'{SHOT}/{n}.png')
     def tap(sel, n=None): el = g.locator(sel); el = el.last if n is None else el.nth(n); el.scroll_into_view_if_needed(); el.tap(force=True); W(330)
-    def clear(): 
+    def clear():
         for _ in range(6):
             if not J("(b => { if (b) __game.quietly(); return !!b })(document.querySelector('.tban'))"): return
             W(60)
@@ -37,6 +37,11 @@ with sync_playwright() as p:
     box('y1', 'I QUIT'); box('y2', 'best chilli'); box('y3', 'sign-in'); g.locator('select[data-k=yw]').select_option('cole'); W(200); send('f0'); assert not J('__game.S.solved.f0'); g.locator('select[data-k=yw]').select_option('dev'); W(200)
     if HELP == 0: pass
     shot('06-filled'); send('f0'); assert J('__game.S.solved.f0'); g.wait_for_function("document.querySelectorAll('.fold').length===4", timeout=20000); W(1500); clear(); shot('07-bench')
+    # once, after the warm-up, a note offers to put the game on the home screen
+    for _ in range(80):
+        clear(); W(150)
+        if J("!!document.querySelector('.addh')"): break
+    assert J("!!document.querySelector('.addh .ok')"), 'no home screen note'; shot('07-addhome'); tap('.addh .pen', 0); W(400); assert not J("!!document.querySelector('.addh')")
     # 2008
     drag = lambda x, y, dx, dy: (c1.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]}), [(c1.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x + dx * k / 8, 'y': y + dy * k / 8}]}), W(14)) for k in range(1, 9)], c1.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}), W(110))
     c1 = c.new_cdp_session(g); tool = lambda k: (clear(), tap(f'[data-k={k}] .toolb'), W(250)); use = lambda: (clear(), g.locator('.work footer .send').tap(), W(200)); solved = lambda q: J(f"!!__game.S.solved['{q}']"); back = lambda: tap('.held:not(.off) .edge'); bench = lambda: (clear(), tap('.fh .x'), W(250))
